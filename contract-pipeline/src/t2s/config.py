@@ -45,6 +45,9 @@ class Settings(BaseSettings):
     backoff_base_s: float = 2.0
     cold_start_max_wait_s: float = 900.0
     cost_per_1k_tokens: float = 0.0
+    embed_model: str = "bge-m3"
+    align_lcs_threshold: float = 0.75
+    align_embed_threshold: float = 0.7
 
     data_dir: Path = Path("data")
     results_dir: Path = Path("results")

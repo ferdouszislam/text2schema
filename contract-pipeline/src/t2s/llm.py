@@ -133,6 +133,37 @@ class LLMClient:
         self._record(resp, purpose, prompt_version, "ok")
         return resp
 
+    def embed(self, texts: list[str]) -> list[list[float]]:
+        """Return one embedding per text, from the cache when possible.
+
+        Args:
+            texts: The texts to embed.
+
+        Returns:
+            The vectors in input order.
+
+        Raises:
+            LLMError: The call fails.
+        """
+        model = self.s.embed_model
+        paths = [self.cache_dir / f"emb-{cache_key(model, 'embed', t)}.json" for t in texts]
+        todo = sorted({t for t, p in zip(texts, paths, strict=True) if not p.exists()})
+        if todo:
+            for t, vec in zip(todo, self._embed_call(model, todo), strict=True):
+                (self.cache_dir / f"emb-{cache_key(model, 'embed', t)}.json").write_text(
+                    json.dumps(vec)
+                )
+        return [json.loads(p.read_text()) for p in paths]
+
+    def _embed_call(self, model: str, texts: list[str]) -> list[list[float]]:
+        try:
+            out = self._client().embeddings.create(
+                model=model, input=texts, timeout=self.s.llm_timeout_s
+            )
+        except openai.OpenAIError as e:
+            raise LLMError(f"embedding call failed: {type(e).__name__}") from e
+        return [list(d.embedding) for d in out.data]
+
     def _record(self, resp: LLMResponse, purpose: str, version: str, outcome: str) -> None:
         row = asdict(resp)
         row.pop("content")

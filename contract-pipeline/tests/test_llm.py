@@ -34,6 +34,16 @@ class FakeTransport:
         self.script = script
         self.calls: list[dict[str, Any]] = []
         self.chat = SimpleNamespace(completions=SimpleNamespace(create=self.create))
+        self.embeddings = SimpleNamespace(create=self.embed)
+
+    def embed(self, **kw: Any) -> Any:
+        self.calls.append(kw)
+        item = self.script.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        return SimpleNamespace(
+            data=[SimpleNamespace(embedding=[float(len(t))]) for t in kw["input"]]
+        )
 
     def create(self, **kw: Any) -> Any:
         self.calls.append(kw)
@@ -123,3 +133,16 @@ def test_real_client_needs_key(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
     c = LLMClient(load_settings(cache_dir=tmp_path))
     with pytest.raises(ConfigError):
         c.complete("p", "v1", "schema")
+
+
+def test_embed_caches_per_text(tmp_path: Path) -> None:
+    c, t, _ = _client(tmp_path, ["ok", "ok"])
+    assert c.embed(["ab", "abc"]) == [[2.0], [3.0]]
+    assert c.embed(["abc", "abcd", "ab"]) == [[3.0], [4.0], [2.0]]
+    assert [call["input"] for call in t.calls] == [["ab", "abc"], ["abcd"]]
+
+
+def test_embed_error(tmp_path: Path) -> None:
+    c, _, _ = _client(tmp_path, [openai.APIConnectionError(request=_REQ)])
+    with pytest.raises(LLMError, match="embedding"):
+        c.embed(["x"])

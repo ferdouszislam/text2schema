@@ -41,6 +41,21 @@ def _report(args: argparse.Namespace) -> None:
         print(f"  {k}: {v}")
 
 
+def _score(args: argparse.Namespace) -> None:
+    import os
+
+    from t2s.eval.report import score_run, write_scores
+    from t2s.llm import LLMClient
+    from t2s.model import RunRecord
+
+    record = RunRecord.model_validate_json(args.path.read_text())
+    s = load_settings(None, **{k: v for k, v in record.config.items() if k != "api_key"})
+    items = rschema.read_processed(s.data_dir / "processed" / "rschema.jsonl")
+    embed = LLMClient(s).embed if os.environ.get("ALEPH_API_KEY") else None
+    scores = write_scores(score_run(record, items, embed), s.results_dir)
+    print(f"scores written to {scores}")
+
+
 def _dashboard(args: argparse.Namespace) -> None:
     import subprocess
 
@@ -67,6 +82,9 @@ def main(argv: list[str] | None = None) -> None:
     rep = sub.add_parser("report", help="print the metrics of a results JSON file")
     rep.add_argument("path", type=Path)
     rep.set_defaults(func=_report)
+    sc = sub.add_parser("score", help="score a finished run against gold")
+    sc.add_argument("path", type=Path)
+    sc.set_defaults(func=_score)
     d = sub.add_parser("dashboard", help="start the Streamlit dashboard on runs.db")
     d.set_defaults(func=_dashboard)
     args = parser.parse_args(argv)

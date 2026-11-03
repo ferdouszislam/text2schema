@@ -4,6 +4,7 @@ import pytest
 import z3
 
 from t2s.data import rschema
+from t2s.ddl import parse_ddl
 from t2s.gold import gold_contract
 from t2s.model import Schema
 from t2s.verify.check import check
@@ -37,3 +38,13 @@ def test_timeout_is_recorded_not_raised(monkeypatch: pytest.MonkeyPatch) -> None
     monkeypatch.setattr(z3, "SolverFor", lambda logic: Unknown())
     result = check(item.gold_schema, gold_contract(item.gold_schema), k=2)
     assert result.timeouts > 0 and not result.passed
+
+
+def test_check_is_thread_safe() -> None:
+    from concurrent.futures import ThreadPoolExecutor
+
+    schema = parse_ddl("CREATE TABLE t (a INT, b INT, PRIMARY KEY (a));")
+    contract = schema.as_contract()
+    with ThreadPoolExecutor(8) as pool:
+        results = list(pool.map(lambda _: check(schema, contract, 3).passed, range(200)))
+    assert all(results)

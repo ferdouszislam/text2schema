@@ -52,7 +52,8 @@ class RunStore:
         """
         try:
             path.parent.mkdir(parents=True, exist_ok=True)
-            self.conn = sqlite3.connect(path, check_same_thread=False)
+            self.conn = sqlite3.connect(path, check_same_thread=False, timeout=30)
+            self.conn.execute("PRAGMA journal_mode = WAL")
             self.lock = threading.Lock()
             for name, cols in _TABLES.items():
                 self.conn.execute(f"CREATE TABLE IF NOT EXISTS {name} ({cols})")

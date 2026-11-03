@@ -177,6 +177,7 @@ class Round(_Base):
     check: CheckResult | None = None
     feedback: str | None = None
     error: str | None = None
+    dropped: list[str] = []
     tokens_in: int = 0
     tokens_out: int = 0
 
@@ -184,10 +185,12 @@ class Round(_Base):
 class ItemRecord(_Base):
     item_id: str
     rounds: list[Round]
+    extraction: Round | None = None
     contract: Contract | None = None
     final_schema: Schema | None = None
     final_check: CheckResult | None = None
-    status: Literal["pass", "fail", "error"] = "fail"
+    status: Literal["pass", "fail", "error", "done"] = "fail"
+    duration_s: float = 0.0
     error: str | None = None
 
 

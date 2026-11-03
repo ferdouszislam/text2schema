@@ -1,0 +1,14 @@
+schema-gold-attrs-v1
+You are a database designer. Design a relational schema for the requirements below.
+
+Requirements:
+{description}
+
+Use exactly these tables, columns, and column types:
+{attributes}
+
+Rules:
+- Write SQLite DDL: one CREATE TABLE statement per table above.
+- State every constraint that the requirements imply: PRIMARY KEY, UNIQUE, FOREIGN KEY ... REFERENCES, NOT NULL.
+- Do not add, remove, or rename tables or columns.
+- Put the DDL in one ```sql code block. Write nothing after the code block.

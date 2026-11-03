@@ -18,7 +18,7 @@ _TYPE_MAP: dict[str, Dtype] = {
     "TIMESTAMPTZ": "date", "DATETIME64": "date", "INTERVAL": "date",
     "BOOLEAN": "bool", "BOOL": "bool", "BIT": "bool",
 }  # fmt: skip
-_DDL_TYPE: dict[Dtype, str] = {
+DDL_TYPE: dict[Dtype, str] = {
     "int": "INTEGER", "text": "TEXT", "real": "REAL", "date": "DATE", "bool": "BOOLEAN",
 }  # fmt: skip
 
@@ -212,7 +212,7 @@ def _qs(names: list[str]) -> str:
 def _table_ddl(t: Table) -> str:
     nn = {n.attr for n in t.not_nulls}
     lines = [
-        f"  {_q(a.name)} {_DDL_TYPE[a.dtype]}{' NOT NULL' if a.name in nn else ''}"
+        f"  {_q(a.name)} {DDL_TYPE[a.dtype]}{' NOT NULL' if a.name in nn else ''}"
         for a in t.attributes
     ]
     for k in t.keys:

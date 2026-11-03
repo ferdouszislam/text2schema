@@ -2,6 +2,7 @@
 
 import json
 import sqlite3
+import threading
 from contextvars import ContextVar
 from dataclasses import dataclass
 from pathlib import Path
@@ -51,7 +52,8 @@ class RunStore:
         """
         try:
             path.parent.mkdir(parents=True, exist_ok=True)
-            self.conn = sqlite3.connect(path)
+            self.conn = sqlite3.connect(path, check_same_thread=False)
+            self.lock = threading.Lock()
             for name, cols in _TABLES.items():
                 self.conn.execute(f"CREATE TABLE IF NOT EXISTS {name} ({cols})")
             self.conn.commit()
@@ -75,8 +77,9 @@ class RunStore:
         verb = "INSERT OR REPLACE" if replace else "INSERT"
         sql = f"{verb} INTO {table} ({', '.join(row)}) VALUES ({', '.join('?' * len(row))})"
         try:
-            self.conn.execute(sql, vals)
-            self.conn.commit()
+            with self.lock:
+                self.conn.execute(sql, vals)
+                self.conn.commit()
         except sqlite3.Error as e:
             raise StoreError(f"cannot insert into {table}: {e}") from e
 

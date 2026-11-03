@@ -22,6 +22,32 @@ def _prepare(args: argparse.Namespace) -> None:
         print(f"warning: expected {rschema.EXPECTED_COUNT} items", file=sys.stderr)
 
 
+def _run(args: argparse.Namespace) -> None:
+    from t2s.run import dump, run_config
+
+    overrides = {"run_id": args.run_id} if args.run_id else {}
+    if args.limit is not None:
+        overrides["item_limit"] = args.limit
+    record = run_config(load_settings(args.config, **overrides))
+    print(dump(record))
+
+
+def _report(args: argparse.Namespace) -> None:
+    from t2s.model import RunRecord
+
+    record = RunRecord.model_validate_json(args.path.read_text())
+    print(f"run {record.run_id} at {record.git_hash[:8]} ({record.tag})")
+    for k, v in record.metrics.items():
+        print(f"  {k}: {v}")
+
+
+def _dashboard(args: argparse.Namespace) -> None:
+    import subprocess
+
+    app = Path(__file__).parent / "dashboard" / "app.py"
+    subprocess.run([sys.executable, "-m", "streamlit", "run", str(app)], check=False)
+
+
 def main(argv: list[str] | None = None) -> None:
     """Parse the command line and run one command.
 
@@ -33,6 +59,16 @@ def main(argv: list[str] | None = None) -> None:
     p = sub.add_parser("prepare", help="download and process RSchema")
     p.add_argument("--config", type=Path, default=None)
     p.set_defaults(func=_prepare)
+    r = sub.add_parser("run", help="run one configuration")
+    r.add_argument("--config", type=Path, required=True)
+    r.add_argument("--run-id", default=None, help="resume or name a run")
+    r.add_argument("--limit", type=int, default=None, help="run only the first N items")
+    r.set_defaults(func=_run)
+    rep = sub.add_parser("report", help="print the metrics of a results JSON file")
+    rep.add_argument("path", type=Path)
+    rep.set_defaults(func=_report)
+    d = sub.add_parser("dashboard", help="start the Streamlit dashboard on runs.db")
+    d.set_defaults(func=_dashboard)
     args = parser.parse_args(argv)
     log.configure("info", Path("logs/t2s.jsonl"))
     try:

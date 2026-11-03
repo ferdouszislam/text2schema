@@ -55,6 +55,7 @@ class Settings(BaseSettings):
     fixtures_dir: Path = Path("tests/fixtures")
     prompts_dir: Path = Path("prompts")
 
+    workers: int = 8
     summary_every: int = 10
     fail_stop_window: int = 20
     fail_stop_rate: float = 0.2

@@ -5,7 +5,6 @@ schema accepts and the contract rejects. Too strong: for each s in the schema, s
 not s. A model is an instance that the contract accepts and the schema rejects.
 """
 
-import threading
 import time
 
 import z3
@@ -24,9 +23,6 @@ from t2s.model import (
 from t2s.verify.encode import Cells, Encoding, encode, make_cells
 
 _log = log.get("check")
-# ponytail: one lock for the shared default Z3 context; solving takes ~8 ms per item against
-# ~37 s per LLM call. Use one z3.Context per thread if solver time ever matters.
-_Z3_LOCK = threading.Lock()
 
 
 def _instance(model: z3.ModelRef, cells: Cells, k: int) -> Instance:
@@ -99,18 +95,14 @@ def check_contracts(
     Returns:
         One violation per satisfiable query, the total solver time, and the timeout count.
     """
-    with _Z3_LOCK:  # z3 objects of the call are freed when _check returns, inside the lock
-        return _check(implementation, specification, k, timeout_s)
-
-
-def _check(
-    implementation: Contract, specification: Contract, k: int, timeout_s: float
-) -> CheckResult:
     with tracing.tracer().start_as_current_span("solver_check") as span:
         start = time.monotonic()
-        cells = make_cells(_union(implementation.attributes, specification.attributes), k)
+        # A new context per check: threads do not share Z3 state, and a model (the counterexample
+        # data in F3 feedback) depends only on the two contracts, not on earlier checks.
+        ctx = z3.Context()
+        cells = make_cells(_union(implementation.attributes, specification.attributes), k, ctx)
         s_enc, c_enc = encode(implementation, k, cells), encode(specification, k, cells)
-        solver = z3.SolverFor("QF_LIA")
+        solver = z3.SolverFor("QF_LIA", ctx=ctx)
         solver.set("timeout", int(timeout_s * 1000))
         weak, t1 = _query(solver, s_enc, c_enc, "too_weak", k)
         strong, t2 = _query(solver, c_enc, s_enc, "too_strong", k)

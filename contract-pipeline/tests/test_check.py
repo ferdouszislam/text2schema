@@ -35,7 +35,7 @@ def test_timeout_is_recorded_not_raised(monkeypatch: pytest.MonkeyPatch) -> None
         def check(self, *a: object) -> z3.CheckSatResult:
             return z3.unknown
 
-    monkeypatch.setattr(z3, "SolverFor", lambda logic: Unknown())
+    monkeypatch.setattr(z3, "SolverFor", lambda logic, ctx=None: Unknown(ctx=ctx))
     result = check(item.gold_schema, gold_contract(item.gold_schema), k=2)
     assert result.timeouts > 0 and not result.passed
 
@@ -48,3 +48,18 @@ def test_check_is_thread_safe() -> None:
     with ThreadPoolExecutor(8) as pool:
         results = list(pool.map(lambda _: check(schema, contract, 3).passed, range(200)))
     assert all(results)
+
+
+def _no_keys(s: Schema) -> Schema:
+    return Schema(tables=[t.model_copy(update={"keys": [], "not_nulls": []}) for t in s.tables])
+
+
+def test_counterexamples_do_not_depend_on_earlier_checks() -> None:
+    items = rschema.load(FIXTURE)
+    gold = items[0].gold_schema
+    first = check(_no_keys(gold), gold_contract(gold), 3).violations
+    for it in items[1:]:
+        g = it.gold_schema
+        check(_no_keys(g), gold_contract(g), 3)
+        check(g, gold_contract(_no_keys(g)), 3)
+    assert check(_no_keys(gold), gold_contract(gold), 3).violations == first

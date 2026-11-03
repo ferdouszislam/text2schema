@@ -27,17 +27,19 @@ class Encoding:
         return z3.And(self.domain, *[f for _, f in self.formulas])
 
 
-def make_cells(attributes: list[Attribute], k: int) -> Cells:
+def make_cells(attributes: list[Attribute], k: int, ctx: z3.Context | None = None) -> Cells:
     """Make k integer cells for each attribute.
 
     Args:
         attributes: The attributes.
         k: The number of rows per table.
+        ctx: The Z3 context. None is the default context. Formulas over the cells take their
+            context from the cells.
 
     Returns:
         A map from table.attribute to its k cells.
     """
-    return {a.qname: [z3.Int(f"{a.qname}#{i}") for i in range(k)] for a in attributes}
+    return {a.qname: [z3.Int(f"{a.qname}#{i}", ctx) for i in range(k)] for a in attributes}
 
 
 def _col(cells: Cells, table: str, attr: str) -> list[z3.ArithRef]:
@@ -148,6 +150,7 @@ def encode(contract: Contract, k: int, cells: Cells | None = None) -> Encoding:
         constraint, so that a check can negate one constraint at a time.
     """
     cells = cells if cells is not None else make_cells(contract.attributes, k)
-    domain = z3.And(*[v >= NULL for col in cells.values() for v in col])
+    ctx = next((col[0].ctx for col in cells.values() if col), z3.main_ctx())
+    domain = z3.And(*[v >= NULL for col in cells.values() for v in col], ctx)
     formulas = [(c, encode_constraint(c, cells, k)) for c in contract.constraints()]
     return Encoding(cells=cells, domain=domain, formulas=formulas)

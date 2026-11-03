@@ -65,3 +65,12 @@ def test_code_block_and_versions() -> None:
     assert out.version == "schema-v1" and out.value is not None
     with pytest.raises(LLMResponseError):
         parse_contract_response('```json\n{"attributes": 3}\n```')
+    text = (
+        '```json\n{"attributes": [{"table": "t", "name": "a", "dtype": "int"}],'
+        ' "keys": [{"table": "t", "attrs": ["a"], "primary": true}],'
+        ' "inclusions": [{"from_table": "t", "from_attrs": ["b"],'
+        ' "to_table": "t", "to_attrs": ["a"]}],'
+        ' "not_nulls": [{"table": "t", "attr": "zz"}]}\n```'
+    )
+    contract, dropped = parse_contract_response(text)
+    assert len(contract.keys) == 1 and contract.inclusions == [] and len(dropped) == 2

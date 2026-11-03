@@ -95,7 +95,8 @@ def _contract(item: Item, s: Settings, client: LLMClient, rec: ItemRecord) -> Co
     r = call.response
     rec.extraction = Round(
         index=-1, prompt=call.prompt, prompt_version=call.version, request=r.request,
-        response=r.content, error=call.error, tokens_in=r.tokens_in, tokens_out=r.tokens_out,
+        response=r.content, error=call.error, dropped=call.dropped,
+        tokens_in=r.tokens_in, tokens_out=r.tokens_out,
     )  # fmt: skip
     return call.value
 

@@ -2,9 +2,9 @@
 
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Protocol
 
 from pydantic import ValidationError
 
@@ -35,6 +35,7 @@ class Extraction[T]:
     response: LLMResponse
     value: T | None
     error: str | None = None
+    dropped: list[str] = field(default_factory=list)
 
 
 def code_block(text: str) -> str:
@@ -73,22 +74,43 @@ def parse_schema_response(text: str) -> Schema:
     return parse_ddl(code_block(text))
 
 
-def parse_contract_response(text: str) -> Contract:
-    """Parse the contract JSON in a response.
+def _refs(field: str, c: dict[str, Any]) -> list[str]:
+    if field == "inclusions":
+        return [f"{c['from_table']}.{a}" for a in c["from_attrs"]] + [
+            f"{c['to_table']}.{a}" for a in c["to_attrs"]
+        ]
+    names = [n for f in ("attrs", "lhs", "rhs") for n in c.get(f, [])]
+    names += [c["attr"]] if "attr" in c else []
+    return [f"{c['table']}.{n}" for n in names]
+
+
+def parse_contract_response(text: str) -> tuple[Contract, list[str]]:
+    """Parse the contract JSON in a response. Drop constraints that name undeclared attributes.
 
     Args:
         text: The response text.
 
     Returns:
-        The contract with source llm.
+        The contract with source llm, and one line per dropped constraint.
 
     Raises:
         LLMResponseError: The JSON is not valid or does not match the data model.
     """
     try:
         data = json.loads(code_block(text))
-        return Contract.model_validate({**data, "source": "llm"})
-    except (json.JSONDecodeError, ValidationError, TypeError) as e:
+        known = {f"{a['table']}.{a['name']}" for a in data["attributes"]}
+        dropped: list[str] = []
+        for field in ("keys", "fds", "inclusions", "not_nulls"):
+            keep = []
+            for c in data.get(field, []):
+                bad = [r for r in _refs(field, c) if r not in known]
+                if bad:
+                    dropped.append(f"undeclared attributes {bad} in {field[:-1]}")
+                else:
+                    keep.append(c)
+            data[field] = keep
+        return Contract.model_validate({**data, "source": "llm"}), dropped
+    except (json.JSONDecodeError, ValidationError, TypeError, KeyError) as e:
         raise LLMResponseError(f"contract response is not valid: {e}") from e
 
 
@@ -131,8 +153,8 @@ def contract_call(
     """
     ask = _ask(client, "contract", "contract", prompts, description=description)
     try:
-        value = parse_contract_response(ask.response.content)
-        return Extraction(ask.prompt, ask.version, ask.response, value)
+        value, dropped = parse_contract_response(ask.response.content)
+        return Extraction(ask.prompt, ask.version, ask.response, value, dropped=dropped)
     except LLMResponseError as e:
         return Extraction(ask.prompt, ask.version, ask.response, None, str(e))
 

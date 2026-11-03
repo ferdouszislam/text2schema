@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from t2s.data import rschema
+from t2s.ddl import parse_ddl, to_ddl
 from t2s.errors import DataError
 
 FIXTURE = Path(__file__).parent / "fixtures" / "rschema_3.jsonl"
@@ -52,3 +53,5 @@ def test_download_uses_existing_file(tmp_path: Path) -> None:
 def test_full_dataset_loads() -> None:
     items = rschema.load(Path("data/raw/rschema/annotation_ddl.jsonl"))
     assert len(items) == rschema.EXPECTED_COUNT
+    for item in items:
+        assert parse_ddl(to_ddl(item.gold_schema)) == item.gold_schema, item.item_id

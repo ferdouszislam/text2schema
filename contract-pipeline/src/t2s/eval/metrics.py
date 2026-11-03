@@ -124,6 +124,10 @@ def contract_metrics(
     accepted_invalid, rejected_valid = sqlite_check(as_schema(impl), res.violations)
     out: dict[str, Any] = {
         "gold_pass": res.passed,
+        "gold_pass_no_nn": not any(type(v.constraint).__name__ != "NotNull" for v in res.violations)
+        and res.timeouts == 0,
+        "too_weak_rate_no_nn": _rate(weak, n_spec),
+        "too_strong_rate_no_nn": _rate(strong, n_impl),
         "too_weak_rate": sum(weak.values()) / max(sum(n_spec.values()), 1),
         "too_strong_rate": sum(strong.values()) / max(sum(n_impl.values()), 1),
         "too_weak": dict(weak), "too_strong": dict(strong),
@@ -133,6 +137,12 @@ def contract_metrics(
         "gold_solver_time_s": res.solver_time_s,
     }  # fmt: skip
     return out
+
+
+def _rate(hits: Counter[str], totals: Counter[str]) -> float:
+    """Return violated over checked constraints, leaving out NotNull (gold NOT NULL is partial)."""
+    n = sum(v for t, v in totals.items() if t != "NotNull")
+    return sum(v for t, v in hits.items() if t != "NotNull") / n if n else 0.0
 
 
 def _norm(c: Constraint) -> tuple[str, ...]:

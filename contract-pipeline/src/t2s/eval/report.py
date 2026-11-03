@@ -46,6 +46,11 @@ def summarize(per_item: list[dict[str, Any]]) -> dict[str, Any]:
         "gold_pass_rate": mean(r["contract"]["gold_pass"] for r in scored) if scored else None,
         "too_weak_rate": _avg(scored, "contract", "too_weak_rate"),
         "too_strong_rate": _avg(scored, "contract", "too_strong_rate"),
+        "gold_pass_rate_no_nn": mean(r["contract"]["gold_pass_no_nn"] for r in scored)
+        if scored
+        else None,
+        "too_weak_rate_no_nn": _avg(scored, "contract", "too_weak_rate_no_nn"),
+        "too_strong_rate_no_nn": _avg(scored, "contract", "too_strong_rate_no_nn"),
         "too_weak_by_type": _per_type(scored, "too_weak", "n_gold_checked"),
         "too_strong_by_type": _per_type(scored, "too_strong", "n_schema_checked"),
         "gold_dropped_mean": _avg(scored, "contract", "gold_dropped"),

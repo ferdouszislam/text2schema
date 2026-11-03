@@ -6,7 +6,7 @@ import z3
 from t2s.data import rschema
 from t2s.ddl import parse_ddl
 from t2s.gold import gold_contract
-from t2s.model import Schema
+from t2s.model import FD, Schema
 from t2s.verify.check import check
 
 FIXTURE = Path(__file__).parent / "fixtures" / "rschema_3.jsonl"
@@ -63,3 +63,10 @@ def test_counterexamples_do_not_depend_on_earlier_checks() -> None:
         check(_no_keys(g), gold_contract(g), 3)
         check(g, gold_contract(_no_keys(g)), 3)
     assert check(_no_keys(gold), gold_contract(gold), 3).violations == first
+
+
+def test_empty_fd_side_and_k1_use_the_check_context() -> None:
+    schema = parse_ddl("CREATE TABLE t (a INT, b INT);")
+    contract = schema.as_contract().model_copy(update={"fds": [FD(table="t", lhs=[], rhs=["a"])]})
+    assert check(schema, contract, 1).violations == []
+    assert len(check(schema, contract, 2).violations) == 1

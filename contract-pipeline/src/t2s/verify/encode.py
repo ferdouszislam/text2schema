@@ -42,16 +42,23 @@ def make_cells(attributes: list[Attribute], k: int, ctx: z3.Context | None = Non
     return {a.qname: [z3.Int(f"{a.qname}#{i}", ctx) for i in range(k)] for a in attributes}
 
 
+def _ctx(cells: Cells) -> z3.Context:
+    """Return the context of the cells. And() and Or() need it when they get no arguments."""
+    return next((col[0].ctx for col in cells.values() if col), z3.main_ctx())
+
+
 def _col(cells: Cells, table: str, attr: str) -> list[z3.ArithRef]:
     return cells[f"{table}.{attr}"]
 
 
 def _agree(cells: Cells, table: str, attrs: list[str], i: int, j: int) -> z3.BoolRef:
-    return z3.And(*[_col(cells, table, a)[i] == _col(cells, table, a)[j] for a in attrs])
+    return z3.And(
+        *[_col(cells, table, a)[i] == _col(cells, table, a)[j] for a in attrs], _ctx(cells)
+    )
 
 
 def _not_null(cells: Cells, table: str, attrs: list[str], i: int) -> z3.BoolRef:
-    return z3.And(*[_col(cells, table, a)[i] != NULL for a in attrs])
+    return z3.And(*[_col(cells, table, a)[i] != NULL for a in attrs], _ctx(cells))
 
 
 def _pairs(k: int) -> list[tuple[int, int]]:
@@ -65,7 +72,8 @@ def encode_key(c: Key, cells: Cells, k: int) -> z3.BoolRef:
     """
     if c.primary:
         distinct = [z3.Not(_agree(cells, c.table, c.attrs, i, j)) for i, j in _pairs(k)]
-        return z3.And(*[_not_null(cells, c.table, c.attrs, i) for i in range(k)], *distinct)
+        nn = [_not_null(cells, c.table, c.attrs, i) for i in range(k)]
+        return z3.And(*nn, *distinct, _ctx(cells))
     return z3.And(
         *[
             z3.Implies(
@@ -75,7 +83,8 @@ def encode_key(c: Key, cells: Cells, k: int) -> z3.BoolRef:
                 z3.Not(_agree(cells, c.table, c.attrs, i, j)),
             )
             for i, j in _pairs(k)
-        ]
+        ],
+        _ctx(cells),
     )
 
 
@@ -85,34 +94,37 @@ def encode_fd(c: FD, cells: Cells, k: int) -> z3.BoolRef:
         *[
             z3.Implies(_agree(cells, c.table, c.lhs, i, j), _agree(cells, c.table, c.rhs, i, j))
             for i, j in _pairs(k)
-        ]
+        ],
+        _ctx(cells),
     )
 
 
 def encode_inclusion(c: Inclusion, cells: Cells, k: int) -> z3.BoolRef:
     """Encode R[A] in S[B]. A row with a null in A satisfies it (SQL MATCH SIMPLE)."""
-    rows = []
+    ctx, rows = _ctx(cells), []
     for i in range(k):
         src = [_col(cells, c.from_table, a)[i] for a in c.from_attrs]
-        has_null = z3.Or(*[v == NULL for v in src])
+        has_null = z3.Or(*[v == NULL for v in src], ctx)
         found = z3.Or(
             *[
                 z3.And(
                     *[
                         s == _col(cells, c.to_table, b)[j]
                         for s, b in zip(src, c.to_attrs, strict=True)
-                    ]
+                    ],
+                    ctx,
                 )
                 for j in range(k)
-            ]
+            ],
+            ctx,
         )
         rows.append(z3.Or(has_null, found))
-    return z3.And(*rows)
+    return z3.And(*rows, ctx)
 
 
 def encode_not_null(c: NotNull, cells: Cells, k: int) -> z3.BoolRef:
     """Encode that no row has a null in the attribute."""
-    return z3.And(*[_col(cells, c.table, c.attr)[i] != NULL for i in range(k)])
+    return z3.And(*[_col(cells, c.table, c.attr)[i] != NULL for i in range(k)], _ctx(cells))
 
 
 def encode_constraint(c: Constraint, cells: Cells, k: int) -> z3.BoolRef:
@@ -150,7 +162,6 @@ def encode(contract: Contract, k: int, cells: Cells | None = None) -> Encoding:
         constraint, so that a check can negate one constraint at a time.
     """
     cells = cells if cells is not None else make_cells(contract.attributes, k)
-    ctx = next((col[0].ctx for col in cells.values() if col), z3.main_ctx())
-    domain = z3.And(*[v >= NULL for col in cells.values() for v in col], ctx)
+    domain = z3.And(*[v >= NULL for col in cells.values() for v in col], _ctx(cells))
     formulas = [(c, encode_constraint(c, cells, k)) for c in contract.constraints()]
     return Encoding(cells=cells, domain=domain, formulas=formulas)

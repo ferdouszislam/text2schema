@@ -74,3 +74,6 @@ def test_code_block_and_versions() -> None:
     )
     contract, dropped = parse_contract_response(text)
     assert len(contract.keys) == 1 and contract.inclusions == [] and len(dropped) == 2
+    uneven = text.replace('"from_attrs": ["b"]', '"from_attrs": ["a", "a"]')
+    contract, dropped = parse_contract_response(uneven)
+    assert contract.inclusions == [] and "same length" in dropped[0]

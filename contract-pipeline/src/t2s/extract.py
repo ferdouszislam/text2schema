@@ -6,16 +6,22 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
 
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
 
 from t2s.ddl import parse_ddl
 from t2s.errors import DDLParseError, LLMResponseError
 from t2s.llm import LLMResponse, load_prompt
-from t2s.model import Contract, Schema
+from t2s.model import FD, Contract, Inclusion, Key, NotNull, Schema
 
 PROMPTS = Path("prompts")
 _FENCE = re.compile(r"```(?:sql|json)?\s*\n(.*?)```", re.S | re.I)
 _THINK = re.compile(r"<think>.*?</think>", re.S)
+_MODELS: dict[str, type[BaseModel]] = {
+    "keys": Key,
+    "fds": FD,
+    "inclusions": Inclusion,
+    "not_nulls": NotNull,
+}
 
 
 class Client(Protocol):
@@ -85,7 +91,10 @@ def _refs(field: str, c: dict[str, Any]) -> list[str]:
 
 
 def parse_contract_response(text: str) -> tuple[Contract, list[str]]:
-    """Parse the contract JSON in a response. Drop constraints that name undeclared attributes.
+    """Parse the contract JSON in a response. Drop constraints that are not valid.
+
+    A constraint is not valid when it names an undeclared attribute or fails its own model
+    check, for example an inclusion with lists of different lengths.
 
     Args:
         text: The response text.
@@ -106,8 +115,13 @@ def parse_contract_response(text: str) -> tuple[Contract, list[str]]:
                 bad = [r for r in _refs(field, c) if r not in known]
                 if bad:
                     dropped.append(f"undeclared attributes {bad} in {field[:-1]}")
-                else:
-                    keep.append(c)
+                    continue
+                try:
+                    _MODELS[field].model_validate(c)
+                except ValidationError as e:
+                    dropped.append(f"{field[:-1]} not valid: {e.errors()[0]['msg']}")
+                    continue
+                keep.append(c)
             data[field] = keep
         return Contract.model_validate({**data, "source": "llm"}), dropped
     except (json.JSONDecodeError, ValidationError, TypeError, KeyError) as e:

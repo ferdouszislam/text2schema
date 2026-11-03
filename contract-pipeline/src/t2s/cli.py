@@ -41,6 +41,16 @@ def _report(args: argparse.Namespace) -> None:
         print(f"  {k}: {v}")
 
 
+def _table(args: argparse.Namespace) -> None:
+    from t2s.eval.table import build
+
+    runs = [(r.split("=", 1)[0], r.split("=", 1)[-1]) for r in args.runs]
+    text = build(runs, Path("results"))
+    out = Path("results/summaries") / f"{args.name}.md"
+    out.write_text(text)
+    print(text + f"\nwritten to {out}")
+
+
 def _score(args: argparse.Namespace) -> None:
     import os
 
@@ -85,6 +95,10 @@ def main(argv: list[str] | None = None) -> None:
     sc = sub.add_parser("score", help="score a finished run against gold")
     sc.add_argument("path", type=Path)
     sc.set_defaults(func=_score)
+    t = sub.add_parser("table", help="results table and paired tests across scored runs")
+    t.add_argument("runs", nargs="+", help="label=run_id; the first run is the reference")
+    t.add_argument("--name", default="table1", help="output file name in results/summaries")
+    t.set_defaults(func=_table)
     d = sub.add_parser("dashboard", help="start the Streamlit dashboard on runs.db")
     d.set_defaults(func=_dashboard)
     args = parser.parse_args(argv)

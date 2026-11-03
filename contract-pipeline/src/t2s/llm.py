@@ -156,13 +156,17 @@ class LLMClient:
         return [json.loads(p.read_text()) for p in paths]
 
     def _embed_call(self, model: str, texts: list[str]) -> list[list[float]]:
-        try:
-            out = self._client().embeddings.create(
-                model=model, input=texts, timeout=self.s.llm_timeout_s
-            )
-        except openai.OpenAIError as e:
-            raise LLMError(f"embedding call failed: {type(e).__name__}") from e
-        return [list(d.embedding) for d in out.data]
+        retries = 0
+        while True:
+            try:
+                out = self._client().embeddings.create(
+                    model=model, input=texts, timeout=self.s.llm_timeout_s
+                )
+                return [list(d.embedding) for d in out.data]
+            except _TRANSIENT as e:
+                retries = self._backoff(retries, e)
+            except openai.OpenAIError as e:
+                raise LLMError(f"embedding call failed: {type(e).__name__}") from e
 
     def _record(self, resp: LLMResponse, purpose: str, version: str, outcome: str) -> None:
         row = asdict(resp)

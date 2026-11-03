@@ -1,6 +1,7 @@
 """Run one configuration over the dataset (brief sections 2.1 and 2.2).
 
-A run has a run ID. A rerun with the same run ID resumes after the last completed item.
+A run has a run ID. A rerun with the same run ID resumes after the last
+completed item and retries the items with an error.
 Each completed item goes to runs.db and to results/<run_id>.items.jsonl. The finished run
 goes to results/<run_id>.json as a RunRecord.
 """
@@ -149,7 +150,8 @@ class Runner:
         if self.items_path.exists():
             for line in self.items_path.read_text().splitlines():
                 rec = ItemRecord.model_validate_json(line)
-                if rec.item_id in done and rec.item_id not in {r.item_id for r in self.records}:
+                seen = {r.item_id for r in self.records}
+                if rec.status != "error" and rec.item_id in done and rec.item_id not in seen:
                     self.records.append(rec)
         if done:
             _log.info("run_resumed", completed=len(done))

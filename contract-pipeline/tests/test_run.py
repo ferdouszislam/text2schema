@@ -68,3 +68,18 @@ def test_helpers() -> None:
     s = load_settings(item_ids=["i1", "i3"], item_limit=1)
     assert [i.item_id for i in select_items(ITEMS, s)] == ["i1"]
     assert convergence([], 1) == [0.0, 0.0]
+
+
+def test_resume_retries_error_items(tmp_path: Path) -> None:
+    status = {"first": "error"}
+
+    def fake(item: Item, s: Settings, client: Any) -> ItemRecord:
+        return _rec(item, status["first"] if item.item_id == ITEMS[0].item_id else "pass", 1)
+
+    s = _settings(tmp_path, fail_stop_window=100)
+    Runner(s, client=None, refine_fn=fake).run(ITEMS[:2])  # type: ignore[arg-type]
+    status["first"] = "pass"
+    rec = Runner(s, client=None, refine_fn=fake).run(ITEMS[:2])  # type: ignore[arg-type]
+    assert sorted(r.status for r in rec.items) == ["pass", "pass"]
+    db = sqlite3.connect(tmp_path / "runs.db")
+    assert db.execute("SELECT COUNT(*) FROM items WHERE status='error'").fetchone()[0] == 0

@@ -41,7 +41,7 @@ class Settings(BaseSettings):
     reasoning_effort: str | None = "none"
     max_tokens: int = 8192
     llm_timeout_s: float = 300.0
-    max_retries: int = 5
+    max_retries: int = 8
     backoff_base_s: float = 2.0
     cold_start_max_wait_s: float = 900.0
     cost_per_1k_tokens: float = 0.0

@@ -85,12 +85,15 @@ class RunStore:
             raise StoreError(f"cannot insert into {table}: {e}") from e
 
     def done_items(self, run_id: str) -> set[str]:
-        """Return the IDs of the items that a run completed."""
-        cur = self.conn.execute("SELECT item_id FROM items WHERE run_id = ?", (run_id,))
+        """Return the IDs of the items that a run completed. An item with an error is not done."""
+        cur = self.conn.execute(
+            "SELECT item_id FROM items WHERE run_id = ? AND status IS NOT 'error'", (run_id,)
+        )
         return {r[0] for r in cur}
 
     def clear_partial(self, run_id: str) -> None:
-        """Delete the round and call rows of items that the run did not complete."""
+        """Delete the rows of items that the run did not complete, so a rerun retries them."""
+        self.conn.execute("DELETE FROM items WHERE run_id = ? AND status = 'error'", (run_id,))
         for t in ("rounds", "llm_calls", "solver_queries", "violations"):
             self.conn.execute(
                 f"DELETE FROM {t} WHERE run_id = ? AND item_id NOT IN "

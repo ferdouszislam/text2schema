@@ -143,6 +143,12 @@ def test_embed_caches_per_text(tmp_path: Path) -> None:
 
 
 def test_embed_error(tmp_path: Path) -> None:
-    c, _, _ = _client(tmp_path, [openai.APIConnectionError(request=_REQ)])
+    c, _, _ = _client(tmp_path, [_status(400, "bad")])
     with pytest.raises(LLMError, match="embedding"):
         c.embed(["x"])
+
+
+def test_embed_retries_rate_limit(tmp_path: Path) -> None:
+    c, t, waits = _client(tmp_path, [_status(429, "rate"), "ok"])
+    assert c.embed(["ab"]) == [[2.0]]
+    assert len(t.calls) == 2 and len(waits) == 1

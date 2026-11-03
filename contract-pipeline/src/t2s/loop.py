@@ -10,6 +10,7 @@ from typing import Any
 
 from t2s import log, store, tracing
 from t2s.align import align, project_with_drops, restrict
+from t2s.baselines import bernstein
 from t2s.config import Settings
 from t2s.data.rschema import Item
 from t2s.ddl import DDL_TYPE, to_ddl
@@ -149,8 +150,23 @@ def refine(item: Item, config: Settings, client: LLMClient) -> ItemRecord:
     return rec
 
 
+def _run_c4(item: Item, s: Settings, client: LLMClient, rec: ItemRecord) -> None:
+    contract = _contract(item, s, client, rec)
+    if contract is None:
+        rec.status, rec.error = "error", "contract extraction failed"
+        return
+    rec.contract = contract
+    schema = bernstein.from_contract(contract)
+    rec.rounds.append(Round(index=0, prompt="", prompt_version="bernstein-v1", request={},
+                            response=to_ddl(schema), schema_out=schema))  # fmt: skip
+    rec.status = "done"
+
+
 def _run(item: Item, s: Settings, client: LLMClient, rec: ItemRecord) -> None:
     _set_round(0)
+    if s.configuration == "C4":
+        _run_c4(item, s, client, rec)
+        return
     rnd = _round(0, _first_schema(item, s, client))
     rec.rounds.append(rnd)
     if s.configuration == "C1":

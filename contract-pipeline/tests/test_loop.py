@@ -79,3 +79,11 @@ def test_c1_c3_and_errors() -> None:
     assert rec.status == "error" and rec.error == "contract extraction failed"
     rec = refine(ITEM, _s(), Mock([GOOD], fail=True))  # type: ignore[arg-type]
     assert rec.status == "error" and "LLMCapacityError" in (rec.error or "")
+
+
+def test_c4_synthesizes_from_contract() -> None:
+    rec = refine(ITEM, _s(configuration="C4"), Mock([]))  # type: ignore[arg-type]
+    assert rec.status == "done" and rec.final_schema is not None
+    assert rec.final_schema.tables[0].name == "dept"
+    rec = refine(ITEM, _s(configuration="C4"), Mock([], contract="{bad"))  # type: ignore[arg-type]
+    assert rec.status == "error"

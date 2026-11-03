@@ -1,5 +1,12 @@
-from t2s.baselines.bernstein import candidate_key, closure, minimal_cover, relations, synthesize
-from t2s.model import Attribute
+from t2s.baselines.bernstein import (
+    candidate_key,
+    closure,
+    from_contract,
+    minimal_cover,
+    relations,
+    synthesize,
+)
+from t2s.model import FD, Attribute
 
 
 def fs(*a: str) -> frozenset[str]:
@@ -39,3 +46,27 @@ def test_no_fds_gives_one_all_key_relation() -> None:
     attrs = [Attribute(table="r", name=n, dtype="text") for n in ("x", "y")]
     sch = synthesize(attrs, [])
     assert len(sch.tables) == 1 and sch.tables[0].keys[0].attrs == ["x", "y"]
+
+
+def test_from_contract_merges_fk_attributes() -> None:
+    from t2s.ddl import parse_ddl
+    from t2s.gold import gold_contract
+
+    gold = parse_ddl(
+        "CREATE TABLE Dept (id INTEGER PRIMARY KEY, name TEXT);"
+        "CREATE TABLE Emp (eid INTEGER PRIMARY KEY, dept INTEGER REFERENCES Dept (id), zip INTEGER,"
+        " city TEXT)"
+    )
+    c = gold_contract(gold)
+    c = c.model_copy(update={"fds": [FD(table="Emp", lhs=["zip"], rhs=["city"])]})
+    sch = from_contract(c)
+    names = {t.name for t in sch.tables}
+    assert {"Dept", "Emp"} <= names and len(sch.tables) == 3
+    emp = next(t for t in sch.tables if t.name == "Emp")
+    assert "id" in {a.name for a in emp.attributes} and "city" not in {
+        a.name for a in emp.attributes
+    }
+    assert {i.to_table for i in emp.inclusions} == {
+        "Dept",
+        next(n for n in names - {"Dept", "Emp"}),
+    }

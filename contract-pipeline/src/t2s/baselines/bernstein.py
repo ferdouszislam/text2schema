@@ -7,7 +7,7 @@ holds one, (4) drop a relation whose attributes are a subset of another relation
 
 from itertools import combinations
 
-from t2s.model import Attribute, Inclusion, Key, Schema, Table
+from t2s.model import Attribute, Contract, Inclusion, Key, Schema, Table
 
 FDSet = list[tuple[frozenset[str], frozenset[str]]]
 
@@ -129,3 +129,52 @@ def synthesize(
             inclusions=incs,
         ))  # fmt: skip
     return Schema(tables=tables)
+
+
+def _representatives(contract: Contract) -> dict[str, str]:
+    parent = {a.qname: a.qname for a in contract.attributes}
+
+    def find(x: str) -> str:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for inc in contract.inclusions:
+        for f, t in zip(inc.from_attrs, inc.to_attrs, strict=True):
+            a, b = find(f"{inc.from_table}.{f}"), find(f"{inc.to_table}.{t}")
+            if a != b:
+                parent[a] = b
+    return {q: find(q) for q in parent}
+
+
+def from_contract(contract: Contract) -> Schema:
+    """Synthesize a 3NF schema from an LLM contract (configuration C4).
+
+    Attributes linked by an inclusion dependency are one attribute of the universal relation,
+    named after the referenced side. Each key K of table T gives the FD K -> attributes of T.
+    Each FD of the contract is used as stated. A relation whose key is the primary key of a
+    contract table takes the name of that table.
+
+    Args:
+        contract: The contract.
+
+    Returns:
+        The synthesized schema.
+    """
+    rep = _representatives(contract)
+    by_q = {a.qname: a for a in contract.attributes}
+    attrs = [by_q[q] for q in sorted(set(rep.values()))]
+    fds: FDSet = []
+    for k in contract.keys:
+        cols = frozenset(rep[a.qname] for a in contract.attributes if a.table == k.table)
+        fds.append((frozenset(rep[f"{k.table}.{a}"] for a in k.attrs), cols))
+    for fd in contract.fds:
+        lhs = frozenset(rep[f"{fd.table}.{a}"] for a in fd.lhs)
+        fds.append((lhs, frozenset(rep[f"{fd.table}.{a}"] for a in fd.rhs)))
+    names = {
+        frozenset(rep[f"{k.table}.{a}"] for a in k.attrs): k.table
+        for k in contract.keys
+        if k.primary
+    }
+    return synthesize(attrs, fds, names)

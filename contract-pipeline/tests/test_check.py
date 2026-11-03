@@ -1,0 +1,39 @@
+from pathlib import Path
+
+import pytest
+import z3
+
+from t2s.data import rschema
+from t2s.gold import gold_contract
+from t2s.model import Schema
+from t2s.verify.check import check
+
+FIXTURE = Path(__file__).parent / "fixtures" / "rschema_3.jsonl"
+
+
+def test_gold_schema_passes_its_gold_contract() -> None:
+    for item in rschema.load(FIXTURE):
+        result = check(item.gold_schema, gold_contract(item.gold_schema), k=3)
+        assert result.violations == [] and result.passed and result.bound_k == 3
+
+
+def test_dropped_key_gives_one_too_weak() -> None:
+    item = rschema.load(FIXTURE)[0]
+    gold = item.gold_schema
+    tables = [t.model_copy(update={"keys": []}) if t.name == "Airplane" else t for t in gold.tables]
+    result = check(Schema(tables=tables), gold_contract(gold), k=3)
+    assert len(result.violations) == 1
+    v = result.violations[0]
+    assert v.direction == "too_weak" and v.constraint.table == "Airplane"  # type: ignore[union-attr]
+
+
+def test_timeout_is_recorded_not_raised(monkeypatch: pytest.MonkeyPatch) -> None:
+    item = rschema.load(FIXTURE)[0]
+
+    class Unknown(z3.Solver):  # type: ignore[misc]
+        def check(self, *a: object) -> z3.CheckSatResult:
+            return z3.unknown
+
+    monkeypatch.setattr(z3, "SolverFor", lambda logic: Unknown())
+    result = check(item.gold_schema, gold_contract(item.gold_schema), k=2)
+    assert result.timeouts > 0 and not result.passed

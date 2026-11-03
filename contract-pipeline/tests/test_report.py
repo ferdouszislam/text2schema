@@ -22,6 +22,6 @@ def test_score_gold_run(tmp_path: Path) -> None:
     scores = score_run(run, items, None)
     s = scores["summary"]
     assert s["scored"] == 3 and s["match"]["attr_f1"] == 1.0
-    assert s["contract"]["gold_pass_rate"] == 1.0 and s["extraction"]["recall"] == 1.0
+    assert s["contract"]["gold_pass_rate"] == 0.75 and s["extraction"]["recall"] == 1.0
     assert s["status"] == {"pass": 3, "error": 1}
     assert write_scores(scores, tmp_path).exists()

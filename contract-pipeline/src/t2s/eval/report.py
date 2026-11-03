@@ -28,10 +28,16 @@ def _per_type(rows: list[dict[str, Any]], direction: str, total: str) -> dict[st
     return out
 
 
+def _pass_rate(rows: list[dict[str, Any]], key: str) -> float | None:
+    """Return the pass rate over all items. An item without a schema counts as a fail (Q15)."""
+    return mean(bool(r.get("contract", {}).get(key)) for r in rows) if rows else None
+
+
 def summarize(per_item: list[dict[str, Any]]) -> dict[str, Any]:
     """Aggregate per-item metrics into one results row.
 
     Rates per type are pooled: violated constraints over checked constraints, over all items.
+    Pass rates are over all items; the other means are over the items with a schema.
 
     Args:
         per_item: The output of metrics() for each item.
@@ -43,12 +49,10 @@ def summarize(per_item: list[dict[str, Any]]) -> dict[str, Any]:
     out: dict[str, Any] = {"items": len(per_item), "scored": len(scored)}
     out["match"] = {k: _avg(scored, "match", k) for k in MATCH}
     out["contract"] = {
-        "gold_pass_rate": mean(r["contract"]["gold_pass"] for r in scored) if scored else None,
+        "gold_pass_rate": _pass_rate(per_item, "gold_pass"),
         "too_weak_rate": _avg(scored, "contract", "too_weak_rate"),
         "too_strong_rate": _avg(scored, "contract", "too_strong_rate"),
-        "gold_pass_rate_no_nn": mean(r["contract"]["gold_pass_no_nn"] for r in scored)
-        if scored
-        else None,
+        "gold_pass_rate_no_nn": _pass_rate(per_item, "gold_pass_no_nn"),
         "too_weak_rate_no_nn": _avg(scored, "contract", "too_weak_rate_no_nn"),
         "too_strong_rate_no_nn": _avg(scored, "contract", "too_strong_rate_no_nn"),
         "too_weak_by_type": _per_type(scored, "too_weak", "n_gold_checked"),

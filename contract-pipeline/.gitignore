@@ -218,3 +218,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# t2s
+/data/
+/results/*
+!/results/summaries/
+/cache/
+/logs/
+notes/scratch*

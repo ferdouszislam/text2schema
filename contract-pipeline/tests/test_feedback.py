@@ -1,0 +1,48 @@
+import os
+from pathlib import Path
+
+import pytest
+
+from t2s.feedback import FAIL, render, rule, table_text
+from t2s.model import FD, Inclusion, Instance, Key, NotNull, Violation
+
+GOLDEN = Path(__file__).parent / "fixtures" / "feedback"
+INST = Instance(
+    rows={
+        "dept": [{"id": 1, "name": 7}, {"id": 1, "name": 8}],
+        "emp": [{"id": 3, "dept_id": 9}, {"id": 4, "dept_id": -1}],
+    }
+)
+VIOLATIONS = [
+    Violation(
+        direction="too_weak",
+        constraint=Key(table="dept", attrs=["id"], primary=True),
+        instance=INST,
+    ),
+    Violation(
+        direction="too_weak",
+        constraint=Inclusion(
+            from_table="emp", from_attrs=["dept_id"], to_table="dept", to_attrs=["id"]
+        ),
+        instance=INST,
+    ),
+    Violation(
+        direction="too_strong", constraint=NotNull(table="emp", attr="dept_id"), instance=INST
+    ),
+]
+
+
+@pytest.mark.parametrize("level", ["F1", "F2", "F3"])
+def test_golden(level: str) -> None:
+    text = render(VIOLATIONS, level)  # type: ignore[arg-type]
+    path = GOLDEN / f"{level}.txt"
+    if os.environ.get("T2S_UPDATE_GOLDEN"):
+        path.write_text(text + "\n")
+    assert text + "\n" == path.read_text()
+
+
+def test_rules_and_tables() -> None:
+    assert render([], "F1") == FAIL
+    assert "same (a, b)" in rule(FD(table="t", lhs=["a", "b"], rhs=["c"]))
+    assert "non-NULL value of x" in rule(Key(table="t", attrs=["x"], primary=False))
+    assert table_text(Instance(rows={}), "t") == "t: (no rows)"

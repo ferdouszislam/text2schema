@@ -1,0 +1,153 @@
+"""Z3 encoding of a contract over bounded instances (brief section 4.6, decision D3).
+
+Each table has k rows. Each cell is a z3.Int. The value -1 is null. Every formula is
+quantifier-free over the k rows, so each query is in QF_LIA.
+"""
+
+from dataclasses import dataclass
+
+import z3
+
+from t2s.model import FD, Attribute, Constraint, Contract, Inclusion, Key, NotNull
+
+NULL = -1
+Cells = dict[str, list[z3.ArithRef]]
+
+
+@dataclass
+class Encoding:
+    """The cells, the domain formula, and one formula per constraint."""
+
+    cells: Cells
+    domain: z3.BoolRef
+    formulas: list[tuple[Constraint, z3.BoolRef]]
+
+    def formula(self) -> z3.BoolRef:
+        """Return the conjunction of the domain and all constraint formulas."""
+        return z3.And(self.domain, *[f for _, f in self.formulas])
+
+
+def make_cells(attributes: list[Attribute], k: int) -> Cells:
+    """Make k integer cells for each attribute.
+
+    Args:
+        attributes: The attributes.
+        k: The number of rows per table.
+
+    Returns:
+        A map from table.attribute to its k cells.
+    """
+    return {a.qname: [z3.Int(f"{a.qname}#{i}") for i in range(k)] for a in attributes}
+
+
+def _col(cells: Cells, table: str, attr: str) -> list[z3.ArithRef]:
+    return cells[f"{table}.{attr}"]
+
+
+def _agree(cells: Cells, table: str, attrs: list[str], i: int, j: int) -> z3.BoolRef:
+    return z3.And(*[_col(cells, table, a)[i] == _col(cells, table, a)[j] for a in attrs])
+
+
+def _not_null(cells: Cells, table: str, attrs: list[str], i: int) -> z3.BoolRef:
+    return z3.And(*[_col(cells, table, a)[i] != NULL for a in attrs])
+
+
+def _pairs(k: int) -> list[tuple[int, int]]:
+    return [(i, j) for i in range(k) for j in range(i + 1, k)]
+
+
+def encode_key(c: Key, cells: Cells, k: int) -> z3.BoolRef:
+    """Encode a key. A primary key has no null and no two rows agree on it.
+
+    A UNIQUE key (primary=False) follows SQL: two rows conflict only when both have no null.
+    """
+    if c.primary:
+        distinct = [z3.Not(_agree(cells, c.table, c.attrs, i, j)) for i, j in _pairs(k)]
+        return z3.And(*[_not_null(cells, c.table, c.attrs, i) for i in range(k)], *distinct)
+    return z3.And(
+        *[
+            z3.Implies(
+                z3.And(
+                    _not_null(cells, c.table, c.attrs, i), _not_null(cells, c.table, c.attrs, j)
+                ),
+                z3.Not(_agree(cells, c.table, c.attrs, i, j)),
+            )
+            for i, j in _pairs(k)
+        ]
+    )
+
+
+def encode_fd(c: FD, cells: Cells, k: int) -> z3.BoolRef:
+    """Encode X -> Y: two rows that agree on X also agree on Y."""
+    return z3.And(
+        *[
+            z3.Implies(_agree(cells, c.table, c.lhs, i, j), _agree(cells, c.table, c.rhs, i, j))
+            for i, j in _pairs(k)
+        ]
+    )
+
+
+def encode_inclusion(c: Inclusion, cells: Cells, k: int) -> z3.BoolRef:
+    """Encode R[A] in S[B]. A row with a null in A satisfies it (SQL MATCH SIMPLE)."""
+    rows = []
+    for i in range(k):
+        src = [_col(cells, c.from_table, a)[i] for a in c.from_attrs]
+        has_null = z3.Or(*[v == NULL for v in src])
+        found = z3.Or(
+            *[
+                z3.And(
+                    *[
+                        s == _col(cells, c.to_table, b)[j]
+                        for s, b in zip(src, c.to_attrs, strict=True)
+                    ]
+                )
+                for j in range(k)
+            ]
+        )
+        rows.append(z3.Or(has_null, found))
+    return z3.And(*rows)
+
+
+def encode_not_null(c: NotNull, cells: Cells, k: int) -> z3.BoolRef:
+    """Encode that no row has a null in the attribute."""
+    return z3.And(*[_col(cells, c.table, c.attr)[i] != NULL for i in range(k)])
+
+
+def encode_constraint(c: Constraint, cells: Cells, k: int) -> z3.BoolRef:
+    """Encode one constraint over the cells.
+
+    Args:
+        c: The constraint.
+        cells: The cells of all attributes that c names.
+        k: The number of rows per table.
+
+    Returns:
+        The formula.
+    """
+    match c:
+        case Key():
+            return encode_key(c, cells, k)
+        case FD():
+            return encode_fd(c, cells, k)
+        case Inclusion():
+            return encode_inclusion(c, cells, k)
+        case NotNull():
+            return encode_not_null(c, cells, k)
+
+
+def encode(contract: Contract, k: int, cells: Cells | None = None) -> Encoding:
+    """Encode a contract over k rows per table.
+
+    Args:
+        contract: The contract.
+        k: The number of rows per table.
+        cells: Cells to share with another encoding. None makes new cells.
+
+    Returns:
+        The cells, the domain formula (every cell is -1 or more), and one formula per
+        constraint, so that a check can negate one constraint at a time.
+    """
+    cells = cells if cells is not None else make_cells(contract.attributes, k)
+    domain = z3.And(*[v >= NULL for col in cells.values() for v in col])
+    formulas = [(c, encode_constraint(c, cells, k)) for c in contract.constraints()]
+    return Encoding(cells=cells, domain=domain, formulas=formulas)

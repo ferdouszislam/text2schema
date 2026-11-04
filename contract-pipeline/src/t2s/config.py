@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     feedback_level: Literal["F1", "F1R", "F2", "F3"] = "F3"
     max_rounds: int = 4
     hints: bool = False
+    extraction: Literal["single", "staged"] = "single"
+    contract_votes: int = 1
     check_ddl: bool = False
     item_limit: int | None = None
     item_ids: list[str] | None = None
@@ -42,6 +44,7 @@ class Settings(BaseSettings):
     )
     model: str = "qwen35-122b"
     temperature: float = 0.0
+    vote_temperature: float = 0.7
     seed: int | None = 664
     reasoning_effort: str | None = "none"
     max_tokens: int = 8192

@@ -90,13 +90,19 @@ class LLMClient:
             params["reasoning_effort"] = self.s.reasoning_effort
         return params
 
-    def complete(self, prompt: str, prompt_version: str, purpose: str) -> LLMResponse:
+    def complete(
+        self, prompt: str, prompt_version: str, purpose: str, sample: int = 0
+    ) -> LLMResponse:
         """Return the completion for a prompt, from the cache when possible.
+
+        Sample 0 is the normal call. A sample above 0 is one more independent answer to the
+        same prompt: it uses vote_temperature, seed plus sample, and its own cache entry.
 
         Args:
             prompt: The full prompt text.
             prompt_version: The version line of the prompt file.
             purpose: A short label for the call, for example schema or contract.
+            sample: The sample number, for self-consistency votes.
 
         Returns:
             The response text and its token counts.
@@ -107,6 +113,10 @@ class LLMClient:
             LLMError: The call failed for another reason.
         """
         params = self.request_params()
+        if sample:
+            params["temperature"] = self.s.vote_temperature
+            params["seed"] = (self.s.seed or 0) + sample
+            prompt_version = f"{prompt_version}#s{sample}"
         path = self.cache_dir / f"{cache_key(self.s.model, prompt_version, prompt)}.json"
         with tracing.tracer().start_as_current_span("llm_call") as span:
             if path.exists():

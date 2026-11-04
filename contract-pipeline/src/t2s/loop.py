@@ -17,6 +17,7 @@ from t2s.ddl import DDL_TYPE, to_ddl
 from t2s.errors import LLMError
 from t2s.eval.sqlite_check import ddl_error
 from t2s.extract import Extraction, code_block, contract_call, schema_call
+from t2s.extract_staged import staged_contract_call
 from t2s.feedback import FAIL, render
 from t2s.gold import gold_contract
 from t2s.llm import LLMClient
@@ -96,7 +97,10 @@ def _first_schema(item: Item, s: Settings, client: LLMClient) -> Extraction[Sche
 def _contract(item: Item, s: Settings, client: LLMClient, rec: ItemRecord) -> Contract | None:
     if s.configuration == "C3":
         return gold_contract(item.gold_schema)
-    call = contract_call(item.description, client, s.prompts_dir)
+    if s.extraction == "staged":
+        call = staged_contract_call(item.description, client, s.prompts_dir, s.contract_votes)
+    else:
+        call = contract_call(item.description, client, s.prompts_dir)
     r = call.response
     rec.extraction = Round(
         index=-1, prompt=call.prompt, prompt_version=call.version, request=r.request,

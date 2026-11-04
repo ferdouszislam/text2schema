@@ -90,28 +90,30 @@ def _refs(field: str, c: dict[str, Any]) -> list[str]:
     return [f"{c['table']}.{n}" for n in names]
 
 
-def parse_contract_response(text: str) -> tuple[Contract, list[str]]:
-    """Parse the contract JSON in a response. Drop constraints that are not valid.
+def validate_contract(data: dict[str, Any]) -> tuple[Contract, list[str]]:
+    """Validate contract data. Drop constraints that are not valid.
 
     A constraint is not valid when it names an undeclared attribute or fails its own model
-    check, for example an inclusion with lists of different lengths.
+    check, for example an inclusion with lists of different lengths. A "quote" field is
+    removed before the check.
 
     Args:
-        text: The response text.
+        data: The attributes and the constraint lists.
 
     Returns:
         The contract with source llm, and one line per dropped constraint.
 
     Raises:
-        LLMResponseError: The JSON is not valid or does not match the data model.
+        LLMResponseError: The data does not match the data model.
     """
     try:
-        data = json.loads(code_block(text))
         known = {f"{a['table']}.{a['name']}" for a in data["attributes"]}
         dropped: list[str] = []
+        out: dict[str, Any] = {"attributes": data["attributes"]}
         for field in ("keys", "fds", "inclusions", "not_nulls"):
             keep = []
             for c in data.get(field, []):
+                c = {k: v for k, v in c.items() if k != "quote"}
                 bad = [r for r in _refs(field, c) if r not in known]
                 if bad:
                     dropped.append(f"undeclared attributes {bad} in {field[:-1]}")
@@ -122,10 +124,40 @@ def parse_contract_response(text: str) -> tuple[Contract, list[str]]:
                     dropped.append(f"{field[:-1]} not valid: {e.errors()[0]['msg']}")
                     continue
                 keep.append(c)
-            data[field] = keep
-        return Contract.model_validate({**data, "source": "llm"}), dropped
-    except (json.JSONDecodeError, ValidationError, TypeError, KeyError) as e:
+            out[field] = keep
+        return Contract.model_validate({**out, "source": "llm"}), dropped
+    except (ValidationError, TypeError, KeyError, AttributeError) as e:
         raise LLMResponseError(f"contract response is not valid: {e}") from e
+
+
+def parse_json(text: str) -> dict[str, Any]:
+    """Parse the JSON object in a response.
+
+    Raises:
+        LLMResponseError: The text has no JSON object.
+    """
+    try:
+        data = json.loads(code_block(text))
+    except json.JSONDecodeError as e:
+        raise LLMResponseError(f"contract response is not valid: {e}") from e
+    if not isinstance(data, dict):
+        raise LLMResponseError("contract response is not a JSON object")
+    return data
+
+
+def parse_contract_response(text: str) -> tuple[Contract, list[str]]:
+    """Parse the contract JSON in a response. Drop constraints that are not valid.
+
+    Args:
+        text: The response text.
+
+    Returns:
+        The contract with source llm, and one line per dropped constraint.
+
+    Raises:
+        LLMResponseError: The JSON is not valid or does not match the data model.
+    """
+    return validate_contract(parse_json(text))
 
 
 def schema_call(

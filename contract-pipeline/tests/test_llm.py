@@ -152,3 +152,13 @@ def test_embed_retries_rate_limit(tmp_path: Path) -> None:
     c, t, waits = _client(tmp_path, [_status(429, "rate"), "ok"])
     assert c.embed(["ab"]) == [[2.0]]
     assert len(t.calls) == 2 and len(waits) == 1
+
+
+def test_samples_have_own_cache_entry_temperature_and_seed(tmp_path: Path) -> None:
+    c, t, _ = _client(tmp_path, [_ok("a"), _ok("b"), _ok("c")])
+    assert c.complete("p", "v1", "rules").content == "a"
+    assert c.complete("p", "v1", "rules", sample=1).content == "b"
+    assert c.complete("p", "v1", "rules", sample=2).content == "c"
+    assert c.complete("p", "v1", "rules", sample=1).cached
+    assert [k["temperature"] for k in t.calls] == [0.0, 0.7, 0.7]
+    assert [k["seed"] for k in t.calls] == [664, 665, 666]

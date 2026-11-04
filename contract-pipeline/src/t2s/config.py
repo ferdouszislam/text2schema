@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     extraction: Literal["single", "staged"] = "single"
     contract_votes: int = 1
     check_ddl: bool = False
+    disputes: bool = False
     item_limit: int | None = None
     item_ids: list[str] | None = None
     split: Literal["all", "tune", "heldout"] = "all"

@@ -14,6 +14,7 @@ from t2s.baselines import bernstein
 from t2s.config import Settings
 from t2s.data.rschema import Item
 from t2s.ddl import DDL_TYPE, to_ddl
+from t2s.dispute import Amendments
 from t2s.errors import LLMError
 from t2s.eval.sqlite_check import ddl_error
 from t2s.extract import Extraction, code_block, contract_call, schema_call
@@ -36,7 +37,11 @@ def contract_tables(contract: Contract) -> Schema:
 
 
 def verify(
-    schema: Schema, contract: Contract, s: Settings, client: LLMClient | None
+    schema: Schema,
+    contract: Contract,
+    s: Settings,
+    client: LLMClient | None,
+    amend: Amendments | None = None,
 ) -> tuple[CheckResult, list[str]]:
     """Align the contract to the schema, then run the two-sided check on matched attributes.
 
@@ -45,6 +50,7 @@ def verify(
         contract: The contract, in its own names.
         s: The settings.
         client: The client for embeddings. None uses lexical alignment only.
+        amend: Contract changes from the dispute channel, applied after alignment.
 
     Returns:
         The check result, and one line per constraint that alignment dropped.
@@ -54,6 +60,7 @@ def verify(
         schema, contract_tables(contract), embed, s.align_lcs_threshold, s.align_embed_threshold
     )
     spec, dropped = project_with_drops(contract, al, schema)
+    spec = amend.apply(spec) if amend is not None else spec
     impl, dropped_impl = restrict(schema.as_contract(), {p[0] for p in al.pairs})
     result = check_contracts(impl, spec, s.bound_k, s.solver_timeout_s)
     return result, dropped + dropped_impl
@@ -79,7 +86,7 @@ def _feedback(rnd: Round, s: Settings) -> str:
     if rnd.schema_out is None:
         return f"{FAIL}\n- The DDL did not parse: {rnd.error}"
     violations = rnd.check.violations if rnd.check else []
-    text = render(violations, s.feedback_level, rnd.index + 1, s.hints)
+    text = render(violations, s.feedback_level, rnd.index + 1, s.hints, s.disputes)
     if rnd.error:
         text += f"\n- SQLite cannot build the schema: {rnd.error}"
     return text
@@ -110,11 +117,14 @@ def _contract(item: Item, s: Settings, client: LLMClient, rec: ItemRecord) -> Co
     return call.value
 
 
-def _check_round(rnd: Round, contract: Contract, s: Settings, client: LLMClient) -> bool:
+def _check_round(
+    rnd: Round, contract: Contract, s: Settings, client: LLMClient, amend: Amendments
+) -> bool:
     if rnd.schema_out is None:
         return False
     with tracing.tracer().start_as_current_span("check"):
-        rnd.check, rnd.dropped = verify(rnd.schema_out, contract, s, client)
+        rnd.check, rnd.dropped = verify(rnd.schema_out, contract, s, client, amend)
+    rnd.dropped += amend.take_notes()
     if s.check_ddl:
         rnd.error = ddl_error(rnd.schema_out)
     _log.info("round_checked", passed=rnd.check.passed, violations=len(rnd.check.violations))
@@ -127,7 +137,8 @@ def _revise(item: Item, prev: Round, s: Settings, client: LLMClient) -> Round:
     _set_round(prev.index + 1)
     with tracing.tracer().start_as_current_span("round") as span:
         span.set_attribute("round", prev.index + 1)
-        call = schema_call(item.description, client, s.prompts_dir, "revise",
+        name = "revise_dispute" if s.disputes else "revise"
+        call = schema_call(item.description, client, s.prompts_dir, name,
                            ddl=ddl, feedback=prev.feedback)  # fmt: skip
     return _round(prev.index + 1, call)
 
@@ -187,10 +198,14 @@ def _run(item: Item, s: Settings, client: LLMClient, rec: ItemRecord) -> None:
         rec.status, rec.error = "error", "contract extraction failed"
         return
     rec.contract = contract
+    amend = Amendments()
     for _ in range(s.max_rounds):
-        if _check_round(rnd, contract, s, client):
+        if _check_round(rnd, contract, s, client, amend):
             rec.status = "pass"
             return
+        prev = rnd
         rnd = _revise(item, rnd, s, client)
         rec.rounds.append(rnd)
-    rec.status = "pass" if _check_round(rnd, contract, s, client) else "fail"
+        if s.disputes and prev.check is not None:
+            amend.update(rnd.response, prev.check.violations, item.description)
+    rec.status = "pass" if _check_round(rnd, contract, s, client, amend) else "fail"

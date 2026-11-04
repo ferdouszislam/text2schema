@@ -108,7 +108,13 @@ def table_text(instance: Instance, table: str) -> str:
     return "\n".join(ln.rstrip() for ln in [f"{table}:", line, sep, *body])
 
 
-def render(violations: list[Violation], level: Level, attempt: int = 1, hints: bool = False) -> str:
+def render(
+    violations: list[Violation],
+    level: Level,
+    attempt: int = 1,
+    hints: bool = False,
+    numbered: bool = False,
+) -> str:
     """Render violations as feedback text for the LLM.
 
     Args:
@@ -116,6 +122,7 @@ def render(violations: list[Violation], level: Level, attempt: int = 1, hints: b
         level: F1, F1R, F2, or F3.
         attempt: The number of the checked schema, from 1. Only F1R uses it.
         hints: At F2 and F3, add the DDL change that repairs each too-weak violation.
+        numbered: At F2 and F3, number the violations R1, R2, ... for the dispute channel.
 
     Returns:
         The feedback text.
@@ -125,8 +132,8 @@ def render(violations: list[Violation], level: Level, attempt: int = 1, hints: b
     if level == "F1R":
         return f"{FAIL}\nThis was attempt {attempt}. Write a schema that differs from this one."
     parts = [FAIL]
-    for v in violations:
-        parts.append(explain(v))
+    for n, v in enumerate(violations, 1):
+        parts.append(explain(v).replace("- ", f"- R{n}. ", 1) if numbered else explain(v))
         if hints and v.direction == "too_weak":
             parts.append(f"  Fix: {hint(v.constraint)}.")
         if level == "F3":

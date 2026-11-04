@@ -70,3 +70,23 @@ def test_empty_fd_side_and_k1_use_the_check_context() -> None:
     contract = schema.as_contract().model_copy(update={"fds": [FD(table="t", lhs=[], rhs=["a"])]})
     assert check(schema, contract, 1).violations == []
     assert len(check(schema, contract, 2).violations) == 1
+
+
+CHAIN = """
+CREATE TABLE a (id INT, PRIMARY KEY (id));
+CREATE TABLE b (id INT, a_id INT NOT NULL, PRIMARY KEY (id), FOREIGN KEY (a_id) REFERENCES a(id));
+CREATE TABLE c (id INT, b_id INT NOT NULL, PRIMARY KEY (id), FOREIGN KEY (b_id) REFERENCES b(id));
+"""
+
+
+def test_three_table_chain_witnesses_fit_k2() -> None:
+    """Q7: at K = 2, both directions find a witness along an a <- b <- c chain."""
+    contract = parse_ddl(CHAIN).as_contract()
+    no_fk = parse_ddl(CHAIN.replace(", FOREIGN KEY (b_id) REFERENCES b(id)", ""))
+    weak = check(no_fk, contract, 2).violations
+    assert [(v.direction, type(v.constraint).__name__) for v in weak] == [("too_weak", "Inclusion")]
+    extra = parse_ddl(CHAIN.replace("b_id INT NOT NULL,", "b_id INT NOT NULL UNIQUE,"))
+    strong = check(extra, contract, 2).violations
+    assert [(v.direction, type(v.constraint).__name__) for v in strong] == [("too_strong", "Key")]
+    rows = strong[0].instance.rows
+    assert rows["c"][0]["b_id"] == rows["c"][1]["b_id"] != -1  # two c rows share one b parent

@@ -90,3 +90,11 @@ def test_three_table_chain_witnesses_fit_k2() -> None:
     assert [(v.direction, type(v.constraint).__name__) for v in strong] == [("too_strong", "Key")]
     rows = strong[0].instance.rows
     assert rows["c"][0]["b_id"] == rows["c"][1]["b_id"] != -1  # two c rows share one b parent
+
+
+def test_no_aligned_attributes_passes() -> None:
+    from t2s.model import Contract
+    from t2s.verify.check import check_contracts
+
+    empty = Contract(source="gold", attributes=[])
+    assert check_contracts(empty, empty, 3, 10.0).passed

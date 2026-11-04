@@ -101,7 +101,7 @@ def check_contracts(
         # data in F3 feedback) depends only on the two contracts, not on earlier checks.
         ctx = z3.Context()
         cells = make_cells(_union(implementation.attributes, specification.attributes), k, ctx)
-        s_enc, c_enc = encode(implementation, k, cells), encode(specification, k, cells)
+        s_enc, c_enc = encode(implementation, k, cells, ctx), encode(specification, k, cells, ctx)
         solver = z3.SolverFor("QF_LIA", ctx=ctx)
         solver.set("timeout", int(timeout_s * 1000))
         weak, t1 = _query(solver, s_enc, c_enc, "too_weak", k)

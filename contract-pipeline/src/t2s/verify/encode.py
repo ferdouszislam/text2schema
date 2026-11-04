@@ -149,19 +149,23 @@ def encode_constraint(c: Constraint, cells: Cells, k: int) -> z3.BoolRef:
             return encode_not_null(c, cells, k)
 
 
-def encode(contract: Contract, k: int, cells: Cells | None = None) -> Encoding:
+def encode(
+    contract: Contract, k: int, cells: Cells | None = None, ctx: z3.Context | None = None
+) -> Encoding:
     """Encode a contract over k rows per table.
 
     Args:
         contract: The contract.
         k: The number of rows per table.
         cells: Cells to share with another encoding. None makes new cells.
+        ctx: The Z3 context of the cells. None takes it from the cells. Give it when there can
+            be no cells, for example when no attribute is aligned.
 
     Returns:
         The cells, the domain formula (every cell is -1 or more), and one formula per
         constraint, so that a check can negate one constraint at a time.
     """
     cells = cells if cells is not None else make_cells(contract.attributes, k)
-    domain = z3.And(*[v >= NULL for col in cells.values() for v in col], _ctx(cells))
+    domain = z3.And(*[v >= NULL for col in cells.values() for v in col], ctx or _ctx(cells))
     formulas = [(c, encode_constraint(c, cells, k)) for c in contract.constraints()]
     return Encoding(cells=cells, domain=domain, formulas=formulas)

@@ -49,6 +49,33 @@ def _pk_not_null(schema: Schema) -> Schema:
     return Schema(tables=tables)
 
 
+def ddl_error(schema: Schema) -> str | None:
+    """Build the schema in an empty SQLite database and return the error, or None.
+
+    SQLite reports some DDL errors only when a table is used, for example a foreign key to
+    a column that is not a key ("foreign key mismatch"). So each table is also read and its
+    foreign keys are checked.
+
+    Args:
+        schema: The schema.
+
+    Returns:
+        The SQLite error message, or None when the schema builds.
+    """
+    conn = sqlite3.connect(":memory:")
+    try:
+        conn.execute("PRAGMA foreign_keys = ON")
+        conn.executescript(to_ddl(_pk_not_null(schema)))
+        for t in schema.tables:
+            conn.execute(f'SELECT * FROM "{t.name}"')
+            conn.execute(f'PRAGMA foreign_key_check("{t.name}")')
+        return None
+    except sqlite3.DatabaseError as e:
+        return str(e)
+    finally:
+        conn.close()
+
+
 def accepts(schema: Schema, instance: Instance) -> bool:
     """Return True when SQLite accepts all rows of the instance under the schema DDL.
 

@@ -3,9 +3,9 @@ from pathlib import Path
 from t2s.data import rschema
 from t2s.ddl import parse_ddl
 from t2s.eval.metrics import metrics
-from t2s.eval.sqlite_check import accepts, as_schema, sqlite_check
+from t2s.eval.sqlite_check import accepts, as_schema, ddl_error, sqlite_check
 from t2s.gold import gold_contract
-from t2s.model import Instance, ItemRecord, Schema
+from t2s.model import Inclusion, Instance, ItemRecord, Schema
 from t2s.verify.check import check
 
 FIXTURE = Path(__file__).parent / "fixtures" / "rschema_3.jsonl"
@@ -22,6 +22,7 @@ def test_gold_against_itself_is_perfect() -> None:
         assert m["match"]["coverage"] == 1.0
         assert m["match"]["pk_acc"] == m["match"]["fk_acc"] == m["match"]["type_acc"] == 1.0
         assert m["contract"]["gold_pass"] and m["contract"]["too_weak"] == {}
+        assert m["contract"]["gold_pass_full"] and m["contract"]["ddl_error"] is None
         assert m["extraction"]["recall"] == 1.0 and m["extraction"]["precision"] == 1.0
 
 
@@ -34,6 +35,29 @@ def test_missing_table_and_wrong_key() -> None:
     assert 0 < m["match"]["table_f1"] < 1 and m["match"]["pk_acc"] < 1
     assert m["contract"]["too_weak"] == {"Key": 1} and m["contract"]["accepted_invalid"] == 1
     assert "extraction" not in m
+    assert not m["contract"]["gold_pass_full"]
+
+
+def test_ddl_error_finds_fk_to_non_key() -> None:
+    ok = parse_ddl("CREATE TABLE d (id INTEGER PRIMARY KEY, n TEXT);")
+    bad = parse_ddl(
+        "CREATE TABLE d (id INTEGER PRIMARY KEY, n TEXT);"
+        "CREATE TABLE e (id INTEGER PRIMARY KEY, n TEXT REFERENCES d (n));"
+    )
+    assert ddl_error(ok) is None
+    assert "foreign key mismatch" in (ddl_error(bad) or "")
+
+
+def test_schema_that_does_not_build_fails_gold() -> None:
+    item = rschema.load(FIXTURE)[0]
+    gen = item.gold_schema.model_copy(deep=True)
+    flight = next(t for t in gen.tables if t.name == "Flight")
+    flight.inclusions[0] = Inclusion(
+        from_table="Flight", from_attrs=["Airplane_Number"], to_table="Airplane", to_attrs=["Model"]
+    )
+    m = metrics(ItemRecord(item_id="x", rounds=[], final_schema=gen), item)
+    assert "foreign key mismatch" in m["contract"]["ddl_error"]
+    assert not m["contract"]["gold_pass_no_nn"] and not m["contract"]["gold_pass_full"]
 
 
 def test_sqlite_check_directions() -> None:

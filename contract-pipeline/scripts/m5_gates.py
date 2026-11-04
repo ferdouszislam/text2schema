@@ -2,7 +2,6 @@
 scripts/m5_gates.py. Writes results/summaries/m5_gates.json and prints one line per gate."""
 
 import json
-import sqlite3
 import sys
 from collections import Counter
 from pathlib import Path
@@ -11,8 +10,7 @@ from t2s import log
 from t2s.align import align, project_with_drops, restrict
 from t2s.config import load_settings
 from t2s.data import rschema
-from t2s.ddl import to_ddl
-from t2s.eval.sqlite_check import _pk_not_null, accepts, as_schema
+from t2s.eval.sqlite_check import accepts, as_schema, ddl_error
 from t2s.gold import gold_contract
 from t2s.llm import LLMClient
 from t2s.model import RunRecord
@@ -35,22 +33,6 @@ def gate2() -> dict[str, object]:
     rates = {k: c[k] for k in ("too_weak_rate", "too_strong_rate", "too_weak_rate_no_nn",
                                "too_strong_rate_no_nn")}  # fmt: skip
     return {"pass": all(v > 0 for v in rates.values()), **rates}
-
-
-def _ddl_error(schema: object) -> str | None:
-    conn = sqlite3.connect(":memory:")
-    try:
-        conn.execute("PRAGMA foreign_keys = ON")
-        conn.executescript(to_ddl(_pk_not_null(schema)))  # type: ignore[arg-type]
-        conn.execute("PRAGMA foreign_key_check")
-        for (t,) in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall():
-            conn.execute(f'SELECT * FROM "{t}"')
-            conn.execute(f'PRAGMA foreign_key_list("{t}")')
-        return None
-    except sqlite3.DatabaseError as e:
-        return str(e)
-    finally:
-        conn.close()
 
 
 def gate3_4(
@@ -77,7 +59,7 @@ def gate3_4(
                     agree[label] += 1
                     continue
                 disagree[label] += 1
-                cause = _ddl_error(schema) or "instance rejected or accepted by SQLite"
+                cause = ddl_error(schema) or "instance rejected or accepted by SQLite"
                 cause = "foreign key mismatch" if "foreign key mismatch" in cause else cause[:60]
                 causes[f"{label}: {v.direction} {type(v.constraint).__name__}: {cause}"] += 1
                 if len(examples) < 5:

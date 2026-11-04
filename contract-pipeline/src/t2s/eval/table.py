@@ -6,8 +6,9 @@ from pathlib import Path
 from typing import Any
 
 COLUMNS = ("config", "items", "status", "convergence", "table_f1", "attr_f1", "pk_acc",
-           "fk_acc", "type_acc", "coverage", "gold_pass", "gold_pass_no_nn", "too_weak_no_nn",
-           "too_strong_no_nn", "sqlite_ai_rv", "extraction_p_r", "rounds", "tokens")  # fmt: skip
+           "fk_acc", "type_acc", "coverage", "gold_pass", "gold_pass_no_nn", "gold_pass_full",
+           "ddl_invalid", "too_weak_no_nn", "too_strong_no_nn", "sqlite_ai_rv", "extraction_p_r",
+           "rounds", "tokens")  # fmt: skip
 
 MATCH_KEYS = ("table_f1", "attr_f1", "pk_acc", "fk_acc", "type_acc", "coverage")
 
@@ -37,6 +38,8 @@ def row(label: str, scores: dict[str, Any], record: dict[str, Any]) -> dict[str,
         "convergence": " ".join(f"{x:.2f}" for x in conv) or "-",
         **{key: _f(m[key]) for key in MATCH_KEYS},
         "gold_pass": _f(c["gold_pass_rate"]), "gold_pass_no_nn": _f(c["gold_pass_rate_no_nn"]),
+        "gold_pass_full": _f(c.get("gold_pass_rate_full")),
+        "ddl_invalid": _f(c.get("ddl_invalid")),
         "too_weak_no_nn": _f(c["too_weak_rate_no_nn"]),
         "too_strong_no_nn": _f(c["too_strong_rate_no_nn"]),
         "sqlite_ai_rv": f"{s['sqlite']['accepted_invalid']}/{s['sqlite']['rejected_valid']}",

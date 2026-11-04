@@ -54,6 +54,8 @@ def summarize(per_item: list[dict[str, Any]]) -> dict[str, Any]:
         "too_weak_rate": _avg(scored, "contract", "too_weak_rate"),
         "too_strong_rate": _avg(scored, "contract", "too_strong_rate"),
         "gold_pass_rate_no_nn": _pass_rate(per_item, "gold_pass_no_nn"),
+        "gold_pass_rate_full": _pass_rate(per_item, "gold_pass_full"),
+        "ddl_invalid": sum(bool(r["contract"].get("ddl_error")) for r in scored),
         "too_weak_rate_no_nn": _avg(scored, "contract", "too_weak_rate_no_nn"),
         "too_strong_rate_no_nn": _avg(scored, "contract", "too_strong_rate_no_nn"),
         "too_weak_by_type": _per_type(scored, "too_weak", "n_gold_checked"),

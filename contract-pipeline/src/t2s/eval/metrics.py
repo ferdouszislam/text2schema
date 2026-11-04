@@ -6,6 +6,8 @@ the Text2Schema rules (paper section 5.3): attribute F1, PK, and FK scores are p
 contents, as the paper states, not only the FK count, as the released evaluate.py does.
 
 Contract satisfaction: the two-sided check of the final schema against the gold contract.
+A schema that SQLite cannot build fails. The full pass also needs every gold attribute
+matched, so that a schema cannot pass by leaving out tables or columns.
 Extraction: precision and recall of LLM constraints against the gold contract.
 """
 
@@ -14,7 +16,7 @@ from typing import Any
 
 from t2s.align import Embed, align, project_with_drops, restrict
 from t2s.data.rschema import Item
-from t2s.eval.sqlite_check import as_schema, sqlite_check
+from t2s.eval.sqlite_check import as_schema, ddl_error, sqlite_check
 from t2s.gold import gold_contract
 from t2s.loop import contract_tables
 from t2s.model import FD, Alignment, Constraint, Contract, Inclusion, ItemRecord, Key, Schema
@@ -124,10 +126,14 @@ def contract_metrics(
     n_spec = Counter(type(c).__name__ for c in spec.constraints())
     n_impl = Counter(type(c).__name__ for c in impl.constraints())
     accepted_invalid, rejected_valid = sqlite_check(as_schema(impl), res.violations)
+    error = ddl_error(gen)
+    no_nn = not any(type(v.constraint).__name__ != "NotNull" for v in res.violations)
+    no_nn = no_nn and res.timeouts == 0 and error is None
     out: dict[str, Any] = {
-        "gold_pass": res.passed,
-        "gold_pass_no_nn": not any(type(v.constraint).__name__ != "NotNull" for v in res.violations)
-        and res.timeouts == 0,
+        "ddl_error": error,
+        "gold_pass": res.passed and error is None,
+        "gold_pass_no_nn": no_nn,
+        "gold_pass_full": no_nn and not al.missing,
         "too_weak_rate_no_nn": _rate(weak, n_spec),
         "too_strong_rate_no_nn": _rate(strong, n_impl),
         "too_weak_rate": sum(weak.values()) / max(sum(n_spec.values()), 1),

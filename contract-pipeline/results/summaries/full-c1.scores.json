@@ -23,6 +23,8 @@
    "too_weak_rate": 0.07131884718363914,
    "too_strong_rate": 0.5655259373752236,
    "gold_pass_rate_no_nn": 0.13385826771653545,
+   "gold_pass_rate_full": 0.04199475065616798,
+   "ddl_invalid": 0,
    "too_weak_rate_no_nn": 0.08963941759994391,
    "too_strong_rate_no_nn": 0.21615309846447953,
    "too_weak_by_type": {
@@ -79,8 +81,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.14285714285714285,
@@ -106,7 +110,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.058508667003479786
+    "gold_solver_time_s": 0.017426833015633747
    }
   },
   {
@@ -129,8 +133,10 @@
     "coverage": 0.9285714285714286
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.14285714285714285,
@@ -156,7 +162,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 1,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.02653424999152776
+    "gold_solver_time_s": 0.009107916994253173
    }
   },
   {
@@ -179,8 +185,10 @@
     "coverage": 0.8125
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -203,7 +211,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.04437829200469423
+    "gold_solver_time_s": 0.006434584007365629
    }
   },
   {
@@ -226,8 +234,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.0,
@@ -251,7 +261,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.03141466699889861
+    "gold_solver_time_s": 0.01217858400195837
    }
   },
   {
@@ -274,8 +284,10 @@
     "coverage": 0.6
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -295,7 +307,7 @@
     "schema_dropped": 18,
     "accepted_invalid": 0,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.010197333001997322
+    "gold_solver_time_s": 0.0041000829951372
    }
   },
   {
@@ -318,8 +330,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.14285714285714285,
@@ -345,7 +359,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.022551875008502975
+    "gold_solver_time_s": 0.006782416981877759
    }
   },
   {
@@ -368,8 +382,10 @@
     "coverage": 0.9411764705882353
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.0,
@@ -393,7 +409,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.014992124997661449
+    "gold_solver_time_s": 0.007288166991202161
    }
   },
   {
@@ -416,8 +432,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": true,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -440,7 +458,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.013399709001532756
+    "gold_solver_time_s": 0.007602750003570691
    }
   },
   {
@@ -463,8 +481,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.14285714285714285,
@@ -489,7 +509,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 1,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.015830125004868023
+    "gold_solver_time_s": 0.008537541987607256
    }
   },
   {
@@ -512,8 +532,10 @@
     "coverage": 0.5909090909090909
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.0,
@@ -535,7 +557,7 @@
     "schema_dropped": 10,
     "accepted_invalid": 0,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.012391917000059038
+    "gold_solver_time_s": 0.006197334005264565
    }
   },
   {
@@ -558,8 +580,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.4,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.2857142857142857,
@@ -585,7 +609,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.021817665998241864
+    "gold_solver_time_s": 0.006738500000210479
    }
   },
   {
@@ -608,8 +632,10 @@
     "coverage": 0.96
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.13333333333333333,
@@ -635,7 +661,7 @@
     "schema_dropped": 15,
     "accepted_invalid": 2,
     "rejected_valid": 17,
-    "gold_solver_time_s": 0.049880166989169084
+    "gold_solver_time_s": 0.018624165997607633
    }
   },
   {
@@ -658,8 +684,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.42857142857142855,
     "too_weak_rate": 0.14285714285714285,
@@ -685,7 +713,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.02199304199893959
+    "gold_solver_time_s": 0.009588582994183525
    }
   },
   {
@@ -708,8 +736,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.0,
@@ -733,7 +763,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.014369791999342851
+    "gold_solver_time_s": 0.007955250010127202
    }
   },
   {
@@ -756,8 +786,10 @@
     "coverage": 0.8125
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.14285714285714285,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.1,
@@ -783,7 +815,7 @@
     "schema_dropped": 10,
     "accepted_invalid": 1,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.014867167003103532
+    "gold_solver_time_s": 0.00915741702192463
    }
   },
   {
@@ -806,8 +838,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.14285714285714285,
     "too_strong_rate_no_nn": 0.07692307692307693,
     "too_weak_rate": 0.09523809523809523,
@@ -833,7 +867,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 2,
     "rejected_valid": 19,
-    "gold_solver_time_s": 0.045033208996756
+    "gold_solver_time_s": 0.026793458993779495
    }
   },
   {
@@ -856,8 +890,10 @@
     "coverage": 0.7777777777777778
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.16666666666666666,
     "too_weak_rate": 0.0,
@@ -881,7 +917,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.011914916991372593
+    "gold_solver_time_s": 0.008215834008296952
    }
   },
   {
@@ -904,8 +940,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2222222222222222,
     "too_weak_rate": 0.0,
@@ -929,7 +967,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.014490541987470351
+    "gold_solver_time_s": 0.009475625003688037
    }
   },
   {
@@ -952,8 +990,10 @@
     "coverage": 0.7037037037037037
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.0,
@@ -977,7 +1017,7 @@
     "schema_dropped": 9,
     "accepted_invalid": 0,
     "rejected_valid": 15,
-    "gold_solver_time_s": 0.019901334002497606
+    "gold_solver_time_s": 0.01134533400181681
    }
   },
   {
@@ -1000,8 +1040,10 @@
     "coverage": 0.9375
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.14285714285714285,
@@ -1027,7 +1069,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.015176125001744367
+    "gold_solver_time_s": 0.00905120899551548
    }
   },
   {
@@ -1050,8 +1092,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.16666666666666666,
     "too_weak_rate": 0.0,
@@ -1075,7 +1119,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.014069500000914559
+    "gold_solver_time_s": 0.008572999999159947
    }
   },
   {
@@ -1098,8 +1142,10 @@
     "coverage": 0.9
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -1122,7 +1168,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.012596540997037664
+    "gold_solver_time_s": 0.009404749987879768
    }
   },
   {
@@ -1145,8 +1191,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.14285714285714285,
@@ -1172,7 +1220,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.014856459005386569
+    "gold_solver_time_s": 0.010059959022328258
    }
   },
   {
@@ -1195,8 +1243,10 @@
     "coverage": 0.9230769230769231
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.1111111111111111,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.07692307692307693,
@@ -1221,7 +1271,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 1,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.026313167007174343
+    "gold_solver_time_s": 0.015388333005830646
    }
   },
   {
@@ -1244,8 +1294,10 @@
     "coverage": 0.8695652173913043
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.14285714285714285,
     "too_weak_rate": 0.0,
@@ -1269,7 +1321,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 0,
     "rejected_valid": 15,
-    "gold_solver_time_s": 0.020611582993296906
+    "gold_solver_time_s": 0.011619541008258238
    }
   },
   {
@@ -1292,8 +1344,10 @@
     "coverage": 0.7741935483870968
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.09090909090909091,
     "too_weak_rate": 0.0,
@@ -1317,7 +1371,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 15,
-    "gold_solver_time_s": 0.024309417000040412
+    "gold_solver_time_s": 0.016898625006433576
    }
   },
   {
@@ -1340,8 +1394,10 @@
     "coverage": 0.9
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -1361,7 +1417,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 0,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.006456542003434151
+    "gold_solver_time_s": 0.0041215840028598905
    }
   },
   {
@@ -1384,8 +1440,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.4,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.2857142857142857,
@@ -1410,7 +1468,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 2,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.01099291699938476
+    "gold_solver_time_s": 0.007696500018937513
    }
   },
   {
@@ -1433,8 +1491,10 @@
     "coverage": 0.08333333333333333
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 1.0,
     "too_strong_rate_no_nn": 1.0,
     "too_weak_rate": 0.6666666666666666,
@@ -1457,7 +1517,7 @@
     "schema_dropped": 10,
     "accepted_invalid": 2,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.003136041996185668
+    "gold_solver_time_s": 0.0019463329808786511
    }
   },
   {
@@ -1480,8 +1540,10 @@
     "coverage": 0.8888888888888888
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.42857142857142855,
     "too_weak_rate": 0.0,
@@ -1505,7 +1567,7 @@
     "schema_dropped": 12,
     "accepted_invalid": 0,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.007708707998972386
+    "gold_solver_time_s": 0.005788624985143542
    }
   },
   {
@@ -1528,8 +1590,10 @@
     "coverage": 0.5714285714285714
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.42857142857142855,
     "too_weak_rate": 0.0,
@@ -1550,7 +1614,7 @@
     "schema_dropped": 16,
     "accepted_invalid": 0,
     "rejected_valid": 15,
-    "gold_solver_time_s": 0.013741375005338341
+    "gold_solver_time_s": 0.008900917018763721
    }
   },
   {
@@ -1573,8 +1637,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.14285714285714285,
@@ -1600,7 +1666,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.012404417007928714
+    "gold_solver_time_s": 0.008210166997741908
    }
   },
   {
@@ -1623,8 +1689,10 @@
     "coverage": 0.25
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.5,
     "too_strong_rate_no_nn": 0.6666666666666666,
     "too_weak_rate": 0.3333333333333333,
@@ -1650,7 +1718,7 @@
     "schema_dropped": 20,
     "accepted_invalid": 1,
     "rejected_valid": 5,
-    "gold_solver_time_s": 0.005633583990857005
+    "gold_solver_time_s": 0.003559750010026619
    }
   },
   {
@@ -1673,8 +1741,10 @@
     "coverage": 0.9047619047619048
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -1697,7 +1767,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.022026584003469907
+    "gold_solver_time_s": 0.011091791995568201
    }
   },
   {
@@ -1720,8 +1790,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": true,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -1744,7 +1816,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.01047366700368002
+    "gold_solver_time_s": 0.006617125007323921
    }
   },
   {
@@ -1767,8 +1839,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.14285714285714285,
@@ -1793,7 +1867,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.014346166004543193
+    "gold_solver_time_s": 0.006943707994651049
    }
   },
   {
@@ -1816,8 +1890,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.14285714285714285,
@@ -1842,7 +1918,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.011789708005380817
+    "gold_solver_time_s": 0.006785125005990267
    }
   },
   {
@@ -1865,8 +1941,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.14285714285714285,
@@ -1891,7 +1969,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.015491665995796211
+    "gold_solver_time_s": 0.007652582979062572
    }
   },
   {
@@ -1914,8 +1992,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.14285714285714285,
@@ -1940,7 +2020,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.016129291005199775
+    "gold_solver_time_s": 0.007517207995988429
    }
   },
   {
@@ -1963,8 +2043,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": true,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -1987,7 +2069,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.0076187079976079985
+    "gold_solver_time_s": 0.004742833989439532
    }
   },
   {
@@ -2010,8 +2092,10 @@
     "coverage": 0.9230769230769231
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.16666666666666666,
     "too_weak_rate": 0.0,
@@ -2035,7 +2119,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.013099375006277114
+    "gold_solver_time_s": 0.007606416998896748
    }
   },
   {
@@ -2058,8 +2142,10 @@
     "coverage": 0.6666666666666666
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -2079,7 +2165,7 @@
     "schema_dropped": 13,
     "accepted_invalid": 0,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.006624250003369525
+    "gold_solver_time_s": 0.0039988750068005174
    }
   },
   {
@@ -2102,8 +2188,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.16666666666666666,
     "too_weak_rate": 0.0,
@@ -2127,7 +2215,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.012657832994591445
+    "gold_solver_time_s": 0.008374666998861358
    }
   },
   {
@@ -2150,8 +2238,10 @@
     "coverage": 0.9230769230769231
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.0,
@@ -2175,7 +2265,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.010486875005881302
+    "gold_solver_time_s": 0.006856708991108462
    }
   },
   {
@@ -2198,8 +2288,10 @@
     "coverage": 0.9615384615384616
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.08333333333333333,
     "too_strong_rate_no_nn": 0.2857142857142857,
     "too_weak_rate": 0.05555555555555555,
@@ -2225,7 +2317,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 1,
     "rejected_valid": 17,
-    "gold_solver_time_s": 0.10980512500100303
+    "gold_solver_time_s": 0.05746083299163729
    }
   },
   {
@@ -2248,8 +2340,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.0,
@@ -2273,7 +2367,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 0,
     "rejected_valid": 11,
-    "gold_solver_time_s": 0.010999749996699393
+    "gold_solver_time_s": 0.007675333006773144
    }
   },
   {
@@ -2296,8 +2390,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.3333333333333333,
     "too_strong_rate_no_nn": 0.375,
     "too_weak_rate": 0.23076923076923078,
@@ -2325,7 +2421,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 3,
     "rejected_valid": 16,
-    "gold_solver_time_s": 0.02568337498814799
+    "gold_solver_time_s": 0.016285500023514032
    }
   },
   {
@@ -2348,8 +2444,10 @@
     "coverage": 0.92
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.3,
     "too_strong_rate_no_nn": 0.1111111111111111,
     "too_weak_rate": 0.2,
@@ -2376,7 +2474,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 3,
     "rejected_valid": 16,
-    "gold_solver_time_s": 0.030816957994829863
+    "gold_solver_time_s": 0.01952641599928029
    }
   },
   {
@@ -2399,8 +2497,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": true,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -2423,7 +2523,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.019796207998297177
+    "gold_solver_time_s": 0.01223575000767596
    }
   },
   {
@@ -2446,8 +2546,10 @@
     "coverage": 0.9090909090909091
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.125,
     "too_strong_rate_no_nn": 0.125,
     "too_weak_rate": 0.09090909090909091,
@@ -2473,7 +2575,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.021478709008079022
+    "gold_solver_time_s": 0.013243000023066998
    }
   },
   {
@@ -2496,8 +2598,10 @@
     "coverage": 0.8846153846153846
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.3333333333333333,
     "too_strong_rate_no_nn": 0.5,
     "too_weak_rate": 0.25,
@@ -2524,7 +2628,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 16,
-    "gold_solver_time_s": 0.022106624994194135
+    "gold_solver_time_s": 0.014456875011092052
    }
   },
   {
@@ -2547,8 +2651,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2222222222222222,
     "too_strong_rate_no_nn": 0.125,
     "too_weak_rate": 0.21428571428571427,
@@ -2576,7 +2682,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 3,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.026609124994138256
+    "gold_solver_time_s": 0.017136499984189868
    }
   },
   {
@@ -2599,8 +2705,10 @@
     "coverage": 0.7727272727272727
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.16666666666666666,
     "too_weak_rate": 0.0,
@@ -2624,7 +2732,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 0,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.013716207991819829
+    "gold_solver_time_s": 0.009085500001674518
    }
   },
   {
@@ -2647,8 +2755,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.36363636363636365,
     "too_weak_rate": 0.0,
@@ -2672,7 +2782,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 22,
-    "gold_solver_time_s": 0.03506695799296722
+    "gold_solver_time_s": 0.021950833004666492
    }
   },
   {
@@ -2695,8 +2805,10 @@
     "coverage": 0.8888888888888888
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.0,
@@ -2720,7 +2832,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.008501208008965477
+    "gold_solver_time_s": 0.005298167001456022
    }
   },
   {
@@ -2743,8 +2855,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.14285714285714285,
@@ -2769,7 +2883,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.014368792006280273
+    "gold_solver_time_s": 0.008526666992111132
    }
   },
   {
@@ -2792,8 +2906,10 @@
     "coverage": 0.96875
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.0,
@@ -2817,7 +2933,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 19,
-    "gold_solver_time_s": 0.030454291991190985
+    "gold_solver_time_s": 0.020347958023194224
    }
   },
   {
@@ -2840,8 +2956,10 @@
     "coverage": 0.7391304347826086
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.29411764705882354,
     "too_weak_rate": 0.0,
@@ -2865,7 +2983,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 0,
     "rejected_valid": 19,
-    "gold_solver_time_s": 0.03648279201297555
+    "gold_solver_time_s": 0.024157625011866912
    }
   },
   {
@@ -2888,8 +3006,10 @@
     "coverage": 0.8333333333333334
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.14285714285714285,
     "too_strong_rate_no_nn": 0.2857142857142857,
     "too_weak_rate": 0.1,
@@ -2915,7 +3035,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 1,
     "rejected_valid": 15,
-    "gold_solver_time_s": 0.022121500005596317
+    "gold_solver_time_s": 0.012925916002131999
    }
   },
   {
@@ -2938,8 +3058,10 @@
     "coverage": 0.7567567567567568
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.42857142857142855,
     "too_weak_rate": 0.0,
@@ -2963,7 +3085,7 @@
     "schema_dropped": 15,
     "accepted_invalid": 0,
     "rejected_valid": 16,
-    "gold_solver_time_s": 0.0266300829971442
+    "gold_solver_time_s": 0.013824791996739805
    }
   },
   {
@@ -2986,8 +3108,10 @@
     "coverage": 0.9230769230769231
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.14285714285714285,
     "too_weak_rate": 0.1,
@@ -3013,7 +3137,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.013589542009867728
+    "gold_solver_time_s": 0.008366791997104883
    }
   },
   {
@@ -3036,8 +3160,10 @@
     "coverage": 0.7333333333333333
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.07692307692307693,
     "too_weak_rate": 0.0,
@@ -3061,7 +3187,7 @@
     "schema_dropped": 10,
     "accepted_invalid": 0,
     "rejected_valid": 11,
-    "gold_solver_time_s": 0.027086791000328958
+    "gold_solver_time_s": 0.01628312500542961
    }
   },
   {
@@ -3084,8 +3210,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.1,
     "too_weak_rate": 0.0,
@@ -3109,7 +3237,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 0,
     "rejected_valid": 15,
-    "gold_solver_time_s": 0.023328416995354928
+    "gold_solver_time_s": 0.015259584004525095
    }
   },
   {
@@ -3132,8 +3260,10 @@
     "coverage": 0.7083333333333334
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.25,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.3076923076923077,
@@ -3161,7 +3291,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 4,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.02124362500035204
+    "gold_solver_time_s": 0.013221666013123468
    }
   },
   {
@@ -3184,8 +3314,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.0,
@@ -3207,7 +3339,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.005842874990776181
+    "gold_solver_time_s": 0.003573833004338667
    }
   },
   {
@@ -3230,8 +3362,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2222222222222222,
     "too_strong_rate_no_nn": 0.2222222222222222,
     "too_weak_rate": 0.15384615384615385,
@@ -3257,7 +3391,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.017872625001473352
+    "gold_solver_time_s": 0.01077145800809376
    }
   },
   {
@@ -3280,8 +3414,10 @@
     "coverage": 0.9090909090909091
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.3333333333333333,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.25,
@@ -3306,7 +3442,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 1,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.008590833997004665
+    "gold_solver_time_s": 0.0052685839764308184
    }
   },
   {
@@ -3329,8 +3465,10 @@
     "coverage": 0.5
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.5,
     "too_weak_rate": 0.0,
@@ -3354,7 +3492,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 0,
     "rejected_valid": 11,
-    "gold_solver_time_s": 0.014795249997405335
+    "gold_solver_time_s": 0.010291165992384776
    }
   },
   {
@@ -3377,8 +3515,10 @@
     "coverage": 0.2857142857142857
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.5,
     "too_weak_rate": 0.0,
@@ -3402,7 +3542,7 @@
     "schema_dropped": 16,
     "accepted_invalid": 0,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.0061133330018492416
+    "gold_solver_time_s": 0.004478374990867451
    }
   },
   {
@@ -3425,8 +3565,10 @@
     "coverage": 0.6428571428571429
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.75,
     "too_weak_rate": 0.0,
@@ -3450,7 +3592,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 0,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.006748291998519562
+    "gold_solver_time_s": 0.004848500015214086
    }
   },
   {
@@ -3473,8 +3615,10 @@
     "coverage": 0.975609756097561
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.23076923076923078,
     "too_weak_rate": 0.0,
@@ -3498,7 +3642,7 @@
     "schema_dropped": 15,
     "accepted_invalid": 0,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.028880999991088174
+    "gold_solver_time_s": 0.020325207995483652
    }
   },
   {
@@ -3521,8 +3665,10 @@
     "coverage": 0.8695652173913043
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.6666666666666666,
     "too_weak_rate": 0.0,
@@ -3547,7 +3693,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 0,
     "rejected_valid": 20,
-    "gold_solver_time_s": 0.019324084001709707
+    "gold_solver_time_s": 0.013566124980570748
    }
   },
   {
@@ -3570,8 +3716,10 @@
     "coverage": 0.75
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.14285714285714285,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.08333333333333333,
@@ -3598,7 +3746,7 @@
     "schema_dropped": 16,
     "accepted_invalid": 1,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.017759708003723063
+    "gold_solver_time_s": 0.012237541988724843
    }
   },
   {
@@ -3621,8 +3769,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": true,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -3645,7 +3795,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.010873084000195377
+    "gold_solver_time_s": 0.00810687500052154
    }
   },
   {
@@ -3668,8 +3818,10 @@
     "coverage": 0.8461538461538461
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2222222222222222,
     "too_weak_rate": 0.0,
@@ -3693,7 +3845,7 @@
     "schema_dropped": 11,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.017293833996518515
+    "gold_solver_time_s": 0.01255779099301435
    }
   },
   {
@@ -3716,8 +3868,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.0,
@@ -3741,7 +3895,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.008257833003881387
+    "gold_solver_time_s": 0.0056396670115645975
    }
   },
   {
@@ -3764,8 +3918,10 @@
     "coverage": 0.7333333333333333
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -3786,7 +3942,7 @@
     "schema_dropped": 9,
     "accepted_invalid": 0,
     "rejected_valid": 4,
-    "gold_solver_time_s": 0.00600200000917539
+    "gold_solver_time_s": 0.0036936669785063714
    }
   },
   {
@@ -3809,8 +3965,10 @@
     "coverage": 0.9523809523809523
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.1,
     "too_weak_rate": 0.0,
@@ -3834,7 +3992,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.017347749992040917
+    "gold_solver_time_s": 0.012233082990860566
    }
   },
   {
@@ -3857,8 +4015,10 @@
     "coverage": 0.8
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.0,
@@ -3882,7 +4042,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.004821375012397766
+    "gold_solver_time_s": 0.003130583994789049
    }
   },
   {
@@ -3905,8 +4065,10 @@
     "coverage": 0.5625
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.4,
     "too_weak_rate": 0.0,
@@ -3929,7 +4091,7 @@
     "schema_dropped": 9,
     "accepted_invalid": 0,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.007869458000641316
+    "gold_solver_time_s": 0.004886292008450255
    }
   },
   {
@@ -3952,8 +4114,10 @@
     "coverage": 0.9629629629629629
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2222222222222222,
     "too_weak_rate": 0.0,
@@ -3977,7 +4141,7 @@
     "schema_dropped": 10,
     "accepted_invalid": 0,
     "rejected_valid": 17,
-    "gold_solver_time_s": 0.023729749998892657
+    "gold_solver_time_s": 0.015608874993631616
    }
   },
   {
@@ -4000,8 +4164,10 @@
     "coverage": 0.9523809523809523
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.125,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.08333333333333333,
@@ -4027,7 +4193,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 1,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.015769749996252358
+    "gold_solver_time_s": 0.011492040997836739
    }
   },
   {
@@ -4050,8 +4216,10 @@
     "coverage": 0.5862068965517241
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.5,
     "too_weak_rate": 0.25,
@@ -4078,7 +4246,7 @@
     "schema_dropped": 20,
     "accepted_invalid": 1,
     "rejected_valid": 11,
-    "gold_solver_time_s": 0.013588834000984207
+    "gold_solver_time_s": 0.008787958009634167
    }
   },
   {
@@ -4101,8 +4269,10 @@
     "coverage": 0.9682539682539683
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.14285714285714285,
     "too_strong_rate_no_nn": 0.2777777777777778,
     "too_weak_rate": 0.2,
@@ -4130,7 +4300,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 4,
     "rejected_valid": 37,
-    "gold_solver_time_s": 0.08813208399806172
+    "gold_solver_time_s": 0.059360249986639246
    }
   },
   {
@@ -4153,8 +4323,10 @@
     "coverage": 0.38461538461538464
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2857142857142857,
     "too_weak_rate": 0.0,
@@ -4178,7 +4350,7 @@
     "schema_dropped": 12,
     "accepted_invalid": 0,
     "rejected_valid": 3,
-    "gold_solver_time_s": 0.008506666999892332
+    "gold_solver_time_s": 0.0058337080117780715
    }
   },
   {
@@ -4201,8 +4373,10 @@
     "coverage": 0.7586206896551724
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.3,
     "too_strong_rate_no_nn": 0.3,
     "too_weak_rate": 0.1875,
@@ -4228,7 +4402,7 @@
     "schema_dropped": 22,
     "accepted_invalid": 3,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.022627624988672324
+    "gold_solver_time_s": 0.015584542008582503
    }
   },
   {
@@ -4251,8 +4425,10 @@
     "coverage": 0.625
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -4275,7 +4451,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.004648917005397379
+    "gold_solver_time_s": 0.003324624995002523
    }
   },
   {
@@ -4298,8 +4474,10 @@
     "coverage": 0.7692307692307693
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.0,
@@ -4320,7 +4498,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.006918499988387339
+    "gold_solver_time_s": 0.004433082998730242
    }
   },
   {
@@ -4343,8 +4521,10 @@
     "coverage": 0.8518518518518519
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -4367,7 +4547,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 15,
-    "gold_solver_time_s": 0.01999091700417921
+    "gold_solver_time_s": 0.013207457988755777
    }
   },
   {
@@ -4390,8 +4570,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": true,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -4414,7 +4596,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.02209012499952223
+    "gold_solver_time_s": 0.013320500002009794
    }
   },
   {
@@ -4437,8 +4619,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.18181818181818182,
     "too_weak_rate": 0.0,
@@ -4462,7 +4646,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.01768416700360831
+    "gold_solver_time_s": 0.011724125011824071
    }
   },
   {
@@ -4485,8 +4669,10 @@
     "coverage": 0.7333333333333333
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.0,
@@ -4510,7 +4696,7 @@
     "schema_dropped": 10,
     "accepted_invalid": 0,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.019226999997044913
+    "gold_solver_time_s": 0.013429542013909668
    }
   },
   {
@@ -4533,8 +4719,10 @@
     "coverage": 0.8095238095238095
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -4557,7 +4745,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.014577708003344014
+    "gold_solver_time_s": 0.010184416023548692
    }
   },
   {
@@ -4580,8 +4768,10 @@
     "coverage": 0.7272727272727273
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.5,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.4,
@@ -4607,7 +4797,7 @@
     "schema_dropped": 19,
     "accepted_invalid": 4,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.01592108300246764
+    "gold_solver_time_s": 0.01007479100371711
    }
   },
   {
@@ -4630,8 +4820,10 @@
     "coverage": 0.8235294117647058
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.42857142857142855,
     "too_weak_rate": 0.0,
@@ -4652,7 +4844,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.012784167003701441
+    "gold_solver_time_s": 0.007918624993180856
    }
   },
   {
@@ -4675,8 +4867,10 @@
     "coverage": 0.9166666666666666
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -4696,7 +4890,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 0,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.007698207991779782
+    "gold_solver_time_s": 0.004837915999814868
    }
   },
   {
@@ -4719,8 +4913,10 @@
     "coverage": 0.8235294117647058
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.5555555555555556,
     "too_weak_rate": 0.0,
@@ -4745,7 +4941,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.01472329199896194
+    "gold_solver_time_s": 0.00953254199703224
    }
   },
   {
@@ -4768,8 +4964,10 @@
     "coverage": 0.8
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3,
     "too_weak_rate": 0.0,
@@ -4793,7 +4991,7 @@
     "schema_dropped": 9,
     "accepted_invalid": 0,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.014813832996878773
+    "gold_solver_time_s": 0.010374667006544769
    }
   },
   {
@@ -4816,8 +5014,10 @@
     "coverage": 0.8666666666666667
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.3333333333333333,
     "too_strong_rate_no_nn": 0.6,
     "too_weak_rate": 0.3333333333333333,
@@ -4842,7 +5042,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 1,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.011606291998759843
+    "gold_solver_time_s": 0.0074429590022191405
    }
   },
   {
@@ -4865,8 +5065,10 @@
     "coverage": 0.5588235294117647
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.4166666666666667,
     "too_weak_rate": 0.14285714285714285,
@@ -4894,7 +5096,7 @@
     "schema_dropped": 30,
     "accepted_invalid": 2,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.02526199999556411
+    "gold_solver_time_s": 0.015092666988493875
    }
   },
   {
@@ -4917,8 +5119,10 @@
     "coverage": 0.967741935483871
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.08333333333333333,
     "too_strong_rate_no_nn": 0.08333333333333333,
     "too_weak_rate": 0.05555555555555555,
@@ -4944,7 +5148,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 1,
     "rejected_valid": 15,
-    "gold_solver_time_s": 0.04348025000945199
+    "gold_solver_time_s": 0.020847292005782947
    }
   },
   {
@@ -4967,8 +5171,10 @@
     "coverage": 0.8461538461538461
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.09090909090909091,
     "too_weak_rate": 0.0,
@@ -4992,7 +5198,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 0,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.03847749999840744
+    "gold_solver_time_s": 0.01450270798522979
    }
   },
   {
@@ -5015,8 +5221,10 @@
     "coverage": 0.9090909090909091
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0625,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.041666666666666664,
@@ -5041,7 +5249,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 16,
-    "gold_solver_time_s": 0.07016562500211876
+    "gold_solver_time_s": 0.024400124995736405
    }
   },
   {
@@ -5064,8 +5272,10 @@
     "coverage": 0.8125
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.5,
     "too_strong_rate_no_nn": 0.5,
     "too_weak_rate": 0.3333333333333333,
@@ -5090,7 +5300,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 1,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.030699625000124797
+    "gold_solver_time_s": 0.004991333000361919
    }
   },
   {
@@ -5113,8 +5323,10 @@
     "coverage": 0.8421052631578947
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.14285714285714285,
@@ -5140,7 +5352,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 1,
     "rejected_valid": 5,
-    "gold_solver_time_s": 0.01656245900085196
+    "gold_solver_time_s": 0.007137958979001269
    }
   },
   {
@@ -5163,8 +5375,10 @@
     "coverage": 0.8125
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -5187,7 +5401,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 3,
-    "gold_solver_time_s": 0.01268754199554678
+    "gold_solver_time_s": 0.004447332990821451
    }
   },
   {
@@ -5210,8 +5424,10 @@
     "coverage": 0.75
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.14285714285714285,
@@ -5237,7 +5453,7 @@
     "schema_dropped": 14,
     "accepted_invalid": 1,
     "rejected_valid": 11,
-    "gold_solver_time_s": 0.02548670799296815
+    "gold_solver_time_s": 0.009904582984745502
    }
   },
   {
@@ -5260,8 +5476,10 @@
     "coverage": 0.7142857142857143
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.1111111111111111,
     "too_weak_rate": 0.0,
@@ -5285,7 +5503,7 @@
     "schema_dropped": 16,
     "accepted_invalid": 0,
     "rejected_valid": 11,
-    "gold_solver_time_s": 0.020693166996352375
+    "gold_solver_time_s": 0.012030042009428144
    }
   },
   {
@@ -5308,8 +5526,10 @@
     "coverage": 0.75
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2222222222222222,
     "too_strong_rate_no_nn": 0.36363636363636365,
     "too_weak_rate": 0.21428571428571427,
@@ -5338,7 +5558,7 @@
     "schema_dropped": 25,
     "accepted_invalid": 3,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.025136500000371598
+    "gold_solver_time_s": 0.014313457999378443
    }
   },
   {
@@ -5361,8 +5581,10 @@
     "coverage": 0.6923076923076923
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.0,
@@ -5386,7 +5608,7 @@
     "schema_dropped": 29,
     "accepted_invalid": 0,
     "rejected_valid": 11,
-    "gold_solver_time_s": 0.015635166986612603
+    "gold_solver_time_s": 0.009374499990371987
    }
   },
   {
@@ -5409,8 +5631,10 @@
     "coverage": 0.7916666666666666
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.125,
     "too_strong_rate_no_nn": 0.2222222222222222,
     "too_weak_rate": 0.09090909090909091,
@@ -5436,7 +5660,7 @@
     "schema_dropped": 15,
     "accepted_invalid": 1,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.021601707994705066
+    "gold_solver_time_s": 0.012739291996695101
    }
   },
   {
@@ -5459,8 +5683,10 @@
     "coverage": 0.7142857142857143
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.14285714285714285,
@@ -5485,7 +5711,7 @@
     "schema_dropped": 21,
     "accepted_invalid": 2,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.02186529200116638
+    "gold_solver_time_s": 0.012944249989232048
    }
   },
   {
@@ -5508,8 +5734,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.09090909090909091,
     "too_strong_rate_no_nn": 0.09090909090909091,
     "too_weak_rate": 0.058823529411764705,
@@ -5535,7 +5763,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 19,
-    "gold_solver_time_s": 0.03888987500977237
+    "gold_solver_time_s": 0.023794999986421317
    }
   },
   {
@@ -5558,8 +5786,10 @@
     "coverage": 0.9714285714285714
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.4444444444444444,
     "too_weak_rate": 0.0,
@@ -5584,7 +5814,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 18,
-    "gold_solver_time_s": 0.027703416999429464
+    "gold_solver_time_s": 0.01865279200137593
    }
   },
   {
@@ -5607,8 +5837,10 @@
     "coverage": 0.9111111111111111
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.18181818181818182,
     "too_strong_rate_no_nn": 0.1,
     "too_weak_rate": 0.125,
@@ -5634,7 +5866,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 2,
     "rejected_valid": 24,
-    "gold_solver_time_s": 0.0582927909999853
+    "gold_solver_time_s": 0.030710708000697196
    }
   },
   {
@@ -5657,8 +5889,10 @@
     "coverage": 0.8666666666666667
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.1111111111111111,
     "too_weak_rate": 0.13333333333333333,
@@ -5684,7 +5918,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 16,
-    "gold_solver_time_s": 0.02889754099305719
+    "gold_solver_time_s": 0.019014333025552332
    }
   },
   {
@@ -5707,8 +5941,10 @@
     "coverage": 0.9230769230769231
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.4,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.2857142857142857,
@@ -5733,7 +5969,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 2,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.010815333997015841
+    "gold_solver_time_s": 0.007226291985716671
    }
   },
   {
@@ -5756,8 +5992,10 @@
     "coverage": 0.96
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.14285714285714285,
     "too_strong_rate_no_nn": 0.2222222222222222,
     "too_weak_rate": 0.1,
@@ -5783,7 +6021,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.018401332999928854
+    "gold_solver_time_s": 0.01194045800366439
    }
   },
   {
@@ -5806,8 +6044,10 @@
     "coverage": 0.4117647058823529
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.25,
     "too_strong_rate_no_nn": 0.4,
     "too_weak_rate": 0.2,
@@ -5832,7 +6072,7 @@
     "schema_dropped": 10,
     "accepted_invalid": 1,
     "rejected_valid": 5,
-    "gold_solver_time_s": 0.006725416998961009
+    "gold_solver_time_s": 0.004389832989545539
    }
   },
   {
@@ -5855,8 +6095,10 @@
     "coverage": 0.4666666666666667
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.25,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.2,
@@ -5880,7 +6122,7 @@
     "schema_dropped": 14,
     "accepted_invalid": 1,
     "rejected_valid": 3,
-    "gold_solver_time_s": 0.0058801660052267835
+    "gold_solver_time_s": 0.003660165995825082
    }
   },
   {
@@ -5903,8 +6145,10 @@
     "coverage": 0.9523809523809523
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.3333333333333333,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.2222222222222222,
@@ -5930,7 +6174,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.02370158300618641
+    "gold_solver_time_s": 0.011867166991578415
    }
   },
   {
@@ -5953,8 +6197,10 @@
     "coverage": 0.6428571428571429
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.5,
     "too_weak_rate": 0.0,
@@ -5975,7 +6221,7 @@
     "schema_dropped": 26,
     "accepted_invalid": 0,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.007886791994678788
+    "gold_solver_time_s": 0.0036940410209354013
    }
   },
   {
@@ -5998,8 +6244,10 @@
     "coverage": 0.9565217391304348
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2857142857142857,
     "too_weak_rate": 0.0,
@@ -6023,7 +6271,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 18,
-    "gold_solver_time_s": 0.026484041998628527
+    "gold_solver_time_s": 0.014003916992805898
    }
   },
   {
@@ -6046,8 +6294,10 @@
     "coverage": 0.8125
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -6070,7 +6320,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.011302667000563815
+    "gold_solver_time_s": 0.0065517920011188835
    }
   },
   {
@@ -6093,8 +6343,10 @@
     "coverage": 0.9444444444444444
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -6117,7 +6369,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.015312792005715892
+    "gold_solver_time_s": 0.008852375001879409
    }
   },
   {
@@ -6140,8 +6392,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2222222222222222,
     "too_weak_rate": 0.0,
@@ -6165,7 +6419,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.01880241600156296
+    "gold_solver_time_s": 0.011055500013753772
    }
   },
   {
@@ -6188,8 +6442,10 @@
     "coverage": 0.7567567567567568
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.16666666666666666,
     "too_strong_rate_no_nn": 0.23076923076923078,
     "too_weak_rate": 0.1111111111111111,
@@ -6216,7 +6472,7 @@
     "schema_dropped": 15,
     "accepted_invalid": 2,
     "rejected_valid": 18,
-    "gold_solver_time_s": 0.050095875005354173
+    "gold_solver_time_s": 0.024108249985147268
    }
   },
   {
@@ -6239,8 +6495,10 @@
     "coverage": 0.8666666666666667
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.4,
     "too_strong_rate_no_nn": 0.5,
     "too_weak_rate": 0.2857142857142857,
@@ -6268,7 +6526,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 2,
     "rejected_valid": 11,
-    "gold_solver_time_s": 0.014163582993205637
+    "gold_solver_time_s": 0.008820082992315292
    }
   },
   {
@@ -6291,8 +6549,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.125,
     "too_weak_rate": 0.0,
@@ -6316,7 +6576,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.01972899999236688
+    "gold_solver_time_s": 0.010281041002599522
    }
   },
   {
@@ -6339,8 +6599,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.4,
     "too_weak_rate": 0.0,
@@ -6364,7 +6626,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 15,
-    "gold_solver_time_s": 0.023212750005768612
+    "gold_solver_time_s": 0.014749958005268127
    }
   },
   {
@@ -6387,8 +6649,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.1111111111111111,
     "too_weak_rate": 0.13333333333333333,
@@ -6414,7 +6678,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 2,
     "rejected_valid": 17,
-    "gold_solver_time_s": 0.03114350000396371
+    "gold_solver_time_s": 0.019900624989531934
    }
   },
   {
@@ -6437,8 +6701,10 @@
     "coverage": 0.22727272727272727
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -6459,7 +6725,7 @@
     "schema_dropped": 14,
     "accepted_invalid": 0,
     "rejected_valid": 3,
-    "gold_solver_time_s": 0.004047750000609085
+    "gold_solver_time_s": 0.0024984159972518682
    }
   },
   {
@@ -6482,8 +6748,10 @@
     "coverage": 0.6666666666666666
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.125,
@@ -6508,7 +6776,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 1,
     "rejected_valid": 5,
-    "gold_solver_time_s": 0.010058708998258226
+    "gold_solver_time_s": 0.006506625009933487
    }
   },
   {
@@ -6531,8 +6799,10 @@
     "coverage": 0.56
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.16666666666666666,
     "too_strong_rate_no_nn": 0.2857142857142857,
     "too_weak_rate": 0.125,
@@ -6559,7 +6829,7 @@
     "schema_dropped": 13,
     "accepted_invalid": 1,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.013186249998398125
+    "gold_solver_time_s": 0.008914250007364899
    }
   },
   {
@@ -6582,8 +6852,10 @@
     "coverage": 0.88
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.25,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.16666666666666666,
@@ -6609,7 +6881,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 15,
-    "gold_solver_time_s": 0.023608999996213242
+    "gold_solver_time_s": 0.015495375002501532
    }
   },
   {
@@ -6632,8 +6904,10 @@
     "coverage": 0.5
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.5,
     "too_weak_rate": 0.0,
@@ -6657,7 +6931,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.021401666992460378
+    "gold_solver_time_s": 0.009136833978118375
    }
   },
   {
@@ -6680,8 +6954,10 @@
     "coverage": 0.7777777777777778
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.0,
@@ -6705,7 +6981,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.012547541002277285
+    "gold_solver_time_s": 0.00783583300653845
    }
   },
   {
@@ -6728,8 +7004,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3,
     "too_weak_rate": 0.0,
@@ -6753,7 +7031,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.020173958007944748
+    "gold_solver_time_s": 0.012955999991390854
    }
   },
   {
@@ -6776,8 +7054,10 @@
     "coverage": 0.9333333333333333
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.16666666666666666,
     "too_strong_rate_no_nn": 0.16666666666666666,
     "too_weak_rate": 0.1111111111111111,
@@ -6803,7 +7083,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 1,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.014199500001268461
+    "gold_solver_time_s": 0.0085839590174146
    }
   },
   {
@@ -6826,8 +7106,10 @@
     "coverage": 0.8333333333333334
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.14285714285714285,
     "too_weak_rate": 0.0,
@@ -6851,7 +7133,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.017277457998716272
+    "gold_solver_time_s": 0.009252374991774559
    }
   },
   {
@@ -6874,8 +7156,10 @@
     "coverage": 0.6
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -6898,7 +7182,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 0,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.007000666999374516
+    "gold_solver_time_s": 0.004612291988451034
    }
   },
   {
@@ -6921,8 +7205,10 @@
     "coverage": 0.6470588235294118
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.0,
@@ -6946,7 +7232,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 0,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.00779812500695698
+    "gold_solver_time_s": 0.005074082990176976
    }
   },
   {
@@ -6969,8 +7255,10 @@
     "coverage": 0.9375
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.16666666666666666,
     "too_strong_rate_no_nn": 0.16666666666666666,
     "too_weak_rate": 0.125,
@@ -6996,7 +7284,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 1,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.015027917004772462
+    "gold_solver_time_s": 0.009141916001681238
    }
   },
   {
@@ -7019,8 +7307,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.25,
     "too_strong_rate_no_nn": 0.5,
     "too_weak_rate": 0.16666666666666666,
@@ -7046,7 +7336,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 2,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.020044250006321818
+    "gold_solver_time_s": 0.012622166977962479
    }
   },
   {
@@ -7069,8 +7359,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.14285714285714285,
@@ -7095,7 +7387,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.012358541993307881
+    "gold_solver_time_s": 0.007622999983141199
    }
   },
   {
@@ -7118,8 +7410,10 @@
     "coverage": 0.8823529411764706
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.125,
     "too_strong_rate_no_nn": 0.125,
     "too_weak_rate": 0.08333333333333333,
@@ -7145,7 +7439,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 1,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.017228874989086762
+    "gold_solver_time_s": 0.01090283298981376
    }
   },
   {
@@ -7168,8 +7462,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": true,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -7192,7 +7488,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 11,
-    "gold_solver_time_s": 0.01702504100103397
+    "gold_solver_time_s": 0.008596416999353096
    }
   },
   {
@@ -7215,8 +7511,10 @@
     "coverage": 0.9
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.5555555555555556,
     "too_weak_rate": 0.0,
@@ -7240,7 +7538,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 0,
     "rejected_valid": 16,
-    "gold_solver_time_s": 0.01999291700485628
+    "gold_solver_time_s": 0.011984750017290935
    }
   },
   {
@@ -7263,8 +7561,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.16666666666666666,
     "too_weak_rate": 0.0,
@@ -7288,7 +7588,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.011512333003338426
+    "gold_solver_time_s": 0.008135375013807788
    }
   },
   {
@@ -7311,8 +7611,10 @@
     "coverage": 0.7692307692307693
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -7335,7 +7637,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.008595959006925113
+    "gold_solver_time_s": 0.005023416015319526
    }
   },
   {
@@ -7358,8 +7660,10 @@
     "coverage": 0.9090909090909091
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2857142857142857,
     "too_weak_rate": 0.0,
@@ -7383,7 +7687,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 0,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.010987166009726934
+    "gold_solver_time_s": 0.006377957994118333
    }
   },
   {
@@ -7406,8 +7710,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.18181818181818182,
     "too_strong_rate_no_nn": 0.3,
     "too_weak_rate": 0.11764705882352941,
@@ -7433,7 +7739,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.027874916995642707
+    "gold_solver_time_s": 0.017187833989737555
    }
   },
   {
@@ -7456,8 +7762,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.1,
     "too_strong_rate_no_nn": 0.23076923076923078,
     "too_weak_rate": 0.06666666666666667,
@@ -7483,7 +7791,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.023002416011877358
+    "gold_solver_time_s": 0.01565766698331572
    }
   },
   {
@@ -7506,8 +7814,10 @@
     "coverage": 0.875
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2222222222222222,
     "too_weak_rate": 0.0,
@@ -7531,7 +7841,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 0,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.012800500000594184
+    "gold_solver_time_s": 0.00855137498001568
    }
   },
   {
@@ -7554,8 +7864,10 @@
     "coverage": 0.8076923076923077
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2857142857142857,
     "too_strong_rate_no_nn": 0.375,
     "too_weak_rate": 0.18181818181818182,
@@ -7582,7 +7894,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 2,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.02049704200180713
+    "gold_solver_time_s": 0.013640832999954
    }
   },
   {
@@ -7605,8 +7917,10 @@
     "coverage": 0.8823529411764706
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.16666666666666666,
     "too_strong_rate_no_nn": 0.09090909090909091,
     "too_weak_rate": 0.11764705882352941,
@@ -7633,7 +7947,7 @@
     "schema_dropped": 32,
     "accepted_invalid": 2,
     "rejected_valid": 17,
-    "gold_solver_time_s": 0.03458662499906495
+    "gold_solver_time_s": 0.020971708989236504
    }
   },
   {
@@ -7656,8 +7970,10 @@
     "coverage": 0.6666666666666666
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.3333333333333333,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.25,
@@ -7684,7 +8000,7 @@
     "schema_dropped": 21,
     "accepted_invalid": 2,
     "rejected_valid": 4,
-    "gold_solver_time_s": 0.00938208399747964
+    "gold_solver_time_s": 0.006051125004887581
    }
   },
   {
@@ -7707,8 +8023,10 @@
     "coverage": 0.8076923076923077
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.14285714285714285,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.1,
@@ -7735,7 +8053,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 1,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.023087916008080356
+    "gold_solver_time_s": 0.013208791002398357
    }
   },
   {
@@ -7758,8 +8076,10 @@
     "coverage": 0.9047619047619048
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.0,
@@ -7783,7 +8103,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.018421792003209703
+    "gold_solver_time_s": 0.011098750022938475
    }
   },
   {
@@ -7806,8 +8126,10 @@
     "coverage": 0.8666666666666667
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.0,
@@ -7831,7 +8153,7 @@
     "schema_dropped": 21,
     "accepted_invalid": 0,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.011787416995503008
+    "gold_solver_time_s": 0.00905179200344719
    }
   },
   {
@@ -7854,8 +8176,10 @@
     "coverage": 0.98
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.29411764705882354,
     "too_weak_rate": 0.13636363636363635,
@@ -7883,7 +8207,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 3,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.04109362499730196
+    "gold_solver_time_s": 0.029503249999834225
    }
   },
   {
@@ -7906,8 +8230,10 @@
     "coverage": 0.9285714285714286
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.4,
     "too_weak_rate": 0.0,
@@ -7931,7 +8257,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 11,
-    "gold_solver_time_s": 0.010938999999780208
+    "gold_solver_time_s": 0.007422666996717453
    }
   },
   {
@@ -7954,8 +8280,10 @@
     "coverage": 0.9473684210526315
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2727272727272727,
     "too_weak_rate": 0.0,
@@ -7979,7 +8307,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.017517416999908164
+    "gold_solver_time_s": 0.012489916000049561
    }
   },
   {
@@ -8002,8 +8330,10 @@
     "coverage": 0.625
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.5,
     "too_weak_rate": 0.0,
@@ -8025,7 +8355,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 3,
-    "gold_solver_time_s": 0.0045192499965196475
+    "gold_solver_time_s": 0.0029992919880896807
    }
   },
   {
@@ -8048,8 +8378,10 @@
     "coverage": 0.7142857142857143
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.18181818181818182,
     "too_weak_rate": 0.0,
@@ -8073,7 +8405,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 0,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.026100040995515883
+    "gold_solver_time_s": 0.015561542008072138
    }
   },
   {
@@ -8096,8 +8428,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.16666666666666666,
     "too_weak_rate": 0.0,
@@ -8121,7 +8455,7 @@
     "schema_dropped": 9,
     "accepted_invalid": 0,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.0169575000036275
+    "gold_solver_time_s": 0.01092791699920781
    }
   },
   {
@@ -8144,8 +8478,10 @@
     "coverage": 0.7446808510638298
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.1111111111111111,
     "too_strong_rate_no_nn": 0.5,
     "too_weak_rate": 0.07142857142857142,
@@ -8172,7 +8508,7 @@
     "schema_dropped": 15,
     "accepted_invalid": 1,
     "rejected_valid": 28,
-    "gold_solver_time_s": 0.0652887079922948
+    "gold_solver_time_s": 0.031086792005226016
    }
   },
   {
@@ -8195,8 +8531,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.09090909090909091,
     "too_strong_rate_no_nn": 0.2857142857142857,
     "too_weak_rate": 0.0625,
@@ -8222,7 +8560,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 1,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.02552649998688139
+    "gold_solver_time_s": 0.016608457983238623
    }
   },
   {
@@ -8245,8 +8583,10 @@
     "coverage": 0.6428571428571429
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.0,
@@ -8267,7 +8607,7 @@
     "schema_dropped": 24,
     "accepted_invalid": 0,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.006487833001301624
+    "gold_solver_time_s": 0.004471874999580905
    }
   },
   {
@@ -8290,8 +8630,10 @@
     "coverage": 0.7142857142857143
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -8311,7 +8653,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 0,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.007038374998955987
+    "gold_solver_time_s": 0.0044068749994039536
    }
   },
   {
@@ -8334,8 +8676,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.0,
@@ -8359,7 +8703,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 0,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.01646129098662641
+    "gold_solver_time_s": 0.011576249991776422
    }
   },
   {
@@ -8382,8 +8726,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.14285714285714285,
     "too_weak_rate": 0.05263157894736842,
@@ -8409,7 +8755,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 16,
-    "gold_solver_time_s": 0.03512358298758045
+    "gold_solver_time_s": 0.02245337498607114
    }
   },
   {
@@ -8432,8 +8778,10 @@
     "coverage": 0.95
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.14285714285714285,
@@ -8459,7 +8807,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 1,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.019217624998418614
+    "gold_solver_time_s": 0.011866832996020094
    }
   },
   {
@@ -8482,8 +8830,10 @@
     "coverage": 0.6296296296296297
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.0,
@@ -8507,7 +8857,7 @@
     "schema_dropped": 21,
     "accepted_invalid": 0,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.01577291698777117
+    "gold_solver_time_s": 0.011036749987397343
    }
   },
   {
@@ -8530,8 +8880,10 @@
     "coverage": 0.7916666666666666
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.0,
@@ -8555,7 +8907,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.014820958997006528
+    "gold_solver_time_s": 0.009792249999009073
    }
   },
   {
@@ -8578,8 +8930,10 @@
     "coverage": 0.6428571428571429
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.16666666666666666,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.125,
@@ -8605,7 +8959,7 @@
     "schema_dropped": 16,
     "accepted_invalid": 1,
     "rejected_valid": 11,
-    "gold_solver_time_s": 0.022815457996330224
+    "gold_solver_time_s": 0.009742958995047957
    }
   },
   {
@@ -8628,8 +8982,10 @@
     "coverage": 0.6521739130434783
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.7,
     "too_weak_rate": 0.0,
@@ -8654,7 +9010,7 @@
     "schema_dropped": 61,
     "accepted_invalid": 0,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.016620416005025618
+    "gold_solver_time_s": 0.00980545801576227
    }
   },
   {
@@ -8677,8 +9033,10 @@
     "coverage": 0.7894736842105263
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.08333333333333333,
     "too_strong_rate_no_nn": 0.15384615384615385,
     "too_weak_rate": 0.058823529411764705,
@@ -8704,7 +9062,7 @@
     "schema_dropped": 9,
     "accepted_invalid": 1,
     "rejected_valid": 19,
-    "gold_solver_time_s": 0.03756154100119602
+    "gold_solver_time_s": 0.023184874997241423
    }
   },
   {
@@ -8727,8 +9085,10 @@
     "coverage": 0.6363636363636364
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.16666666666666666,
     "too_weak_rate": 0.0,
@@ -8752,7 +9112,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 19,
-    "gold_solver_time_s": 0.03357691700512078
+    "gold_solver_time_s": 0.021249334007734433
    }
   },
   {
@@ -8775,8 +9135,10 @@
     "coverage": 0.7647058823529411
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.0,
@@ -8797,7 +9159,7 @@
     "schema_dropped": 17,
     "accepted_invalid": 0,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.008796915994025767
+    "gold_solver_time_s": 0.005475625017425045
    }
   },
   {
@@ -8820,8 +9182,10 @@
     "coverage": 0.9615384615384616
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.15384615384615385,
     "too_weak_rate": 0.0,
@@ -8845,7 +9209,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.02857725000649225
+    "gold_solver_time_s": 0.019695499999215826
    }
   },
   {
@@ -8868,8 +9232,10 @@
     "coverage": 0.38095238095238093
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.5,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.5,
@@ -8891,7 +9257,7 @@
     "schema_dropped": 18,
     "accepted_invalid": 1,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.004234624997479841
+    "gold_solver_time_s": 0.002877209015423432
    }
   },
   {
@@ -8914,8 +9280,10 @@
     "coverage": 0.9166666666666666
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.3,
     "too_weak_rate": 0.125,
@@ -8942,7 +9310,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 2,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.024364708995562978
+    "gold_solver_time_s": 0.016689582989783958
    }
   },
   {
@@ -8965,8 +9333,10 @@
     "coverage": 0.9375
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.0,
@@ -8990,7 +9360,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.014384750000317581
+    "gold_solver_time_s": 0.009094999986700714
    }
   },
   {
@@ -9013,8 +9383,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.14285714285714285,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.1,
@@ -9041,7 +9413,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 23,
-    "gold_solver_time_s": 0.0310098750051111
+    "gold_solver_time_s": 0.019930583017412573
    }
   },
   {
@@ -9064,8 +9436,10 @@
     "coverage": 0.6818181818181818
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.0,
@@ -9089,7 +9463,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 0,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.012247415987076238
+    "gold_solver_time_s": 0.008040457993047312
    }
   },
   {
@@ -9112,8 +9486,10 @@
     "coverage": 0.9230769230769231
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.1111111111111111,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.07692307692307693,
@@ -9138,7 +9514,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 1,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.015195333005976863
+    "gold_solver_time_s": 0.011452625010861084
    }
   },
   {
@@ -9161,8 +9537,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": true,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -9185,7 +9563,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.018808458000421524
+    "gold_solver_time_s": 0.012669499992625788
    }
   },
   {
@@ -9208,8 +9586,10 @@
     "coverage": 0.5789473684210527
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.16666666666666666,
     "too_weak_rate": 0.0,
@@ -9233,7 +9613,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.00950600000214763
+    "gold_solver_time_s": 0.006829291000030935
    }
   },
   {
@@ -9256,8 +9636,10 @@
     "coverage": 0.75
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -9280,7 +9662,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 17,
-    "gold_solver_time_s": 0.02635158300108742
+    "gold_solver_time_s": 0.018328749982174486
    }
   },
   {
@@ -9303,8 +9685,10 @@
     "coverage": 0.9375
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.1111111111111111,
     "too_weak_rate": 0.0,
@@ -9328,7 +9712,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 0,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.017102750003687106
+    "gold_solver_time_s": 0.009196041995892301
    }
   },
   {
@@ -9351,8 +9735,10 @@
     "coverage": 0.9090909090909091
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.14285714285714285,
@@ -9377,7 +9763,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 1,
     "rejected_valid": 5,
-    "gold_solver_time_s": 0.01002391600923147
+    "gold_solver_time_s": 0.006037874991307035
    }
   },
   {
@@ -9400,8 +9786,10 @@
     "coverage": 0.8888888888888888
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.0,
@@ -9425,7 +9813,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 0,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.018657082997378893
+    "gold_solver_time_s": 0.009628917003283277
    }
   },
   {
@@ -9448,8 +9836,10 @@
     "coverage": 0.7272727272727273
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.3333333333333333,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.2,
@@ -9474,7 +9864,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 1,
     "rejected_valid": 4,
-    "gold_solver_time_s": 0.009325667007942684
+    "gold_solver_time_s": 0.004328292008722201
    }
   },
   {
@@ -9497,8 +9887,10 @@
     "coverage": 0.8
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.42857142857142855,
     "too_weak_rate": 0.0,
@@ -9522,7 +9914,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 0,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.017385499988449737
+    "gold_solver_time_s": 0.007814334006980062
    }
   },
   {
@@ -9545,8 +9937,10 @@
     "coverage": 0.6666666666666666
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.125,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.08333333333333333,
@@ -9572,7 +9966,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 1,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.020704249996924773
+    "gold_solver_time_s": 0.009927208011504263
    }
   },
   {
@@ -9595,8 +9989,10 @@
     "coverage": 0.625
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -9617,7 +10013,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 3,
-    "gold_solver_time_s": 0.006069249997381121
+    "gold_solver_time_s": 0.0023530830221716315
    }
   },
   {
@@ -9640,8 +10036,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.36363636363636365,
     "too_strong_rate_no_nn": 0.125,
     "too_weak_rate": 0.25,
@@ -9667,7 +10065,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 4,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.029490541986888275
+    "gold_solver_time_s": 0.014835584006505087
    }
   },
   {
@@ -9690,8 +10088,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.14285714285714285,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.1,
@@ -9717,7 +10117,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.023878415988292545
+    "gold_solver_time_s": 0.011903124977834523
    }
   },
   {
@@ -9740,8 +10140,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.16666666666666666,
     "too_weak_rate": 0.0,
@@ -9765,7 +10167,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.019870499992975965
+    "gold_solver_time_s": 0.010793958004796878
    }
   },
   {
@@ -9788,8 +10190,10 @@
     "coverage": 0.5384615384615384
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.25,
@@ -9813,7 +10217,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 1,
     "rejected_valid": 11,
-    "gold_solver_time_s": 0.012205000006360933
+    "gold_solver_time_s": 0.007262750004883856
    }
   },
   {
@@ -9836,8 +10240,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": true,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -9860,7 +10266,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.016428292001364753
+    "gold_solver_time_s": 0.010537333000684157
    }
   },
   {
@@ -9883,8 +10289,10 @@
     "coverage": 0.9
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -9904,7 +10312,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.006598958003451116
+    "gold_solver_time_s": 0.004008084011729807
    }
   },
   {
@@ -9927,8 +10335,10 @@
     "coverage": 0.043478260869565216
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 1.0,
     "too_weak_rate": 0.0,
@@ -9947,7 +10357,7 @@
     "schema_dropped": 17,
     "accepted_invalid": 0,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.0017729170067468658
+    "gold_solver_time_s": 0.0014297910092864186
    }
   },
   {
@@ -9970,8 +10380,10 @@
     "coverage": 0.7777777777777778
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.0,
@@ -9995,7 +10407,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.01907454099273309
+    "gold_solver_time_s": 0.012073500023689121
    }
   },
   {
@@ -10018,8 +10430,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.625,
     "too_weak_rate": 0.0,
@@ -10042,7 +10456,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 15,
-    "gold_solver_time_s": 0.015456334003829397
+    "gold_solver_time_s": 0.009224792011082172
    }
   },
   {
@@ -10065,8 +10479,10 @@
     "coverage": 0.875
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.16666666666666666,
     "too_strong_rate_no_nn": 0.2857142857142857,
     "too_weak_rate": 0.125,
@@ -10092,7 +10508,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 1,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.015034374999231659
+    "gold_solver_time_s": 0.00908879199414514
    }
   },
   {
@@ -10115,8 +10531,10 @@
     "coverage": 0.4
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -10139,7 +10557,7 @@
     "schema_dropped": 10,
     "accepted_invalid": 0,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.004652042000088841
+    "gold_solver_time_s": 0.0029583339928649366
    }
   },
   {
@@ -10162,8 +10580,10 @@
     "coverage": 0.5
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.0,
@@ -10184,7 +10604,7 @@
     "schema_dropped": 14,
     "accepted_invalid": 0,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.00569283300137613
+    "gold_solver_time_s": 0.0037090829864609987
    }
   },
   {
@@ -10207,8 +10627,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2222222222222222,
     "too_weak_rate": 0.0,
@@ -10232,7 +10654,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 11,
-    "gold_solver_time_s": 0.017704208003124222
+    "gold_solver_time_s": 0.01097541701165028
    }
   },
   {
@@ -10255,8 +10677,10 @@
     "coverage": 0.5454545454545454
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.0,
@@ -10280,7 +10704,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 0,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.010439542005769908
+    "gold_solver_time_s": 0.006887124996865168
    }
   },
   {
@@ -10303,8 +10727,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": true,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -10327,7 +10753,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 0,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.010768374995677732
+    "gold_solver_time_s": 0.006821999995736405
    }
   },
   {
@@ -10350,8 +10776,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": true,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -10374,7 +10802,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 5,
-    "gold_solver_time_s": 0.017131166998296976
+    "gold_solver_time_s": 0.004362541018053889
    }
   },
   {
@@ -10397,8 +10825,10 @@
     "coverage": 0.6842105263157895
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.0,
@@ -10422,7 +10852,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.015821167005924508
+    "gold_solver_time_s": 0.006690167007036507
    }
   },
   {
@@ -10445,8 +10875,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.14285714285714285,
@@ -10472,7 +10904,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.029265042001497932
+    "gold_solver_time_s": 0.007381875009741634
    }
   },
   {
@@ -10495,8 +10927,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.14285714285714285,
     "too_strong_rate_no_nn": 0.14285714285714285,
     "too_weak_rate": 0.1,
@@ -10522,7 +10956,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 11,
-    "gold_solver_time_s": 0.04280691599706188
+    "gold_solver_time_s": 0.011037666990887374
    }
   },
   {
@@ -10545,8 +10979,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.125,
     "too_weak_rate": 0.0,
@@ -10570,7 +11006,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.02378287499595899
+    "gold_solver_time_s": 0.01293541700579226
    }
   },
   {
@@ -10593,8 +11029,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.14285714285714285,
@@ -10620,7 +11058,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.01982304098783061
+    "gold_solver_time_s": 0.01005666601122357
    }
   },
   {
@@ -10643,8 +11081,10 @@
     "coverage": 0.6923076923076923
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.0,
@@ -10665,7 +11105,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.007435374995111488
+    "gold_solver_time_s": 0.004434208007296547
    }
   },
   {
@@ -10688,8 +11128,10 @@
     "coverage": 0.7407407407407407
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.16666666666666666,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.125,
@@ -10715,7 +11157,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 1,
     "rejected_valid": 16,
-    "gold_solver_time_s": 0.027733958995668218
+    "gold_solver_time_s": 0.012744292005663738
    }
   },
   {
@@ -10738,8 +11180,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.14285714285714285,
     "too_weak_rate": 0.1111111111111111,
@@ -10765,7 +11209,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 1,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.023820832997444086
+    "gold_solver_time_s": 0.008165707986336201
    }
   },
   {
@@ -10788,8 +11232,10 @@
     "coverage": 0.5
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -10812,7 +11258,7 @@
     "schema_dropped": 10,
     "accepted_invalid": 0,
     "rejected_valid": 4,
-    "gold_solver_time_s": 0.007875708004576154
+    "gold_solver_time_s": 0.003999041015049443
    }
   },
   {
@@ -10835,8 +11281,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.375,
     "too_weak_rate": 0.0,
@@ -10860,7 +11308,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.030099541996605694
+    "gold_solver_time_s": 0.013345208019018173
    }
   },
   {
@@ -10883,8 +11331,10 @@
     "coverage": 0.6818181818181818
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.4,
     "too_weak_rate": 0.0,
@@ -10905,7 +11355,7 @@
     "schema_dropped": 13,
     "accepted_invalid": 0,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.017777790999389254
+    "gold_solver_time_s": 0.007870874978834763
    }
   },
   {
@@ -10928,8 +11378,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2222222222222222,
     "too_strong_rate_no_nn": 0.125,
     "too_weak_rate": 0.15384615384615385,
@@ -10955,7 +11407,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 2,
     "rejected_valid": 16,
-    "gold_solver_time_s": 0.037731250005890615
+    "gold_solver_time_s": 0.020546583022223786
    }
   },
   {
@@ -10978,8 +11430,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2857142857142857,
     "too_weak_rate": 0.0,
@@ -11003,7 +11457,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.019601832987973467
+    "gold_solver_time_s": 0.008835041982820258
    }
   },
   {
@@ -11026,8 +11480,10 @@
     "coverage": 0.8787878787878788
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.09090909090909091,
     "too_weak_rate": 0.07142857142857142,
@@ -11053,7 +11509,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 1,
     "rejected_valid": 16,
-    "gold_solver_time_s": 0.07933387500816025
+    "gold_solver_time_s": 0.01853679199120961
    }
   },
   {
@@ -11076,8 +11532,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.4,
     "too_weak_rate": 0.0,
@@ -11101,7 +11559,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 11,
-    "gold_solver_time_s": 0.01520554200396873
+    "gold_solver_time_s": 0.007687208009883761
    }
   },
   {
@@ -11124,8 +11582,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": true,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.1111111111111111,
@@ -11150,7 +11610,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.014872750005451962
+    "gold_solver_time_s": 0.008542458002921194
    }
   },
   {
@@ -11173,8 +11633,10 @@
     "coverage": 0.9574468085106383
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.6,
     "too_weak_rate": 0.0,
@@ -11197,7 +11659,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 0,
     "rejected_valid": 30,
-    "gold_solver_time_s": 0.0582303329865681
+    "gold_solver_time_s": 0.031917624990455806
    }
   },
   {
@@ -11220,8 +11682,10 @@
     "coverage": 0.6666666666666666
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.2857142857142857,
@@ -11247,7 +11711,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 2,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.0068721669958904386
+    "gold_solver_time_s": 0.005011792003642768
    }
   },
   {
@@ -11270,8 +11734,10 @@
     "coverage": 0.8596491228070176
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.1875,
     "too_strong_rate_no_nn": 0.43478260869565216,
     "too_weak_rate": 0.13636363636363635,
@@ -11299,7 +11765,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 3,
     "rejected_valid": 28,
-    "gold_solver_time_s": 0.10346554098941851
+    "gold_solver_time_s": 0.04593316602404229
    }
   },
   {
@@ -11322,8 +11788,10 @@
     "coverage": 0.48148148148148145
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2857142857142857,
     "too_strong_rate_no_nn": 0.2857142857142857,
     "too_weak_rate": 0.2222222222222222,
@@ -11348,7 +11816,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 2,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.012437792000127956
+    "gold_solver_time_s": 0.008850749989505857
    }
   },
   {
@@ -11371,8 +11839,10 @@
     "coverage": 0.75
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.1111111111111111,
     "too_weak_rate": 0.0,
@@ -11396,7 +11866,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 0,
     "rejected_valid": 5,
-    "gold_solver_time_s": 0.011933500005397946
+    "gold_solver_time_s": 0.008880333014531061
    }
   },
   {
@@ -11419,8 +11889,10 @@
     "coverage": 0.36
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.5,
     "too_strong_rate_no_nn": 0.5,
     "too_weak_rate": 0.3333333333333333,
@@ -11445,7 +11917,7 @@
     "schema_dropped": 21,
     "accepted_invalid": 1,
     "rejected_valid": 4,
-    "gold_solver_time_s": 0.005352166001102887
+    "gold_solver_time_s": 0.004024124995339662
    }
   },
   {
@@ -11468,8 +11940,10 @@
     "coverage": 0.75
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.0,
@@ -11493,7 +11967,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.007999666995601729
+    "gold_solver_time_s": 0.004927874979330227
    }
   },
   {
@@ -11516,8 +11990,10 @@
     "coverage": 0.9166666666666666
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.2,
@@ -11543,7 +12019,7 @@
     "schema_dropped": 10,
     "accepted_invalid": 1,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.009985915996367112
+    "gold_solver_time_s": 0.0067475829855538905
    }
   },
   {
@@ -11566,8 +12042,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.18181818181818182,
     "too_weak_rate": 0.07692307692307693,
@@ -11593,7 +12071,7 @@
     "schema_dropped": 17,
     "accepted_invalid": 1,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.01920454201172106
+    "gold_solver_time_s": 0.013092166016576812
    }
   },
   {
@@ -11616,8 +12094,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": true,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -11640,7 +12120,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.02206099999602884
+    "gold_solver_time_s": 0.014182291983161122
    }
   },
   {
@@ -11663,8 +12143,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.14285714285714285,
@@ -11690,7 +12172,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.010756583011243492
+    "gold_solver_time_s": 0.007235625002067536
    }
   },
   {
@@ -11713,8 +12195,10 @@
     "coverage": 0.6153846153846154
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.25,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.18181818181818182,
@@ -11742,7 +12226,7 @@
     "schema_dropped": 35,
     "accepted_invalid": 2,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.01589024999702815
+    "gold_solver_time_s": 0.011755165993236005
    }
   },
   {
@@ -11765,8 +12249,10 @@
     "coverage": 0.8571428571428571
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -11789,7 +12275,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.004745957994600758
+    "gold_solver_time_s": 0.0032818749896250665
    }
   },
   {
@@ -11812,8 +12298,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.14285714285714285,
     "too_weak_rate": 0.1111111111111111,
@@ -11839,7 +12327,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.014161333005176857
+    "gold_solver_time_s": 0.010391124989837408
    }
   },
   {
@@ -11862,8 +12350,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.1111111111111111,
     "too_weak_rate": 0.0,
@@ -11887,7 +12377,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 15,
-    "gold_solver_time_s": 0.022849208995467052
+    "gold_solver_time_s": 0.014702915999805555
    }
   },
   {
@@ -11910,8 +12400,10 @@
     "coverage": 0.7333333333333333
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.0,
@@ -11935,7 +12427,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 0,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.008036625004024245
+    "gold_solver_time_s": 0.006286957999691367
    }
   },
   {
@@ -11958,8 +12450,10 @@
     "coverage": 0.9761904761904762
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.09090909090909091,
     "too_weak_rate": 0.0,
@@ -11983,7 +12477,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 0,
     "rejected_valid": 25,
-    "gold_solver_time_s": 0.04013024999585468
+    "gold_solver_time_s": 0.02861000000848435
    }
   },
   {
@@ -12006,8 +12500,10 @@
     "coverage": 0.5
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.375,
     "too_strong_rate_no_nn": 0.625,
     "too_weak_rate": 0.23076923076923078,
@@ -12035,7 +12531,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 3,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.013405334000708535
+    "gold_solver_time_s": 0.009514499979559332
    }
   },
   {
@@ -12058,8 +12554,10 @@
     "coverage": 0.6956521739130435
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -12082,7 +12580,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.01248883300286252
+    "gold_solver_time_s": 0.008631625009002164
    }
   },
   {
@@ -12105,8 +12603,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.14285714285714285,
     "too_weak_rate": 0.0,
@@ -12130,7 +12630,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.012251457999809645
+    "gold_solver_time_s": 0.008660583000164479
    }
   },
   {
@@ -12153,8 +12653,10 @@
     "coverage": 0.16666666666666666
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.5,
     "too_weak_rate": 0.0,
@@ -12175,7 +12677,7 @@
     "schema_dropped": 10,
     "accepted_invalid": 0,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.003047083009732887
+    "gold_solver_time_s": 0.001853666006354615
    }
   },
   {
@@ -12198,8 +12700,10 @@
     "coverage": 0.8648648648648649
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.3333333333333333,
     "too_strong_rate_no_nn": 0.4375,
     "too_weak_rate": 0.21052631578947367,
@@ -12227,7 +12731,7 @@
     "schema_dropped": 9,
     "accepted_invalid": 4,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.03435050000553019
+    "gold_solver_time_s": 0.025010124983964488
    }
   },
   {
@@ -12250,8 +12754,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.1111111111111111,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.07692307692307693,
@@ -12277,7 +12783,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 22,
-    "gold_solver_time_s": 0.03293479199055582
+    "gold_solver_time_s": 0.02328812499763444
    }
   },
   {
@@ -12300,8 +12806,10 @@
     "coverage": 0.9411764705882353
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.1,
     "too_weak_rate": 0.0,
@@ -12325,7 +12833,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.015034625001135282
+    "gold_solver_time_s": 0.011076583003159612
    }
   },
   {
@@ -12348,8 +12856,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.18181818181818182,
     "too_weak_rate": 0.0,
@@ -12373,7 +12883,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 21,
-    "gold_solver_time_s": 0.032412874992587604
+    "gold_solver_time_s": 0.023052790988003835
    }
   },
   {
@@ -12396,8 +12906,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.14285714285714285,
@@ -12423,7 +12935,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 1,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.00896633299998939
+    "gold_solver_time_s": 0.006839000008767471
    }
   },
   {
@@ -12446,8 +12958,10 @@
     "coverage": 0.5
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.0,
@@ -12468,7 +12982,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 0,
     "rejected_valid": 5,
-    "gold_solver_time_s": 0.00524554199364502
+    "gold_solver_time_s": 0.0036045419983565807
    }
   },
   {
@@ -12491,8 +13005,10 @@
     "coverage": 0.7241379310344828
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.0,
@@ -12516,7 +13032,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 0,
     "rejected_valid": 15,
-    "gold_solver_time_s": 0.022099833004176617
+    "gold_solver_time_s": 0.01455958400038071
    }
   },
   {
@@ -12539,8 +13055,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.14285714285714285,
@@ -12566,7 +13084,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 3,
-    "gold_solver_time_s": 0.007735375009360723
+    "gold_solver_time_s": 0.006005792005453259
    }
   },
   {
@@ -12589,8 +13107,10 @@
     "coverage": 0.7894736842105263
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.3333333333333333,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.375,
@@ -12618,7 +13138,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 3,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.014643208007328212
+    "gold_solver_time_s": 0.009685208002338186
    }
   },
   {
@@ -12641,8 +13161,10 @@
     "coverage": 0.8461538461538461
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.13333333333333333,
     "too_weak_rate": 0.0,
@@ -12666,7 +13188,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.02947816700907424
+    "gold_solver_time_s": 0.01866283401614055
    }
   },
   {
@@ -12689,8 +13211,10 @@
     "coverage": 0.6470588235294118
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.0,
@@ -12714,7 +13238,7 @@
     "schema_dropped": 27,
     "accepted_invalid": 0,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.01971166599832941
+    "gold_solver_time_s": 0.014362707996042445
    }
   },
   {
@@ -12737,8 +13261,10 @@
     "coverage": 0.6363636363636364
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.3333333333333333,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.25,
@@ -12762,7 +13288,7 @@
     "schema_dropped": 19,
     "accepted_invalid": 1,
     "rejected_valid": 3,
-    "gold_solver_time_s": 0.005264999999781139
+    "gold_solver_time_s": 0.0036343749961815774
    }
   },
   {
@@ -12785,8 +13311,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": true,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -12809,7 +13337,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 17,
-    "gold_solver_time_s": 0.020048209000378847
+    "gold_solver_time_s": 0.01341283301007934
    }
   },
   {
@@ -12832,8 +13360,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.1,
     "too_weak_rate": 0.0,
@@ -12857,7 +13387,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.020817083001020364
+    "gold_solver_time_s": 0.015396917006000876
    }
   },
   {
@@ -12880,8 +13410,10 @@
     "coverage": 0.6363636363636364
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.0,
@@ -12905,7 +13437,7 @@
     "schema_dropped": 11,
     "accepted_invalid": 0,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.014992334006819874
+    "gold_solver_time_s": 0.009088291000807658
    }
   },
   {
@@ -12928,8 +13460,10 @@
     "coverage": 0.9230769230769231
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.07692307692307693,
     "too_weak_rate": 0.0,
@@ -12953,7 +13487,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 0,
     "rejected_valid": 21,
-    "gold_solver_time_s": 0.03851774999930058
+    "gold_solver_time_s": 0.02534837499842979
    }
   },
   {
@@ -12976,8 +13510,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.0,
@@ -13001,7 +13537,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.006626332993619144
+    "gold_solver_time_s": 0.005145792005350813
    }
   },
   {
@@ -13024,8 +13560,10 @@
     "coverage": 0.875
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.4,
     "too_weak_rate": 0.14285714285714285,
@@ -13051,7 +13589,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 1,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.011199125001439825
+    "gold_solver_time_s": 0.008118667028611526
    }
   },
   {
@@ -13074,8 +13612,10 @@
     "coverage": 0.7916666666666666
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.3333333333333333,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.25,
@@ -13103,7 +13643,7 @@
     "schema_dropped": 26,
     "accepted_invalid": 2,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.015948083004332148
+    "gold_solver_time_s": 0.008934707992011681
    }
   },
   {
@@ -13126,8 +13666,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.1111111111111111,
     "too_weak_rate": 0.0,
@@ -13151,7 +13693,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 21,
-    "gold_solver_time_s": 0.032693166998797096
+    "gold_solver_time_s": 0.022609916981309652
    }
   },
   {
@@ -13174,8 +13716,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.16666666666666666,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.1111111111111111,
@@ -13200,7 +13744,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.015653292008209974
+    "gold_solver_time_s": 0.010660375002771616
    }
   },
   {
@@ -13223,8 +13767,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.14285714285714285,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.1,
@@ -13250,7 +13796,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.011970999999903142
+    "gold_solver_time_s": 0.008364792010979727
    }
   },
   {
@@ -13273,8 +13819,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.125,
     "too_weak_rate": 0.0,
@@ -13298,7 +13846,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 11,
-    "gold_solver_time_s": 0.015464291995158419
+    "gold_solver_time_s": 0.011043500009691343
    }
   },
   {
@@ -13321,8 +13869,10 @@
     "coverage": 0.92
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.05555555555555555,
     "too_weak_rate": 0.0,
@@ -13346,7 +13896,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 0,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.02806958400469739
+    "gold_solver_time_s": 0.019605667010182515
    }
   },
   {
@@ -13369,8 +13919,10 @@
     "coverage": 0.65
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.5,
     "too_weak_rate": 0.0,
@@ -13394,7 +13946,7 @@
     "schema_dropped": 46,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.009623124991776422
+    "gold_solver_time_s": 0.0070364580024033785
    }
   },
   {
@@ -13417,8 +13969,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.36363636363636365,
     "too_weak_rate": 0.0,
@@ -13442,7 +13996,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 22,
-    "gold_solver_time_s": 0.031501416000537574
+    "gold_solver_time_s": 0.02112275001127273
    }
   },
   {
@@ -13465,8 +14019,10 @@
     "coverage": 0.4
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.2,
@@ -13492,7 +14048,7 @@
     "schema_dropped": 11,
     "accepted_invalid": 1,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.008001333000720479
+    "gold_solver_time_s": 0.0054152910015545785
    }
   },
   {
@@ -13515,8 +14071,10 @@
     "coverage": 0.8387096774193549
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.18181818181818182,
     "too_strong_rate_no_nn": 0.3076923076923077,
     "too_weak_rate": 0.125,
@@ -13543,7 +14101,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 2,
     "rejected_valid": 18,
-    "gold_solver_time_s": 0.030406541991396807
+    "gold_solver_time_s": 0.02052366698626429
    }
   },
   {
@@ -13566,8 +14124,10 @@
     "coverage": 0.3888888888888889
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.3333333333333333,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.2,
@@ -13593,7 +14153,7 @@
     "schema_dropped": 14,
     "accepted_invalid": 1,
     "rejected_valid": 4,
-    "gold_solver_time_s": 0.006139208999229595
+    "gold_solver_time_s": 0.0046797500108368695
    }
   },
   {
@@ -13616,8 +14176,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.07142857142857142,
     "too_weak_rate": 0.0,
@@ -13641,7 +14203,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 18,
-    "gold_solver_time_s": 0.03848970899707638
+    "gold_solver_time_s": 0.026893166999798268
    }
   },
   {
@@ -13664,8 +14226,10 @@
     "coverage": 0.5405405405405406
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -13688,7 +14252,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 4,
-    "gold_solver_time_s": 0.008602834001067095
+    "gold_solver_time_s": 0.0058579590113367885
    }
   },
   {
@@ -13711,8 +14275,10 @@
     "coverage": 0.7
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.5,
     "too_weak_rate": 0.0,
@@ -13736,7 +14302,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 0,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.006957374993362464
+    "gold_solver_time_s": 0.004259042005287483
    }
   },
   {
@@ -13759,8 +14325,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.42857142857142855,
     "too_strong_rate_no_nn": 0.16666666666666666,
     "too_weak_rate": 0.3,
@@ -13787,7 +14355,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 3,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.019321125000715256
+    "gold_solver_time_s": 0.012129334005294368
    }
   },
   {
@@ -13810,8 +14378,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2857142857142857,
     "too_weak_rate": 0.0,
@@ -13835,7 +14405,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.013437750007142313
+    "gold_solver_time_s": 0.008565624972106889
    }
   },
   {
@@ -13858,8 +14428,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.14285714285714285,
     "too_weak_rate": 0.0,
@@ -13883,7 +14455,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 0,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.019720541007700376
+    "gold_solver_time_s": 0.013025582971749827
    }
   },
   {
@@ -13906,8 +14478,10 @@
     "coverage": 0.76
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.42857142857142855,
     "too_weak_rate": 0.0,
@@ -13931,7 +14505,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.01513058299315162
+    "gold_solver_time_s": 0.010576958011370152
    }
   },
   {
@@ -13954,8 +14528,10 @@
     "coverage": 0.25
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.0,
@@ -13979,7 +14555,7 @@
     "schema_dropped": 16,
     "accepted_invalid": 0,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.004356958001153544
+    "gold_solver_time_s": 0.0030104999896138906
    }
   },
   {
@@ -14002,8 +14578,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.45454545454545453,
     "too_weak_rate": 0.0,
@@ -14028,7 +14606,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 15,
-    "gold_solver_time_s": 0.019665624990011565
+    "gold_solver_time_s": 0.013400708005065098
    }
   },
   {
@@ -14051,8 +14629,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.0,
@@ -14076,7 +14656,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 18,
-    "gold_solver_time_s": 0.02482225000858307
+    "gold_solver_time_s": 0.017551458004163578
    }
   },
   {
@@ -14099,8 +14679,10 @@
     "coverage": 0.8
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -14123,7 +14705,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 0,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.012311332990066148
+    "gold_solver_time_s": 0.008152291993610561
    }
   },
   {
@@ -14146,8 +14728,10 @@
     "coverage": 0.875
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.07692307692307693,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.10526315789473684,
@@ -14173,7 +14757,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 2,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.02412404099595733
+    "gold_solver_time_s": 0.017268833005800843
    }
   },
   {
@@ -14196,8 +14780,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.14285714285714285,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.1111111111111111,
@@ -14223,7 +14809,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 1,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.015773416991578415
+    "gold_solver_time_s": 0.01063645799877122
    }
   },
   {
@@ -14246,8 +14832,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.16666666666666666,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.1111111111111111,
@@ -14273,7 +14861,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 1,
     "rejected_valid": 11,
-    "gold_solver_time_s": 0.01543979199777823
+    "gold_solver_time_s": 0.009670459025073797
    }
   },
   {
@@ -14296,8 +14884,10 @@
     "coverage": 0.6875
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.42857142857142855,
     "too_weak_rate": 0.0,
@@ -14320,7 +14910,7 @@
     "schema_dropped": 18,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.010056459010229446
+    "gold_solver_time_s": 0.006486875005066395
    }
   },
   {
@@ -14343,8 +14933,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.16666666666666666,
     "too_strong_rate_no_nn": 0.2857142857142857,
     "too_weak_rate": 0.125,
@@ -14370,7 +14962,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.018392165991826914
+    "gold_solver_time_s": 0.012916749983560294
    }
   },
   {
@@ -14393,8 +14985,10 @@
     "coverage": 0.5833333333333334
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.0,
@@ -14418,7 +15012,7 @@
     "schema_dropped": 13,
     "accepted_invalid": 0,
     "rejected_valid": 4,
-    "gold_solver_time_s": 0.00537975000042934
+    "gold_solver_time_s": 0.003999958018539473
    }
   },
   {
@@ -14441,8 +15035,10 @@
     "coverage": 0.5172413793103449
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.25,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.25,
@@ -14464,7 +15060,7 @@
     "schema_dropped": 9,
     "accepted_invalid": 1,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.0050465829990571365
+    "gold_solver_time_s": 0.004037500009872019
    }
   },
   {
@@ -14487,8 +15083,10 @@
     "coverage": 0.75
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.16666666666666666,
     "too_strong_rate_no_nn": 0.2857142857142857,
     "too_weak_rate": 0.14285714285714285,
@@ -14515,7 +15113,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 1,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.016993917000945657
+    "gold_solver_time_s": 0.010731916001532227
    }
   },
   {
@@ -14538,8 +15136,10 @@
     "coverage": 0.8214285714285714
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.1111111111111111,
     "too_strong_rate_no_nn": 0.2727272727272727,
     "too_weak_rate": 0.07692307692307693,
@@ -14565,7 +15165,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 1,
     "rejected_valid": 18,
-    "gold_solver_time_s": 0.025870665995171294
+    "gold_solver_time_s": 0.01777124998625368
    }
   },
   {
@@ -14588,8 +15188,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.14285714285714285,
@@ -14614,7 +15216,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.010991957999067381
+    "gold_solver_time_s": 0.007629540981724858
    }
   },
   {
@@ -14637,8 +15239,10 @@
     "coverage": 0.8648648648648649
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.0,
@@ -14662,7 +15266,7 @@
     "schema_dropped": 13,
     "accepted_invalid": 0,
     "rejected_valid": 27,
-    "gold_solver_time_s": 0.034042375002172776
+    "gold_solver_time_s": 0.023313915997277945
    }
   },
   {
@@ -14695,8 +15299,10 @@
     "coverage": 0.92
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.1111111111111111,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.07692307692307693,
@@ -14722,7 +15328,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 17,
-    "gold_solver_time_s": 0.025758500007214025
+    "gold_solver_time_s": 0.017332249990431592
    }
   },
   {
@@ -14745,8 +15351,10 @@
     "coverage": 0.6818181818181818
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.125,
     "too_strong_rate_no_nn": 0.2222222222222222,
     "too_weak_rate": 0.09090909090909091,
@@ -14772,7 +15380,7 @@
     "schema_dropped": 9,
     "accepted_invalid": 1,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.013676334012416191
+    "gold_solver_time_s": 0.010292082995874807
    }
   },
   {
@@ -14795,8 +15403,10 @@
     "coverage": 0.8918918918918919
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.0,
@@ -14820,7 +15430,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 0,
     "rejected_valid": 23,
-    "gold_solver_time_s": 0.031597499997587875
+    "gold_solver_time_s": 0.022284583013970405
    }
   },
   {
@@ -14843,8 +15453,10 @@
     "coverage": 0.4444444444444444
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.0,
@@ -14868,7 +15480,7 @@
     "schema_dropped": 24,
     "accepted_invalid": 0,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.008369208007934503
+    "gold_solver_time_s": 0.006236499990336597
    }
   },
   {
@@ -14891,8 +15503,10 @@
     "coverage": 0.9230769230769231
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.375,
     "too_weak_rate": 0.0,
@@ -14916,7 +15530,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 18,
-    "gold_solver_time_s": 0.026213625009404495
+    "gold_solver_time_s": 0.01802799999131821
    }
   },
   {
@@ -14939,8 +15553,10 @@
     "coverage": 0.9444444444444444
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2857142857142857,
     "too_weak_rate": 0.0,
@@ -14964,7 +15580,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.013727666999329813
+    "gold_solver_time_s": 0.010393083997769281
    }
   },
   {
@@ -14987,8 +15603,10 @@
     "coverage": 0.5636363636363636
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.0,
@@ -15012,7 +15630,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.025643625005614012
+    "gold_solver_time_s": 0.017119500000262633
    }
   },
   {
@@ -15035,8 +15653,10 @@
     "coverage": 0.7241379310344828
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.5,
     "too_weak_rate": 0.0,
@@ -15057,7 +15677,7 @@
     "schema_dropped": 9,
     "accepted_invalid": 0,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.014887042008922435
+    "gold_solver_time_s": 0.009656417008955032
    }
   },
   {
@@ -15080,8 +15700,10 @@
     "coverage": 0.8076923076923077
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.16666666666666666,
     "too_strong_rate_no_nn": 0.2857142857142857,
     "too_weak_rate": 0.1111111111111111,
@@ -15107,7 +15729,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 1,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.017425415993784554
+    "gold_solver_time_s": 0.012625417002709582
    }
   },
   {
@@ -15130,8 +15752,10 @@
     "coverage": 0.5757575757575758
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.1111111111111111,
     "too_strong_rate_no_nn": 0.125,
     "too_weak_rate": 0.07692307692307693,
@@ -15157,7 +15781,7 @@
     "schema_dropped": 17,
     "accepted_invalid": 1,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.01926433299377095
+    "gold_solver_time_s": 0.013192790996981785
    }
   },
   {
@@ -15180,8 +15804,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2222222222222222,
     "too_strong_rate_no_nn": 0.4,
     "too_weak_rate": 0.15384615384615385,
@@ -15208,7 +15834,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 2,
     "rejected_valid": 19,
-    "gold_solver_time_s": 0.03329374999157153
+    "gold_solver_time_s": 0.022654750006040558
    }
   },
   {
@@ -15231,8 +15857,10 @@
     "coverage": 0.8913043478260869
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.23076923076923078,
     "too_strong_rate_no_nn": 0.23076923076923078,
     "too_weak_rate": 0.25,
@@ -15261,7 +15889,7 @@
     "schema_dropped": 14,
     "accepted_invalid": 5,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.030491458004689775
+    "gold_solver_time_s": 0.0223378750088159
    }
   },
   {
@@ -15284,8 +15912,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.125,
     "too_strong_rate_no_nn": 0.2222222222222222,
     "too_weak_rate": 0.08333333333333333,
@@ -15311,7 +15941,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 1,
     "rejected_valid": 16,
-    "gold_solver_time_s": 0.028251458003069274
+    "gold_solver_time_s": 0.01909287500893697
    }
   },
   {
@@ -15334,8 +15964,10 @@
     "coverage": 0.95
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.07142857142857142,
     "too_weak_rate": 0.0,
@@ -15359,7 +15991,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 0,
     "rejected_valid": 18,
-    "gold_solver_time_s": 0.03462320799008012
+    "gold_solver_time_s": 0.024875834002159536
    }
   },
   {
@@ -15382,8 +16014,10 @@
     "coverage": 0.9523809523809523
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.4444444444444444,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.2857142857142857,
@@ -15409,7 +16043,7 @@
     "schema_dropped": 12,
     "accepted_invalid": 4,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.021107666994794272
+    "gold_solver_time_s": 0.014830833009909838
    }
   },
   {
@@ -15432,8 +16066,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.16666666666666666,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.1111111111111111,
@@ -15460,7 +16096,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 2,
     "rejected_valid": 21,
-    "gold_solver_time_s": 0.03730770800029859
+    "gold_solver_time_s": 0.02754770900355652
    }
   },
   {
@@ -15483,8 +16119,10 @@
     "coverage": 0.627906976744186
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.0,
@@ -15508,7 +16146,7 @@
     "schema_dropped": 19,
     "accepted_invalid": 0,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.022097291992395185
+    "gold_solver_time_s": 0.01571020798292011
    }
   },
   {
@@ -15531,8 +16169,10 @@
     "coverage": 0.6923076923076923
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.0,
@@ -15556,7 +16196,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.014972709002904594
+    "gold_solver_time_s": 0.010749665991170332
    }
   },
   {
@@ -15579,8 +16219,10 @@
     "coverage": 0.875
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -15603,7 +16245,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.015672541994717903
+    "gold_solver_time_s": 0.010688167007174343
    }
   },
   {
@@ -15626,8 +16268,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.125,
     "too_strong_rate_no_nn": 0.3,
     "too_weak_rate": 0.09090909090909091,
@@ -15653,7 +16297,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 21,
-    "gold_solver_time_s": 0.03072216700820718
+    "gold_solver_time_s": 0.021146125014638528
    }
   },
   {
@@ -15676,8 +16320,10 @@
     "coverage": 0.9714285714285714
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.14285714285714285,
@@ -15704,7 +16350,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 2,
     "rejected_valid": 18,
-    "gold_solver_time_s": 0.03372858300281223
+    "gold_solver_time_s": 0.023195499990833923
    }
   },
   {
@@ -15727,8 +16373,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.1111111111111111,
     "too_weak_rate": 0.0,
@@ -15752,7 +16400,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.019434874993748963
+    "gold_solver_time_s": 0.013803167006699368
    }
   },
   {
@@ -15775,8 +16423,10 @@
     "coverage": 0.6285714285714286
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.13333333333333333,
@@ -15802,7 +16452,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 2,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.022965291995205916
+    "gold_solver_time_s": 0.0163616249919869
    }
   },
   {
@@ -15825,8 +16475,10 @@
     "coverage": 0.2727272727272727
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.4,
     "too_weak_rate": 0.0,
@@ -15848,7 +16500,7 @@
     "schema_dropped": 33,
     "accepted_invalid": 0,
     "rejected_valid": 3,
-    "gold_solver_time_s": 0.004606375005096197
+    "gold_solver_time_s": 0.003468209004495293
    }
   },
   {
@@ -15871,8 +16523,10 @@
     "coverage": 0.46153846153846156
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -15892,7 +16546,7 @@
     "schema_dropped": 9,
     "accepted_invalid": 0,
     "rejected_valid": 4,
-    "gold_solver_time_s": 0.0038490000006277114
+    "gold_solver_time_s": 0.0028764589806087315
    }
   },
   {
@@ -15915,8 +16569,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": true,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -15939,7 +16595,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 15,
-    "gold_solver_time_s": 0.027989958005491644
+    "gold_solver_time_s": 0.018846207996830344
    }
   },
   {
@@ -15962,8 +16618,10 @@
     "coverage": 0.975609756097561
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.3076923076923077,
     "too_strong_rate_no_nn": 0.3076923076923077,
     "too_weak_rate": 0.2,
@@ -15990,7 +16648,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 4,
     "rejected_valid": 20,
-    "gold_solver_time_s": 0.04744479099463206
+    "gold_solver_time_s": 0.03267045799293555
    }
   },
   {
@@ -16013,8 +16671,10 @@
     "coverage": 0.9696969696969697
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.1111111111111111,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.07692307692307693,
@@ -16040,7 +16700,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 23,
-    "gold_solver_time_s": 0.033919000008609146
+    "gold_solver_time_s": 0.02398762499797158
    }
   },
   {
@@ -16063,8 +16723,10 @@
     "coverage": 0.8518518518518519
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -16084,7 +16746,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 19,
-    "gold_solver_time_s": 0.017553500001668
+    "gold_solver_time_s": 0.012366000009933487
    }
   },
   {
@@ -16107,8 +16769,10 @@
     "coverage": 0.8372093023255814
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.13333333333333333,
     "too_strong_rate_no_nn": 0.14285714285714285,
     "too_weak_rate": 0.09090909090909091,
@@ -16135,7 +16799,7 @@
     "schema_dropped": 18,
     "accepted_invalid": 2,
     "rejected_valid": 17,
-    "gold_solver_time_s": 0.03833758299879264
+    "gold_solver_time_s": 0.027066915994510055
    }
   },
   {
@@ -16158,8 +16822,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.13333333333333333,
     "too_weak_rate": 0.0,
@@ -16183,7 +16849,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 17,
-    "gold_solver_time_s": 0.028585457999724895
+    "gold_solver_time_s": 0.02089041701401584
    }
   },
   {
@@ -16206,8 +16872,10 @@
     "coverage": 0.7142857142857143
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -16230,7 +16898,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 0,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.006083542000851594
+    "gold_solver_time_s": 0.005009707994759083
    }
   },
   {
@@ -16253,8 +16921,10 @@
     "coverage": 0.8461538461538461
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.16666666666666666,
     "too_strong_rate_no_nn": 0.2857142857142857,
     "too_weak_rate": 0.2222222222222222,
@@ -16281,7 +16951,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 2,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.017578832994331606
+    "gold_solver_time_s": 0.01212566700996831
    }
   },
   {
@@ -16304,8 +16974,10 @@
     "coverage": 0.875
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.25,
     "too_strong_rate_no_nn": 0.4,
     "too_weak_rate": 0.2,
@@ -16332,7 +17004,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 1,
     "rejected_valid": 19,
-    "gold_solver_time_s": 0.019644416999653913
+    "gold_solver_time_s": 0.013290666975080967
    }
   },
   {
@@ -16355,8 +17027,10 @@
     "coverage": 0.8064516129032258
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -16379,7 +17053,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 0,
     "rejected_valid": 19,
-    "gold_solver_time_s": 0.019691708002937958
+    "gold_solver_time_s": 0.014001667004777119
    }
   },
   {
@@ -16402,8 +17076,10 @@
     "coverage": 0.7894736842105263
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -16426,7 +17102,7 @@
     "schema_dropped": 9,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.01112345900037326
+    "gold_solver_time_s": 0.00825774998520501
    }
   },
   {
@@ -16449,8 +17125,10 @@
     "coverage": 0.9333333333333333
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.1,
     "too_weak_rate": 0.0,
@@ -16474,7 +17152,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.014399041989236139
+    "gold_solver_time_s": 0.010885333002079278
    }
   },
   {
@@ -16497,8 +17175,10 @@
     "coverage": 0.875
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.4,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.2857142857142857,
@@ -16522,7 +17202,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 2,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.01039870899694506
+    "gold_solver_time_s": 0.007768917013891041
    }
   },
   {
@@ -16545,8 +17225,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.16666666666666666,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.125,
@@ -16571,7 +17253,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.015332583003328182
+    "gold_solver_time_s": 0.010684540990041569
    }
   },
   {
@@ -16594,8 +17276,10 @@
     "coverage": 0.9
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.06666666666666667,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.045454545454545456,
@@ -16620,7 +17304,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 1,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.02929666600539349
+    "gold_solver_time_s": 0.020738125022035092
    }
   },
   {
@@ -16643,8 +17327,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.1,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.2,
@@ -16671,7 +17357,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 3,
     "rejected_valid": 16,
-    "gold_solver_time_s": 0.029134166994481348
+    "gold_solver_time_s": 0.01916883297963068
    }
   },
   {
@@ -16694,8 +17380,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.0,
@@ -16719,7 +17407,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 0,
     "rejected_valid": 11,
-    "gold_solver_time_s": 0.011707332989317365
+    "gold_solver_time_s": 0.008085874986136332
    }
   },
   {
@@ -16742,8 +17430,10 @@
     "coverage": 0.8666666666666667
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.09090909090909091,
     "too_weak_rate": 0.0,
@@ -16767,7 +17457,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 17,
-    "gold_solver_time_s": 0.025859417000901885
+    "gold_solver_time_s": 0.018146875023376197
    }
   },
   {
@@ -16790,8 +17480,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": true,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -16814,7 +17506,7 @@
     "schema_dropped": 15,
     "accepted_invalid": 0,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.013234792000730522
+    "gold_solver_time_s": 0.009428083983948454
    }
   },
   {
@@ -16837,8 +17529,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.16666666666666666,
     "too_strong_rate_no_nn": 0.2857142857142857,
     "too_weak_rate": 0.125,
@@ -16864,7 +17558,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 18,
-    "gold_solver_time_s": 0.022569124994333833
+    "gold_solver_time_s": 0.014898916007950902
    }
   },
   {
@@ -16887,8 +17581,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.14285714285714285,
     "too_strong_rate_no_nn": 0.16666666666666666,
     "too_weak_rate": 0.1,
@@ -16914,7 +17610,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 1,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.012468667002394795
+    "gold_solver_time_s": 0.008856958011165261
    }
   },
   {
@@ -16937,8 +17633,10 @@
     "coverage": 0.8837209302325582
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0625,
     "too_weak_rate": 0.0,
@@ -16962,7 +17660,7 @@
     "schema_dropped": 27,
     "accepted_invalid": 0,
     "rejected_valid": 23,
-    "gold_solver_time_s": 0.041110834004939534
+    "gold_solver_time_s": 0.02895874998648651
    }
   },
   {
@@ -16985,8 +17683,10 @@
     "coverage": 0.9523809523809523
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.16666666666666666,
     "too_strong_rate_no_nn": 0.2857142857142857,
     "too_weak_rate": 0.125,
@@ -17012,7 +17712,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 1,
     "rejected_valid": 15,
-    "gold_solver_time_s": 0.01687012499314733
+    "gold_solver_time_s": 0.012481667014071718
    }
   },
   {
@@ -17035,8 +17735,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.16666666666666666,
     "too_strong_rate_no_nn": 0.16666666666666666,
     "too_weak_rate": 0.1111111111111111,
@@ -17062,7 +17764,7 @@
     "schema_dropped": 14,
     "accepted_invalid": 1,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.015136834001168609
+    "gold_solver_time_s": 0.01039800001308322
    }
   },
   {
@@ -17085,8 +17787,10 @@
     "coverage": 0.38461538461538464
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.0,
@@ -17107,7 +17811,7 @@
     "schema_dropped": 26,
     "accepted_invalid": 0,
     "rejected_valid": 4,
-    "gold_solver_time_s": 0.004052832999150269
+    "gold_solver_time_s": 0.0030862910207360983
    }
   },
   {
@@ -17130,8 +17834,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.1,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.06666666666666667,
@@ -17156,7 +17862,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.019108541004243307
+    "gold_solver_time_s": 0.013065041974186897
    }
   },
   {
@@ -17179,8 +17885,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.1,
     "too_weak_rate": 0.0,
@@ -17204,7 +17912,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 13,
-    "gold_solver_time_s": 0.019658832999994047
+    "gold_solver_time_s": 0.013646625011460856
    }
   },
   {
@@ -17227,8 +17935,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.1,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.06666666666666667,
@@ -17253,7 +17963,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 16,
-    "gold_solver_time_s": 0.02405637499759905
+    "gold_solver_time_s": 0.01754145900486037
    }
   },
   {
@@ -17276,8 +17986,10 @@
     "coverage": 0.6666666666666666
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.25,
     "too_strong_rate_no_nn": 0.5,
     "too_weak_rate": 0.2,
@@ -17304,7 +18016,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 1,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.013689875006093644
+    "gold_solver_time_s": 0.009928124985890463
    }
   },
   {
@@ -17327,8 +18039,10 @@
     "coverage": 0.6
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.0,
@@ -17352,7 +18066,7 @@
     "schema_dropped": 16,
     "accepted_invalid": 0,
     "rejected_valid": 6,
-    "gold_solver_time_s": 0.006894040998304263
+    "gold_solver_time_s": 0.005389624973759055
    }
   },
   {
@@ -17375,8 +18089,10 @@
     "coverage": 0.6842105263157895
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.6153846153846154,
     "too_weak_rate": 0.0,
@@ -17401,7 +18117,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 0,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.01534087500476744
+    "gold_solver_time_s": 0.010636582999723032
    }
   },
   {
@@ -17424,8 +18140,10 @@
     "coverage": 0.8461538461538461
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2857142857142857,
     "too_weak_rate": 0.0,
@@ -17450,7 +18168,7 @@
     "schema_dropped": 11,
     "accepted_invalid": 0,
     "rejected_valid": 18,
-    "gold_solver_time_s": 0.031281582996598445
+    "gold_solver_time_s": 0.022672166989650577
    }
   },
   {
@@ -17473,8 +18191,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2222222222222222,
     "too_strong_rate_no_nn": 0.2222222222222222,
     "too_weak_rate": 0.15384615384615385,
@@ -17500,7 +18220,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 17,
-    "gold_solver_time_s": 0.026903499994659796
+    "gold_solver_time_s": 0.018442791973939165
    }
   },
   {
@@ -17523,8 +18243,10 @@
     "coverage": 0.6
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -17544,7 +18266,7 @@
     "schema_dropped": 14,
     "accepted_invalid": 0,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.00513637499534525
+    "gold_solver_time_s": 0.004048958973726258
    }
   },
   {
@@ -17567,8 +18289,10 @@
     "coverage": 0.90625
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.16666666666666666,
     "too_strong_rate_no_nn": 0.375,
     "too_weak_rate": 0.1111111111111111,
@@ -17594,7 +18318,7 @@
     "schema_dropped": 20,
     "accepted_invalid": 1,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.018604333003167994
+    "gold_solver_time_s": 0.013351000001421198
    }
   },
   {
@@ -17617,8 +18341,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.125,
     "too_weak_rate": 0.09523809523809523,
@@ -17644,7 +18370,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 2,
     "rejected_valid": 23,
-    "gold_solver_time_s": 0.04643779099569656
+    "gold_solver_time_s": 0.03280787498806603
    }
   },
   {
@@ -17667,8 +18393,10 @@
     "coverage": 0.7142857142857143
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.4,
     "too_weak_rate": 0.0,
@@ -17689,7 +18417,7 @@
     "schema_dropped": 24,
     "accepted_invalid": 0,
     "rejected_valid": 12,
-    "gold_solver_time_s": 0.010720125006628223
+    "gold_solver_time_s": 0.0076880000124219805
    }
   },
   {
@@ -17712,8 +18440,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.35294117647058826,
     "too_weak_rate": 0.0,
@@ -17737,7 +18467,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 14,
-    "gold_solver_time_s": 0.0255113749881275
+    "gold_solver_time_s": 0.017760333023034036
    }
   },
   {
@@ -17760,8 +18490,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.1,
     "too_strong_rate_no_nn": 0.18181818181818182,
     "too_weak_rate": 0.06666666666666667,
@@ -17787,7 +18519,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 20,
-    "gold_solver_time_s": 0.03393008299462963
+    "gold_solver_time_s": 0.02363837498705834
    }
   },
   {
@@ -17810,8 +18542,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.08333333333333333,
     "too_strong_rate_no_nn": 0.15384615384615385,
     "too_weak_rate": 0.05555555555555555,
@@ -17837,7 +18571,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 23,
-    "gold_solver_time_s": 0.040573541991761886
+    "gold_solver_time_s": 0.027987916982965544
    }
   },
   {
@@ -17860,8 +18594,10 @@
     "coverage": 0.9642857142857143
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.0,
@@ -17886,7 +18622,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.01831649999076035
+    "gold_solver_time_s": 0.013448874989990145
    }
   },
   {
@@ -17909,8 +18645,10 @@
     "coverage": 0.8518518518518519
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.42857142857142855,
     "too_weak_rate": 0.14285714285714285,
@@ -17937,7 +18675,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 1,
     "rejected_valid": 20,
-    "gold_solver_time_s": 0.021594417004962452
+    "gold_solver_time_s": 0.015522542002145201
    }
   },
   {
@@ -17960,8 +18698,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2,
     "too_strong_rate_no_nn": 0.14285714285714285,
     "too_weak_rate": 0.17391304347826086,
@@ -17988,7 +18728,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 4,
     "rejected_valid": 16,
-    "gold_solver_time_s": 0.043304083999828435
+    "gold_solver_time_s": 0.03047054199851118
    }
   },
   {
@@ -18011,8 +18751,10 @@
     "coverage": 0.7560975609756098
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.25,
     "too_weak_rate": 0.15384615384615385,
@@ -18038,7 +18780,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 17,
-    "gold_solver_time_s": 0.027900875007617287
+    "gold_solver_time_s": 0.020351250015664846
    }
   },
   {
@@ -18061,8 +18803,10 @@
     "coverage": 0.36
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.0,
@@ -18084,7 +18828,7 @@
     "schema_dropped": 57,
     "accepted_invalid": 0,
     "rejected_valid": 7,
-    "gold_solver_time_s": 0.00599954099743627
+    "gold_solver_time_s": 0.004362708976259455
    }
   },
   {
@@ -18107,8 +18851,10 @@
     "coverage": 0.16666666666666666
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": true,
     "gold_pass_no_nn": true,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.0,
     "too_weak_rate": 0.0,
@@ -18125,7 +18871,7 @@
     "schema_dropped": 11,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0016061659989645705
+    "gold_solver_time_s": 0.0013099169882480055
    }
   },
   {
@@ -18148,8 +18894,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.16666666666666666,
     "too_weak_rate": 0.0,
@@ -18173,7 +18921,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 9,
-    "gold_solver_time_s": 0.011079625008278526
+    "gold_solver_time_s": 0.007709458004683256
    }
   },
   {
@@ -18196,8 +18944,10 @@
     "coverage": 0.9615384615384616
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.14285714285714285,
     "too_strong_rate_no_nn": 0.3333333333333333,
     "too_weak_rate": 0.1,
@@ -18224,7 +18974,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 1,
     "rejected_valid": 19,
-    "gold_solver_time_s": 0.02545879098761361
+    "gold_solver_time_s": 0.01790800000890158
    }
   },
   {
@@ -18247,8 +18997,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.16666666666666666,
     "too_weak_rate": 0.0,
@@ -18272,7 +19024,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 10,
-    "gold_solver_time_s": 0.011691708001308143
+    "gold_solver_time_s": 0.008200207987101749
    }
   },
   {
@@ -18295,8 +19047,10 @@
     "coverage": 0.42857142857142855
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.0,
     "too_strong_rate_no_nn": 0.2,
     "too_weak_rate": 0.2,
@@ -18322,7 +19076,7 @@
     "schema_dropped": 9,
     "accepted_invalid": 1,
     "rejected_valid": 3,
-    "gold_solver_time_s": 0.00596162500733044
+    "gold_solver_time_s": 0.004263417009497061
    }
   },
   {
@@ -18345,8 +19099,10 @@
     "coverage": 0.782608695652174
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2857142857142857,
     "too_strong_rate_no_nn": 0.16666666666666666,
     "too_weak_rate": 0.18181818181818182,
@@ -18372,7 +19128,7 @@
     "schema_dropped": 19,
     "accepted_invalid": 2,
     "rejected_valid": 8,
-    "gold_solver_time_s": 0.015101375000085682
+    "gold_solver_time_s": 0.010365875001298264
    }
   },
   {
@@ -18395,8 +19151,10 @@
     "coverage": 0.9615384615384616
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.1,
     "too_strong_rate_no_nn": 0.1,
     "too_weak_rate": 0.07142857142857142,
@@ -18422,7 +19180,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 1,
     "rejected_valid": 17,
-    "gold_solver_time_s": 0.026571082998998463
+    "gold_solver_time_s": 0.01800312497653067
    }
   },
   {
@@ -18445,8 +19203,10 @@
     "coverage": 0.6285714285714286
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.2857142857142857,
     "too_strong_rate_no_nn": 0.5555555555555556,
     "too_weak_rate": 0.15384615384615385,
@@ -18473,7 +19233,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 2,
     "rejected_valid": 16,
-    "gold_solver_time_s": 0.0227437919966178
+    "gold_solver_time_s": 0.01592020899988711
    }
   },
   {
@@ -18496,8 +19256,10 @@
     "coverage": 1.0
    },
    "contract": {
+    "ddl_error": null,
     "gold_pass": false,
     "gold_pass_no_nn": false,
+    "gold_pass_full": false,
     "too_weak_rate_no_nn": 0.07692307692307693,
     "too_strong_rate_no_nn": 0.07692307692307693,
     "too_weak_rate": 0.05263157894736842,
@@ -18523,7 +19285,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 17,
-    "gold_solver_time_s": 0.030719082991709
+    "gold_solver_time_s": 0.021390500012785196
    }
   }
  ]

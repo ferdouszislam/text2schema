@@ -15,7 +15,8 @@
    "attr_acc": 0.4753092421541619,
    "pk_acc": 0.6580677863431874,
    "fk_acc": 0.5967370419242077,
-   "type_acc": 0.6594028668612855
+   "type_acc": 0.6594028668612855,
+   "coverage": 0.7714507252304527
   },
   "contract": {
    "gold_pass_rate": 0.14960629921259844,
@@ -73,7 +74,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.7142857142857143
+    "type_acc": 0.7142857142857143,
+    "coverage": 0.9285714285714286
    },
    "contract": {
     "gold_pass": true,
@@ -97,7 +99,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.006025624999892898
+    "gold_solver_time_s": 0.019859708001604304
    },
    "extraction": {
     "n_llm": {
@@ -142,7 +144,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.5
+    "type_acc": 0.5,
+    "coverage": 0.75
    },
    "contract": {
     "gold_pass": false,
@@ -168,7 +171,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0037896669964538887
+    "gold_solver_time_s": 0.007676875000470318
    },
    "extraction": {
     "n_llm": {
@@ -213,7 +216,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.75,
     "fk_acc": 0.5,
-    "type_acc": 0.6111111111111112
+    "type_acc": 0.6111111111111112,
+    "coverage": 0.9444444444444444
    },
    "contract": {
     "gold_pass": false,
@@ -241,7 +245,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.005456792001496069
+    "gold_solver_time_s": 0.010513166009332053
    },
    "extraction": {
     "n_llm": {
@@ -286,7 +290,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 0.6666666666666666
+    "type_acc": 0.6666666666666666,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -313,7 +318,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004632209005649202
+    "gold_solver_time_s": 0.008364875000552274
    },
    "extraction": {
     "n_llm": {
@@ -358,7 +363,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 0.9090909090909091
+    "type_acc": 0.9090909090909091,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -385,7 +391,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004475124995224178
+    "gold_solver_time_s": 0.009167750002234243
    },
    "extraction": {
     "n_llm": {
@@ -430,7 +436,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.35294117647058826
+    "type_acc": 0.35294117647058826,
+    "coverage": 0.5294117647058824
    },
    "contract": {
     "gold_pass": true,
@@ -454,7 +461,7 @@
     "schema_dropped": 9,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.00267370899382513
+    "gold_solver_time_s": 0.005631166000966914
    },
    "extraction": {
     "n_llm": {
@@ -499,7 +506,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.26666666666666666
+    "type_acc": 0.26666666666666666,
+    "coverage": 0.6
    },
    "contract": {
     "gold_pass": true,
@@ -520,7 +528,7 @@
     "schema_dropped": 11,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0018280420044902712
+    "gold_solver_time_s": 0.006510292005259544
    },
    "extraction": {
     "n_llm": {
@@ -565,7 +573,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.5714285714285714
+    "type_acc": 0.5714285714285714,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": true,
@@ -589,7 +598,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004130084009375423
+    "gold_solver_time_s": 0.01221166699542664
    },
    "extraction": {
     "n_llm": {
@@ -634,7 +643,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 0.8
+    "type_acc": 0.8,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -661,7 +671,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004872916004387662
+    "gold_solver_time_s": 0.01295429200399667
    },
    "extraction": {
     "n_llm": {
@@ -706,7 +716,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.375,
     "fk_acc": 0.125,
-    "type_acc": 0.5
+    "type_acc": 0.5,
+    "coverage": 0.5909090909090909
    },
    "contract": {
     "gold_pass": false,
@@ -735,7 +746,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 2,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.004699042008724064
+    "gold_solver_time_s": 0.009978000001865439
    },
    "extraction": {
     "n_llm": {
@@ -781,7 +792,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.3333333333333333,
     "fk_acc": 1.0,
-    "type_acc": 0.7272727272727273
+    "type_acc": 0.7272727272727273,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -810,7 +822,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 4,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.005443458998342976
+    "gold_solver_time_s": 0.008617291998234577
    },
    "extraction": {
     "n_llm": {
@@ -855,7 +867,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.25,
     "fk_acc": 0.25,
-    "type_acc": 0.5
+    "type_acc": 0.5,
+    "coverage": 0.6428571428571429
    },
    "contract": {
     "gold_pass": false,
@@ -883,7 +896,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 2,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.0031424999906448647
+    "gold_solver_time_s": 0.0052827920007985085
    },
    "extraction": {
     "n_llm": {
@@ -928,7 +941,8 @@
     "attr_acc": 1.0,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 0.5
+    "type_acc": 0.5,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -957,7 +971,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 3,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.005567999993218109
+    "gold_solver_time_s": 0.009669416991528124
    },
    "extraction": {
     "n_llm": {
@@ -1002,7 +1016,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 0.7692307692307693
+    "type_acc": 0.7692307692307693,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -1031,7 +1046,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 3,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.005720916000427678
+    "gold_solver_time_s": 0.009210333999362774
    },
    "extraction": {
     "n_llm": {
@@ -1076,7 +1091,8 @@
     "attr_acc": 0.5714285714285714,
     "pk_acc": 0.5714285714285714,
     "fk_acc": 0.7142857142857143,
-    "type_acc": 0.875
+    "type_acc": 0.875,
+    "coverage": 0.96875
    },
    "contract": {
     "gold_pass": false,
@@ -1106,7 +1122,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 9,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.017026874993462116
+    "gold_solver_time_s": 0.02563466598803643
    },
    "extraction": {
     "n_llm": {
@@ -1152,7 +1168,8 @@
     "attr_acc": 0.4,
     "pk_acc": 0.6,
     "fk_acc": 0.6,
-    "type_acc": 0.96
+    "type_acc": 0.96,
+    "coverage": 0.96
    },
    "contract": {
     "gold_pass": false,
@@ -1182,7 +1199,7 @@
     "schema_dropped": 11,
     "accepted_invalid": 7,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.01220399999874644
+    "gold_solver_time_s": 0.02456608400098048
    },
    "extraction": {
     "n_llm": {
@@ -1228,7 +1245,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.7222222222222222
+    "type_acc": 0.7222222222222222,
+    "coverage": 0.7777777777777778
    },
    "contract": {
     "gold_pass": false,
@@ -1254,7 +1272,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004712709007435478
+    "gold_solver_time_s": 0.006482500000856817
    },
    "extraction": {
     "n_llm": {
@@ -1299,7 +1317,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.25,
     "fk_acc": 0.0,
-    "type_acc": 0.5
+    "type_acc": 0.5,
+    "coverage": 0.625
    },
    "contract": {
     "gold_pass": false,
@@ -1326,7 +1345,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0037461250030901283
+    "gold_solver_time_s": 0.006842832997790538
    },
    "extraction": {
     "n_llm": {
@@ -1372,7 +1391,8 @@
     "attr_acc": 0.2857142857142857,
     "pk_acc": 0.5714285714285714,
     "fk_acc": 0.42857142857142855,
-    "type_acc": 0.6666666666666666
+    "type_acc": 0.6666666666666666,
+    "coverage": 0.6666666666666666
    },
    "contract": {
     "gold_pass": false,
@@ -1398,7 +1418,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004202083000564016
+    "gold_solver_time_s": 0.006898374995216727
    },
    "extraction": {
     "n_llm": {
@@ -1444,7 +1464,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 0.625
+    "type_acc": 0.625,
+    "coverage": 0.9375
    },
    "contract": {
     "gold_pass": false,
@@ -1472,7 +1493,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.005490958006703295
+    "gold_solver_time_s": 0.008966749999672174
    },
    "extraction": {
     "n_llm": {
@@ -1517,7 +1538,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.7333333333333333
+    "type_acc": 0.7333333333333333,
+    "coverage": 0.7333333333333333
    },
    "contract": {
     "gold_pass": true,
@@ -1538,7 +1560,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0018527089996496215
+    "gold_solver_time_s": 0.0029048750002402812
    },
    "extraction": {
     "n_llm": {
@@ -1583,7 +1605,8 @@
     "attr_acc": 0.75,
     "pk_acc": 0.75,
     "fk_acc": 0.75,
-    "type_acc": 0.85
+    "type_acc": 0.85,
+    "coverage": 0.9
    },
    "contract": {
     "gold_pass": false,
@@ -1609,7 +1632,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0047830419935053214
+    "gold_solver_time_s": 0.007245917004183866
    },
    "extraction": {
     "n_llm": {
@@ -1654,7 +1677,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 1.0
+    "type_acc": 1.0,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -1681,7 +1705,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005018750001909211
+    "gold_solver_time_s": 0.008196374998078682
    },
    "extraction": {
     "n_llm": {
@@ -1726,7 +1750,8 @@
     "attr_acc": 0.8,
     "pk_acc": 0.8,
     "fk_acc": 1.0,
-    "type_acc": 0.6153846153846154
+    "type_acc": 0.6153846153846154,
+    "coverage": 0.9615384615384616
    },
    "contract": {
     "gold_pass": false,
@@ -1755,7 +1780,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 5,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.010535124994930811
+    "gold_solver_time_s": 0.013808957999572158
    },
    "extraction": {
     "n_llm": {
@@ -1800,7 +1825,8 @@
     "attr_acc": 0.6,
     "pk_acc": 0.8,
     "fk_acc": 0.6,
-    "type_acc": 0.7391304347826086
+    "type_acc": 0.7391304347826086,
+    "coverage": 0.8260869565217391
    },
    "contract": {
     "gold_pass": true,
@@ -1821,7 +1847,7 @@
     "schema_dropped": 9,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.003028250008355826
+    "gold_solver_time_s": 0.004220709000946954
    },
    "extraction": {
     "n_llm": {
@@ -1866,7 +1892,8 @@
     "attr_acc": 0.125,
     "pk_acc": 0.375,
     "fk_acc": 0.125,
-    "type_acc": 0.25806451612903225
+    "type_acc": 0.25806451612903225,
+    "coverage": 0.5161290322580645
    },
    "contract": {
     "gold_pass": false,
@@ -1892,7 +1919,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005768290997366421
+    "gold_solver_time_s": 0.010439584002597257
    },
    "extraction": {
     "n_llm": {
@@ -1938,7 +1965,8 @@
     "attr_acc": 0.5,
     "pk_acc": 1.0,
     "fk_acc": 0.5,
-    "type_acc": 0.7
+    "type_acc": 0.7,
+    "coverage": 0.9
    },
    "contract": {
     "gold_pass": true,
@@ -1959,7 +1987,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0019775410037254915
+    "gold_solver_time_s": 0.003239458004827611
    },
    "extraction": {
     "n_llm": {
@@ -2005,7 +2033,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.3333333333333333,
     "fk_acc": 1.0,
-    "type_acc": 0.6923076923076923
+    "type_acc": 0.6923076923076923,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -2032,7 +2061,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005289958004141226
+    "gold_solver_time_s": 0.009997291999752633
    },
    "extraction": {
     "n_llm": {
@@ -2077,7 +2106,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.42857142857142855,
     "fk_acc": 0.42857142857142855,
-    "type_acc": 0.3333333333333333
+    "type_acc": 0.3333333333333333,
+    "coverage": 0.3333333333333333
    },
    "contract": {
     "gold_pass": false,
@@ -2106,7 +2136,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 2,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.003914582994184457
+    "gold_solver_time_s": 0.006119416997535154
    },
    "extraction": {
     "n_llm": {
@@ -2151,7 +2181,8 @@
     "attr_acc": 0.2857142857142857,
     "pk_acc": 0.5714285714285714,
     "fk_acc": 0.5714285714285714,
-    "type_acc": 0.5714285714285714
+    "type_acc": 0.5714285714285714,
+    "coverage": 0.5714285714285714
    },
    "contract": {
     "gold_pass": true,
@@ -2172,7 +2203,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0027276670007267967
+    "gold_solver_time_s": 0.004295959006412886
    },
    "extraction": {
     "n_llm": {
@@ -2217,7 +2248,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.5555555555555556
+    "type_acc": 0.5555555555555556,
+    "coverage": 0.5555555555555556
    },
    "contract": {
     "gold_pass": true,
@@ -2238,7 +2270,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0015054170071380213
+    "gold_solver_time_s": 0.002517291999538429
    },
    "extraction": {
     "n_llm": {
@@ -2283,7 +2315,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 1.0
+    "type_acc": 1.0,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -2310,7 +2343,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004681999998865649
+    "gold_solver_time_s": 0.007105750002665445
    },
    "extraction": {
     "n_llm": {
@@ -2355,7 +2388,8 @@
     "attr_acc": 0.2,
     "pk_acc": 0.2,
     "fk_acc": 0.2,
-    "type_acc": 0.25
+    "type_acc": 0.25,
+    "coverage": 0.25
    },
    "contract": {
     "gold_pass": false,
@@ -2383,7 +2417,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 1,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.0027144580089952797
+    "gold_solver_time_s": 0.004200750001473352
    },
    "extraction": {
     "n_llm": {
@@ -2428,7 +2462,8 @@
     "attr_acc": 0.75,
     "pk_acc": 0.75,
     "fk_acc": 1.0,
-    "type_acc": 0.9047619047619048
+    "type_acc": 0.9047619047619048,
+    "coverage": 0.9047619047619048
    },
    "contract": {
     "gold_pass": false,
@@ -2454,7 +2489,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.006615582999074832
+    "gold_solver_time_s": 0.009461417008424178
    },
    "extraction": {
     "n_llm": {
@@ -2499,7 +2534,8 @@
     "attr_acc": 1.0,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 0.9166666666666666
+    "type_acc": 0.9166666666666666,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -2525,7 +2561,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.004610042000422254
+    "gold_solver_time_s": 0.006814666994614527
    },
    "extraction": {
     "n_llm": {
@@ -2570,7 +2606,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.9166666666666666
+    "type_acc": 0.9166666666666666,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": true,
@@ -2594,7 +2631,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004574834005325101
+    "gold_solver_time_s": 0.006832708008005284
    },
    "extraction": {
     "n_llm": {
@@ -2639,7 +2676,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 0.9166666666666666
+    "type_acc": 0.9166666666666666,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -2666,7 +2704,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004768124999827705
+    "gold_solver_time_s": 0.007752542005619034
    },
    "extraction": {
     "n_llm": {
@@ -2711,7 +2749,8 @@
     "attr_acc": 1.0,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 0.6923076923076923
+    "type_acc": 0.6923076923076923,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -2739,7 +2778,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.005268791996059008
+    "gold_solver_time_s": 0.008303124996018596
    },
    "extraction": {
     "n_llm": {
@@ -2784,7 +2823,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 0.6153846153846154
+    "type_acc": 0.6153846153846154,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -2811,7 +2851,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004866792005486786
+    "gold_solver_time_s": 0.008146874999511056
    },
    "extraction": {
     "n_llm": {
@@ -2856,7 +2896,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 0.5,
-    "type_acc": 1.0
+    "type_acc": 1.0,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -2882,7 +2923,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0030435420048888773
+    "gold_solver_time_s": 0.005046542006311938
    },
    "extraction": {
     "n_llm": {
@@ -2927,7 +2968,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.6
+    "type_acc": 0.6,
+    "coverage": 0.6666666666666666
    },
    "contract": {
     "gold_pass": true,
@@ -2948,7 +2990,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.001959458997589536
+    "gold_solver_time_s": 0.003214875003322959
    },
    "extraction": {
     "n_llm": {
@@ -2993,7 +3035,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.3333333333333333,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.5384615384615384
+    "type_acc": 0.5384615384615384,
+    "coverage": 0.5384615384615384
    },
    "contract": {
     "gold_pass": false,
@@ -3017,7 +3060,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.0019812499958788976
+    "gold_solver_time_s": 0.003220042010070756
    },
    "extraction": {
     "n_llm": {
@@ -3062,7 +3105,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.3333333333333333,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.5384615384615384
+    "type_acc": 0.5384615384615384,
+    "coverage": 0.6153846153846154
    },
    "contract": {
     "gold_pass": false,
@@ -3091,7 +3135,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.0034889170055976138
+    "gold_solver_time_s": 0.005490916999406181
    },
    "extraction": {
     "n_llm": {
@@ -3136,7 +3180,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.8666666666666667
+    "type_acc": 0.8666666666666667,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -3162,7 +3207,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004837625005166046
+    "gold_solver_time_s": 0.007666292003705166
    },
    "extraction": {
     "n_llm": {
@@ -3207,7 +3252,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.5,
     "fk_acc": 0.5,
-    "type_acc": 0.6538461538461539
+    "type_acc": 0.6538461538461539,
+    "coverage": 0.7307692307692307
    },
    "contract": {
     "gold_pass": false,
@@ -3238,7 +3284,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 5,
     "rejected_valid": 3,
-    "gold_solver_time_s": 0.010109416005434468
+    "gold_solver_time_s": 0.017511083002318628
    },
    "extraction": {
     "n_llm": {
@@ -3283,7 +3329,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 1.0,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.7142857142857143
+    "type_acc": 0.7142857142857143,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -3309,7 +3356,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0038526249991264194
+    "gold_solver_time_s": 0.007837540993932635
    },
    "extraction": {
     "n_llm": {
@@ -3354,7 +3401,8 @@
     "attr_acc": 0.6,
     "pk_acc": 0.6,
     "fk_acc": 0.6,
-    "type_acc": 0.45454545454545453
+    "type_acc": 0.45454545454545453,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -3384,7 +3432,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 7,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.010899083004915155
+    "gold_solver_time_s": 0.020503124993410893
    },
    "extraction": {
     "n_llm": {
@@ -3429,7 +3477,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.5,
     "fk_acc": 0.8333333333333334,
-    "type_acc": 0.56
+    "type_acc": 0.56,
+    "coverage": 0.92
    },
    "contract": {
     "gold_pass": false,
@@ -3457,7 +3506,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 8,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.013994916997035034
+    "gold_solver_time_s": 0.020292500004870817
    },
    "extraction": {
     "n_llm": {
@@ -3503,7 +3552,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.7894736842105263
+    "type_acc": 0.7894736842105263,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": true,
@@ -3527,7 +3577,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.007238792008138262
+    "gold_solver_time_s": 0.009037208001245745
    },
    "extraction": {
     "n_llm": {
@@ -3572,7 +3622,8 @@
     "attr_acc": 0.4,
     "pk_acc": 0.8,
     "fk_acc": 0.8,
-    "type_acc": 0.9090909090909091
+    "type_acc": 0.9090909090909091,
+    "coverage": 0.9090909090909091
    },
    "contract": {
     "gold_pass": false,
@@ -3599,7 +3650,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.00895062499330379
+    "gold_solver_time_s": 0.012233790999744087
    },
    "extraction": {
     "n_llm": {
@@ -3644,7 +3695,8 @@
     "attr_acc": 0.6,
     "pk_acc": 0.6,
     "fk_acc": 0.4,
-    "type_acc": 0.6923076923076923
+    "type_acc": 0.6923076923076923,
+    "coverage": 0.8846153846153846
    },
    "contract": {
     "gold_pass": false,
@@ -3675,7 +3727,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 5,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.008621667002444156
+    "gold_solver_time_s": 0.012792042005457915
    },
    "extraction": {
     "n_llm": {
@@ -3720,7 +3772,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.5,
     "fk_acc": 0.5,
-    "type_acc": 0.6296296296296297
+    "type_acc": 0.6296296296296297,
+    "coverage": 0.6296296296296297
    },
    "contract": {
     "gold_pass": false,
@@ -3746,7 +3799,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.003714083999511786
+    "gold_solver_time_s": 0.005772499993327074
    },
    "extraction": {
     "n_llm": {
@@ -3792,7 +3845,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.5,
-    "type_acc": 0.7727272727272727
+    "type_acc": 0.7727272727272727,
+    "coverage": 0.7727272727272727
    },
    "contract": {
     "gold_pass": false,
@@ -3818,7 +3872,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004513708001468331
+    "gold_solver_time_s": 0.006920792002347298
    },
    "extraction": {
     "n_llm": {
@@ -3863,7 +3917,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.8484848484848485
+    "type_acc": 0.8484848484848485,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -3889,7 +3944,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.00962670799344778
+    "gold_solver_time_s": 0.011944166995817795
    },
    "extraction": {
     "n_llm": {
@@ -3934,7 +3989,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 1.0
+    "type_acc": 1.0,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -3960,7 +4016,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004828334000194445
+    "gold_solver_time_s": 0.007278791003045626
    },
    "extraction": {
     "n_llm": {
@@ -4006,7 +4062,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.6666666666666666
+    "type_acc": 0.6666666666666666,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": true,
@@ -4030,7 +4087,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004762416006997228
+    "gold_solver_time_s": 0.007536832999903709
    },
    "extraction": {
     "n_llm": {
@@ -4075,7 +4132,8 @@
     "attr_acc": 0.75,
     "pk_acc": 0.75,
     "fk_acc": 0.75,
-    "type_acc": 0.8125
+    "type_acc": 0.8125,
+    "coverage": 0.90625
    },
    "contract": {
     "gold_pass": false,
@@ -4101,7 +4159,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.006340417006867938
+    "gold_solver_time_s": 0.009558167002978735
    },
    "extraction": {
     "n_llm": {
@@ -4147,7 +4205,8 @@
     "attr_acc": 0.42857142857142855,
     "pk_acc": 0.8571428571428571,
     "fk_acc": 0.42857142857142855,
-    "type_acc": 0.5869565217391305
+    "type_acc": 0.5869565217391305,
+    "coverage": 0.7391304347826086
    },
    "contract": {
     "gold_pass": false,
@@ -4178,7 +4237,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 6,
     "rejected_valid": 4,
-    "gold_solver_time_s": 0.019300542000564747
+    "gold_solver_time_s": 0.026252166004269384
    },
    "extraction": {
     "n_llm": {
@@ -4224,7 +4283,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.3333333333333333,
     "fk_acc": 0.16666666666666666,
-    "type_acc": 0.6216216216216216
+    "type_acc": 0.6216216216216216,
+    "coverage": 0.7027027027027027
    },
    "contract": {
     "gold_pass": false,
@@ -4247,7 +4307,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 0,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.0038703750033164397
+    "gold_solver_time_s": 0.005930083003477193
    },
    "extraction": {
     "n_llm": {
@@ -4293,7 +4353,8 @@
     "attr_acc": 0.2,
     "pk_acc": 0.6,
     "fk_acc": 0.4,
-    "type_acc": 0.6666666666666666
+    "type_acc": 0.6666666666666666,
+    "coverage": 0.6666666666666666
    },
    "contract": {
     "gold_pass": false,
@@ -4319,7 +4380,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.00403504200221505
+    "gold_solver_time_s": 0.006281249996391125
    },
    "extraction": {
     "n_llm": {
@@ -4364,7 +4425,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.7692307692307693
+    "type_acc": 0.7692307692307693,
+    "coverage": 0.7692307692307693
    },
    "contract": {
     "gold_pass": false,
@@ -4390,7 +4452,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004429042004630901
+    "gold_solver_time_s": 0.006770374995539896
    },
    "extraction": {
     "n_llm": {
@@ -4436,7 +4498,8 @@
     "attr_acc": 0.125,
     "pk_acc": 0.5,
     "fk_acc": 0.25,
-    "type_acc": 0.5
+    "type_acc": 0.5,
+    "coverage": 0.5333333333333333
    },
    "contract": {
     "gold_pass": true,
@@ -4457,7 +4520,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0034473340056138113
+    "gold_solver_time_s": 0.004856250001466833
    },
    "extraction": {
     "n_llm": {
@@ -4503,7 +4566,8 @@
     "attr_acc": 0.6,
     "pk_acc": 0.8,
     "fk_acc": 0.8,
-    "type_acc": 0.7727272727272727
+    "type_acc": 0.7727272727272727,
+    "coverage": 0.9090909090909091
    },
    "contract": {
     "gold_pass": false,
@@ -4529,7 +4593,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.006681915998342447
+    "gold_solver_time_s": 0.00886799998988863
    },
    "extraction": {
     "n_llm": {
@@ -4575,7 +4639,8 @@
     "attr_acc": 0.2,
     "pk_acc": 0.0,
     "fk_acc": 0.2,
-    "type_acc": 0.3076923076923077
+    "type_acc": 0.3076923076923077,
+    "coverage": 0.38461538461538464
    },
    "contract": {
     "gold_pass": false,
@@ -4600,7 +4665,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 3,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.0028235829959157854
+    "gold_solver_time_s": 0.003501708008116111
    },
    "extraction": {
     "n_llm": {
@@ -4646,7 +4711,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.5,
     "fk_acc": 0.25,
-    "type_acc": 0.625
+    "type_acc": 0.625,
+    "coverage": 0.625
    },
    "contract": {
     "gold_pass": false,
@@ -4676,7 +4742,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 4,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.006781750009395182
+    "gold_solver_time_s": 0.010588959004962817
    },
    "extraction": {
     "n_llm": {
@@ -4721,7 +4787,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 0.5,
-    "type_acc": 1.0
+    "type_acc": 1.0,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -4745,7 +4812,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.002463333003106527
+    "gold_solver_time_s": 0.004265833005774766
    },
    "extraction": {
     "n_llm": {
@@ -4790,7 +4857,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.2,
     "fk_acc": 0.2,
-    "type_acc": 0.34210526315789475
+    "type_acc": 0.34210526315789475,
+    "coverage": 0.34210526315789475
    },
    "contract": {
     "gold_pass": false,
@@ -4818,7 +4886,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 3,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.005809583002701402
+    "gold_solver_time_s": 0.009064040990779176
    },
    "extraction": {
     "n_llm": {
@@ -4863,7 +4931,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.7272727272727273
+    "type_acc": 0.7272727272727273,
+    "coverage": 0.9090909090909091
    },
    "contract": {
     "gold_pass": false,
@@ -4890,7 +4959,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 1,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.00336362500092946
+    "gold_solver_time_s": 0.00443129098857753
    },
    "extraction": {
     "n_llm": {
@@ -4936,7 +5005,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.2,
     "fk_acc": 0.2,
-    "type_acc": 0.17857142857142858
+    "type_acc": 0.17857142857142858,
+    "coverage": 0.2857142857142857
    },
    "contract": {
     "gold_pass": false,
@@ -4964,7 +5034,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.003065000011702068
+    "gold_solver_time_s": 0.004773791995830834
    },
    "extraction": {
     "n_llm": {
@@ -5009,7 +5079,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.5,
     "fk_acc": 0.25,
-    "type_acc": 0.5652173913043478
+    "type_acc": 0.5652173913043478,
+    "coverage": 0.782608695652174
    },
    "contract": {
     "gold_pass": false,
@@ -5040,7 +5111,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 4,
     "rejected_valid": 3,
-    "gold_solver_time_s": 0.0073610830004327
+    "gold_solver_time_s": 0.011678542010486126
    },
    "extraction": {
     "n_llm": {
@@ -5086,7 +5157,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.5,
     "fk_acc": 0.5,
-    "type_acc": 0.75
+    "type_acc": 0.75,
+    "coverage": 0.75
    },
    "contract": {
     "gold_pass": false,
@@ -5116,7 +5188,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 3,
     "rejected_valid": 3,
-    "gold_solver_time_s": 0.009366958009195514
+    "gold_solver_time_s": 0.014773791001061909
    },
    "extraction": {
     "n_llm": {
@@ -5161,7 +5233,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.6428571428571429
+    "type_acc": 0.6428571428571429,
+    "coverage": 0.7142857142857143
    },
    "contract": {
     "gold_pass": false,
@@ -5187,7 +5260,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.003168541006743908
+    "gold_solver_time_s": 0.005416542000602931
    },
    "extraction": {
     "n_llm": {
@@ -5232,7 +5305,8 @@
     "attr_acc": 0.8,
     "pk_acc": 0.8,
     "fk_acc": 0.8,
-    "type_acc": 0.8536585365853658
+    "type_acc": 0.8536585365853658,
+    "coverage": 0.8536585365853658
    },
    "contract": {
     "gold_pass": false,
@@ -5262,7 +5336,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 5,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.011714291002135724
+    "gold_solver_time_s": 0.01686483398952987
    },
    "extraction": {
     "n_llm": {
@@ -5307,7 +5381,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.5,
     "fk_acc": 0.5,
-    "type_acc": 0.8076923076923077
+    "type_acc": 0.8076923076923077,
+    "coverage": 0.8461538461538461
    },
    "contract": {
     "gold_pass": false,
@@ -5336,7 +5411,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 5,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.009590916000888683
+    "gold_solver_time_s": 0.01341600000159815
    },
    "extraction": {
     "n_llm": {
@@ -5381,7 +5456,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.8
+    "type_acc": 0.8,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -5407,7 +5483,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004731416993308812
+    "gold_solver_time_s": 0.006262957991566509
    },
    "extraction": {
     "n_llm": {
@@ -5452,7 +5528,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.5,
     "fk_acc": 0.5,
-    "type_acc": 0.23076923076923078
+    "type_acc": 0.23076923076923078,
+    "coverage": 0.23076923076923078
    },
    "contract": {
     "gold_pass": true,
@@ -5473,7 +5550,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0011867919965879992
+    "gold_solver_time_s": 0.0016837500006658956
    },
    "extraction": {
     "n_llm": {
@@ -5519,7 +5596,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.5,
     "fk_acc": 0.0,
-    "type_acc": 0.6666666666666666
+    "type_acc": 0.6666666666666666,
+    "coverage": 0.6666666666666666
    },
    "contract": {
     "gold_pass": false,
@@ -5543,7 +5621,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.002600250008981675
+    "gold_solver_time_s": 0.0041404590010643005
    },
    "extraction": {
     "n_llm": {
@@ -5589,7 +5667,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.5,
     "fk_acc": 0.0,
-    "type_acc": 0.5238095238095238
+    "type_acc": 0.5238095238095238,
+    "coverage": 0.5238095238095238
    },
    "contract": {
     "gold_pass": false,
@@ -5618,7 +5697,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.004345792011008598
+    "gold_solver_time_s": 0.006459583004470915
    },
    "extraction": {
     "n_llm": {
@@ -5663,7 +5742,8 @@
     "attr_acc": 0.5,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.8888888888888888
+    "type_acc": 0.8888888888888888,
+    "coverage": 0.9629629629629629
    },
    "contract": {
     "gold_pass": false,
@@ -5689,7 +5769,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.007176416998845525
+    "gold_solver_time_s": 0.014490166999166831
    },
    "extraction": {
     "n_llm": {
@@ -5735,7 +5815,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.5,
     "fk_acc": 0.0,
-    "type_acc": 0.6
+    "type_acc": 0.6,
+    "coverage": 0.6
    },
    "contract": {
     "gold_pass": false,
@@ -5759,7 +5840,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0014742499915882945
+    "gold_solver_time_s": 0.002832666999893263
    },
    "extraction": {
     "n_llm": {
@@ -5805,7 +5886,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.75,
     "fk_acc": 0.75,
-    "type_acc": 0.375
+    "type_acc": 0.375,
+    "coverage": 0.5625
    },
    "contract": {
     "gold_pass": true,
@@ -5826,7 +5908,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0023293749982258305
+    "gold_solver_time_s": 0.0032798750034999102
    },
    "extraction": {
     "n_llm": {
@@ -5872,7 +5954,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.3333333333333333,
     "fk_acc": 0.16666666666666666,
-    "type_acc": 0.5862068965517241
+    "type_acc": 0.5862068965517241,
+    "coverage": 0.5862068965517241
    },
    "contract": {
     "gold_pass": false,
@@ -5900,7 +5983,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 1,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.004223250012728386
+    "gold_solver_time_s": 0.007069582992698997
    },
    "extraction": {
     "n_llm": {
@@ -5946,7 +6029,8 @@
     "attr_acc": 1.0,
     "pk_acc": 0.75,
     "fk_acc": 0.75,
-    "type_acc": 0.8095238095238095
+    "type_acc": 0.8095238095238095,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -5975,7 +6059,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.009466666000662372
+    "gold_solver_time_s": 0.013814417005050927
    },
    "extraction": {
     "n_llm": {
@@ -6020,7 +6104,8 @@
     "attr_acc": 0.16666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.5,
-    "type_acc": 0.7241379310344828
+    "type_acc": 0.7241379310344828,
+    "coverage": 0.7241379310344828
    },
    "contract": {
     "gold_pass": false,
@@ -6050,7 +6135,7 @@
     "schema_dropped": 13,
     "accepted_invalid": 4,
     "rejected_valid": 3,
-    "gold_solver_time_s": 0.011464292008895427
+    "gold_solver_time_s": 0.016188791996682994
    },
    "extraction": {
     "n_llm": {
@@ -6095,7 +6180,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.0,
     "fk_acc": 0.0,
-    "type_acc": 0.15384615384615385
+    "type_acc": 0.15384615384615385,
+    "coverage": 0.15384615384615385
    },
    "contract": {
     "gold_pass": false,
@@ -6118,7 +6204,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.001469542010454461
+    "gold_solver_time_s": 0.00210791701101698
    },
    "extraction": {
     "n_llm": {
@@ -6163,7 +6249,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.375
+    "type_acc": 0.375,
+    "coverage": 0.625
    },
    "contract": {
     "gold_pass": false,
@@ -6189,7 +6276,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0025639160012360662
+    "gold_solver_time_s": 0.0037829170032637194
    },
    "extraction": {
     "n_llm": {
@@ -6234,7 +6321,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.92
+    "type_acc": 0.92,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -6260,7 +6348,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.008364166991668753
+    "gold_solver_time_s": 0.01387020800029859
    },
    "extraction": {
     "n_llm": {
@@ -6305,7 +6393,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.6923076923076923
+    "type_acc": 0.6923076923076923,
+    "coverage": 0.7692307692307693
    },
    "contract": {
     "gold_pass": true,
@@ -6326,7 +6415,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0021185840014368296
+    "gold_solver_time_s": 0.0032435839966638014
    },
    "extraction": {
     "n_llm": {
@@ -6371,7 +6460,8 @@
     "attr_acc": 0.8,
     "pk_acc": 0.8,
     "fk_acc": 0.8,
-    "type_acc": 0.55
+    "type_acc": 0.55,
+    "coverage": 0.9
    },
    "contract": {
     "gold_pass": true,
@@ -6395,7 +6485,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004830833000596613
+    "gold_solver_time_s": 0.008834624997689389
    },
    "extraction": {
     "n_llm": {
@@ -6440,7 +6530,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.5185185185185185
+    "type_acc": 0.5185185185185185,
+    "coverage": 0.7407407407407407
    },
    "contract": {
     "gold_pass": true,
@@ -6461,7 +6552,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0033543330064276233
+    "gold_solver_time_s": 0.00532158299756702
    },
    "extraction": {
     "n_llm": {
@@ -6506,7 +6597,8 @@
     "attr_acc": 0.0,
     "pk_acc": 1.0,
     "fk_acc": 0.5,
-    "type_acc": 0.6
+    "type_acc": 0.6,
+    "coverage": 0.6333333333333333
    },
    "contract": {
     "gold_pass": false,
@@ -6532,7 +6624,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0058699159999378026
+    "gold_solver_time_s": 0.007363957993220538
    },
    "extraction": {
     "n_llm": {
@@ -6578,7 +6670,8 @@
     "attr_acc": 0.75,
     "pk_acc": 0.75,
     "fk_acc": 0.25,
-    "type_acc": 0.7619047619047619
+    "type_acc": 0.7619047619047619,
+    "coverage": 0.7619047619047619
    },
    "contract": {
     "gold_pass": false,
@@ -6604,7 +6697,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004453457993804477
+    "gold_solver_time_s": 0.0059009579999838024
    },
    "extraction": {
     "n_llm": {
@@ -6649,7 +6742,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.25,
     "fk_acc": 0.375,
-    "type_acc": 0.5909090909090909
+    "type_acc": 0.5909090909090909,
+    "coverage": 0.7272727272727273
    },
    "contract": {
     "gold_pass": false,
@@ -6677,7 +6771,7 @@
     "schema_dropped": 10,
     "accepted_invalid": 7,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.006965249995118938
+    "gold_solver_time_s": 0.008240790994022973
    },
    "extraction": {
     "n_llm": {
@@ -6723,7 +6817,8 @@
     "attr_acc": 0.4,
     "pk_acc": 0.8,
     "fk_acc": 0.8,
-    "type_acc": 0.8235294117647058
+    "type_acc": 0.8235294117647058,
+    "coverage": 0.8235294117647058
    },
    "contract": {
     "gold_pass": true,
@@ -6744,7 +6839,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.002998374999151565
+    "gold_solver_time_s": 0.0041981249960372224
    },
    "extraction": {
     "n_llm": {
@@ -6788,7 +6883,8 @@
     "attr_acc": 0.42857142857142855,
     "pk_acc": 0.7142857142857143,
     "fk_acc": 0.5714285714285714,
-    "type_acc": 0.5333333333333333
+    "type_acc": 0.5333333333333333,
+    "coverage": 0.8
    },
    "contract": {
     "gold_pass": false,
@@ -6814,7 +6910,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.006314790996839292
+    "gold_solver_time_s": 0.00814912500209175
    },
    "extraction": {
     "n_llm": {
@@ -6860,7 +6956,8 @@
     "attr_acc": 0.0,
     "pk_acc": 1.0,
     "fk_acc": 0.0,
-    "type_acc": 0.75
+    "type_acc": 0.75,
+    "coverage": 0.9166666666666666
    },
    "contract": {
     "gold_pass": true,
@@ -6881,7 +6978,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0021193339925957844
+    "gold_solver_time_s": 0.0027447080065030605
    },
    "extraction": {
     "n_llm": {
@@ -6926,7 +7023,8 @@
     "attr_acc": 0.2,
     "pk_acc": 0.4,
     "fk_acc": 0.6,
-    "type_acc": 0.5882352941176471
+    "type_acc": 0.5882352941176471,
+    "coverage": 0.5882352941176471
    },
    "contract": {
     "gold_pass": false,
@@ -6949,7 +7047,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 0,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.0025984580133808777
+    "gold_solver_time_s": 0.0028125829994678497
    },
    "extraction": {
     "n_llm": {
@@ -6994,7 +7092,8 @@
     "attr_acc": 0.2,
     "pk_acc": 0.5,
     "fk_acc": 0.2,
-    "type_acc": 0.4117647058823529
+    "type_acc": 0.4117647058823529,
+    "coverage": 0.4117647058823529
    },
    "contract": {
     "gold_pass": false,
@@ -7024,7 +7123,7 @@
     "schema_dropped": 9,
     "accepted_invalid": 3,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.007112125007552095
+    "gold_solver_time_s": 0.008637082995846868
    },
    "extraction": {
     "n_llm": {
@@ -7070,7 +7169,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.7333333333333333
+    "type_acc": 0.7333333333333333,
+    "coverage": 0.8666666666666667
    },
    "contract": {
     "gold_pass": false,
@@ -7097,7 +7197,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 3,
-    "gold_solver_time_s": 0.005417374995886348
+    "gold_solver_time_s": 0.006518541005789302
    },
    "extraction": {
     "n_llm": {
@@ -7142,7 +7242,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.8333333333333334,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.9354838709677419
+    "type_acc": 0.9354838709677419,
+    "coverage": 0.9354838709677419
    },
    "contract": {
     "gold_pass": false,
@@ -7172,7 +7273,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 6,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.01356237501022406
+    "gold_solver_time_s": 0.01798637499450706
    },
    "extraction": {
     "n_llm": {
@@ -7217,7 +7318,8 @@
     "attr_acc": 0.8333333333333334,
     "pk_acc": 0.8333333333333334,
     "fk_acc": 0.8333333333333334,
-    "type_acc": 0.8076923076923077
+    "type_acc": 0.8076923076923077,
+    "coverage": 0.8461538461538461
    },
    "contract": {
     "gold_pass": false,
@@ -7243,7 +7345,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 5,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.011006333996192552
+    "gold_solver_time_s": 0.013532333003240637
    },
    "extraction": {
     "n_llm": {
@@ -7288,7 +7390,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.8888888888888888,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.8484848484848485
+    "type_acc": 0.8484848484848485,
+    "coverage": 0.8787878787878788
    },
    "contract": {
     "gold_pass": false,
@@ -7315,7 +7418,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.014004500000737607
+    "gold_solver_time_s": 0.01820441600284539
    },
    "extraction": {
     "n_llm": {
@@ -7360,7 +7463,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.0,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.625
+    "type_acc": 0.625,
+    "coverage": 0.8125
    },
    "contract": {
     "gold_pass": false,
@@ -7389,7 +7493,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 3,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.0038307499926304445
+    "gold_solver_time_s": 0.0044520419905893505
    },
    "extraction": {
     "n_llm": {
@@ -7435,7 +7539,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.5,
     "fk_acc": 0.25,
-    "type_acc": 0.8421052631578947
+    "type_acc": 0.8421052631578947,
+    "coverage": 0.8421052631578947
    },
    "contract": {
     "gold_pass": false,
@@ -7465,7 +7570,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.00573562498902902
+    "gold_solver_time_s": 0.007948832993861288
    },
    "extraction": {
     "n_llm": {
@@ -7510,7 +7615,8 @@
     "attr_acc": 0.75,
     "pk_acc": 0.75,
     "fk_acc": 0.75,
-    "type_acc": 0.75
+    "type_acc": 0.75,
+    "coverage": 0.8125
    },
    "contract": {
     "gold_pass": false,
@@ -7536,7 +7642,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0037437080027302727
+    "gold_solver_time_s": 0.004590833006659523
    },
    "extraction": {
     "n_llm": {
@@ -7581,7 +7687,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.5,
     "fk_acc": 0.75,
-    "type_acc": 0.7083333333333334
+    "type_acc": 0.7083333333333334,
+    "coverage": 0.75
    },
    "contract": {
     "gold_pass": false,
@@ -7608,7 +7715,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005673499996191822
+    "gold_solver_time_s": 0.007384709009784274
    },
    "extraction": {
     "n_llm": {
@@ -7653,7 +7760,8 @@
     "attr_acc": 0.625,
     "pk_acc": 0.75,
     "fk_acc": 0.625,
-    "type_acc": 0.40625
+    "type_acc": 0.40625,
+    "coverage": 0.8125
    },
    "contract": {
     "gold_pass": false,
@@ -7683,7 +7791,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 5,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.01042375000542961
+    "gold_solver_time_s": 0.013510999997379258
    },
    "extraction": {
     "n_llm": {
@@ -7729,7 +7837,8 @@
     "attr_acc": 0.2857142857142857,
     "pk_acc": 0.5714285714285714,
     "fk_acc": 0.14285714285714285,
-    "type_acc": 0.5357142857142857
+    "type_acc": 0.5357142857142857,
+    "coverage": 0.6428571428571429
    },
    "contract": {
     "gold_pass": false,
@@ -7755,7 +7864,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005851417008670978
+    "gold_solver_time_s": 0.00813249999191612
    },
    "extraction": {
     "n_llm": {
@@ -7801,7 +7910,8 @@
     "attr_acc": 0.125,
     "pk_acc": 0.625,
     "fk_acc": 0.25,
-    "type_acc": 0.6153846153846154
+    "type_acc": 0.6153846153846154,
+    "coverage": 0.6153846153846154
    },
    "contract": {
     "gold_pass": false,
@@ -7829,7 +7939,7 @@
     "schema_dropped": 13,
     "accepted_invalid": 1,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.005034375004470348
+    "gold_solver_time_s": 0.006548041012138128
    },
    "extraction": {
     "n_llm": {
@@ -7875,7 +7985,8 @@
     "attr_acc": 0.16666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.75
+    "type_acc": 0.75,
+    "coverage": 0.7916666666666666
    },
    "contract": {
     "gold_pass": false,
@@ -7902,7 +8013,7 @@
     "schema_dropped": 14,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.007363125012489036
+    "gold_solver_time_s": 0.01152712499606423
    },
    "extraction": {
     "n_llm": {
@@ -7948,7 +8059,8 @@
     "attr_acc": 0.16666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.5,
-    "type_acc": 0.2857142857142857
+    "type_acc": 0.2857142857142857,
+    "coverage": 0.6428571428571429
    },
    "contract": {
     "gold_pass": false,
@@ -7975,7 +8087,7 @@
     "schema_dropped": 10,
     "accepted_invalid": 5,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.007799792001605965
+    "gold_solver_time_s": 0.011972457999945618
    },
    "extraction": {
     "n_llm": {
@@ -8021,7 +8133,8 @@
     "attr_acc": 0.6,
     "pk_acc": 0.6,
     "fk_acc": 0.6,
-    "type_acc": 0.8
+    "type_acc": 0.8,
+    "coverage": 0.9333333333333333
    },
    "contract": {
     "gold_pass": false,
@@ -8050,7 +8163,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 2,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.00949008300085552
+    "gold_solver_time_s": 0.015187416996923275
    },
    "extraction": {
     "n_llm": {
@@ -8096,7 +8209,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.5,
     "fk_acc": 0.8333333333333334,
-    "type_acc": 0.7333333333333333
+    "type_acc": 0.7333333333333333,
+    "coverage": 0.8666666666666667
    },
    "contract": {
     "gold_pass": false,
@@ -8123,7 +8237,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 7,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.012773416994605213
+    "gold_solver_time_s": 0.019265333001385443
    },
    "extraction": {
     "n_llm": {
@@ -8168,7 +8282,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.75,
     "fk_acc": 0.5,
-    "type_acc": 0.6285714285714286
+    "type_acc": 0.6285714285714286,
+    "coverage": 0.8285714285714286
    },
    "contract": {
     "gold_pass": false,
@@ -8192,7 +8307,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.005278625001665205
+    "gold_solver_time_s": 0.006569000004674308
    },
    "extraction": {
     "n_llm": {
@@ -8237,7 +8352,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.5,
     "fk_acc": 1.0,
-    "type_acc": 0.9333333333333333
+    "type_acc": 0.9333333333333333,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -8266,7 +8382,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 10,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.01759683300042525
+    "gold_solver_time_s": 0.024686709002708085
    },
    "extraction": {
     "n_llm": {
@@ -8312,7 +8428,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.3333333333333333,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.8461538461538461
+    "type_acc": 0.8461538461538461,
+    "coverage": 0.8461538461538461
    },
    "contract": {
     "gold_pass": false,
@@ -8340,7 +8457,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004137333991820924
+    "gold_solver_time_s": 0.005708541997591965
    },
    "extraction": {
     "n_llm": {
@@ -8385,7 +8502,8 @@
     "attr_acc": 0.75,
     "pk_acc": 0.75,
     "fk_acc": 1.0,
-    "type_acc": 0.88
+    "type_acc": 0.88,
+    "coverage": 0.96
    },
    "contract": {
     "gold_pass": false,
@@ -8412,7 +8530,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.007517834004829638
+    "gold_solver_time_s": 0.009663791002822109
    },
    "extraction": {
     "n_llm": {
@@ -8457,7 +8575,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.2,
     "fk_acc": 0.4,
-    "type_acc": 0.23529411764705882
+    "type_acc": 0.23529411764705882,
+    "coverage": 0.4117647058823529
    },
    "contract": {
     "gold_pass": false,
@@ -8488,7 +8607,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 5,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.004499832997680642
+    "gold_solver_time_s": 0.007448500007740222
    },
    "extraction": {
     "n_llm": {
@@ -8534,7 +8653,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.3333333333333333,
     "fk_acc": 0.0,
-    "type_acc": 0.2
+    "type_acc": 0.2,
+    "coverage": 0.26666666666666666
    },
    "contract": {
     "gold_pass": false,
@@ -8558,7 +8678,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.001416417013388127
+    "gold_solver_time_s": 0.002564665992395021
    },
    "extraction": {
     "n_llm": {
@@ -8603,7 +8723,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.5,
     "fk_acc": 0.75,
-    "type_acc": 0.9523809523809523
+    "type_acc": 0.9523809523809523,
+    "coverage": 0.9523809523809523
    },
    "contract": {
     "gold_pass": false,
@@ -8631,7 +8752,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 5,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.006545374999404885
+    "gold_solver_time_s": 0.010575291002169251
    },
    "extraction": {
     "n_llm": {
@@ -8676,7 +8797,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.3333333333333333,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.6428571428571429
+    "type_acc": 0.6428571428571429,
+    "coverage": 0.6428571428571429
    },
    "contract": {
     "gold_pass": true,
@@ -8697,7 +8819,7 @@
     "schema_dropped": 11,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0015944170008879155
+    "gold_solver_time_s": 0.002092542010359466
    },
    "extraction": {
     "n_llm": {
@@ -8742,7 +8864,8 @@
     "attr_acc": 0.75,
     "pk_acc": 0.5,
     "fk_acc": 1.0,
-    "type_acc": 0.7391304347826086
+    "type_acc": 0.7391304347826086,
+    "coverage": 0.9565217391304348
    },
    "contract": {
     "gold_pass": false,
@@ -8770,7 +8893,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 2,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.007250124996062368
+    "gold_solver_time_s": 0.010889291996136308
    },
    "extraction": {
     "n_llm": {
@@ -8815,7 +8938,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.0,
-    "type_acc": 0.3125
+    "type_acc": 0.3125,
+    "coverage": 0.5625
    },
    "contract": {
     "gold_pass": false,
@@ -8842,7 +8966,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.0030955830006860197
+    "gold_solver_time_s": 0.004333082993980497
    },
    "extraction": {
     "n_llm": {
@@ -8888,7 +9012,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.42857142857142855,
     "fk_acc": 0.42857142857142855,
-    "type_acc": 0.2972972972972973
+    "type_acc": 0.2972972972972973,
+    "coverage": 0.40540540540540543
    },
    "contract": {
     "gold_pass": false,
@@ -8917,7 +9042,7 @@
     "schema_dropped": 11,
     "accepted_invalid": 3,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.00612258400360588
+    "gold_solver_time_s": 0.008843499992508441
    },
    "extraction": {
     "n_llm": {
@@ -8963,7 +9088,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 1.0
+    "type_acc": 1.0,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -8989,7 +9115,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.006005540999467485
+    "gold_solver_time_s": 0.009451667006942444
    },
    "extraction": {
     "n_llm": {
@@ -9034,7 +9160,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 1.0,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.6666666666666666
+    "type_acc": 0.6666666666666666,
+    "coverage": 0.9444444444444444
    },
    "contract": {
     "gold_pass": false,
@@ -9060,7 +9187,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004682958009652793
+    "gold_solver_time_s": 0.007529208000050858
    },
    "extraction": {
     "n_llm": {
@@ -9105,7 +9232,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 1.0,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.4666666666666667
+    "type_acc": 0.4666666666666667,
+    "coverage": 0.8666666666666667
    },
    "contract": {
     "gold_pass": false,
@@ -9134,7 +9262,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.004814041996723972
+    "gold_solver_time_s": 0.007958667003549635
    },
    "extraction": {
     "n_llm": {
@@ -9179,7 +9307,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.25,
     "fk_acc": 0.25,
-    "type_acc": 0.5625
+    "type_acc": 0.5625,
+    "coverage": 0.625
    },
    "contract": {
     "gold_pass": false,
@@ -9208,7 +9337,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.003662832998088561
+    "gold_solver_time_s": 0.006148542001028545
    },
    "extraction": {
     "n_llm": {
@@ -9253,7 +9382,8 @@
     "attr_acc": 0.8,
     "pk_acc": 0.8,
     "fk_acc": 0.8,
-    "type_acc": 0.8461538461538461
+    "type_acc": 0.8461538461538461,
+    "coverage": 0.9230769230769231
    },
    "contract": {
     "gold_pass": false,
@@ -9280,7 +9410,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.009919958989485167
+    "gold_solver_time_s": 0.015184707997832447
    },
    "extraction": {
     "n_llm": {
@@ -9326,7 +9456,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.5,
     "fk_acc": 1.0,
-    "type_acc": 0.47619047619047616
+    "type_acc": 0.47619047619047616,
+    "coverage": 0.9047619047619048
    },
    "contract": {
     "gold_pass": false,
@@ -9355,7 +9486,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 6,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.009622208992368542
+    "gold_solver_time_s": 0.014441666993661784
    },
    "extraction": {
     "n_llm": {
@@ -9400,7 +9531,8 @@
     "attr_acc": 0.2,
     "pk_acc": 0.4,
     "fk_acc": 0.0,
-    "type_acc": 0.5
+    "type_acc": 0.5,
+    "coverage": 0.5909090909090909
    },
    "contract": {
     "gold_pass": false,
@@ -9426,7 +9558,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.00334212499728892
+    "gold_solver_time_s": 0.0048824170080479234
    },
    "extraction": {
     "n_llm": {
@@ -9472,7 +9604,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.5,
     "fk_acc": 0.25,
-    "type_acc": 0.5555555555555556
+    "type_acc": 0.5555555555555556,
+    "coverage": 0.6666666666666666
    },
    "contract": {
     "gold_pass": false,
@@ -9499,7 +9632,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0038517079956363887
+    "gold_solver_time_s": 0.0064978330046869814
    },
    "extraction": {
     "n_llm": {
@@ -9545,7 +9678,8 @@
     "attr_acc": 0.2,
     "pk_acc": 0.2,
     "fk_acc": 0.2,
-    "type_acc": 0.35714285714285715
+    "type_acc": 0.35714285714285715,
+    "coverage": 0.42857142857142855
    },
    "contract": {
     "gold_pass": false,
@@ -9571,7 +9705,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.003152624994982034
+    "gold_solver_time_s": 0.005499291000887752
    },
    "extraction": {
     "n_llm": {
@@ -9617,7 +9751,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 1.0,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.9333333333333333
+    "type_acc": 0.9333333333333333,
+    "coverage": 0.9333333333333333
    },
    "contract": {
     "gold_pass": false,
@@ -9644,7 +9779,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0055442500015487894
+    "gold_solver_time_s": 0.008707333996426314
    },
    "extraction": {
     "n_llm": {
@@ -9689,7 +9824,8 @@
     "attr_acc": 0.75,
     "pk_acc": 0.75,
     "fk_acc": 1.0,
-    "type_acc": 0.8333333333333334
+    "type_acc": 0.8333333333333334,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -9716,7 +9852,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0070282920059980825
+    "gold_solver_time_s": 0.012918624997837469
    },
    "extraction": {
     "n_llm": {
@@ -9761,7 +9897,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.75,
     "fk_acc": 1.0,
-    "type_acc": 0.8333333333333334
+    "type_acc": 0.8333333333333334,
+    "coverage": 0.8888888888888888
    },
    "contract": {
     "gold_pass": false,
@@ -9787,7 +9924,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0060707090015057474
+    "gold_solver_time_s": 0.008091666997643188
    },
    "extraction": {
     "n_llm": {
@@ -9833,7 +9970,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.5,
     "fk_acc": 0.0,
-    "type_acc": 0.13333333333333333
+    "type_acc": 0.13333333333333333,
+    "coverage": 0.3333333333333333
    },
    "contract": {
     "gold_pass": false,
@@ -9860,7 +9998,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.0024007920001167804
+    "gold_solver_time_s": 0.026996708009392023
    },
    "extraction": {
     "n_llm": {
@@ -9906,7 +10044,8 @@
     "attr_acc": 0.75,
     "pk_acc": 0.5,
     "fk_acc": 0.5,
-    "type_acc": 0.3888888888888889
+    "type_acc": 0.3888888888888889,
+    "coverage": 0.7777777777777778
    },
    "contract": {
     "gold_pass": false,
@@ -9934,7 +10073,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 2,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.00496366698644124
+    "gold_solver_time_s": 0.013431999992462806
    },
    "extraction": {
     "n_llm": {
@@ -9979,7 +10118,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.75,
     "fk_acc": 0.0,
-    "type_acc": 0.56
+    "type_acc": 0.56,
+    "coverage": 0.6
    },
    "contract": {
     "gold_pass": true,
@@ -10000,7 +10140,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0025354999961564317
+    "gold_solver_time_s": 0.007015916009549983
    },
    "extraction": {
     "n_llm": {
@@ -10046,7 +10186,8 @@
     "attr_acc": 0.2,
     "pk_acc": 0.6,
     "fk_acc": 0.4,
-    "type_acc": 0.48
+    "type_acc": 0.48,
+    "coverage": 0.52
    },
    "contract": {
     "gold_pass": false,
@@ -10075,7 +10216,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 3,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.005658083013258874
+    "gold_solver_time_s": 0.01394829100172501
    },
    "extraction": {
     "n_llm": {
@@ -10121,7 +10262,8 @@
     "attr_acc": 0.75,
     "pk_acc": 0.5,
     "fk_acc": 0.25,
-    "type_acc": 0.6875
+    "type_acc": 0.6875,
+    "coverage": 0.8125
    },
    "contract": {
     "gold_pass": false,
@@ -10151,7 +10293,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 4,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.005239999998593703
+    "gold_solver_time_s": 0.012740166988805868
    },
    "extraction": {
     "n_llm": {
@@ -10197,7 +10339,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.47058823529411764
+    "type_acc": 0.47058823529411764,
+    "coverage": 0.5882352941176471
    },
    "contract": {
     "gold_pass": true,
@@ -10218,7 +10361,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0018875419918913394
+    "gold_solver_time_s": 0.004734916990855709
    },
    "extraction": {
     "n_llm": {
@@ -10263,7 +10406,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 0.7142857142857143
+    "type_acc": 0.7142857142857143,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -10290,7 +10434,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.00484458300343249
+    "gold_solver_time_s": 0.012657042010687292
    },
    "extraction": {
     "n_llm": {
@@ -10335,7 +10479,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.5,
     "fk_acc": 0.75,
-    "type_acc": 0.5882352941176471
+    "type_acc": 0.5882352941176471,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -10365,7 +10510,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 6,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.008455374991171993
+    "gold_solver_time_s": 0.031568499995046295
    },
    "extraction": {
     "n_llm": {
@@ -10410,7 +10555,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 1.0
+    "type_acc": 1.0,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -10436,7 +10582,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0047235829988494515
+    "gold_solver_time_s": 0.018658374989172444
    },
    "extraction": {
     "n_llm": {
@@ -10481,7 +10627,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.5,
     "fk_acc": 1.0,
-    "type_acc": 0.7647058823529411
+    "type_acc": 0.7647058823529411,
+    "coverage": 0.8823529411764706
    },
    "contract": {
     "gold_pass": false,
@@ -10510,7 +10657,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 6,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.00856670799839776
+    "gold_solver_time_s": 0.0227935000002617
    },
    "extraction": {
     "n_llm": {
@@ -10555,7 +10702,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.9285714285714286
+    "type_acc": 0.9285714285714286,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -10581,7 +10729,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004543791990727186
+    "gold_solver_time_s": 0.008719332996406592
    },
    "extraction": {
     "n_llm": {
@@ -10626,7 +10774,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.5,
     "fk_acc": 0.75,
-    "type_acc": 0.85
+    "type_acc": 0.85,
+    "coverage": 0.9
    },
    "contract": {
     "gold_pass": false,
@@ -10655,7 +10804,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.00630145899776835
+    "gold_solver_time_s": 0.010787459003040567
    },
    "extraction": {
     "n_llm": {
@@ -10701,7 +10850,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.5384615384615384
+    "type_acc": 0.5384615384615384,
+    "coverage": 0.7692307692307693
    },
    "contract": {
     "gold_pass": false,
@@ -10727,7 +10877,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0029180830024415627
+    "gold_solver_time_s": 0.005686375006916933
    },
    "extraction": {
     "n_llm": {
@@ -10772,7 +10922,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.45454545454545453
+    "type_acc": 0.45454545454545453,
+    "coverage": 0.45454545454545453
    },
    "contract": {
     "gold_pass": false,
@@ -10798,7 +10949,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.002475207991665229
+    "gold_solver_time_s": 0.005212042000493966
    },
    "extraction": {
     "n_llm": {
@@ -10844,7 +10995,8 @@
     "attr_acc": 1.0,
     "pk_acc": 0.6,
     "fk_acc": 0.6,
-    "type_acc": 0.7272727272727273
+    "type_acc": 0.7272727272727273,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -10874,7 +11026,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 8,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.01257804200577084
+    "gold_solver_time_s": 0.021587916009593755
    },
    "extraction": {
     "n_llm": {
@@ -10920,7 +11072,8 @@
     "attr_acc": 0.8,
     "pk_acc": 0.8,
     "fk_acc": 0.8,
-    "type_acc": 0.782608695652174
+    "type_acc": 0.782608695652174,
+    "coverage": 0.9565217391304348
    },
    "contract": {
     "gold_pass": false,
@@ -10946,7 +11099,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.007548416993813589
+    "gold_solver_time_s": 0.013003499989281408
    },
    "extraction": {
     "n_llm": {
@@ -10991,7 +11144,8 @@
     "attr_acc": 0.4,
     "pk_acc": 0.6,
     "fk_acc": 0.6,
-    "type_acc": 0.5384615384615384
+    "type_acc": 0.5384615384615384,
+    "coverage": 0.6538461538461539
    },
    "contract": {
     "gold_pass": false,
@@ -11021,7 +11175,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 3,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.0068687079910887405
+    "gold_solver_time_s": 0.01188174998969771
    },
    "extraction": {
     "n_llm": {
@@ -11067,7 +11221,8 @@
     "attr_acc": 0.5,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.875
+    "type_acc": 0.875,
+    "coverage": 0.875
    },
    "contract": {
     "gold_pass": false,
@@ -11093,7 +11248,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005778999999165535
+    "gold_solver_time_s": 0.009441165995667689
    },
    "extraction": {
     "n_llm": {
@@ -11138,7 +11293,8 @@
     "attr_acc": 0.42857142857142855,
     "pk_acc": 0.8571428571428571,
     "fk_acc": 0.5714285714285714,
-    "type_acc": 0.7941176470588235
+    "type_acc": 0.7941176470588235,
+    "coverage": 0.8529411764705882
    },
    "contract": {
     "gold_pass": false,
@@ -11166,7 +11322,7 @@
     "schema_dropped": 10,
     "accepted_invalid": 7,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.011727207995136268
+    "gold_solver_time_s": 0.022156374994665384
    },
    "extraction": {
     "n_llm": {
@@ -11212,7 +11368,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.75,
     "fk_acc": 0.25,
-    "type_acc": 0.75
+    "type_acc": 0.75,
+    "coverage": 0.75
    },
    "contract": {
     "gold_pass": false,
@@ -11239,7 +11396,7 @@
     "schema_dropped": 19,
     "accepted_invalid": 1,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.0036813330079894513
+    "gold_solver_time_s": 0.007860792000428773
    },
    "extraction": {
     "n_llm": {
@@ -11285,7 +11442,8 @@
     "attr_acc": 0.25,
     "pk_acc": 1.0,
     "fk_acc": 0.5,
-    "type_acc": 0.5769230769230769
+    "type_acc": 0.5769230769230769,
+    "coverage": 0.7692307692307693
    },
    "contract": {
     "gold_pass": false,
@@ -11314,7 +11472,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 3,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.006274458995903842
+    "gold_solver_time_s": 0.01103129200055264
    },
    "extraction": {
     "n_llm": {
@@ -11359,7 +11517,8 @@
     "attr_acc": 0.8,
     "pk_acc": 1.0,
     "fk_acc": 0.8,
-    "type_acc": 0.8571428571428571
+    "type_acc": 0.8571428571428571,
+    "coverage": 0.9047619047619048
    },
    "contract": {
     "gold_pass": false,
@@ -11385,7 +11544,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.006828458004747517
+    "gold_solver_time_s": 0.0106357499898877
    },
    "extraction": {
     "n_llm": {
@@ -11430,7 +11589,8 @@
     "attr_acc": 0.5,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.9285714285714286
+    "type_acc": 0.9285714285714286,
+    "coverage": 0.9285714285714286
    },
    "contract": {
     "gold_pass": false,
@@ -11456,7 +11616,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.003179666993673891
+    "gold_solver_time_s": 0.005287082996801473
    },
    "extraction": {
     "n_llm": {
@@ -11501,7 +11661,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.0,
-    "type_acc": 0.7333333333333333
+    "type_acc": 0.7333333333333333,
+    "coverage": 0.8
    },
    "contract": {
     "gold_pass": false,
@@ -11529,7 +11690,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 2,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.004876499995589256
+    "gold_solver_time_s": 0.008617792002041824
    },
    "extraction": {
     "n_llm": {
@@ -11574,7 +11735,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.5,
     "fk_acc": 0.0,
-    "type_acc": 0.375
+    "type_acc": 0.375,
+    "coverage": 0.625
    },
    "contract": {
     "gold_pass": false,
@@ -11598,7 +11760,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.001603666998562403
+    "gold_solver_time_s": 0.0030027909961063415
    },
    "extraction": {
     "n_llm": {
@@ -11643,7 +11805,8 @@
     "attr_acc": 0.6,
     "pk_acc": 0.6,
     "fk_acc": 0.6,
-    "type_acc": 0.7368421052631579
+    "type_acc": 0.7368421052631579,
+    "coverage": 0.7368421052631579
    },
    "contract": {
     "gold_pass": true,
@@ -11664,7 +11827,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0023243330069817603
+    "gold_solver_time_s": 0.009583958992152475
    },
    "extraction": {
     "n_llm": {
@@ -11709,7 +11872,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.8,
     "fk_acc": 0.6,
-    "type_acc": 0.5714285714285714
+    "type_acc": 0.5714285714285714,
+    "coverage": 0.5714285714285714
    },
    "contract": {
     "gold_pass": false,
@@ -11735,7 +11899,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005477458005771041
+    "gold_solver_time_s": 0.011442417002399452
    },
    "extraction": {
     "n_llm": {
@@ -11781,7 +11945,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.9444444444444444
+    "type_acc": 0.9444444444444444,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -11807,7 +11972,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004901415988570079
+    "gold_solver_time_s": 0.007195833008154295
    },
    "extraction": {
     "n_llm": {
@@ -11852,7 +12017,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.5,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.3617021276595745
+    "type_acc": 0.3617021276595745,
+    "coverage": 0.5319148936170213
    },
    "contract": {
     "gold_pass": false,
@@ -11880,7 +12046,7 @@
     "schema_dropped": 10,
     "accepted_invalid": 4,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.007300625002244487
+    "gold_solver_time_s": 0.009367374994326383
    },
    "extraction": {
     "n_llm": {
@@ -11926,7 +12092,8 @@
     "attr_acc": 0.8333333333333334,
     "pk_acc": 0.8333333333333334,
     "fk_acc": 1.0,
-    "type_acc": 1.0
+    "type_acc": 1.0,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -11953,7 +12120,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 6,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.01081162499031052
+    "gold_solver_time_s": 0.01552645799529273
    },
    "extraction": {
     "n_llm": {
@@ -11999,7 +12166,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.5
+    "type_acc": 0.5,
+    "coverage": 0.7142857142857143
    },
    "contract": {
     "gold_pass": true,
@@ -12020,7 +12188,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0020991250057704747
+    "gold_solver_time_s": 0.0034018749865936115
    },
    "extraction": {
     "n_llm": {
@@ -12065,7 +12233,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.75,
     "fk_acc": 0.75,
-    "type_acc": 0.7647058823529411
+    "type_acc": 0.7647058823529411,
+    "coverage": 0.8823529411764706
    },
    "contract": {
     "gold_pass": false,
@@ -12092,7 +12261,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005066249999799766
+    "gold_solver_time_s": 0.008492416993249208
    },
    "extraction": {
     "n_llm": {
@@ -12137,7 +12306,8 @@
     "attr_acc": 0.0,
     "pk_acc": 1.0,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.6428571428571429
+    "type_acc": 0.6428571428571429,
+    "coverage": 0.6428571428571429
    },
    "contract": {
     "gold_pass": true,
@@ -12158,7 +12328,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0021653750009136274
+    "gold_solver_time_s": 0.0065488750115036964
    },
    "extraction": {
     "n_llm": {
@@ -12204,7 +12374,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 0.7
+    "type_acc": 0.7,
+    "coverage": 0.9
    },
    "contract": {
     "gold_pass": false,
@@ -12231,7 +12402,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.00551824999274686
+    "gold_solver_time_s": 0.010840083996299654
    },
    "extraction": {
     "n_llm": {
@@ -12276,7 +12447,8 @@
     "attr_acc": 0.6,
     "pk_acc": 0.6,
     "fk_acc": 0.6,
-    "type_acc": 0.7777777777777778
+    "type_acc": 0.7777777777777778,
+    "coverage": 0.7777777777777778
    },
    "contract": {
     "gold_pass": false,
@@ -12304,7 +12476,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 3,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.008020542009035125
+    "gold_solver_time_s": 0.01581187501142267
    },
    "extraction": {
     "n_llm": {
@@ -12349,7 +12521,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.6,
     "fk_acc": 0.6,
-    "type_acc": 0.5555555555555556
+    "type_acc": 0.5555555555555556,
+    "coverage": 0.5555555555555556
    },
    "contract": {
     "gold_pass": false,
@@ -12378,7 +12551,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.008367874994291924
+    "gold_solver_time_s": 0.012373999998089857
    },
    "extraction": {
     "n_llm": {
@@ -12424,7 +12597,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.4,
     "fk_acc": 0.0,
-    "type_acc": 0.30434782608695654
+    "type_acc": 0.30434782608695654,
+    "coverage": 0.34782608695652173
    },
    "contract": {
     "gold_pass": false,
@@ -12452,7 +12626,7 @@
     "schema_dropped": 16,
     "accepted_invalid": 2,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.00373504200251773
+    "gold_solver_time_s": 0.0065178330114576966
    },
    "extraction": {
     "n_llm": {
@@ -12498,7 +12672,8 @@
     "attr_acc": 0.5555555555555556,
     "pk_acc": 0.5555555555555556,
     "fk_acc": 0.5555555555555556,
-    "type_acc": 0.6052631578947368
+    "type_acc": 0.6052631578947368,
+    "coverage": 0.6052631578947368
    },
    "contract": {
     "gold_pass": true,
@@ -12519,7 +12694,7 @@
     "schema_dropped": 10,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0036697500036098063
+    "gold_solver_time_s": 0.005214792006881908
    },
    "extraction": {
     "n_llm": {
@@ -12564,7 +12739,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.8,
     "fk_acc": 1.0,
-    "type_acc": 0.7916666666666666
+    "type_acc": 0.7916666666666666,
+    "coverage": 0.7916666666666666
    },
    "contract": {
     "gold_pass": false,
@@ -12590,7 +12766,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005726124989450909
+    "gold_solver_time_s": 0.009282166996854357
    },
    "extraction": {
     "n_llm": {
@@ -12635,7 +12811,8 @@
     "attr_acc": 0.16666666666666666,
     "pk_acc": 0.5,
     "fk_acc": 0.16666666666666666,
-    "type_acc": 0.6071428571428571
+    "type_acc": 0.6071428571428571,
+    "coverage": 0.7142857142857143
    },
    "contract": {
     "gold_pass": false,
@@ -12664,7 +12841,7 @@
     "schema_dropped": 14,
     "accepted_invalid": 5,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.007173707999754697
+    "gold_solver_time_s": 0.010441332997288555
    },
    "extraction": {
     "n_llm": {
@@ -12710,7 +12887,8 @@
     "attr_acc": 0.375,
     "pk_acc": 0.5,
     "fk_acc": 0.5,
-    "type_acc": 0.5454545454545454
+    "type_acc": 0.5454545454545454,
+    "coverage": 0.5454545454545454
    },
    "contract": {
     "gold_pass": false,
@@ -12736,7 +12914,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.006510833991342224
+    "gold_solver_time_s": 0.011330082998028956
    },
    "extraction": {
     "n_llm": {
@@ -12781,7 +12959,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.6470588235294118
+    "type_acc": 0.6470588235294118,
+    "coverage": 0.7647058823529411
    },
    "contract": {
     "gold_pass": false,
@@ -12804,7 +12983,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 0,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.0028040000033797696
+    "gold_solver_time_s": 0.00411783299932722
    },
    "extraction": {
     "n_llm": {
@@ -12850,7 +13029,8 @@
     "attr_acc": 0.4,
     "pk_acc": 0.6,
     "fk_acc": 0.6,
-    "type_acc": 0.8461538461538461
+    "type_acc": 0.8461538461538461,
+    "coverage": 0.8846153846153846
    },
    "contract": {
     "gold_pass": false,
@@ -12878,7 +13058,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 1,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.010321916997781955
+    "gold_solver_time_s": 0.0157257499959087
    },
    "extraction": {
     "n_llm": {
@@ -12923,7 +13103,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.75
+    "type_acc": 0.75,
+    "coverage": 0.9375
    },
    "contract": {
     "gold_pass": false,
@@ -12952,7 +13133,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 3,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.0055985420040087774
+    "gold_solver_time_s": 0.01033087499672547
    },
    "extraction": {
     "n_llm": {
@@ -12997,7 +13178,8 @@
     "attr_acc": 0.6,
     "pk_acc": 0.4,
     "fk_acc": 0.4,
-    "type_acc": 0.9166666666666666
+    "type_acc": 0.9166666666666666,
+    "coverage": 0.9166666666666666
    },
    "contract": {
     "gold_pass": false,
@@ -13027,7 +13209,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 8,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.013219417000073008
+    "gold_solver_time_s": 0.018864917001337744
    },
    "extraction": {
     "n_llm": {
@@ -13072,7 +13254,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 0.5,
-    "type_acc": 0.8518518518518519
+    "type_acc": 0.8518518518518519,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -13101,7 +13284,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 4,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.009202583009027876
+    "gold_solver_time_s": 0.013559833008912392
    },
    "extraction": {
     "n_llm": {
@@ -13147,7 +13330,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.5,
     "fk_acc": 0.0,
-    "type_acc": 0.23809523809523808
+    "type_acc": 0.23809523809523808,
+    "coverage": 0.3333333333333333
    },
    "contract": {
     "gold_pass": true,
@@ -13168,7 +13352,7 @@
     "schema_dropped": 10,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0019397919968469068
+    "gold_solver_time_s": 0.0034622499952092767
    },
    "extraction": {
     "n_llm": {
@@ -13214,7 +13398,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 0.7272727272727273
+    "type_acc": 0.7272727272727273,
+    "coverage": 0.7272727272727273
    },
    "contract": {
     "gold_pass": false,
@@ -13241,7 +13426,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005095708998851478
+    "gold_solver_time_s": 0.008394916003453545
    },
    "extraction": {
     "n_llm": {
@@ -13286,7 +13471,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.6,
     "fk_acc": 0.0,
-    "type_acc": 0.3157894736842105
+    "type_acc": 0.3157894736842105,
+    "coverage": 0.5263157894736842
    },
    "contract": {
     "gold_pass": false,
@@ -13312,7 +13498,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.003210292008589022
+    "gold_solver_time_s": 0.005585833001532592
    },
    "extraction": {
     "n_llm": {
@@ -13358,7 +13544,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.6190476190476191
+    "type_acc": 0.6190476190476191,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -13384,7 +13571,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.006389165995642543
+    "gold_solver_time_s": 0.009700875001726672
    },
    "extraction": {
     "n_llm": {
@@ -13429,7 +13616,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.5,
     "fk_acc": 0.16666666666666666,
-    "type_acc": 0.6923076923076923
+    "type_acc": 0.6923076923076923,
+    "coverage": 0.8461538461538461
    },
    "contract": {
     "gold_pass": false,
@@ -13457,7 +13645,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 5,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.006552541002747603
+    "gold_solver_time_s": 0.010254749999148771
    },
    "extraction": {
     "n_llm": {
@@ -13503,7 +13691,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.3333333333333333,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.45454545454545453
+    "type_acc": 0.45454545454545453,
+    "coverage": 0.7272727272727273
    },
    "contract": {
     "gold_pass": false,
@@ -13530,7 +13719,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.003268208005465567
+    "gold_solver_time_s": 0.004710042005171999
    },
    "extraction": {
     "n_llm": {
@@ -13575,7 +13764,8 @@
     "attr_acc": 0.4,
     "pk_acc": 0.6,
     "fk_acc": 0.6,
-    "type_acc": 0.5625
+    "type_acc": 0.5625,
+    "coverage": 0.625
    },
    "contract": {
     "gold_pass": false,
@@ -13601,7 +13791,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0041446249961154535
+    "gold_solver_time_s": 0.006463583005825058
    },
    "extraction": {
     "n_llm": {
@@ -13647,7 +13837,8 @@
     "attr_acc": 0.4,
     "pk_acc": 0.6,
     "fk_acc": 0.2,
-    "type_acc": 0.6111111111111112
+    "type_acc": 0.6111111111111112,
+    "coverage": 0.7222222222222222
    },
    "contract": {
     "gold_pass": false,
@@ -13673,7 +13864,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0038006249960744753
+    "gold_solver_time_s": 0.011641667006188072
    },
    "extraction": {
     "n_llm": {
@@ -13718,7 +13909,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.3333333333333333,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.6363636363636364
+    "type_acc": 0.6363636363636364,
+    "coverage": 0.7272727272727273
    },
    "contract": {
     "gold_pass": false,
@@ -13745,7 +13937,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.003370916994754225
+    "gold_solver_time_s": 0.0046934999991208315
    },
    "extraction": {
     "n_llm": {
@@ -13790,7 +13982,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.75,
     "fk_acc": 0.625,
-    "type_acc": 0.6388888888888888
+    "type_acc": 0.6388888888888888,
+    "coverage": 0.75
    },
    "contract": {
     "gold_pass": false,
@@ -13816,7 +14009,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.009449042001506314
+    "gold_solver_time_s": 0.013733958010561764
    },
    "extraction": {
     "n_llm": {
@@ -13862,7 +14055,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.75,
     "fk_acc": 0.75,
-    "type_acc": 0.5
+    "type_acc": 0.5,
+    "coverage": 0.5
    },
    "contract": {
     "gold_pass": true,
@@ -13886,7 +14080,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.00388737500179559
+    "gold_solver_time_s": 0.006000458000926301
    },
    "extraction": {
     "n_llm": {
@@ -13931,7 +14125,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 0.4666666666666667
+    "type_acc": 0.4666666666666667,
+    "coverage": 0.8
    },
    "contract": {
     "gold_pass": false,
@@ -13960,7 +14155,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 3,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.005311417000484653
+    "gold_solver_time_s": 0.0088457920064684
    },
    "extraction": {
     "n_llm": {
@@ -14005,7 +14200,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.5,
     "fk_acc": 0.0,
-    "type_acc": 0.5
+    "type_acc": 0.5,
+    "coverage": 0.625
    },
    "contract": {
     "gold_pass": false,
@@ -14029,7 +14225,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0015376670053228736
+    "gold_solver_time_s": 0.0027627910021692514
    },
    "extraction": {
     "n_llm": {
@@ -14073,7 +14269,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.75,
     "fk_acc": 0.75,
-    "type_acc": 0.7058823529411765
+    "type_acc": 0.7058823529411765,
+    "coverage": 0.7647058823529411
    },
    "contract": {
     "gold_pass": false,
@@ -14099,7 +14296,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0035867920087184757
+    "gold_solver_time_s": 0.0052867500053253025
    },
    "extraction": {
     "n_llm": {
@@ -14144,7 +14341,8 @@
     "attr_acc": 1.0,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 0.7058823529411765
+    "type_acc": 0.7058823529411765,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -14170,7 +14368,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005117332999361679
+    "gold_solver_time_s": 0.0072487089928472415
    },
    "extraction": {
     "n_llm": {
@@ -14215,7 +14413,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.3333333333333333,
     "fk_acc": 1.0,
-    "type_acc": 0.9
+    "type_acc": 0.9,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -14244,7 +14443,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 9,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.012794166003004648
+    "gold_solver_time_s": 0.021595124999294057
    },
    "extraction": {
     "n_llm": {
@@ -14289,7 +14488,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.2857142857142857,
     "fk_acc": 0.0,
-    "type_acc": 0.34615384615384615
+    "type_acc": 0.34615384615384615,
+    "coverage": 0.46153846153846156
    },
    "contract": {
     "gold_pass": false,
@@ -14313,7 +14513,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0025889579992508516
+    "gold_solver_time_s": 0.003922625008272007
    },
    "extraction": {
     "n_llm": {
@@ -14359,7 +14559,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.7368421052631579
+    "type_acc": 0.7368421052631579,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -14385,7 +14586,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005088958001579158
+    "gold_solver_time_s": 0.007761083004879765
    },
    "extraction": {
     "n_llm": {
@@ -14430,7 +14631,8 @@
     "attr_acc": 0.5,
     "pk_acc": 1.0,
     "fk_acc": 0.5,
-    "type_acc": 0.8
+    "type_acc": 0.8,
+    "coverage": 0.9
    },
    "contract": {
     "gold_pass": true,
@@ -14451,7 +14653,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0017882919928524643
+    "gold_solver_time_s": 0.003844291000859812
    },
    "extraction": {
     "n_llm": {
@@ -14495,7 +14697,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.0,
     "fk_acc": 0.0,
-    "type_acc": 0.08695652173913043
+    "type_acc": 0.08695652173913043,
+    "coverage": 0.08695652173913043
    },
    "contract": {
     "gold_pass": false,
@@ -14525,7 +14728,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.0024559160083299503
+    "gold_solver_time_s": 0.003854792012134567
    },
    "extraction": {
     "n_llm": {
@@ -14570,7 +14773,8 @@
     "attr_acc": 0.2,
     "pk_acc": 0.6,
     "fk_acc": 0.6,
-    "type_acc": 0.5555555555555556
+    "type_acc": 0.5555555555555556,
+    "coverage": 0.5555555555555556
    },
    "contract": {
     "gold_pass": true,
@@ -14591,7 +14795,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0026191659999312833
+    "gold_solver_time_s": 0.003673875005915761
    },
    "extraction": {
     "n_llm": {
@@ -14636,7 +14840,8 @@
     "attr_acc": 0.6,
     "pk_acc": 0.6,
     "fk_acc": 0.6,
-    "type_acc": 0.6875
+    "type_acc": 0.6875,
+    "coverage": 0.875
    },
    "contract": {
     "gold_pass": false,
@@ -14663,7 +14868,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005574333990807645
+    "gold_solver_time_s": 0.007358333008596674
    },
    "extraction": {
     "n_llm": {
@@ -14708,7 +14913,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.8666666666666667
+    "type_acc": 0.8666666666666667,
+    "coverage": 0.8666666666666667
    },
    "contract": {
     "gold_pass": true,
@@ -14729,7 +14935,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0024712909944355488
+    "gold_solver_time_s": 0.004232291990774684
    },
    "extraction": {
     "n_llm": {
@@ -14774,7 +14980,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.25,
     "fk_acc": 0.25,
-    "type_acc": 0.3
+    "type_acc": 0.3,
+    "coverage": 0.3
    },
    "contract": {
     "gold_pass": true,
@@ -14795,7 +15002,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0011297910095890984
+    "gold_solver_time_s": 0.0019949159905081615
    },
    "extraction": {
     "n_llm": {
@@ -14840,7 +15047,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.42857142857142855
+    "type_acc": 0.42857142857142855,
+    "coverage": 0.5
    },
    "contract": {
     "gold_pass": true,
@@ -14861,7 +15069,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0017869169969344512
+    "gold_solver_time_s": 0.0025533750012982637
    },
    "extraction": {
     "n_llm": {
@@ -14906,7 +15114,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.8
+    "type_acc": 0.8,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -14932,7 +15141,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.006190041996887885
+    "gold_solver_time_s": 0.009562917010043748
    },
    "extraction": {
     "n_llm": {
@@ -14977,7 +15186,8 @@
     "attr_acc": 0.4,
     "pk_acc": 0.6,
     "fk_acc": 0.4,
-    "type_acc": 0.5
+    "type_acc": 0.5,
+    "coverage": 0.5454545454545454
    },
    "contract": {
     "gold_pass": false,
@@ -15003,7 +15213,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0036511249927571043
+    "gold_solver_time_s": 0.006765540994820185
    },
    "extraction": {
     "n_llm": {
@@ -15048,7 +15258,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.5555555555555556
+    "type_acc": 0.5555555555555556,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -15074,7 +15285,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0029619589913636446
+    "gold_solver_time_s": 0.005946708988631144
    },
    "extraction": {
     "n_llm": {
@@ -15119,7 +15330,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.5
+    "type_acc": 0.5,
+    "coverage": 0.75
    },
    "contract": {
     "gold_pass": false,
@@ -15145,7 +15357,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0031452919938601553
+    "gold_solver_time_s": 0.004135208000661805
    },
    "extraction": {
     "n_llm": {
@@ -15190,7 +15402,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.5,
     "fk_acc": 0.5,
-    "type_acc": 0.3684210526315789
+    "type_acc": 0.3684210526315789,
+    "coverage": 0.6842105263157895
    },
    "contract": {
     "gold_pass": false,
@@ -15218,7 +15431,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.004041666994453408
+    "gold_solver_time_s": 0.006241082999622449
    },
    "extraction": {
     "n_llm": {
@@ -15263,7 +15476,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 1.0
+    "type_acc": 1.0,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -15290,7 +15504,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005929958002525382
+    "gold_solver_time_s": 0.006842666000011377
    },
    "extraction": {
     "n_llm": {
@@ -15335,7 +15549,8 @@
     "attr_acc": 0.75,
     "pk_acc": 0.75,
     "fk_acc": 1.0,
-    "type_acc": 0.5882352941176471
+    "type_acc": 0.5882352941176471,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -15362,7 +15577,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.007329583997488953
+    "gold_solver_time_s": 0.010392000011052005
    },
    "extraction": {
     "n_llm": {
@@ -15407,7 +15622,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.8
+    "type_acc": 0.8,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -15433,7 +15649,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.007626584003446624
+    "gold_solver_time_s": 0.011573625000892207
    },
    "extraction": {
     "n_llm": {
@@ -15478,7 +15694,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 0.625
+    "type_acc": 0.625,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -15505,7 +15722,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005815875003463589
+    "gold_solver_time_s": 0.008179832992027514
    },
    "extraction": {
     "n_llm": {
@@ -15551,7 +15768,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.5,
     "fk_acc": 0.5,
-    "type_acc": 0.5555555555555556
+    "type_acc": 0.5555555555555556,
+    "coverage": 0.7037037037037037
    },
    "contract": {
     "gold_pass": false,
@@ -15578,7 +15796,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 1,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.004891832999419421
+    "gold_solver_time_s": 0.006394250012817793
    },
    "extraction": {
     "n_llm": {
@@ -15623,7 +15841,8 @@
     "attr_acc": 0.2,
     "pk_acc": 0.6,
     "fk_acc": 0.2,
-    "type_acc": 0.23076923076923078
+    "type_acc": 0.23076923076923078,
+    "coverage": 0.6923076923076923
    },
    "contract": {
     "gold_pass": true,
@@ -15644,7 +15863,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.002378207995207049
+    "gold_solver_time_s": 0.0031517499883193523
    },
    "extraction": {
     "n_llm": {
@@ -15690,7 +15909,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 1.0,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.7692307692307693
+    "type_acc": 0.7692307692307693,
+    "coverage": 0.9230769230769231
    },
    "contract": {
     "gold_pass": false,
@@ -15716,7 +15936,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005025582999223843
+    "gold_solver_time_s": 0.005955290995188989
    },
    "extraction": {
     "n_llm": {
@@ -15762,7 +15982,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.5,
     "fk_acc": 0.5,
-    "type_acc": 0.3125
+    "type_acc": 0.3125,
+    "coverage": 0.5
    },
    "contract": {
     "gold_pass": false,
@@ -15788,7 +16009,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0032174590014619753
+    "gold_solver_time_s": 0.004413583999848925
    },
    "extraction": {
     "n_llm": {
@@ -15834,7 +16055,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.75,
     "fk_acc": 0.5,
-    "type_acc": 0.6363636363636364
+    "type_acc": 0.6363636363636364,
+    "coverage": 0.7272727272727273
    },
    "contract": {
     "gold_pass": true,
@@ -15855,7 +16077,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.002690166002139449
+    "gold_solver_time_s": 0.004304208006942645
    },
    "extraction": {
     "n_llm": {
@@ -15901,7 +16123,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.37037037037037035
+    "type_acc": 0.37037037037037035,
+    "coverage": 0.37037037037037035
    },
    "contract": {
     "gold_pass": false,
@@ -15927,7 +16150,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.003394917002879083
+    "gold_solver_time_s": 0.004090208996785805
    },
    "extraction": {
     "n_llm": {
@@ -15973,7 +16196,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 1.0
+    "type_acc": 1.0,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": true,
@@ -15997,7 +16221,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004729457999928854
+    "gold_solver_time_s": 0.005565791987464763
    },
    "extraction": {
     "n_llm": {
@@ -16042,7 +16266,8 @@
     "attr_acc": 0.6,
     "pk_acc": 0.6,
     "fk_acc": 1.0,
-    "type_acc": 0.9375
+    "type_acc": 0.9375,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -16069,7 +16294,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 6,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.01093912500073202
+    "gold_solver_time_s": 0.015499416011152789
    },
    "extraction": {
     "n_llm": {
@@ -16114,7 +16339,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.7333333333333333
+    "type_acc": 0.7333333333333333,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -16140,7 +16366,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.003552542009856552
+    "gold_solver_time_s": 0.005522291990928352
    },
    "extraction": {
     "n_llm": {
@@ -16185,7 +16411,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 1.0,
     "fk_acc": 0.5,
-    "type_acc": 0.7878787878787878
+    "type_acc": 0.7878787878787878,
+    "coverage": 0.8484848484848485
    },
    "contract": {
     "gold_pass": false,
@@ -16211,7 +16438,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.008993708004709333
+    "gold_solver_time_s": 0.012054083999828435
    },
    "extraction": {
     "n_llm": {
@@ -16256,7 +16483,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.0,
     "fk_acc": 0.0,
-    "type_acc": 0.4444444444444444
+    "type_acc": 0.4444444444444444,
+    "coverage": 0.4444444444444444
    },
    "contract": {
     "gold_pass": false,
@@ -16279,7 +16507,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0017984589940169826
+    "gold_solver_time_s": 0.0031372910016216338
    },
    "extraction": {
     "n_llm": {
@@ -16324,7 +16552,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.8235294117647058
+    "type_acc": 0.8235294117647058,
+    "coverage": 0.8235294117647058
    },
    "contract": {
     "gold_pass": false,
@@ -16350,7 +16579,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.003537500000675209
+    "gold_solver_time_s": 0.005487750007887371
    },
    "extraction": {
     "n_llm": {
@@ -16395,7 +16624,8 @@
     "attr_acc": 0.5,
     "pk_acc": 1.0,
     "fk_acc": 0.16666666666666666,
-    "type_acc": 0.9787234042553191
+    "type_acc": 0.9787234042553191,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -16423,7 +16653,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 1,
     "rejected_valid": 3,
-    "gold_solver_time_s": 0.010300833004293963
+    "gold_solver_time_s": 0.015687250008340925
    },
    "extraction": {
     "n_llm": {
@@ -16469,7 +16699,8 @@
     "attr_acc": 0.42857142857142855,
     "pk_acc": 0.42857142857142855,
     "fk_acc": 0.5714285714285714,
-    "type_acc": 0.4444444444444444
+    "type_acc": 0.4444444444444444,
+    "coverage": 0.48148148148148145
    },
    "contract": {
     "gold_pass": false,
@@ -16496,7 +16727,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0056162919936468825
+    "gold_solver_time_s": 0.01030933299625758
    },
    "extraction": {
     "n_llm": {
@@ -16540,7 +16771,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.75,
     "fk_acc": 0.5,
-    "type_acc": 0.6875
+    "type_acc": 0.6875,
+    "coverage": 0.6875
    },
    "contract": {
     "gold_pass": false,
@@ -16566,7 +16798,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004169499996351078
+    "gold_solver_time_s": 0.007643165998160839
    },
    "extraction": {
     "n_llm": {
@@ -16611,7 +16843,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.5,
     "fk_acc": 1.0,
-    "type_acc": 0.5833333333333334
+    "type_acc": 0.5833333333333334,
+    "coverage": 0.9166666666666666
    },
    "contract": {
     "gold_pass": false,
@@ -16640,7 +16873,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.0035122919944114983
+    "gold_solver_time_s": 0.005971582999336533
    },
    "extraction": {
     "n_llm": {
@@ -16685,7 +16918,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.25,
     "fk_acc": 0.25,
-    "type_acc": 0.32
+    "type_acc": 0.32,
+    "coverage": 0.4
    },
    "contract": {
     "gold_pass": false,
@@ -16716,7 +16950,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 4,
     "rejected_valid": 3,
-    "gold_solver_time_s": 0.0047047499974723905
+    "gold_solver_time_s": 0.0073935830005211756
    },
    "extraction": {
     "n_llm": {
@@ -16762,7 +16996,8 @@
     "attr_acc": 0.2,
     "pk_acc": 1.0,
     "fk_acc": 0.8,
-    "type_acc": 0.9
+    "type_acc": 0.9,
+    "coverage": 0.95
    },
    "contract": {
     "gold_pass": false,
@@ -16788,7 +17023,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.006759125011740252
+    "gold_solver_time_s": 0.010650083000655286
    },
    "extraction": {
     "n_llm": {
@@ -16834,7 +17069,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 1.0,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.8333333333333334
+    "type_acc": 0.8333333333333334,
+    "coverage": 0.8333333333333334
    },
    "contract": {
     "gold_pass": true,
@@ -16855,7 +17091,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.002134000009391457
+    "gold_solver_time_s": 0.0037375410029198974
    },
    "extraction": {
     "n_llm": {
@@ -16900,7 +17136,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 0.6
+    "type_acc": 0.6,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -16927,7 +17164,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.00446587499754969
+    "gold_solver_time_s": 0.007570290996227413
    },
    "extraction": {
     "n_llm": {
@@ -16972,7 +17209,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.9166666666666666
+    "type_acc": 0.9166666666666666,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -16998,7 +17236,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.008493625005939975
+    "gold_solver_time_s": 0.013710790997720324
    },
    "extraction": {
     "n_llm": {
@@ -17044,7 +17282,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.5,
     "fk_acc": 0.0,
-    "type_acc": 0.5714285714285714
+    "type_acc": 0.5714285714285714,
+    "coverage": 0.7142857142857143
    },
    "contract": {
     "gold_pass": false,
@@ -17068,7 +17307,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0014635420084232464
+    "gold_solver_time_s": 0.0025584160030120984
    },
    "extraction": {
     "n_llm": {
@@ -17113,7 +17352,8 @@
     "attr_acc": 0.5,
     "pk_acc": 1.0,
     "fk_acc": 0.5,
-    "type_acc": 0.8636363636363636
+    "type_acc": 0.8636363636363636,
+    "coverage": 0.8636363636363636
    },
    "contract": {
     "gold_pass": false,
@@ -17139,7 +17379,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.006233499996596947
+    "gold_solver_time_s": 0.010668708011507988
    },
    "extraction": {
     "n_llm": {
@@ -17185,7 +17425,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 1.0,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.8421052631578947
+    "type_acc": 0.8421052631578947,
+    "coverage": 0.8947368421052632
    },
    "contract": {
     "gold_pass": false,
@@ -17211,7 +17452,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005054374996689148
+    "gold_solver_time_s": 0.007506584006478079
    },
    "extraction": {
     "n_llm": {
@@ -17256,7 +17497,8 @@
     "attr_acc": 0.75,
     "pk_acc": 0.75,
     "fk_acc": 0.75,
-    "type_acc": 0.7333333333333333
+    "type_acc": 0.7333333333333333,
+    "coverage": 0.7333333333333333
    },
    "contract": {
     "gold_pass": false,
@@ -17282,7 +17524,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.003112624995992519
+    "gold_solver_time_s": 0.005113291990710422
    },
    "extraction": {
     "n_llm": {
@@ -17327,7 +17569,8 @@
     "attr_acc": 0.42857142857142855,
     "pk_acc": 0.5714285714285714,
     "fk_acc": 0.2857142857142857,
-    "type_acc": 0.5652173913043478
+    "type_acc": 0.5652173913043478,
+    "coverage": 0.6521739130434783
    },
    "contract": {
     "gold_pass": false,
@@ -17353,7 +17596,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004187792001175694
+    "gold_solver_time_s": 0.007171207995270379
    },
    "extraction": {
     "n_llm": {
@@ -17398,7 +17641,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.5,
     "fk_acc": 0.0,
-    "type_acc": 0.6363636363636364
+    "type_acc": 0.6363636363636364,
+    "coverage": 0.7272727272727273
    },
    "contract": {
     "gold_pass": false,
@@ -17428,7 +17672,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 3,
     "rejected_valid": 3,
-    "gold_solver_time_s": 0.007946084006107412
+    "gold_solver_time_s": 0.012969832998351194
    },
    "extraction": {
     "n_llm": {
@@ -17473,7 +17717,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 1.0,
     "fk_acc": 0.8333333333333334,
-    "type_acc": 0.9047619047619048
+    "type_acc": 0.9047619047619048,
+    "coverage": 0.9761904761904762
    },
    "contract": {
     "gold_pass": false,
@@ -17499,7 +17744,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.011070083011873066
+    "gold_solver_time_s": 0.01762170899019111
    },
    "extraction": {
     "n_llm": {
@@ -17545,7 +17790,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.7333333333333333
+    "type_acc": 0.7333333333333333,
+    "coverage": 0.7333333333333333
    },
    "contract": {
     "gold_pass": false,
@@ -17571,7 +17817,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.003008541010785848
+    "gold_solver_time_s": 0.005257957993308082
    },
    "extraction": {
     "n_llm": {
@@ -17616,7 +17862,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.8108108108108109
+    "type_acc": 0.8108108108108109,
+    "coverage": 0.8108108108108109
    },
    "contract": {
     "gold_pass": false,
@@ -17646,7 +17893,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 6,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.011761458998080343
+    "gold_solver_time_s": 0.03469095799664501
    },
    "extraction": {
     "n_llm": {
@@ -17691,7 +17938,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.0,
     "fk_acc": 0.0,
-    "type_acc": 0.0
+    "type_acc": 0.0,
+    "coverage": 0.0
    },
    "contract": {
     "gold_pass": true,
@@ -17708,7 +17956,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0005057919915998355
+    "gold_solver_time_s": 0.0015395000082207844
    },
    "extraction": {
     "n_llm": {
@@ -17753,7 +18001,8 @@
     "attr_acc": 0.8,
     "pk_acc": 0.8,
     "fk_acc": 1.0,
-    "type_acc": 0.8823529411764706
+    "type_acc": 0.8823529411764706,
+    "coverage": 0.9411764705882353
    },
    "contract": {
     "gold_pass": false,
@@ -17781,7 +18030,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 3,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.008564332994865254
+    "gold_solver_time_s": 0.014559125003870577
    },
    "extraction": {
     "n_llm": {
@@ -17826,7 +18075,8 @@
     "attr_acc": 0.8,
     "pk_acc": 0.8,
     "fk_acc": 1.0,
-    "type_acc": 0.96875
+    "type_acc": 0.96875,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -17853,7 +18103,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 5,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.01007329199637752
+    "gold_solver_time_s": 0.015934957991703413
    },
    "extraction": {
     "n_llm": {
@@ -17898,7 +18148,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.4
+    "type_acc": 0.4,
+    "coverage": 0.7
    },
    "contract": {
     "gold_pass": false,
@@ -17924,7 +18175,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.002559707994805649
+    "gold_solver_time_s": 0.004797583998879418
    },
    "extraction": {
     "n_llm": {
@@ -17969,7 +18220,8 @@
     "attr_acc": 1.0,
     "pk_acc": 0.8,
     "fk_acc": 1.0,
-    "type_acc": 0.8387096774193549
+    "type_acc": 0.8387096774193549,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -17998,7 +18250,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 4,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.011554208002053201
+    "gold_solver_time_s": 0.018546207997133024
    },
    "extraction": {
     "n_llm": {
@@ -18044,7 +18296,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.5
+    "type_acc": 0.5,
+    "coverage": 0.5
    },
    "contract": {
     "gold_pass": true,
@@ -18065,7 +18318,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0016957920015556738
+    "gold_solver_time_s": 0.0028154999890830368
    },
    "extraction": {
     "n_llm": {
@@ -18110,7 +18363,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.3333333333333333,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.2
+    "type_acc": 0.2,
+    "coverage": 0.4
    },
    "contract": {
     "gold_pass": false,
@@ -18133,7 +18387,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0014056250074645504
+    "gold_solver_time_s": 0.002415374998236075
    },
    "extraction": {
     "n_llm": {
@@ -18178,7 +18432,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.7777777777777778,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.7241379310344828
+    "type_acc": 0.7241379310344828,
+    "coverage": 0.7241379310344828
    },
    "contract": {
     "gold_pass": false,
@@ -18204,7 +18459,7 @@
     "schema_dropped": 11,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0074581670050974935
+    "gold_solver_time_s": 0.010681250001653098
    },
    "extraction": {
     "n_llm": {
@@ -18250,7 +18505,8 @@
     "attr_acc": 0.4,
     "pk_acc": 0.4,
     "fk_acc": 0.4,
-    "type_acc": 0.631578947368421
+    "type_acc": 0.631578947368421,
+    "coverage": 0.6842105263157895
    },
    "contract": {
     "gold_pass": false,
@@ -18277,7 +18533,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0035107080038869753
+    "gold_solver_time_s": 0.005890874992473982
    },
    "extraction": {
     "n_llm": {
@@ -18323,7 +18579,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.0,
     "fk_acc": 0.5,
-    "type_acc": 0.45454545454545453
+    "type_acc": 0.45454545454545453,
+    "coverage": 0.5454545454545454
    },
    "contract": {
     "gold_pass": false,
@@ -18344,7 +18601,7 @@
     "schema_dropped": 9,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0015699579962529242
+    "gold_solver_time_s": 0.0027191660046810284
    },
    "extraction": {
     "n_llm": {
@@ -18389,7 +18646,8 @@
     "attr_acc": 0.375,
     "pk_acc": 0.375,
     "fk_acc": 0.375,
-    "type_acc": 0.34615384615384615
+    "type_acc": 0.34615384615384615,
+    "coverage": 0.6538461538461539
    },
    "contract": {
     "gold_pass": false,
@@ -18420,7 +18678,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 4,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.007662082993192598
+    "gold_solver_time_s": 0.012663583009270951
    },
    "extraction": {
     "n_llm": {
@@ -18466,7 +18724,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.5,
     "fk_acc": 0.5,
-    "type_acc": 0.5
+    "type_acc": 0.5,
+    "coverage": 0.5
    },
    "contract": {
     "gold_pass": false,
@@ -18492,7 +18751,7 @@
     "schema_dropped": 9,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005285125007503666
+    "gold_solver_time_s": 0.00808258399774786
    },
    "extraction": {
     "n_llm": {
@@ -18538,7 +18797,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.9130434782608695
+    "type_acc": 0.9130434782608695,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -18564,7 +18824,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005238458004896529
+    "gold_solver_time_s": 0.007415165993734263
    },
    "extraction": {
     "n_llm": {
@@ -18610,7 +18870,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.9615384615384616
+    "type_acc": 0.9615384615384616,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -18636,7 +18897,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.008121375009068288
+    "gold_solver_time_s": 0.011970082996413112
    },
    "extraction": {
     "n_llm": {
@@ -18681,7 +18942,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.5,
     "fk_acc": 1.0,
-    "type_acc": 0.6
+    "type_acc": 0.6,
+    "coverage": 0.9
    },
    "contract": {
     "gold_pass": false,
@@ -18707,7 +18969,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.00260958299622871
+    "gold_solver_time_s": 0.004738999996334314
    },
    "extraction": {
     "n_llm": {
@@ -18752,7 +19014,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.375,
     "fk_acc": 0.75,
-    "type_acc": 0.6153846153846154
+    "type_acc": 0.6153846153846154,
+    "coverage": 0.7948717948717948
    },
    "contract": {
     "gold_pass": false,
@@ -18780,7 +19043,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 2,
     "rejected_valid": 3,
-    "gold_solver_time_s": 0.008722415994270705
+    "gold_solver_time_s": 0.01693124999292195
    },
    "extraction": {
     "n_llm": {
@@ -18825,7 +19088,8 @@
     "attr_acc": 0.4,
     "pk_acc": 0.6,
     "fk_acc": 0.6,
-    "type_acc": 0.6363636363636364
+    "type_acc": 0.6363636363636364,
+    "coverage": 0.6363636363636364
    },
    "contract": {
     "gold_pass": false,
@@ -18851,7 +19115,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.006031208002241328
+    "gold_solver_time_s": 0.011406666002585553
    },
    "extraction": {
     "n_llm": {
@@ -18896,7 +19160,8 @@
     "attr_acc": 1.0,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.8421052631578947
+    "type_acc": 0.8421052631578947,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -18926,7 +19191,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 4,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.006938040998647921
+    "gold_solver_time_s": 0.014849917002720758
    },
    "extraction": {
     "n_llm": {
@@ -18971,7 +19236,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 0.875
+    "type_acc": 0.875,
+    "coverage": 0.875
    },
    "contract": {
     "gold_pass": false,
@@ -19000,7 +19266,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.005996082996716723
+    "gold_solver_time_s": 0.008731875001103617
    },
    "extraction": {
     "n_llm": {
@@ -19046,7 +19312,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.5,
     "fk_acc": 0.5,
-    "type_acc": 0.625
+    "type_acc": 0.625,
+    "coverage": 0.7083333333333334
    },
    "contract": {
     "gold_pass": false,
@@ -19076,7 +19343,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.005476417005411349
+    "gold_solver_time_s": 0.007877208001445979
    },
    "extraction": {
     "n_llm": {
@@ -19121,7 +19388,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.84375
+    "type_acc": 0.84375,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": true,
@@ -19145,7 +19413,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.008254415995907038
+    "gold_solver_time_s": 0.012511249995441176
    },
    "extraction": {
     "n_llm": {
@@ -19191,7 +19459,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 1.0
+    "type_acc": 1.0,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -19217,7 +19486,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0062796249985694885
+    "gold_solver_time_s": 0.008710542009794153
    },
    "extraction": {
     "n_llm": {
@@ -19262,7 +19531,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 1.0
+    "type_acc": 1.0,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -19288,7 +19558,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.006460582997533493
+    "gold_solver_time_s": 0.009378582995850593
    },
    "extraction": {
     "n_llm": {
@@ -19333,7 +19603,8 @@
     "attr_acc": 0.625,
     "pk_acc": 0.75,
     "fk_acc": 0.75,
-    "type_acc": 0.8
+    "type_acc": 0.8,
+    "coverage": 0.8
    },
    "contract": {
     "gold_pass": false,
@@ -19359,7 +19630,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.010000000009313226
+    "gold_solver_time_s": 0.013617040996905416
    },
    "extraction": {
     "n_llm": {
@@ -19404,7 +19675,8 @@
     "attr_acc": 0.14285714285714285,
     "pk_acc": 0.42857142857142855,
     "fk_acc": 0.2857142857142857,
-    "type_acc": 0.3
+    "type_acc": 0.3,
+    "coverage": 0.3
    },
    "contract": {
     "gold_pass": true,
@@ -19425,7 +19697,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0022448329982580617
+    "gold_solver_time_s": 0.003234749994589947
    },
    "extraction": {
     "n_llm": {
@@ -19470,7 +19742,8 @@
     "attr_acc": 0.75,
     "pk_acc": 0.75,
     "fk_acc": 0.75,
-    "type_acc": 0.5483870967741935
+    "type_acc": 0.5483870967741935,
+    "coverage": 0.8387096774193549
    },
    "contract": {
     "gold_pass": false,
@@ -19500,7 +19773,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 5,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.009300582998548634
+    "gold_solver_time_s": 0.013533625009586103
    },
    "extraction": {
     "n_llm": {
@@ -19545,7 +19818,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.75,
     "fk_acc": 0.25,
-    "type_acc": 0.5
+    "type_acc": 0.5,
+    "coverage": 0.5
    },
    "contract": {
     "gold_pass": false,
@@ -19571,7 +19845,7 @@
     "schema_dropped": 15,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0033050829952117056
+    "gold_solver_time_s": 0.0054060419934103265
    },
    "extraction": {
     "n_llm": {
@@ -19617,7 +19891,8 @@
     "attr_acc": 0.4,
     "pk_acc": 0.2,
     "fk_acc": 0.2,
-    "type_acc": 0.3888888888888889
+    "type_acc": 0.3888888888888889,
+    "coverage": 0.3888888888888889
    },
    "contract": {
     "gold_pass": false,
@@ -19646,7 +19921,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 3,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.003584209000109695
+    "gold_solver_time_s": 0.004593291989294812
    },
    "extraction": {
     "n_llm": {
@@ -19691,7 +19966,8 @@
     "attr_acc": 0.2,
     "pk_acc": 0.6,
     "fk_acc": 0.2,
-    "type_acc": 0.5405405405405406
+    "type_acc": 0.5405405405405406,
+    "coverage": 0.5405405405405406
    },
    "contract": {
     "gold_pass": false,
@@ -19717,7 +19993,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.00421841700153891
+    "gold_solver_time_s": 0.0064281670056516305
    },
    "extraction": {
     "n_llm": {
@@ -19762,7 +20038,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.75,
     "fk_acc": 0.5,
-    "type_acc": 0.7419354838709677
+    "type_acc": 0.7419354838709677,
+    "coverage": 0.7741935483870968
    },
    "contract": {
     "gold_pass": false,
@@ -19788,7 +20065,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 5,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.009658541006501764
+    "gold_solver_time_s": 0.014459790996625088
    },
    "extraction": {
     "n_llm": {
@@ -19834,7 +20111,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.7027027027027027
+    "type_acc": 0.7027027027027027,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": true,
@@ -19858,7 +20136,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.011873208000906743
+    "gold_solver_time_s": 0.02048933300829958
    },
    "extraction": {
     "n_llm": {
@@ -19903,7 +20181,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.3333333333333333,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.6
+    "type_acc": 0.6,
+    "coverage": 0.7
    },
    "contract": {
     "gold_pass": false,
@@ -19931,7 +20210,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.002714582995395176
+    "gold_solver_time_s": 0.003940541995689273
    },
    "extraction": {
     "n_llm": {
@@ -19976,7 +20255,8 @@
     "attr_acc": 0.75,
     "pk_acc": 0.5,
     "fk_acc": 0.75,
-    "type_acc": 0.8888888888888888
+    "type_acc": 0.8888888888888888,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -20004,7 +20284,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 5,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.00697379199846182
+    "gold_solver_time_s": 0.010443667008075863
    },
    "extraction": {
     "n_llm": {
@@ -20049,7 +20329,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 1.0
+    "type_acc": 1.0,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -20079,7 +20360,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 4,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.006752291999873705
+    "gold_solver_time_s": 0.010103707987582311
    },
    "extraction": {
     "n_llm": {
@@ -20124,7 +20405,8 @@
     "attr_acc": 0.75,
     "pk_acc": 0.5,
     "fk_acc": 0.5,
-    "type_acc": 0.6818181818181818
+    "type_acc": 0.6818181818181818,
+    "coverage": 0.8181818181818182
    },
    "contract": {
     "gold_pass": false,
@@ -20153,7 +20435,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 2,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.00464045800617896
+    "gold_solver_time_s": 0.006896999999298714
    },
    "extraction": {
     "n_llm": {
@@ -20199,7 +20481,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.0,
     "fk_acc": 0.0,
-    "type_acc": 0.125
+    "type_acc": 0.125,
+    "coverage": 0.125
    },
    "contract": {
     "gold_pass": false,
@@ -20224,7 +20507,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 1,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.0012019999994663522
+    "gold_solver_time_s": 0.0019509999983711168
    },
    "extraction": {
     "n_llm": {
@@ -20269,7 +20552,8 @@
     "attr_acc": 0.16666666666666666,
     "pk_acc": 0.16666666666666666,
     "fk_acc": 0.16666666666666666,
-    "type_acc": 0.8
+    "type_acc": 0.8,
+    "coverage": 0.8
    },
    "contract": {
     "gold_pass": false,
@@ -20299,7 +20583,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 5,
     "rejected_valid": 3,
-    "gold_solver_time_s": 0.010215791990049183
+    "gold_solver_time_s": 0.014047458011191338
    },
    "extraction": {
     "n_llm": {
@@ -20345,7 +20629,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.5882352941176471
+    "type_acc": 0.5882352941176471,
+    "coverage": 0.8823529411764706
    },
    "contract": {
     "gold_pass": false,
@@ -20371,7 +20656,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.004495042012422346
+    "gold_solver_time_s": 0.0071126670081866905
    },
    "extraction": {
     "n_llm": {
@@ -20416,7 +20701,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.7916666666666666
+    "type_acc": 0.7916666666666666,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -20442,7 +20728,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.008710124995559454
+    "gold_solver_time_s": 0.01494125000317581
    },
    "extraction": {
     "n_llm": {
@@ -20487,7 +20773,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.7142857142857143,
     "fk_acc": 0.42857142857142855,
-    "type_acc": 0.53125
+    "type_acc": 0.53125,
+    "coverage": 0.5625
    },
    "contract": {
     "gold_pass": false,
@@ -20514,7 +20801,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005589749998762272
+    "gold_solver_time_s": 0.008884374998160638
    },
    "extraction": {
     "n_llm": {
@@ -20559,7 +20846,8 @@
     "attr_acc": 0.75,
     "pk_acc": 0.75,
     "fk_acc": 0.75,
-    "type_acc": 0.7
+    "type_acc": 0.7,
+    "coverage": 0.8
    },
    "contract": {
     "gold_pass": false,
@@ -20585,7 +20873,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0037044580094516277
+    "gold_solver_time_s": 0.006417750002583489
    },
    "extraction": {
     "n_llm": {
@@ -20631,7 +20919,8 @@
     "attr_acc": 0.2,
     "pk_acc": 0.8,
     "fk_acc": 0.6,
-    "type_acc": 0.8125
+    "type_acc": 0.8125,
+    "coverage": 0.875
    },
    "contract": {
     "gold_pass": false,
@@ -20660,7 +20949,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 2,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.005598000003374182
+    "gold_solver_time_s": 0.011216584010981023
    },
    "extraction": {
     "n_llm": {
@@ -20706,7 +20995,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.6
+    "type_acc": 0.6,
+    "coverage": 0.8666666666666667
    },
    "contract": {
     "gold_pass": false,
@@ -20733,7 +21023,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 1,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.0030825830035610124
+    "gold_solver_time_s": 0.006671666997135617
    },
    "extraction": {
     "n_llm": {
@@ -20778,7 +21068,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.3333333333333333
+    "type_acc": 0.3333333333333333,
+    "coverage": 0.5833333333333334
    },
    "contract": {
     "gold_pass": false,
@@ -20804,7 +21095,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.002597583006718196
+    "gold_solver_time_s": 0.007547000001068227
    },
    "extraction": {
     "n_llm": {
@@ -20849,7 +21140,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 1.0
+    "type_acc": 1.0,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": true,
@@ -20873,7 +21165,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005216624995227903
+    "gold_solver_time_s": 0.009489832998951897
    },
    "extraction": {
     "n_llm": {
@@ -20919,7 +21211,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.8,
     "fk_acc": 0.8,
-    "type_acc": 0.5625
+    "type_acc": 0.5625,
+    "coverage": 0.625
    },
    "contract": {
     "gold_pass": true,
@@ -20940,7 +21233,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0025125829997705296
+    "gold_solver_time_s": 0.0047888750123092905
    },
    "extraction": {
     "n_llm": {
@@ -20985,7 +21278,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.0,
     "fk_acc": 0.0,
-    "type_acc": 0.2413793103448276
+    "type_acc": 0.2413793103448276,
+    "coverage": 0.2413793103448276
    },
    "contract": {
     "gold_pass": false,
@@ -21006,7 +21300,7 @@
     "schema_dropped": 19,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0023160420096246526
+    "gold_solver_time_s": 0.005190916999708861
    },
    "extraction": {
     "n_llm": {
@@ -21052,7 +21346,8 @@
     "attr_acc": 0.7142857142857143,
     "pk_acc": 0.7142857142857143,
     "fk_acc": 0.5714285714285714,
-    "type_acc": 0.75
+    "type_acc": 0.75,
+    "coverage": 0.75
    },
    "contract": {
     "gold_pass": false,
@@ -21081,7 +21376,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 2,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.005068708007456735
+    "gold_solver_time_s": 0.010706208006013185
    },
    "extraction": {
     "n_llm": {
@@ -21126,7 +21421,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.5,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.7857142857142857
+    "type_acc": 0.7857142857142857,
+    "coverage": 0.8214285714285714
    },
    "contract": {
     "gold_pass": false,
@@ -21156,7 +21452,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 5,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.009450209006899968
+    "gold_solver_time_s": 0.018769708010950126
    },
    "extraction": {
     "n_llm": {
@@ -21202,7 +21498,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 1.0,
-    "type_acc": 0.9230769230769231
+    "type_acc": 0.9230769230769231,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -21229,7 +21526,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004687582986662164
+    "gold_solver_time_s": 0.01208625000435859
    },
    "extraction": {
     "n_llm": {
@@ -21274,7 +21571,8 @@
     "attr_acc": 0.8333333333333334,
     "pk_acc": 0.5,
     "fk_acc": 0.8333333333333334,
-    "type_acc": 0.9166666666666666
+    "type_acc": 0.9166666666666666,
+    "coverage": 0.9722222222222222
    },
    "contract": {
     "gold_pass": false,
@@ -21303,7 +21601,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 2,
     "rejected_valid": 4,
-    "gold_solver_time_s": 0.013798708998365328
+    "gold_solver_time_s": 0.023595874998136424
    },
    "extraction": {
     "n_llm": {
@@ -21348,7 +21646,8 @@
     "attr_acc": 0.16666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.5,
-    "type_acc": 0.5909090909090909
+    "type_acc": 0.5909090909090909,
+    "coverage": 0.6818181818181818
    },
    "contract": {
     "gold_pass": false,
@@ -21376,7 +21675,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.007194499994511716
+    "gold_solver_time_s": 0.010507582992431708
    },
    "extraction": {
     "n_llm": {
@@ -21421,7 +21720,8 @@
     "attr_acc": 0.5555555555555556,
     "pk_acc": 0.7777777777777778,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.7297297297297297
+    "type_acc": 0.7297297297297297,
+    "coverage": 0.8108108108108109
    },
    "contract": {
     "gold_pass": true,
@@ -21442,7 +21742,7 @@
     "schema_dropped": 11,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005059375005657785
+    "gold_solver_time_s": 0.007330916996579617
    },
    "extraction": {
     "n_llm": {
@@ -21488,7 +21788,8 @@
     "attr_acc": 0.2,
     "pk_acc": 0.8,
     "fk_acc": 0.8,
-    "type_acc": 0.72
+    "type_acc": 0.72,
+    "coverage": 0.84
    },
    "contract": {
     "gold_pass": false,
@@ -21515,7 +21816,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.008400459002587013
+    "gold_solver_time_s": 0.013369709005928598
    },
    "extraction": {
     "n_llm": {
@@ -21561,7 +21862,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.5925925925925926
+    "type_acc": 0.5925925925925926,
+    "coverage": 0.6296296296296297
    },
    "contract": {
     "gold_pass": true,
@@ -21582,7 +21884,7 @@
     "schema_dropped": 10,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.002546165997046046
+    "gold_solver_time_s": 0.003845500003080815
    },
    "extraction": {
     "n_llm": {
@@ -21628,7 +21930,8 @@
     "attr_acc": 0.8333333333333334,
     "pk_acc": 1.0,
     "fk_acc": 0.8333333333333334,
-    "type_acc": 0.9230769230769231
+    "type_acc": 0.9230769230769231,
+    "coverage": 0.9230769230769231
    },
    "contract": {
     "gold_pass": false,
@@ -21654,7 +21957,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.00979925000865478
+    "gold_solver_time_s": 0.013822957989759743
    },
    "extraction": {
     "n_llm": {
@@ -21699,7 +22002,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 1.0,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.8888888888888888
+    "type_acc": 0.8888888888888888,
+    "coverage": 0.8888888888888888
    },
    "contract": {
     "gold_pass": false,
@@ -21723,7 +22027,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.00401091699313838
+    "gold_solver_time_s": 0.005738374995416962
    },
    "extraction": {
     "n_llm": {
@@ -21768,7 +22072,8 @@
     "attr_acc": 0.875,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.972972972972973
+    "type_acc": 0.972972972972973,
+    "coverage": 0.972972972972973
    },
    "contract": {
     "gold_pass": false,
@@ -21794,7 +22099,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.010346666997065768
+    "gold_solver_time_s": 0.01605024999298621
    },
    "extraction": {
     "n_llm": {
@@ -21839,7 +22144,8 @@
     "attr_acc": 0.4,
     "pk_acc": 0.5,
     "fk_acc": 0.4,
-    "type_acc": 0.5272727272727272
+    "type_acc": 0.5272727272727272,
+    "coverage": 0.5454545454545454
    },
    "contract": {
     "gold_pass": false,
@@ -21865,7 +22171,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.008427249995293096
+    "gold_solver_time_s": 0.013408875005552545
    },
    "extraction": {
     "n_llm": {
@@ -21910,7 +22216,8 @@
     "attr_acc": 0.75,
     "pk_acc": 0.75,
     "fk_acc": 0.75,
-    "type_acc": 0.6206896551724138
+    "type_acc": 0.6206896551724138,
+    "coverage": 0.7241379310344828
    },
    "contract": {
     "gold_pass": true,
@@ -21931,7 +22238,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0029235840047476813
+    "gold_solver_time_s": 0.0043708330049412325
    },
    "extraction": {
     "n_llm": {
@@ -21976,7 +22283,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.6538461538461539
+    "type_acc": 0.6538461538461539,
+    "coverage": 0.7307692307692307
    },
    "contract": {
     "gold_pass": false,
@@ -22004,7 +22312,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 1,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.004345832989201881
+    "gold_solver_time_s": 0.016013041997211985
    },
    "extraction": {
     "n_llm": {
@@ -22049,7 +22357,8 @@
     "attr_acc": 0.8,
     "pk_acc": 0.6,
     "fk_acc": 0.6,
-    "type_acc": 0.7575757575757576
+    "type_acc": 0.7575757575757576,
+    "coverage": 0.8181818181818182
    },
    "contract": {
     "gold_pass": false,
@@ -22077,7 +22386,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 1,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.007813541000359692
+    "gold_solver_time_s": 0.01564887499262113
    },
    "extraction": {
     "n_llm": {
@@ -22122,7 +22431,8 @@
     "attr_acc": 0.4,
     "pk_acc": 0.4,
     "fk_acc": 0.2,
-    "type_acc": 0.5625
+    "type_acc": 0.5625,
+    "coverage": 0.6875
    },
    "contract": {
     "gold_pass": false,
@@ -22152,7 +22462,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 2,
     "rejected_valid": 4,
-    "gold_solver_time_s": 0.007097749999957159
+    "gold_solver_time_s": 0.028285666994634084
    },
    "extraction": {
     "n_llm": {
@@ -22197,7 +22507,8 @@
     "attr_acc": 1.0,
     "pk_acc": 0.75,
     "fk_acc": 0.75,
-    "type_acc": 0.9666666666666667
+    "type_acc": 0.9666666666666667,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -22226,7 +22537,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.009837791993049905
+    "gold_solver_time_s": 0.025790792002226226
    },
    "extraction": {
     "n_llm": {
@@ -22271,7 +22582,8 @@
     "attr_acc": 0.42857142857142855,
     "pk_acc": 0.7142857142857143,
     "fk_acc": 0.7142857142857143,
-    "type_acc": 0.825
+    "type_acc": 0.825,
+    "coverage": 0.825
    },
    "contract": {
     "gold_pass": false,
@@ -22300,7 +22612,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 5,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.011661999989883043
+    "gold_solver_time_s": 0.021223250005277805
    },
    "extraction": {
     "n_llm": {
@@ -22345,7 +22657,8 @@
     "attr_acc": 0.2,
     "pk_acc": 0.2,
     "fk_acc": 0.4,
-    "type_acc": 0.8095238095238095
+    "type_acc": 0.8095238095238095,
+    "coverage": 0.9523809523809523
    },
    "contract": {
     "gold_pass": false,
@@ -22375,7 +22688,7 @@
     "schema_dropped": 10,
     "accepted_invalid": 10,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.017687542000203393
+    "gold_solver_time_s": 0.022510916998726316
    },
    "extraction": {
     "n_llm": {
@@ -22420,7 +22733,8 @@
     "attr_acc": 0.16666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.5,
-    "type_acc": 0.5333333333333333
+    "type_acc": 0.5333333333333333,
+    "coverage": 0.7333333333333333
    },
    "contract": {
     "gold_pass": false,
@@ -22446,7 +22760,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.00823366700205952
+    "gold_solver_time_s": 0.019065208995016292
    },
    "extraction": {
     "n_llm": {
@@ -22492,7 +22806,8 @@
     "attr_acc": 0.16666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.6538461538461539
+    "type_acc": 0.6538461538461539,
+    "coverage": 0.6923076923076923
    },
    "contract": {
     "gold_pass": false,
@@ -22521,7 +22836,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 4,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.01079820899758488
+    "gold_solver_time_s": 0.016107124989503063
    },
    "extraction": {
     "n_llm": {
@@ -22567,7 +22882,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.5,
     "fk_acc": 0.8333333333333334,
-    "type_acc": 0.5116279069767442
+    "type_acc": 0.5116279069767442,
+    "coverage": 0.6744186046511628
    },
    "contract": {
     "gold_pass": false,
@@ -22596,7 +22912,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 7,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.015396667004097253
+    "gold_solver_time_s": 0.02968883300491143
    },
    "extraction": {
     "n_llm": {
@@ -22641,7 +22957,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.75,
     "fk_acc": 0.25,
-    "type_acc": 0.7916666666666666
+    "type_acc": 0.7916666666666666,
+    "coverage": 0.7916666666666666
    },
    "contract": {
     "gold_pass": false,
@@ -22667,7 +22984,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005678415996953845
+    "gold_solver_time_s": 0.00896670798829291
    },
    "extraction": {
     "n_llm": {
@@ -22712,7 +23029,8 @@
     "attr_acc": 0.8,
     "pk_acc": 0.8,
     "fk_acc": 1.0,
-    "type_acc": 0.9333333333333333
+    "type_acc": 0.9333333333333333,
+    "coverage": 0.9666666666666667
    },
    "contract": {
     "gold_pass": false,
@@ -22740,7 +23058,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 1,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.0075214589887764305
+    "gold_solver_time_s": 0.013127874990459532
    },
    "extraction": {
     "n_llm": {
@@ -22785,7 +23103,8 @@
     "attr_acc": 0.16666666666666666,
     "pk_acc": 0.16666666666666666,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.5142857142857142
+    "type_acc": 0.5142857142857142,
+    "coverage": 0.6857142857142857
    },
    "contract": {
     "gold_pass": false,
@@ -22814,7 +23133,7 @@
     "schema_dropped": 9,
     "accepted_invalid": 2,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.0050542079989099875
+    "gold_solver_time_s": 0.009708666999358684
    },
    "extraction": {
     "n_llm": {
@@ -22860,7 +23179,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.5,
     "fk_acc": 0.5,
-    "type_acc": 0.4857142857142857
+    "type_acc": 0.4857142857142857,
+    "coverage": 0.4857142857142857
    },
    "contract": {
     "gold_pass": false,
@@ -22886,7 +23206,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004978458004188724
+    "gold_solver_time_s": 0.03749379199871328
    },
    "extraction": {
     "n_llm": {
@@ -22931,7 +23251,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.72
+    "type_acc": 0.72,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -22957,7 +23278,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.007102292001945898
+    "gold_solver_time_s": 0.032107792008901015
    },
    "extraction": {
     "n_llm": {
@@ -23002,7 +23323,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.3076923076923077
+    "type_acc": 0.3076923076923077,
+    "coverage": 0.46153846153846156
    },
    "contract": {
     "gold_pass": true,
@@ -23023,7 +23345,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0016651249898131937
+    "gold_solver_time_s": 0.004724833997897804
    },
    "extraction": {
     "n_llm": {
@@ -23068,7 +23390,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.6,
     "fk_acc": 0.2,
-    "type_acc": 0.13636363636363635
+    "type_acc": 0.13636363636363635,
+    "coverage": 0.22727272727272727
    },
    "contract": {
     "gold_pass": true,
@@ -23090,7 +23413,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0019672920025186613
+    "gold_solver_time_s": 0.004150374996243045
    },
    "extraction": {
     "n_llm": {
@@ -23135,7 +23458,8 @@
     "attr_acc": 0.8,
     "pk_acc": 0.8,
     "fk_acc": 0.8,
-    "type_acc": 0.6071428571428571
+    "type_acc": 0.6071428571428571,
+    "coverage": 0.9285714285714286
    },
    "contract": {
     "gold_pass": false,
@@ -23165,7 +23489,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 2,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.014086041992413811
+    "gold_solver_time_s": 0.026006125001003966
    },
    "extraction": {
     "n_llm": {
@@ -23211,7 +23535,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.3333333333333333,
     "fk_acc": 0.16666666666666666,
-    "type_acc": 0.6341463414634146
+    "type_acc": 0.6341463414634146,
+    "coverage": 0.7804878048780488
    },
    "contract": {
     "gold_pass": false,
@@ -23241,7 +23566,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 5,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.011485166003694758
+    "gold_solver_time_s": 0.018472583004040644
    },
    "extraction": {
     "n_llm": {
@@ -23287,7 +23612,8 @@
     "attr_acc": 0.4,
     "pk_acc": 0.8,
     "fk_acc": 0.4,
-    "type_acc": 0.6666666666666666
+    "type_acc": 0.6666666666666666,
+    "coverage": 0.8518518518518519
    },
    "contract": {
     "gold_pass": true,
@@ -23308,7 +23634,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0034301659907214344
+    "gold_solver_time_s": 0.004752499997266568
    },
    "extraction": {
     "n_llm": {
@@ -23352,7 +23678,8 @@
     "attr_acc": 0.2,
     "pk_acc": 0.6,
     "fk_acc": 0.2,
-    "type_acc": 0.45454545454545453
+    "type_acc": 0.45454545454545453,
+    "coverage": 0.5151515151515151
    },
    "contract": {
     "gold_pass": false,
@@ -23381,7 +23708,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 3,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.005187249989830889
+    "gold_solver_time_s": 0.008482666991767474
    },
    "extraction": {
     "n_llm": {
@@ -23427,7 +23754,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 1.0
+    "type_acc": 1.0,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -23453,7 +23781,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 6,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.013124207995133474
+    "gold_solver_time_s": 0.04399166599614546
    },
    "extraction": {
     "n_llm": {
@@ -23498,7 +23826,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.7142857142857143
+    "type_acc": 0.7142857142857143,
+    "coverage": 0.7142857142857143
    },
    "contract": {
     "gold_pass": false,
@@ -23524,7 +23853,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.003355458000442013
+    "gold_solver_time_s": 0.005626666999887675
    },
    "extraction": {
     "n_llm": {
@@ -23569,7 +23898,8 @@
     "attr_acc": 0.2,
     "pk_acc": 0.6,
     "fk_acc": 0.4,
-    "type_acc": 0.7692307692307693
+    "type_acc": 0.7692307692307693,
+    "coverage": 0.8461538461538461
    },
    "contract": {
     "gold_pass": false,
@@ -23596,7 +23926,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.007533124997280538
+    "gold_solver_time_s": 0.010880667003220879
    },
    "extraction": {
     "n_llm": {
@@ -23641,7 +23971,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.75,
     "fk_acc": 0.25,
-    "type_acc": 0.7333333333333333
+    "type_acc": 0.7333333333333333,
+    "coverage": 0.7333333333333333
    },
    "contract": {
     "gold_pass": false,
@@ -23667,7 +23998,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0049745830037863925
+    "gold_solver_time_s": 0.0074031249969266355
    },
    "extraction": {
     "n_llm": {
@@ -23712,7 +24043,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.5,
     "fk_acc": 0.5,
-    "type_acc": 0.7083333333333334
+    "type_acc": 0.7083333333333334,
+    "coverage": 0.8333333333333334
    },
    "contract": {
     "gold_pass": false,
@@ -23735,7 +24067,7 @@
     "schema_dropped": 9,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0033907909964909777
+    "gold_solver_time_s": 0.004213624997646548
    },
    "extraction": {
     "n_llm": {
@@ -23780,7 +24112,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.3684210526315789
+    "type_acc": 0.3684210526315789,
+    "coverage": 0.5263157894736842
    },
    "contract": {
     "gold_pass": false,
@@ -23806,7 +24139,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.003102374990703538
+    "gold_solver_time_s": 0.004542249997030012
    },
    "extraction": {
     "n_llm": {
@@ -23852,7 +24185,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.5,
-    "type_acc": 0.7419354838709677
+    "type_acc": 0.7419354838709677,
+    "coverage": 0.8064516129032258
    },
    "contract": {
     "gold_pass": false,
@@ -23878,7 +24212,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004808458004845306
+    "gold_solver_time_s": 0.006223250005859882
    },
    "extraction": {
     "n_llm": {
@@ -23923,7 +24257,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.75
+    "type_acc": 0.75,
+    "coverage": 0.8125
    },
    "contract": {
     "gold_pass": false,
@@ -23950,7 +24285,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0036041249986737967
+    "gold_solver_time_s": 0.006149915992864408
    },
    "extraction": {
     "n_llm": {
@@ -23995,7 +24330,8 @@
     "attr_acc": 0.75,
     "pk_acc": 0.75,
     "fk_acc": 1.0,
-    "type_acc": 0.8947368421052632
+    "type_acc": 0.8947368421052632,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -24022,7 +24358,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.006419041994377039
+    "gold_solver_time_s": 0.008855082996888086
    },
    "extraction": {
     "n_llm": {
@@ -24067,7 +24403,8 @@
     "attr_acc": 0.8,
     "pk_acc": 0.8,
     "fk_acc": 0.8,
-    "type_acc": 0.6153846153846154
+    "type_acc": 0.6153846153846154,
+    "coverage": 0.9230769230769231
    },
    "contract": {
     "gold_pass": false,
@@ -24097,7 +24434,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 6,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.01202545799606014
+    "gold_solver_time_s": 0.017160750008770265
    },
    "extraction": {
     "n_llm": {
@@ -24143,7 +24480,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.8888888888888888,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.9
+    "type_acc": 0.9,
+    "coverage": 0.9
    },
    "contract": {
     "gold_pass": false,
@@ -24170,7 +24508,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 5,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.013653124988195486
+    "gold_solver_time_s": 0.01833158299268689
    },
    "extraction": {
     "n_llm": {
@@ -24215,7 +24553,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.5882352941176471
+    "type_acc": 0.5882352941176471,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -24241,7 +24580,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004843707996769808
+    "gold_solver_time_s": 0.007644958997843787
    },
    "extraction": {
     "n_llm": {
@@ -24286,7 +24625,8 @@
     "attr_acc": 0.6666666666666666,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.6666666666666666
+    "type_acc": 0.6666666666666666,
+    "coverage": 0.6666666666666666
    },
    "contract": {
     "gold_pass": true,
@@ -24307,7 +24647,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0022253749921219423
+    "gold_solver_time_s": 0.0025694169889902696
    },
    "extraction": {
     "n_llm": {
@@ -24352,7 +24692,8 @@
     "attr_acc": 0.75,
     "pk_acc": 0.75,
     "fk_acc": 1.0,
-    "type_acc": 0.9545454545454546
+    "type_acc": 0.9545454545454546,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -24379,7 +24720,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.006877834006445482
+    "gold_solver_time_s": 0.009684499993454665
    },
    "extraction": {
     "n_llm": {
@@ -24424,7 +24765,8 @@
     "attr_acc": 0.5714285714285714,
     "pk_acc": 0.5714285714285714,
     "fk_acc": 0.42857142857142855,
-    "type_acc": 0.6
+    "type_acc": 0.6,
+    "coverage": 0.7
    },
    "contract": {
     "gold_pass": false,
@@ -24454,7 +24796,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 4,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.008644332992844284
+    "gold_solver_time_s": 0.012367125003947876
    },
    "extraction": {
     "n_llm": {
@@ -24499,7 +24841,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.75,
     "fk_acc": 0.5,
-    "type_acc": 0.6428571428571429
+    "type_acc": 0.6428571428571429,
+    "coverage": 0.6428571428571429
    },
    "contract": {
     "gold_pass": false,
@@ -24525,7 +24868,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0033071670040953904
+    "gold_solver_time_s": 0.004918082995573059
    },
    "extraction": {
     "n_llm": {
@@ -24570,7 +24913,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 1.0
+    "type_acc": 1.0,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -24596,7 +24940,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 3,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.006364625005517155
+    "gold_solver_time_s": 0.009214457997586578
    },
    "extraction": {
     "n_llm": {
@@ -24641,7 +24985,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.75,
     "fk_acc": 0.25,
-    "type_acc": 0.5238095238095238
+    "type_acc": 0.5238095238095238,
+    "coverage": 0.7619047619047619
    },
    "contract": {
     "gold_pass": true,
@@ -24662,7 +25007,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0027473330119391903
+    "gold_solver_time_s": 0.004317541010095738
    },
    "extraction": {
     "n_llm": {
@@ -24708,7 +25053,8 @@
     "attr_acc": 0.45454545454545453,
     "pk_acc": 0.7272727272727273,
     "fk_acc": 0.7272727272727273,
-    "type_acc": 0.813953488372093
+    "type_acc": 0.813953488372093,
+    "coverage": 0.8372093023255814
    },
    "contract": {
     "gold_pass": false,
@@ -24737,7 +25083,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 5,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.015414291992783546
+    "gold_solver_time_s": 0.022107208002125844
    },
    "extraction": {
     "n_llm": {
@@ -24782,7 +25128,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.5,
     "fk_acc": 0.5,
-    "type_acc": 0.3333333333333333
+    "type_acc": 0.3333333333333333,
+    "coverage": 0.4166666666666667
    },
    "contract": {
     "gold_pass": false,
@@ -24808,7 +25155,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0029688750073546544
+    "gold_solver_time_s": 0.004356499994173646
    },
    "extraction": {
     "n_llm": {
@@ -24854,7 +25201,8 @@
     "attr_acc": 0.6,
     "pk_acc": 0.6,
     "fk_acc": 0.8,
-    "type_acc": 0.8888888888888888
+    "type_acc": 0.8888888888888888,
+    "coverage": 0.8888888888888888
    },
    "contract": {
     "gold_pass": false,
@@ -24881,7 +25229,7 @@
     "schema_dropped": 1,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.007107833996997215
+    "gold_solver_time_s": 0.009172791003948078
    },
    "extraction": {
     "n_llm": {
@@ -24926,7 +25274,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.38461538461538464
+    "type_acc": 0.38461538461538464,
+    "coverage": 0.38461538461538464
    },
    "contract": {
     "gold_pass": true,
@@ -24947,7 +25296,7 @@
     "schema_dropped": 12,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0017414589965483174
+    "gold_solver_time_s": 0.0024144590133801103
    },
    "extraction": {
     "n_llm": {
@@ -24993,7 +25342,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 1.0
+    "type_acc": 1.0,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -25019,7 +25369,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.008178000003681518
+    "gold_solver_time_s": 0.01005441699817311
    },
    "extraction": {
     "n_llm": {
@@ -25064,7 +25414,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 0.8,
-    "type_acc": 1.0
+    "type_acc": 1.0,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -25091,7 +25442,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 6,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.011958000002778135
+    "gold_solver_time_s": 0.014427333997446112
    },
    "extraction": {
     "n_llm": {
@@ -25137,7 +25488,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.75,
     "fk_acc": 0.5,
-    "type_acc": 0.3333333333333333
+    "type_acc": 0.3333333333333333,
+    "coverage": 0.6
    },
    "contract": {
     "gold_pass": false,
@@ -25163,7 +25515,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0033555420086486265
+    "gold_solver_time_s": 0.005085374999907799
    },
    "extraction": {
     "n_llm": {
@@ -25209,7 +25561,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.2,
     "fk_acc": 0.6,
-    "type_acc": 0.5789473684210527
+    "type_acc": 0.5789473684210527,
+    "coverage": 0.5789473684210527
    },
    "contract": {
     "gold_pass": false,
@@ -25239,7 +25592,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 4,
     "rejected_valid": 4,
-    "gold_solver_time_s": 0.0063464999984717
+    "gold_solver_time_s": 0.00870691699674353
    },
    "extraction": {
     "n_llm": {
@@ -25285,7 +25638,8 @@
     "attr_acc": 0.2857142857142857,
     "pk_acc": 0.5714285714285714,
     "fk_acc": 0.2857142857142857,
-    "type_acc": 0.5128205128205128
+    "type_acc": 0.5128205128205128,
+    "coverage": 0.7692307692307693
    },
    "contract": {
     "gold_pass": false,
@@ -25312,7 +25666,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 0,
     "rejected_valid": 2,
-    "gold_solver_time_s": 0.008123665989842266
+    "gold_solver_time_s": 0.011203125002793968
    },
    "extraction": {
     "n_llm": {
@@ -25358,7 +25712,8 @@
     "attr_acc": 0.4,
     "pk_acc": 0.4,
     "fk_acc": 0.8,
-    "type_acc": 0.76
+    "type_acc": 0.76,
+    "coverage": 0.96
    },
    "contract": {
     "gold_pass": false,
@@ -25385,7 +25740,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 6,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.008682457992108539
+    "gold_solver_time_s": 0.011761500005377457
    },
    "extraction": {
     "n_llm": {
@@ -25430,7 +25785,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.6666666666666666,
     "fk_acc": 0.6666666666666666,
-    "type_acc": 0.3333333333333333
+    "type_acc": 0.3333333333333333,
+    "coverage": 0.6
    },
    "contract": {
     "gold_pass": true,
@@ -25451,7 +25807,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.001825875006034039
+    "gold_solver_time_s": 0.003225791995646432
    },
    "extraction": {
     "n_llm": {
@@ -25496,7 +25852,8 @@
     "attr_acc": 0.25,
     "pk_acc": 0.5,
     "fk_acc": 0.5,
-    "type_acc": 0.8125
+    "type_acc": 0.8125,
+    "coverage": 0.875
    },
    "contract": {
     "gold_pass": false,
@@ -25526,7 +25883,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 4,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.008358374994713813
+    "gold_solver_time_s": 0.011215083999559283
    },
    "extraction": {
     "n_llm": {
@@ -25572,7 +25929,8 @@
     "attr_acc": 0.7142857142857143,
     "pk_acc": 1.0,
     "fk_acc": 0.8571428571428571,
-    "type_acc": 0.9473684210526315
+    "type_acc": 0.9473684210526315,
+    "coverage": 0.9736842105263158
    },
    "contract": {
     "gold_pass": false,
@@ -25598,7 +25956,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.01262345899885986
+    "gold_solver_time_s": 0.01751049999438692
    },
    "extraction": {
     "n_llm": {
@@ -25644,7 +26002,8 @@
     "attr_acc": 0.4,
     "pk_acc": 0.6,
     "fk_acc": 0.6,
-    "type_acc": 0.6666666666666666
+    "type_acc": 0.6666666666666666,
+    "coverage": 0.7619047619047619
    },
    "contract": {
     "gold_pass": false,
@@ -25669,7 +26028,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 1,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.00405954199959524
+    "gold_solver_time_s": 0.004888250012299977
    },
    "extraction": {
     "n_llm": {
@@ -25715,7 +26074,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.9615384615384616
+    "type_acc": 0.9615384615384616,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -25741,7 +26101,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 5,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.011586499997065403
+    "gold_solver_time_s": 0.014302874988061376
    },
    "extraction": {
     "n_llm": {
@@ -25787,7 +26147,8 @@
     "attr_acc": 1.0,
     "pk_acc": 0.8,
     "fk_acc": 1.0,
-    "type_acc": 0.9354838709677419
+    "type_acc": 0.9354838709677419,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -25816,7 +26177,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.012004582997178659
+    "gold_solver_time_s": 0.015051082998979837
    },
    "extraction": {
     "n_llm": {
@@ -25861,7 +26222,8 @@
     "attr_acc": 0.8333333333333334,
     "pk_acc": 0.8333333333333334,
     "fk_acc": 0.8333333333333334,
-    "type_acc": 0.6666666666666666
+    "type_acc": 0.6666666666666666,
+    "coverage": 0.9696969696969697
    },
    "contract": {
     "gold_pass": false,
@@ -25890,7 +26252,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 2,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.012544584009447135
+    "gold_solver_time_s": 0.015844291003304534
    },
    "extraction": {
     "n_llm": {
@@ -25936,7 +26298,8 @@
     "attr_acc": 0.16666666666666666,
     "pk_acc": 0.5,
     "fk_acc": 0.5,
-    "type_acc": 0.52
+    "type_acc": 0.52,
+    "coverage": 0.56
    },
    "contract": {
     "gold_pass": true,
@@ -25957,7 +26320,7 @@
     "schema_dropped": 10,
     "accepted_invalid": 0,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0031435420096386224
+    "gold_solver_time_s": 0.003830166009720415
    },
    "extraction": {
     "n_llm": {
@@ -26002,7 +26365,8 @@
     "attr_acc": 0.4,
     "pk_acc": 0.6,
     "fk_acc": 0.4,
-    "type_acc": 0.7407407407407407
+    "type_acc": 0.7407407407407407,
+    "coverage": 0.8148148148148148
    },
    "contract": {
     "gold_pass": false,
@@ -26028,7 +26392,7 @@
     "schema_dropped": 7,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0048475410003447905
+    "gold_solver_time_s": 0.006072332995245233
    },
    "extraction": {
     "n_llm": {
@@ -26074,7 +26438,8 @@
     "attr_acc": 0.8,
     "pk_acc": 1.0,
     "fk_acc": 0.8,
-    "type_acc": 0.9285714285714286
+    "type_acc": 0.9285714285714286,
+    "coverage": 0.9642857142857143
    },
    "contract": {
     "gold_pass": false,
@@ -26100,7 +26465,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 0,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.010420166989206336
+    "gold_solver_time_s": 0.012425749999238178
    },
    "extraction": {
     "n_llm": {
@@ -26145,7 +26510,8 @@
     "attr_acc": 0.5714285714285714,
     "pk_acc": 0.7142857142857143,
     "fk_acc": 0.5714285714285714,
-    "type_acc": 0.7560975609756098
+    "type_acc": 0.7560975609756098,
+    "coverage": 0.7560975609756098
    },
    "contract": {
     "gold_pass": false,
@@ -26171,7 +26537,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 4,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.01056808298744727
+    "gold_solver_time_s": 0.012816457994631492
    },
    "extraction": {
     "n_llm": {
@@ -26217,7 +26583,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.5,
     "fk_acc": 0.0,
-    "type_acc": 0.16666666666666666
+    "type_acc": 0.16666666666666666,
+    "coverage": 0.3333333333333333
    },
    "contract": {
     "gold_pass": false,
@@ -26241,7 +26608,7 @@
     "schema_dropped": 2,
     "accepted_invalid": 1,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.001447709000785835
+    "gold_solver_time_s": 0.002133250003680587
    },
    "extraction": {
     "n_llm": {
@@ -26287,7 +26654,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.8461538461538461
+    "type_acc": 0.8461538461538461,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -26313,7 +26681,7 @@
     "schema_dropped": 0,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.004870624994509853
+    "gold_solver_time_s": 0.006102542000007816
    },
    "extraction": {
     "n_llm": {
@@ -26358,7 +26726,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.5,
     "fk_acc": 0.5,
-    "type_acc": 0.5
+    "type_acc": 0.5,
+    "coverage": 0.7307692307692307
    },
    "contract": {
     "gold_pass": false,
@@ -26384,7 +26753,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005000499993911944
+    "gold_solver_time_s": 0.007251458999235183
    },
    "extraction": {
     "n_llm": {
@@ -26430,7 +26799,8 @@
     "attr_acc": 0.0,
     "pk_acc": 0.75,
     "fk_acc": 0.0,
-    "type_acc": 0.2857142857142857
+    "type_acc": 0.2857142857142857,
+    "coverage": 0.35714285714285715
    },
    "contract": {
     "gold_pass": false,
@@ -26456,7 +26826,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.0029997499950695783
+    "gold_solver_time_s": 0.003911749998223968
    },
    "extraction": {
     "n_llm": {
@@ -26502,7 +26872,8 @@
     "attr_acc": 1.0,
     "pk_acc": 1.0,
     "fk_acc": 1.0,
-    "type_acc": 0.8571428571428571
+    "type_acc": 0.8571428571428571,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -26528,7 +26899,7 @@
     "schema_dropped": 3,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005007583007682115
+    "gold_solver_time_s": 0.006821957998909056
    },
    "extraction": {
     "n_llm": {
@@ -26573,7 +26944,8 @@
     "attr_acc": 0.16666666666666666,
     "pk_acc": 0.3333333333333333,
     "fk_acc": 0.3333333333333333,
-    "type_acc": 0.7391304347826086
+    "type_acc": 0.7391304347826086,
+    "coverage": 0.8260869565217391
    },
    "contract": {
     "gold_pass": false,
@@ -26601,7 +26973,7 @@
     "schema_dropped": 8,
     "accepted_invalid": 8,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.009345708007458597
+    "gold_solver_time_s": 0.012657582992687821
    },
    "extraction": {
     "n_llm": {
@@ -26647,7 +27019,8 @@
     "attr_acc": 0.3333333333333333,
     "pk_acc": 0.3333333333333333,
     "fk_acc": 0.1111111111111111,
-    "type_acc": 0.4
+    "type_acc": 0.4,
+    "coverage": 0.6285714285714286
    },
    "contract": {
     "gold_pass": false,
@@ -26677,7 +27050,7 @@
     "schema_dropped": 4,
     "accepted_invalid": 7,
     "rejected_valid": 4,
-    "gold_solver_time_s": 0.011485167007776909
+    "gold_solver_time_s": 0.014590667007723823
    },
    "extraction": {
     "n_llm": {
@@ -26722,7 +27095,8 @@
     "attr_acc": 0.5,
     "pk_acc": 0.8333333333333334,
     "fk_acc": 0.5,
-    "type_acc": 0.8076923076923077
+    "type_acc": 0.8076923076923077,
+    "coverage": 0.8076923076923077
    },
    "contract": {
     "gold_pass": false,
@@ -26748,7 +27122,7 @@
     "schema_dropped": 6,
     "accepted_invalid": 2,
     "rejected_valid": 0,
-    "gold_solver_time_s": 0.005756957994890399
+    "gold_solver_time_s": 0.007850124995457008
    },
    "extraction": {
     "n_llm": {
@@ -26793,7 +27167,8 @@
     "attr_acc": 1.0,
     "pk_acc": 0.8571428571428571,
     "fk_acc": 1.0,
-    "type_acc": 0.7857142857142857
+    "type_acc": 0.7857142857142857,
+    "coverage": 1.0
    },
    "contract": {
     "gold_pass": false,
@@ -26822,7 +27197,7 @@
     "schema_dropped": 5,
     "accepted_invalid": 5,
     "rejected_valid": 1,
-    "gold_solver_time_s": 0.013413958004093729
+    "gold_solver_time_s": 0.018625416996655986
    },
    "extraction": {
     "n_llm": {

@@ -50,6 +50,32 @@ def tables_of(c: Constraint) -> list[str]:
     return [c.table]
 
 
+def hint(c: Constraint) -> str:
+    """Return the DDL change that adds a missing constraint to the schema.
+
+    Args:
+        c: A constraint that the schema does not enforce.
+
+    Returns:
+        One instruction, without a final period.
+    """
+    match c:
+        case Key(primary=True):
+            return f"in {c.table}, write PRIMARY KEY ({', '.join(c.attrs)})"
+        case Key():
+            return f"in {c.table}, write UNIQUE ({', '.join(c.attrs)})"
+        case FD():
+            lhs = ", ".join(c.lhs)
+            return (f"move {', '.join(c.rhs)} from {c.table} to a table with PRIMARY KEY "
+                    f"({lhs}), or make ({lhs}) a key of {c.table}")  # fmt: skip
+        case Inclusion():
+            return (f"in {c.from_table}, write FOREIGN KEY ({', '.join(c.from_attrs)}) REFERENCES "
+                    f"{c.to_table} ({', '.join(c.to_attrs)}); {c.to_table} must have PRIMARY KEY "
+                    f"or UNIQUE on ({', '.join(c.to_attrs)})")  # fmt: skip
+        case NotNull():
+            return f"in {c.table}, write {c.attr} ... NOT NULL"
+
+
 def explain(v: Violation) -> str:
     """Return one line that states the direction and the violated constraint."""
     if v.direction == "too_weak":
@@ -82,13 +108,14 @@ def table_text(instance: Instance, table: str) -> str:
     return "\n".join(ln.rstrip() for ln in [f"{table}:", line, sep, *body])
 
 
-def render(violations: list[Violation], level: Level, attempt: int = 1) -> str:
+def render(violations: list[Violation], level: Level, attempt: int = 1, hints: bool = False) -> str:
     """Render violations as feedback text for the LLM.
 
     Args:
         violations: The violations from the check.
         level: F1, F1R, F2, or F3.
         attempt: The number of the checked schema, from 1. Only F1R uses it.
+        hints: At F2 and F3, add the DDL change that repairs each too-weak violation.
 
     Returns:
         The feedback text.
@@ -100,6 +127,8 @@ def render(violations: list[Violation], level: Level, attempt: int = 1) -> str:
     parts = [FAIL]
     for v in violations:
         parts.append(explain(v))
+        if hints and v.direction == "too_weak":
+            parts.append(f"  Fix: {hint(v.constraint)}.")
         if level == "F3":
             tables = "\n\n".join(table_text(v.instance, t) for t in tables_of(v.constraint))
             parts.append("  Example data:\n" + _indent(tables, "    "))

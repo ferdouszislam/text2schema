@@ -6,8 +6,10 @@ from pathlib import Path
 from typing import Any
 
 COLUMNS = ("config", "items", "status", "convergence", "table_f1", "attr_f1", "pk_acc",
-           "fk_acc", "type_acc", "gold_pass", "gold_pass_no_nn", "too_weak_no_nn",
+           "fk_acc", "type_acc", "coverage", "gold_pass", "gold_pass_no_nn", "too_weak_no_nn",
            "too_strong_no_nn", "sqlite_ai_rv", "extraction_p_r", "rounds", "tokens")  # fmt: skip
+
+MATCH_KEYS = ("table_f1", "attr_f1", "pk_acc", "fk_acc", "type_acc", "coverage")
 
 
 def _f(x: Any) -> str:
@@ -33,7 +35,7 @@ def row(label: str, scores: dict[str, Any], record: dict[str, Any]) -> dict[str,
         "config": label, "items": str(s["items"]),
         "status": " ".join(f"{n} {s['status'][n]}" for n in sorted(s["status"])),
         "convergence": " ".join(f"{x:.2f}" for x in conv) or "-",
-        **{key: _f(m[key]) for key in ("table_f1", "attr_f1", "pk_acc", "fk_acc", "type_acc")},
+        **{key: _f(m[key]) for key in MATCH_KEYS},
         "gold_pass": _f(c["gold_pass_rate"]), "gold_pass_no_nn": _f(c["gold_pass_rate_no_nn"]),
         "too_weak_no_nn": _f(c["too_weak_rate_no_nn"]),
         "too_strong_no_nn": _f(c["too_strong_rate_no_nn"]),
@@ -69,8 +71,11 @@ def mcnemar(a: dict[str, bool], b: dict[str, bool]) -> tuple[int, int, float]:
 
 
 def gold_pass(scores: dict[str, Any], key: str = "gold_pass_no_nn") -> dict[str, bool]:
-    """Return gold pass per item. An item without a schema is a fail (Q15)."""
-    return {i["item_id"]: bool(i.get("contract", {}).get(key)) for i in scores["items"]}
+    """Return gold pass per item. An item with an error or no schema fails (Q15)."""
+    items = scores["items"]
+    return {
+        i["item_id"]: i["status"] != "error" and bool(i.get("contract", {}).get(key)) for i in items
+    }
 
 
 def _load(path: Path) -> dict[str, Any]:

@@ -42,7 +42,8 @@ def match_metrics(gen: Schema, gold: Schema, al: Alignment) -> dict[str, float]:
         al: The attribute alignment from align(gen, gold).
 
     Returns:
-        table_f1, table_acc, attr_f1, attr_acc, pk_acc, fk_acc, type_acc.
+        table_f1, table_acc, attr_f1, attr_acc, pk_acc, fk_acc, type_acc, and coverage:
+        matched gold attributes over all gold attributes. Only matched ones are checked.
     """
     to_gen = {g: p for p, g in al.pairs}
     tmap = {g.split(".")[0]: p.split(".")[0] for p, g in al.pairs}
@@ -74,6 +75,7 @@ def match_metrics(gen: Schema, gold: Schema, al: Alignment) -> dict[str, float]:
         "pk_acc": sum(pk) / n_gold,
         "fk_acc": sum(fk) / n_gold,
         "type_acc": typed / max(len(gold_attrs), 1),
+        "coverage": len(al.pairs) / max(len(gold_attrs), 1),
     }
 
 

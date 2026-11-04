@@ -19,6 +19,7 @@ def test_gold_against_itself_is_perfect() -> None:
         )
         m = metrics(rec, item)
         assert m["match"]["table_f1"] == 1.0 and m["match"]["attr_f1"] == 1.0
+        assert m["match"]["coverage"] == 1.0
         assert m["match"]["pk_acc"] == m["match"]["fk_acc"] == m["match"]["type_acc"] == 1.0
         assert m["contract"]["gold_pass"] and m["contract"]["too_weak"] == {}
         assert m["extraction"]["recall"] == 1.0 and m["extraction"]["precision"] == 1.0

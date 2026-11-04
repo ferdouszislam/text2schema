@@ -10,7 +10,7 @@ from t2s.data.rschema import Item
 from t2s.eval.metrics import metrics
 from t2s.model import RunRecord
 
-MATCH = ("table_f1", "table_acc", "attr_f1", "attr_acc", "pk_acc", "fk_acc", "type_acc")
+MATCH = ("table_f1", "table_acc", "attr_f1", "attr_acc", "pk_acc", "fk_acc", "type_acc", "coverage")
 
 
 def _avg(rows: list[dict[str, Any]], group: str, key: str) -> float | None:
@@ -29,8 +29,9 @@ def _per_type(rows: list[dict[str, Any]], direction: str, total: str) -> dict[st
 
 
 def _pass_rate(rows: list[dict[str, Any]], key: str) -> float | None:
-    """Return the pass rate over all items. An item without a schema counts as a fail (Q15)."""
-    return mean(bool(r.get("contract", {}).get(key)) for r in rows) if rows else None
+    """Return the pass rate over all items. An item with an error or no schema fails (Q15)."""
+    ok = [r["status"] != "error" and bool(r.get("contract", {}).get(key)) for r in rows]
+    return mean(ok) if ok else None
 
 
 def summarize(per_item: list[dict[str, Any]]) -> dict[str, Any]:

@@ -77,7 +77,7 @@ def _feedback(rnd: Round, s: Settings) -> str:
     if rnd.schema_out is None:
         return f"{FAIL}\n- The DDL did not parse: {rnd.error}"
     violations = rnd.check.violations if rnd.check else []
-    return render(violations, s.feedback_level)
+    return render(violations, s.feedback_level, rnd.index + 1)
 
 
 def _first_schema(item: Item, s: Settings, client: LLMClient) -> Extraction[Schema]:

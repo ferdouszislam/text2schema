@@ -46,3 +46,8 @@ def test_rules_and_tables() -> None:
     assert "same (a, b)" in rule(FD(table="t", lhs=["a", "b"], rhs=["c"]))
     assert "non-NULL value of x" in rule(Key(table="t", attrs=["x"], primary=False))
     assert table_text(Instance(rows={}), "t") == "t: (no rows)"
+
+
+def test_f1r_names_the_attempt_only() -> None:
+    text = render([], "F1R", 3)
+    assert text.startswith(FAIL) and "attempt 3" in text and "differs" in text

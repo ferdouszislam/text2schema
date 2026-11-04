@@ -1,6 +1,8 @@
 """Render check violations as refinement feedback (brief section 4.8, ablation F1-F3).
 
-F1: fail only. F2: F1 plus the direction and the constraint in plain words.
+F1: fail only. F1R (Q16): F1 plus the attempt number and a request for a different schema, so a
+repeated answer does not repeat the prompt at temperature 0. F2: F1 plus the direction and the
+constraint in plain words.
 F3: F2 plus the counterexample instance as a small table per relation that the
 constraint names.
 """
@@ -9,7 +11,7 @@ from typing import Literal
 
 from t2s.model import FD, Constraint, Inclusion, Instance, Key, NotNull, Violation
 
-Level = Literal["F1", "F2", "F3"]
+Level = Literal["F1", "F1R", "F2", "F3"]
 FAIL = "Verification failed."
 NULL_TEXT = "NULL"
 
@@ -80,18 +82,21 @@ def table_text(instance: Instance, table: str) -> str:
     return "\n".join(ln.rstrip() for ln in [f"{table}:", line, sep, *body])
 
 
-def render(violations: list[Violation], level: Level) -> str:
+def render(violations: list[Violation], level: Level, attempt: int = 1) -> str:
     """Render violations as feedback text for the LLM.
 
     Args:
         violations: The violations from the check.
-        level: F1, F2, or F3.
+        level: F1, F1R, F2, or F3.
+        attempt: The number of the checked schema, from 1. Only F1R uses it.
 
     Returns:
         The feedback text.
     """
     if level == "F1":
         return FAIL
+    if level == "F1R":
+        return f"{FAIL}\nThis was attempt {attempt}. Write a schema that differs from this one."
     parts = [FAIL]
     for v in violations:
         parts.append(explain(v))

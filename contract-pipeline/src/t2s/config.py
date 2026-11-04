@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     name: str = "default"
     run_id: str | None = None
     configuration: Literal["C1", "C2", "C3", "C4"] = "C2"
-    feedback_level: Literal["F1", "F2", "F3"] = "F3"
+    feedback_level: Literal["F1", "F1R", "F2", "F3"] = "F3"
     max_rounds: int = 4
     item_limit: int | None = None
     item_ids: list[str] | None = None

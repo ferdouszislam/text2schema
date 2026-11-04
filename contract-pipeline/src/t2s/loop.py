@@ -22,7 +22,7 @@ from t2s.extract_staged import staged_contract_call
 from t2s.feedback import FAIL, render
 from t2s.gold import gold_contract
 from t2s.llm import LLMClient
-from t2s.model import CheckResult, Contract, ItemRecord, Round, Schema, Table
+from t2s.model import CheckResult, Contract, ItemRecord, NotNull, Round, Schema, Table
 from t2s.verify.check import check_contracts
 
 _log = log.get("loop")
@@ -63,6 +63,13 @@ def verify(
     spec = amend.apply(spec) if amend is not None else spec
     impl, dropped_impl = restrict(schema.as_contract(), {p[0] for p in al.pairs})
     result = check_contracts(impl, spec, s.bound_k, s.solver_timeout_s)
+    if s.skip_strong_notnull:  # the text rarely says that a value may be missing
+        kept = [
+            v
+            for v in result.violations
+            if v.direction != "too_strong" or not isinstance(v.constraint, NotNull)
+        ]
+        result = result.model_copy(update={"violations": kept})
     return result, dropped + dropped_impl
 
 

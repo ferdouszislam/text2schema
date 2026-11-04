@@ -27,6 +27,7 @@ class Settings(BaseSettings):
     contract_votes: int = 1
     check_ddl: bool = False
     disputes: bool = False
+    skip_strong_notnull: bool = False
     item_limit: int | None = None
     item_ids: list[str] | None = None
     split: Literal["all", "tune", "heldout"] = "all"

@@ -99,3 +99,11 @@ def test_check_ddl_fails_a_schema_that_sqlite_cannot_build() -> None:
     assert "foreign key mismatch" in (rec.rounds[0].feedback or "")
     off = refine(ITEM, _s(), Mock([fk_to_name]))  # type: ignore[arg-type]
     assert off.status == "pass" and len(off.rounds) == 1
+
+
+def test_skip_strong_notnull_ignores_extra_not_null() -> None:
+    no_nn = {**CONTRACT, "not_nulls": []}
+    on = refine(ITEM, _s(skip_strong_notnull=True), Mock([GOOD], no_nn))  # type: ignore[arg-type]
+    assert on.status == "pass" and len(on.rounds) == 1
+    off = refine(ITEM, _s(max_rounds=1), Mock([GOOD, GOOD], no_nn))  # type: ignore[arg-type]
+    assert off.status == "fail"

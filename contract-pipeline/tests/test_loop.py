@@ -87,3 +87,15 @@ def test_c4_synthesizes_from_contract() -> None:
     assert rec.final_schema.tables[0].name == "dept"
     rec = refine(ITEM, _s(configuration="C4"), Mock([], contract="{bad"))  # type: ignore[arg-type]
     assert rec.status == "error"
+
+
+def test_check_ddl_fails_a_schema_that_sqlite_cannot_build() -> None:
+    fk_to_name = (
+        "CREATE TABLE dept (id INTEGER PRIMARY KEY, name TEXT NOT NULL);"
+        "CREATE TABLE emp (id INTEGER PRIMARY KEY, dept TEXT REFERENCES dept (name));"
+    )
+    rec = refine(ITEM, _s(check_ddl=True), Mock([fk_to_name, GOOD]))  # type: ignore[arg-type]
+    assert rec.status == "pass" and len(rec.rounds) == 2
+    assert "foreign key mismatch" in (rec.rounds[0].feedback or "")
+    off = refine(ITEM, _s(), Mock([fk_to_name]))  # type: ignore[arg-type]
+    assert off.status == "pass" and len(off.rounds) == 1

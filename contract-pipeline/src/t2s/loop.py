@@ -15,6 +15,7 @@ from t2s.config import Settings
 from t2s.data.rschema import Item
 from t2s.ddl import DDL_TYPE, to_ddl
 from t2s.errors import LLMError
+from t2s.eval.sqlite_check import ddl_error
 from t2s.extract import Extraction, code_block, contract_call, schema_call
 from t2s.feedback import FAIL, render
 from t2s.gold import gold_contract
@@ -77,7 +78,10 @@ def _feedback(rnd: Round, s: Settings) -> str:
     if rnd.schema_out is None:
         return f"{FAIL}\n- The DDL did not parse: {rnd.error}"
     violations = rnd.check.violations if rnd.check else []
-    return render(violations, s.feedback_level, rnd.index + 1)
+    text = render(violations, s.feedback_level, rnd.index + 1, s.hints)
+    if rnd.error:
+        text += f"\n- SQLite cannot build the schema: {rnd.error}"
+    return text
 
 
 def _first_schema(item: Item, s: Settings, client: LLMClient) -> Extraction[Schema]:
@@ -107,8 +111,10 @@ def _check_round(rnd: Round, contract: Contract, s: Settings, client: LLMClient)
         return False
     with tracing.tracer().start_as_current_span("check"):
         rnd.check, rnd.dropped = verify(rnd.schema_out, contract, s, client)
+    if s.check_ddl:
+        rnd.error = ddl_error(rnd.schema_out)
     _log.info("round_checked", passed=rnd.check.passed, violations=len(rnd.check.violations))
-    return rnd.check.passed
+    return rnd.check.passed and rnd.error is None
 
 
 def _revise(item: Item, prev: Round, s: Settings, client: LLMClient) -> Round:

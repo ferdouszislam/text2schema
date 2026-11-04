@@ -1,0 +1,5 @@
+name: tune-t6-skipnn
+configuration: C2
+feedback_level: F2
+split: tune
+skip_strong_notnull: true

@@ -1,0 +1,5 @@
+name: tune-t7-rounds8
+configuration: C2
+feedback_level: F2
+split: tune
+max_rounds: 8

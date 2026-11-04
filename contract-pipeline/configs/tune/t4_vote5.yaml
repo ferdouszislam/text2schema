@@ -1,0 +1,6 @@
+name: tune-t4-vote5
+configuration: C2
+feedback_level: F2
+split: tune
+extraction: staged
+contract_votes: 5

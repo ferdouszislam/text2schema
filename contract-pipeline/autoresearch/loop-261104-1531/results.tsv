@@ -1,0 +1,12 @@
+# metric_direction: higher_is_better
+# goal: raise gold pass rate (no NotNull, SQLite must build) on the 100-item tuning split; held-out 281 items untouched
+# verify: bash scripts/tune_measure.sh <config> <run_id>   guard: uv run pytest -q && uv run mypy && uv run ruff check src tests
+iteration	timestamp	commit	metric	delta	guard	guard-metric	status	description
+0	2026-11-04T21:31:45Z	dc2f870	0.3800	0.0	pass	full=0.1400 errors=2	baseline	C2-F2 as in the final runs
+1	2026-11-04T21:34:22Z	dc2f870	0.3800	0.0	pass	full=0.1400 errors=2 ddl_invalid=0	discard	SQLite build feedback (check_ddl): no effect, no tuning schema was invalid; flag kept off
+2	2026-11-04T21:34:22Z	b304b48	0.3700	-0.0100	pass	full=0.1300 errors=2 ddl_invalid=5	discard	fix hints for too-weak violations: worse, hints led to 5 FKs on non-key columns; flag kept off
+5	2026-11-04T21:48:56Z	bcdb25f	0.2800	-0.1000	pass	full=0.0900 errors=2 ddl_invalid=3	discard	dispute channel: much worse; 74 keeps and 65 disputes accepted with valid quotes, so the model justified extra restrictions the reference lacks; flag kept off
+3	2026-11-04T22:08:15Z	418dd61	0.3800	0.0	pass	full=0.1100 errors=6 ddl_invalid=1	discard	staged extraction: tie; stage 1 still hits the 2048-token cap on 3 items; extraction P/R 0.33/0.63 vs 0.31/0.67
+4	2026-11-04T22:08:15Z	418dd61	0.3800	0.0	pass	full=0.1200 errors=3 ddl_invalid=1	discard	staged + 5-vote: tie at 5x the rules calls; P/R 0.33/0.64
+6	2026-11-04T22:10:38Z	968187f	0.3700	-0.0100	pass	full=0.1400 errors=2 ddl_invalid=3	discard	skip too-strong NOT NULL in the loop: one item worse
+7	2026-11-04T22:10:38Z	968187f	0.3800	0.0	pass	full=0.1400 errors=2 ddl_invalid=2	discard	8 revision rounds instead of 4: tie

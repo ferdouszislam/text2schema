@@ -1,0 +1,52 @@
+{
+ "C2-F1": {
+  "same": 1236,
+  "too_strong:NotNull:down": 8,
+  "too_strong:NotNull:up": 8,
+  "toward": 15,
+  "too_weak:Key:down": 5,
+  "too_weak:NotNull:down": 1,
+  "away": 14,
+  "too_weak:Key:up": 8,
+  "too_strong:Key:down": 12,
+  "too_strong:Inclusion:down": 4,
+  "too_strong:Key:up": 5,
+  "too_weak:Inclusion:up": 6,
+  "too_weak:Inclusion:down": 4,
+  "too_strong:Inclusion:up": 2
+ },
+ "C2-F2": {
+  "toward": 253,
+  "too_strong:Key:down": 239,
+  "too_weak:Key:down": 27,
+  "same": 300,
+  "too_strong:NotNull:down": 166,
+  "too_strong:NotNull:up": 146,
+  "too_weak:NotNull:up": 24,
+  "too_weak:NotNull:down": 22,
+  "away": 60,
+  "too_strong:Key:up": 37,
+  "too_weak:Inclusion:up": 8,
+  "too_weak:Inclusion:down": 9,
+  "too_weak:Key:up": 30,
+  "too_strong:Inclusion:up": 8,
+  "too_strong:Inclusion:down": 2
+ },
+ "C2-F3": {
+  "toward": 261,
+  "too_strong:Key:down": 248,
+  "too_strong:NotNull:up": 134,
+  "too_strong:NotNull:down": 160,
+  "too_weak:Key:down": 26,
+  "same": 247,
+  "too_weak:NotNull:up": 22,
+  "too_weak:NotNull:down": 21,
+  "away": 67,
+  "too_strong:Key:up": 41,
+  "too_strong:Inclusion:down": 5,
+  "too_weak:Key:up": 35,
+  "too_weak:Inclusion:down": 7,
+  "too_strong:Inclusion:up": 9,
+  "too_weak:Inclusion:up": 6
+ }
+}

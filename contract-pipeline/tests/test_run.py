@@ -7,8 +7,8 @@ from t2s.config import Settings, load_settings
 from t2s.data.rschema import Item
 from t2s.ddl import parse_ddl
 from t2s.eval.summary import convergence
-from t2s.model import CheckResult, ItemRecord, Round, RunRecord
-from t2s.run import Runner, git_info, select_items
+from t2s.model import CheckResult, ItemRecord, Round, RunRecord, Schema
+from t2s.run import Runner, git_info, select_items, tune_ids
 
 DDL = "CREATE TABLE t (a INTEGER PRIMARY KEY);"
 ITEMS = [
@@ -83,3 +83,16 @@ def test_resume_retries_error_items(tmp_path: Path) -> None:
     assert sorted(r.status for r in rec.items) == ["pass", "pass"]
     db = sqlite3.connect(tmp_path / "runs.db")
     assert db.execute("SELECT COUNT(*) FROM items WHERE status='error'").fetchone()[0] == 0
+
+
+def test_tune_and_heldout_splits_are_disjoint_and_stable() -> None:
+    ids = [f"i{n}" for n in range(50)]
+    a, b = tune_ids(ids, 10, 1), tune_ids(list(reversed(ids)), 10, 1)
+    assert a == b and len(a) == 10
+    items = [
+        Item(item_id=i, description="", gold_ddl="", gold_schema=Schema(tables=[])) for i in ids
+    ]
+    tune = select_items(items, load_settings(None, split="tune", split_size=10, split_seed=1))
+    held = select_items(items, load_settings(None, split="heldout", split_size=10, split_seed=1))
+    assert {i.item_id for i in tune} == a and len(held) == 40
+    assert not a & {i.item_id for i in held}

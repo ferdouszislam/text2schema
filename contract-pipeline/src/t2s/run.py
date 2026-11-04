@@ -7,6 +7,7 @@ goes to results/<run_id>.json as a RunRecord.
 """
 
 import json
+import random
 import subprocess
 import sys
 import threading
@@ -44,8 +45,20 @@ def git_info() -> tuple[str, str | None]:
     return sha.strip(), (tag.stdout.strip() or None) if tag.returncode == 0 else None
 
 
+def tune_ids(ids: list[str], size: int, seed: int) -> set[str]:
+    """Return the item IDs of the tuning split: a seeded random sample of the sorted IDs."""
+    return set(random.Random(seed).sample(sorted(ids), min(size, len(ids))))
+
+
 def select_items(items: list[Item], s: Settings) -> list[Item]:
-    """Apply the item_ids and item_limit settings."""
+    """Apply the split, item_ids, and item_limit settings.
+
+    The tuning split is for development of the pipeline. The held-out split is all other
+    items, for the final test of a tuned pipeline.
+    """
+    if s.split != "all":
+        tune = tune_ids([i.item_id for i in items], s.split_size, s.split_seed)
+        items = [i for i in items if (i.item_id in tune) == (s.split == "tune")]
     if s.item_ids is not None:
         wanted = set(s.item_ids)
         items = [i for i in items if i.item_id in wanted]

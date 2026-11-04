@@ -22,8 +22,13 @@ class Settings(BaseSettings):
     configuration: Literal["C1", "C2", "C3", "C4"] = "C2"
     feedback_level: Literal["F1", "F1R", "F2", "F3"] = "F3"
     max_rounds: int = 4
+    hints: bool = False
+    check_ddl: bool = False
     item_limit: int | None = None
     item_ids: list[str] | None = None
+    split: Literal["all", "tune", "heldout"] = "all"
+    split_size: int = 100
+    split_seed: int = 664
 
     bound_k: int = 3
     solver_timeout_s: float = 10.0

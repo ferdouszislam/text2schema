@@ -87,6 +87,8 @@ def test_c4_synthesizes_from_contract() -> None:
     assert rec.final_schema.tables[0].name == "dept"
     rec = refine(ITEM, _s(configuration="C4"), Mock([], contract="{bad"))  # type: ignore[arg-type]
     assert rec.status == "error"
+    plus = refine(ITEM, _s(configuration="C4", c4_plus=True), Mock([]))  # type: ignore[arg-type]
+    assert plus.status == "done" and plus.rounds[0].prompt_version == "bernstein-plus-v1"
 
 
 def test_check_ddl_fails_a_schema_that_sqlite_cannot_build() -> None:

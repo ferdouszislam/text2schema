@@ -184,9 +184,11 @@ def _run_c4(item: Item, s: Settings, client: LLMClient, rec: ItemRecord) -> None
         rec.status, rec.error = "error", "contract extraction failed"
         return
     rec.contract = contract
-    schema = bernstein.from_contract(contract)
-    rec.rounds.append(Round(index=0, prompt="", prompt_version="bernstein-v1", request={},
-                            response=to_ddl(schema), schema_out=schema))  # fmt: skip
+    schema, notes = (bernstein.from_contract_plus(contract) if s.c4_plus
+                     else (bernstein.from_contract(contract), []))  # fmt: skip
+    version = "bernstein-plus-v1" if s.c4_plus else "bernstein-v1"
+    rec.rounds.append(Round(index=0, prompt="", prompt_version=version, request={},
+                            response=to_ddl(schema), schema_out=schema, dropped=notes))  # fmt: skip
     rec.status = "done"
 
 

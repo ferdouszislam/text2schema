@@ -70,3 +70,33 @@ def test_from_contract_merges_fk_attributes() -> None:
         "Dept",
         next(n for n in names - {"Dept", "Emp"}),
     }
+
+
+def test_c4_plus_applies_not_nulls_and_records_drops() -> None:
+    from t2s.baselines.bernstein import from_contract_plus
+    from t2s.eval.sqlite_check import ddl_error
+    from t2s.model import Contract, Inclusion, Key, NotNull
+
+    attrs = [Attribute(table="Dept", name=n, dtype="int") for n in ("id", "name")]
+    attrs += [Attribute(table="Emp", name=n, dtype="int") for n in ("eid", "dept", "city")]
+    c = Contract(
+        attributes=attrs,
+        keys=[
+            Key(table="Dept", attrs=["id"], primary=True),
+            Key(table="Emp", attrs=["eid"], primary=True),
+        ],
+        inclusions=[
+            Inclusion(from_table="Emp", from_attrs=["dept"], to_table="Dept", to_attrs=["id"]),
+            Inclusion(from_table="Dept", from_attrs=["name"], to_table="Emp", to_attrs=["city"]),
+        ],
+        not_nulls=[NotNull(table="Emp", attr="dept"), NotNull(table="Dept", attr="name")],
+        source="llm",
+    )
+    sch, notes = from_contract_plus(c)
+    t = {x.name: x for x in sch.tables}
+    assert [(i.from_table, i.to_table) for i in t["Emp"].inclusions] == [("Emp", "Dept")]
+    nn = {(n.table, n.attr) for x in sch.tables for n in x.not_nulls}
+    assert ("Emp", "id") in nn  # Emp.dept merged with Dept.id, so the column is named id
+    assert len(notes) == 1 and "Dept['name'] -> Emp['city']" in notes[0]
+    assert ddl_error(sch) is None
+    assert from_contract_plus(c) == (sch, notes)  # deterministic

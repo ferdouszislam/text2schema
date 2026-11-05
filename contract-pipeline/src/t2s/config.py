@@ -28,6 +28,7 @@ class Settings(BaseSettings):
     check_ddl: bool = False
     disputes: bool = False
     skip_strong_notnull: bool = False
+    c4_plus: bool = False  # C4 only: apply the LLM inclusions and NOT NULLs after synthesis (D9)
     item_limit: int | None = None
     item_ids: list[str] | None = None
     split: Literal["all", "tune", "heldout"] = "all"

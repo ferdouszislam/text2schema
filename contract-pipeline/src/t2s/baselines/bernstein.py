@@ -7,7 +7,7 @@ holds one, (4) drop a relation whose attributes are a subset of another relation
 
 from itertools import combinations
 
-from t2s.model import Attribute, Contract, Inclusion, Key, Schema, Table
+from t2s.model import Attribute, Contract, Inclusion, Key, NotNull, Schema, Table
 
 FDSet = list[tuple[frozenset[str], frozenset[str]]]
 
@@ -92,6 +92,19 @@ def _table_name(i: int, key: frozenset[str], names: dict[frozenset[str], str] | 
     return (names or {}).get(key, default)
 
 
+Layout = tuple[list[tuple[frozenset[str], frozenset[str]]], list[str], list[dict[str, str]]]
+
+
+def layout(
+    universe: frozenset[str], fds: FDSet, names: dict[frozenset[str], str] | None = None
+) -> Layout:
+    """Return the relations, their table names, and per relation the column name of each qname."""
+    rels = relations(universe, fds)
+    tnames = [_table_name(i, key, names) for i, (_, key) in enumerate(rels)]
+    cols = [_column_names(sorted(attrs, key=lambda q: (q not in key, q))) for attrs, key in rels]
+    return rels, tnames, cols
+
+
 def synthesize(
     attributes: list[Attribute], fds: FDSet, names: dict[frozenset[str], str] | None = None
 ) -> Schema:
@@ -110,9 +123,7 @@ def synthesize(
         The schema.
     """
     by_q = {a.qname: a for a in attributes}
-    rels = relations(frozenset(by_q), fds)
-    tnames = [_table_name(i, key, names) for i, (_, key) in enumerate(rels)]
-    cols = [_column_names(sorted(attrs, key=lambda q: (q not in key, q))) for attrs, key in rels]
+    rels, tnames, cols = layout(frozenset(by_q), fds, names)
     tables = []
     for i, (attrs, key) in enumerate(rels):
         name, c = tnames[i], cols[i]
@@ -148,21 +159,9 @@ def _representatives(contract: Contract) -> dict[str, str]:
     return {q: find(q) for q in parent}
 
 
-def from_contract(contract: Contract) -> Schema:
-    """Synthesize a 3NF schema from an LLM contract (configuration C4).
-
-    Attributes linked by an inclusion dependency are one attribute of the universal relation,
-    named after the referenced side. Each key K of table T gives the FD K -> attributes of T.
-    Each FD of the contract is used as stated. A relation whose key is the primary key of a
-    contract table takes the name of that table.
-
-    Args:
-        contract: The contract.
-
-    Returns:
-        The synthesized schema.
-    """
-    rep = _representatives(contract)
+def _inputs(
+    contract: Contract, rep: dict[str, str]
+) -> tuple[list[Attribute], FDSet, dict[frozenset[str], str]]:
     by_q = {a.qname: a for a in contract.attributes}
     attrs = [by_q[q] for q in sorted(set(rep.values()))]
     fds: FDSet = []
@@ -177,4 +176,84 @@ def from_contract(contract: Contract) -> Schema:
         for k in contract.keys
         if k.primary
     }
-    return synthesize(attrs, fds, names)
+    return attrs, fds, names
+
+
+def from_contract(contract: Contract) -> Schema:
+    """Synthesize a 3NF schema from an LLM contract (configuration C4).
+
+    Attributes linked by an inclusion dependency are one attribute of the universal relation,
+    named after the referenced side. Each key K of table T gives the FD K -> attributes of T.
+    Each FD of the contract is used as stated. A relation whose key is the primary key of a
+    contract table takes the name of that table.
+
+    Args:
+        contract: The contract.
+
+    Returns:
+        The synthesized schema.
+    """
+    return synthesize(*_inputs(contract, _representatives(contract)))
+
+
+def _home(table: str, contract: Contract, rep: dict[str, str], rels: list[tuple[
+    frozenset[str], frozenset[str]]]) -> int:  # fmt: skip
+    """Return the relation that a contract table landed in.
+
+    It is the relation keyed by the table's primary key, else the relation that holds the most
+    of the table's attributes (the first one on a tie).
+    """
+    pk = next((k for k in contract.keys if k.table == table and k.primary), None)
+    if pk is not None:
+        key = frozenset(rep[f"{table}.{a}"] for a in pk.attrs)
+        for i, (_, rkey) in enumerate(rels):
+            if rkey == key:
+                return i
+    mine = {rep[a.qname] for a in contract.attributes if a.table == table}
+    return max(range(len(rels)), key=lambda i: (len(rels[i][0] & mine), -i))
+
+
+def from_contract_plus(contract: Contract) -> tuple[Schema, list[str]]:
+    """Synthesize as C4, then apply the LLM inclusions and NOT NULLs (configuration C4+, D9).
+
+    Each inclusion becomes a FOREIGN KEY on the relation that its from-table landed in, to the
+    relation keyed by its to-attributes. Each NOT NULL goes on its column in the relation that
+    its table landed in. A constraint whose attributes are not in that relation, or whose
+    target is not the key of a relation, is dropped and recorded.
+
+    Args:
+        contract: The contract.
+
+    Returns:
+        The schema, and one note per dropped constraint.
+    """
+    rep = _representatives(contract)
+    attrs, fds, names = _inputs(contract, rep)
+    schema = synthesize(attrs, fds, names)
+    rels, tnames, cols = layout(frozenset(a.qname for a in attrs), fds, names)
+    incs: list[list[Inclusion]] = [list(t.inclusions) for t in schema.tables]
+    nns: list[list[NotNull]] = [list(t.not_nulls) for t in schema.tables]
+    notes: list[str] = []
+    for inc in contract.inclusions:
+        dst = frozenset(rep[f"{inc.to_table}.{a}"] for a in inc.to_attrs)
+        i = _home(inc.from_table, contract, rep, rels)
+        j = next((k for k, (_, key) in enumerate(rels) if key == dst), None)
+        if j is None or j == i or not dst <= rels[i][0]:
+            notes.append(f"c4+: dropped {inc.from_table}{inc.from_attrs} -> "
+                         f"{inc.to_table}{inc.to_attrs}")  # fmt: skip
+            continue
+        fk = Inclusion(from_table=tnames[i], from_attrs=[cols[i][q] for q in sorted(dst)],
+                       to_table=tnames[j], to_attrs=[cols[j][q] for q in sorted(dst)])  # fmt: skip
+        if fk not in incs[i]:
+            incs[i].append(fk)
+    for nn in contract.not_nulls:
+        q, i = rep[f"{nn.table}.{nn.attr}"], _home(nn.table, contract, rep, rels)
+        if q not in rels[i][0]:
+            notes.append(f"c4+: dropped NOT NULL {nn.table}.{nn.attr}")
+            continue
+        n = NotNull(table=tnames[i], attr=cols[i][q])
+        if n not in nns[i]:
+            nns[i].append(n)
+    tables = [t.model_copy(update={"inclusions": incs[i], "not_nulls": nns[i]})
+              for i, t in enumerate(schema.tables)]  # fmt: skip
+    return Schema(tables=tables), notes

@@ -1,0 +1,5 @@
+name: heldout-t2-hints
+configuration: C2
+feedback_level: F2
+split: heldout
+hints: true

@@ -4,7 +4,7 @@ source scripts/env.sh && uv run python scripts/t22_loop_direction.py [label=run_
 For each C2 item and round, check the round's schema against the gold contract (aligned as in
 eval/metrics.py) and count violations by direction and type. A revision moves toward gold when
 its gold violations without NotNull go down. Writes results/summaries/t22_loop_direction.md,
-.json, and .html (an Altair chart).
+.json, and .html (an Altair chart), and the per-round counts as t22_rows.csv.
 """
 
 import json
@@ -110,6 +110,9 @@ def main() -> None:
     OUT.with_suffix(".json").write_text(
         json.dumps({k: dict(v) for k, v in moves.items()}, indent=1)
     )
+    pd.DataFrame(rows).to_csv(
+        OUT.with_name("t22_rows.csv"), index=False
+    )  # per item and round, for T24
     text = report(rows, moves)
     OUT.with_suffix(".md").write_text(text)
     print(text)

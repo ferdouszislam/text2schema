@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-c2e8952152310ff836fd617a104c99b7"}, "mark": {"type": "bar"}, "encoding": {"color": {"field": "grp", "type": "nominal"}, "x": {"field": "attr_f1", "type": "quantitative"}, "y": {"field": "item_id", "sort": "-x", "type": "nominal"}}, "title": "q3_f1_vs_gold", "transform": [{"filter": "datum.item_id != null"}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-c2e8952152310ff836fd617a104c99b7": [{"grp": "high_f1_fails_gold", "item_id": "67552f0a13602ec03b41a7a2", "attr_f1": 1.0, "n_gold_no_nn": 1, "gold_viol": "{\"too_strong:Key\": 1}"}, {"grp": "high_f1_fails_gold", "item_id": "67552f0a13602ec03b41a7a3", "attr_f1": 1.0, "n_gold_no_nn": 4, "gold_viol": "{\"too_strong:Key\": 2, \"too_strong:Inclusion\": 2}"}, {"grp": "high_f1_fails_gold", "item_id": "67552f0a13602ec03b41a7bb", "attr_f1": 1.0, "n_gold_no_nn": 2, "gold_viol": "{\"too_weak:Key\": 1, \"too_strong:Key\": 1}"}, {"grp": "high_f1_fails_gold", "item_id": "67552f0a13602ec03b41a80c", "attr_f1": 1.0, "n_gold_no_nn": 2, "gold_viol": "{\"too_strong:Inclusion\": 2}"}, {"grp": "high_f1_fails_gold", "item_id": "67552f0a13602ec03b41a849", "attr_f1": 1.0, "n_gold_no_nn": 4, "gold_viol": "{\"too_weak:Inclusion\": 2, \"too_strong:Key\": 2}"}, {"grp": "high_f1_fails_gold", "item_id": "67552f0a13602ec03b41a873", "attr_f1": 1.0, "n_gold_no_nn": 1, "gold_viol": "{\"too_weak:Key\": 1}"}, {"grp": "high_f1_fails_gold", "item_id": "67552f0a13602ec03b41a895", "attr_f1": 1.0, "n_gold_no_nn": 1, "gold_viol": "{\"too_strong:Inclusion\": 1}"}, {"grp": "high_f1_fails_gold", "item_id": "67552f0a13602ec03b41a8c9", "attr_f1": 1.0, "n_gold_no_nn": 1, "gold_viol": "{\"too_strong:Inclusion\": 1}"}, {"grp": "high_f1_fails_gold", "item_id": "67552f0a13602ec03b41a8d7", "attr_f1": 1.0, "n_gold_no_nn": 3, "gold_viol": "{\"too_strong:Key\": 3}"}, {"grp": "high_f1_fails_gold", "item_id": "67552f0a13602ec03b41a8f5", "attr_f1": 1.0, "n_gold_no_nn": 2, "gold_viol": "{\"too_weak:Key\": 1, \"too_strong:Key\": 1}"}, {"grp": "low_f1_passes_gold", "item_id": "67552f0b13602ec03b41aab9", "attr_f1": 0.2, "n_gold_no_nn": 0, "gold_viol": "{}"}, {"grp": "low_f1_passes_gold", "item_id": "67552f0b13602ec03b41aa45", "attr_f1": 0.226, "n_gold_no_nn": 0, "gold_viol": "{}"}, {"grp": "low_f1_passes_gold", "item_id": "67552f0a13602ec03b41a950", "attr_f1": 0.266, "n_gold_no_nn": 0, "gold_viol": "{}"}, {"grp": "low_f1_passes_gold", "item_id": "67552f0a13602ec03b41a874", "attr_f1": 0.272, "n_gold_no_nn": 0, "gold_viol": "{}"}, {"grp": "low_f1_passes_gold", "item_id": "67552f0b13602ec03b41aa68", "attr_f1": 0.299, "n_gold_no_nn": 0, "gold_viol": "{}"}, {"grp": "low_f1_passes_gold", "item_id": "67552f0a13602ec03b41a80d", "attr_f1": 0.35, "n_gold_no_nn": 0, "gold_viol": "{}"}, {"grp": "low_f1_passes_gold", "item_id": "67552f0a13602ec03b41a911", "attr_f1": 0.357, "n_gold_no_nn": 0, "gold_viol": "{}"}, {"grp": "low_f1_passes_gold", "item_id": "67552f0a13602ec03b41a7ce", "attr_f1": 0.371, "n_gold_no_nn": 0, "gold_viol": "{}"}, {"grp": "low_f1_passes_gold", "item_id": "67552f0b13602ec03b41ab0a", "attr_f1": 0.4, "n_gold_no_nn": 0, "gold_viol": "{}"}, {"grp": "low_f1_passes_gold", "item_id": "67552f0a13602ec03b41a7b5", "attr_f1": 0.42, "n_gold_no_nn": 0, "gold_viol": "{}"}, {"grp": "count_high_f1_fail", "item_id": null, "attr_f1": null, "n_gold_no_nn": 106, "gold_viol": null}, {"grp": "count_high_f1_pass", "item_id": null, "attr_f1": null, "n_gold_no_nn": 72, "gold_viol": null}, {"grp": "count_low_f1_fail", "item_id": null, "attr_f1": null, "n_gold_no_nn": 61, "gold_viol": null}, {"grp": "count_low_f1_pass", "item_id": null, "attr_f1": null, "n_gold_no_nn": 48, "gold_viol": null}, {"grp": "count_mid_f1_fail", "item_id": null, "attr_f1": null, "n_gold_no_nn": 63, "gold_viol": null}, {"grp": "count_mid_f1_pass", "item_id": null, "attr_f1": null, "n_gold_no_nn": 31, "gold_viol": null}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+run,revision_tokens,gold_v_round0,gold_v_last,removed,tokens_per_removed
+C2-F1,1314158,871,877,-6,
+C2-F1R,1328692,871,895,-24,
+C2-F2,719339,871,537,334,2154.0
+C2-F3,914668,871,534,337,2714.0

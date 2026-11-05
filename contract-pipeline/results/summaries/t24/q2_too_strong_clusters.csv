@@ -1,0 +1,21 @@
+kind,pattern,n,pct
+NotNull,other,297,27.9
+UNIQUE,name/title,239,22.4
+NotNull,date/time,119,11.2
+UNIQUE,email,94,8.8
+NotNull,phone/number,55,5.2
+UNIQUE,phone/number,43,4.0
+NotNull,status/type,42,3.9
+UNIQUE,other,32,3.0
+UNIQUE,id,29,2.7
+NotNull,name/title,25,2.3
+NotNull,id,19,1.8
+NotNull,amount,18,1.7
+Inclusion,id,16,1.5
+NotNull,email,16,1.5
+PRIMARY KEY,id,15,1.4
+PRIMARY KEY,date/time,2,0.2
+PRIMARY KEY,phone/number,2,0.2
+Inclusion,phone/number,1,0.1
+PRIMARY KEY,other,1,0.1
+UNIQUE,status/type,1,0.1

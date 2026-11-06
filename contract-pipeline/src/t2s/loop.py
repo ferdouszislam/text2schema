@@ -11,6 +11,7 @@ from typing import Any
 from t2s import log, store, tracing
 from t2s.align import align, project_with_drops, restrict
 from t2s.baselines import bernstein
+from t2s.compile import compile_contract
 from t2s.config import Settings
 from t2s.data.rschema import Item
 from t2s.ddl import DDL_TYPE, to_ddl
@@ -210,10 +211,31 @@ def _run_c4(item: Item, s: Settings, client: LLMClient, rec: ItemRecord) -> None
     rec.status = "done"
 
 
+def _run_c5(item: Item, s: Settings, client: LLMClient, rec: ItemRecord) -> None:
+    """Compile the contract to DDL, then check the DDL against the contract (T30, T31).
+
+    The check is translation validation: a violation is a contract rule that SQL cannot
+    state (a non-key FD, or a foreign key to a non-key). The item passes when there is none.
+    """
+    contract = _contract(item, s, client, rec)
+    if contract is None:
+        rec.status, rec.error = "error", "contract extraction failed"
+        return
+    rec.contract = contract
+    schema = compile_contract(contract)
+    rnd = Round(index=0, prompt="", prompt_version="compile-v1", request={},
+                response=to_ddl(schema), schema_out=schema)  # fmt: skip
+    rec.rounds.append(rnd)
+    rec.status = "pass" if _check_round(rnd, contract, s, client, Amendments()) else "fail"
+
+
 def _run(item: Item, s: Settings, client: LLMClient, rec: ItemRecord) -> None:
     _set_round(0)
     if s.configuration == "C4":
         _run_c4(item, s, client, rec)
+        return
+    if s.configuration == "C5":
+        _run_c5(item, s, client, rec)
         return
     if s.engine == "graph" or s.revision == "edit":
         from t2s.agents.graph import run_flow  # the graph module imports this one

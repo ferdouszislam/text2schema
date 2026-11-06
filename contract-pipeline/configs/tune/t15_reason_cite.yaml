@@ -1,0 +1,8 @@
+name: tune-t15-reason-cite
+configuration: C2
+feedback_level: F2
+split: tune
+contract_reasoning: medium
+contract_prompt: contract_r
+max_tokens: 16384
+llm_timeout_s: 600

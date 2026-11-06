@@ -1,9 +1,9 @@
-# T34 missing gold columns (final-c2_f2, compiled contracts)
+# T34 missing gold columns (final-c2_f2, compiled contracts, content=False)
 
 Items: 374; gold columns: 8126; missing: 1560 (19.2%)
 Items that pass without NOT NULL but fail strict (missing columns only): 120
 
-| class | columns | share | items where it is the only class |
+| class | columns | share | only class in item |
 |---|---|---|---|
 | A1 table name | 274 | 17.6% | 17 |
 | A2 no table | 687 | 44.0% | 18 |
@@ -14,8 +14,21 @@ Items that pass without NOT NULL but fail strict (missing columns only): 120
 | B3 absent id in text | 37 | 2.4% | 1 |
 | B3 absent id not in text | 11 | 0.7% | 0 |
 
-## Notes (hand-written by the developer, not produced by the script)
+Items by number of missing gold columns:
 
-Numbers in these notes come from one-off commands run in the session, not from the script above; they are not yet reproducible from the repository.
+| missing | items |
+|---|---|
+| 0 | 108 |
+| 1-2 | 71 |
+| 3-5 | 86 |
+| 6+ | 109 |
 
-With content matching, A1 falls from 274 to 15 columns: most A1 cases were table-name misses of the scorer. Of the 123 junction-style gold tables unmatched by name: 36 exist in the generated schema under another name, 43 are present as a FK column on an entity (convention difference), 22 are absent, 19 have an unmatched end table, 3 are self relations.
+Unmatched junction-style gold tables (2+ FKs, at most 4 columns):
+
+| what the generated schema has | tables |
+|---|---|
+| present as a FK column | 43 |
+| junction table under another name | 36 |
+| relationship absent | 22 |
+| an end table unmatched | 19 |
+| self relation | 3 |

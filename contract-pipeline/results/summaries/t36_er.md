@@ -6,20 +6,28 @@ Items: 100; ER failures: 0
 |---|---|---|---|---|---|
 | base | 0.450 | 0.130 | 0.410 | 0.150 | 0.499 |
 | few-shot | 0.470 | 0.140 | 0.420 | 0.160 | 0.530 |
-| ER standard | 0.240 | 0.060 | 0.220 | 0.070 | 0.405 |
-| ER model | 0.210 | 0.040 | 0.200 | 0.050 | 0.386 |
-| ER all | 0.210 | 0.020 | 0.200 | 0.030 | 0.360 |
+| ER standard, no time key | 0.240 | 0.060 | 0.220 | 0.070 | 0.405 |
+| ER standard + time key | 0.310 | 0.100 | 0.280 | 0.110 | 0.439 |
+| ER model, no time key | 0.210 | 0.040 | 0.200 | 0.050 | 0.386 |
+| ER model + time key | 0.290 | 0.080 | 0.270 | 0.090 | 0.425 |
+| ER all, no time key | 0.210 | 0.020 | 0.200 | 0.030 | 0.360 |
+| ER all + time key | 0.290 | 0.040 | 0.270 | 0.040 | 0.398 |
 
 few-shot vs base, full content: only few-shot 4, only base 3
 
-ER standard vs base, full content: only ER standard 3, only base 11
+ER standard, no time key vs base, full content: only ER standard, no time key 3, only base 11
 
-ER model vs base, full content: only ER model 3, only base 13
+ER standard + time key vs base, full content: only ER standard + time key 6, only base 10
 
-ER all vs base, full content: only ER all 2, only base 14
+ER model, no time key vs base, full content: only ER model, no time key 3, only base 13
 
-## Notes (hand-written by the developer, not produced by the script)
+ER model + time key vs base, full content: only ER model + time key 6, only base 12
 
-Numbers in these notes come from one-off commands run in the session, not from the script above; they are not yet reproducible from the repository.
+ER all, no time key vs base, full content: only ER all, no time key 2, only base 14
 
-Why ER-first loses: keys too strong (118 extra-key violations vs 50 for base). Gold keys a relationship or event table by its participants plus its time (Subscription_Record: customer, plan, subscription time); the mapping gave M:N tables (left, right), and the ER model makes events entities with their own id. With the time column added to relationship keys (er_map._is_time): standard 0.280, model 0.270, all 0.270 no_nn content; full content 0.110, 0.090, 0.040. Still below base (0.410, 0.150).
+ER all + time key vs base, full content: only ER all + time key 2, only base 13
+
+Gold-check violations (content matching, NotNull left out):
+
+- base: too_strong Inclusion 30, too_strong Key 50, too_weak Inclusion 28, too_weak Key 33
+- ER standard, no time key: too_strong Inclusion 31, too_strong Key 118, too_weak Inclusion 46, too_weak Key 46

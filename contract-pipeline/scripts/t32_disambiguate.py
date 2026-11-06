@@ -40,7 +40,10 @@ def gold_says_forbidden(c: Contract, r: object, gold: Schema) -> bool:
     return not s.extra and s.coverage > 0
 
 
-def strategies(ss: list[Contract], gold: Schema) -> tuple[dict[str, Contract], dict[str, int]]:
+Counts = dict[str, int]
+
+
+def strategies(ss: list[Contract], gold: Schema) -> tuple[dict[str, Contract], Counts, Counts]:
     union, count = support(ss)
     rules = union.constraints()
     n = len(ss)
@@ -57,7 +60,18 @@ def strategies(ss: list[Contract], gold: Schema) -> tuple[dict[str, Contract], d
         "all": keep(union, [r for i, r in ask if i in ok] + nn),
     }  # fmt: skip
     n_unique = sum(_unique(r) for _, r in ask)
-    return out, {"ask_unique": n_unique, "disputed": len(disputed), "all": len(ask)}
+    kinds: Counts = {}
+    for i, r in ask:
+        k = _kind(r)
+        kinds[f"{k} total"] = kinds.get(f"{k} total", 0) + 1
+        kinds[f"{k} wrong"] = kinds.get(f"{k} wrong", 0) + (i not in ok)
+    return out, {"ask_unique": n_unique, "disputed": len(disputed), "all": len(ask)}, kinds
+
+
+def _kind(r: object) -> str:
+    if isinstance(r, Key):
+        return "primary key" if r.primary else "UNIQUE key"
+    return type(r).__name__
 
 
 def _keep_unique(r: object, i: int, ok: set[int], support: int, n: int) -> bool:
@@ -72,6 +86,7 @@ def _unique(r: object) -> bool:
 def main() -> None:
     hits = {k: [0, 0] for k in NAMES}
     asked = {"ask_unique": 0, "disputed": 0, "all": 0}
+    kinds: dict[str, int] = {}
     n = 0
     for run in ("tune-t4-vote5", "heldout-t4"):
         for x in records(run):
@@ -79,7 +94,9 @@ def main() -> None:
             if len(ss) < 2:
                 continue
             gold = ITEMS[str(x["item_id"])].gold_schema
-            cs, q = strategies(ss, gold)
+            cs, q, ks = strategies(ss, gold)
+            for k, v in ks.items():
+                kinds[k] = kinds.get(k, 0) + v
             n += 1
             for k in q:
                 asked[k] += q[k]
@@ -95,6 +112,11 @@ def main() -> None:
     for k in NAMES:
         qs = f"{asked[k] / n:.1f}" if k in asked else "0"
         lines.append(f"| {k} | {qs} | {hits[k][0] / n:.3f} | {hits[k][1] / n:.3f} |")
+    lines += ["", "Union rules by type (NotNull left out); wrong = not implied by gold:", "",
+              "| rule type | rules | wrong | share wrong |", "|---|---|---|---|"]  # fmt: skip
+    for k in sorted({k.rsplit(" ", 1)[0] for k in kinds}):
+        tot, bad = kinds[f"{k} total"], kinds[f"{k} wrong"]
+        lines.append(f"| {k} | {tot} | {bad} | {bad / tot:.1%} |")
     OUT.write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

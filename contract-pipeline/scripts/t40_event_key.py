@@ -31,6 +31,30 @@ def event_keys(c: Contract) -> Contract:
     return c.model_copy(update={"keys": keys})
 
 
+def gold_shapes() -> dict[str, int]:
+    """Count how gold keys tables with two or more foreign keys and a time column."""
+    out: dict[str, int] = {}
+    for it in ITEMS:
+        for t in it.gold_schema.tables:
+            fk = {a for i in t.inclusions for a in i.from_attrs}
+            times = {
+                a.name for a in t.attributes if any(w in a.name.lower() for w in ("time", "date"))
+            }
+            if len(t.inclusions) < 2 or not times:
+                continue
+            pk = next((set(k.attrs) for k in t.keys if k.primary), set())
+            if not pk:
+                k = "no primary key"
+            elif pk <= fk | times and pk & times:
+                k = "foreign keys plus time"
+            elif pk <= fk:
+                k = "foreign keys only"
+            else:
+                k = "own id"
+            out[k] = out.get(k, 0) + 1
+    return out
+
+
 def load(path: str, key: str | None) -> list[Contract | None]:
     if key is None:
         return [
@@ -52,5 +76,11 @@ if __name__ == "__main__":
             s = [scores(event_keys(c) if fix and c else c, i) for i, c in enumerate(cs)]
             means = [sum(r[j] for r in s) / len(s) for j in range(5)]
             lines.append(f"| {name}{tag} | " + " | ".join(f"{x:.3f}" for x in means) + " |")
+    lines += [
+        "",
+        "Gold tables (tuning split) with two or more foreign keys and a time column, by key:",
+        "",
+    ]
+    lines += [f"- {k}: {v}" for k, v in sorted(gold_shapes().items())]
     Path("results/summaries/t40_event_key.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))

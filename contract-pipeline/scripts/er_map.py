@@ -39,7 +39,7 @@ def _ref_cols(to: str, key: list[str], role: str | None, taken: set[str]) -> lis
     return out
 
 
-def to_contract(er: dict[str, Any], policy: str) -> Contract:
+def to_contract(er: dict[str, Any], policy: str, time_key: bool = True) -> Contract:
     """Return the contract of the model under the policy. Bad parts are skipped."""
     ents = {e["name"]: e for e in er.get("entities", []) if e.get("name") and e.get("key")}
     attrs: list[Attribute] = []
@@ -65,7 +65,7 @@ def to_contract(er: dict[str, Any], policy: str) -> Contract:
         keys += [Key(table=n, attrs=u, primary=False) for u in e.get("unique", [])
                  if u and set(u) <= cols[n]]  # fmt: skip
     for r in er.get("relationships", []):
-        _relationship(r, ents, policy, add, cols, keys, incs)
+        _relationship(r, ents, policy, add, cols, keys, incs, time_key)
     return Contract(attributes=attrs, keys=keys, inclusions=incs, not_nulls=nns, source="llm")
 
 
@@ -77,6 +77,7 @@ def _relationship(
     cols: dict[str, set[str]],
     keys: list[Key],
     incs: list[Inclusion],
+    time_key: bool,
 ) -> None:
     f, t = r.get("from"), r.get("to")
     if f not in ents or t not in ents:
@@ -103,7 +104,7 @@ def _relationship(
         add(name, c, _key_type(ents[t], k), True)
     for a in r.get("attributes", []):
         add(name, a["name"], a.get("dtype"), False)
-    when = [a["name"] for a in r.get("attributes", []) if _is_time(a)]
+    when = [a["name"] for a in r.get("attributes", []) if time_key and _is_time(a)]
     pk = [*left, *right, *when] if card == "M:N" or when else left
     keys.append(Key(table=name, attrs=pk, primary=True))
     incs.append(Inclusion(from_table=name, from_attrs=left, to_table=f, to_attrs=list(fkey)))

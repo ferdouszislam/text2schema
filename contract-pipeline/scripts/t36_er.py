@@ -12,10 +12,13 @@ from pathlib import Path
 from typing import Any
 
 from er_map import to_contract
+from t30_compile_contract import EMBED, compile_contract
 from t35_fewshot import ITEMS, scores
 
+from t2s.align import align
 from t2s.config import load_settings
 from t2s.errors import LLMError, LLMResponseError
+from t2s.eval.metrics import contract_metrics
 from t2s.extract import parse_json
 from t2s.llm import LLMClient, load_prompt
 from t2s.model import Contract
@@ -35,11 +38,26 @@ def model_for(i: int) -> dict[str, Any] | None:
         return None
 
 
-def contract(er: dict[str, Any] | None, policy: str) -> Contract | None:
+def contract(er: dict[str, Any] | None, policy: str, time_key: bool = True) -> Contract | None:
     try:
-        return to_contract(er, policy) if er else None
+        return to_contract(er, policy, time_key) if er else None
     except (KeyError, TypeError, ValueError):
         return None
+
+
+def violations(cs: list[Contract | None]) -> str:
+    """Return the gold-check violation counts (NotNull left out) of the compiled contracts."""
+    out: dict[str, int] = {}
+    for c, it in zip(cs, ITEMS, strict=True):
+        if c is None:
+            continue
+        gen, gold = compile_contract(c), it.gold_schema
+        m = contract_metrics(gen, gold, align(gen, gold, EMBED, content=True), 3, 10)
+        for d in ("too_weak", "too_strong"):
+            for k, v in m[d].items():
+                if k != "NotNull":
+                    out[f"{d} {k}"] = out.get(f"{d} {k}", 0) + v
+    return ", ".join(f"{k} {v}" for k, v in sorted(out.items()))
 
 
 def row(name: str, cs: list[Contract | None]) -> tuple[str, list[list[float]]]:
@@ -59,7 +77,8 @@ def main() -> None:
     few = json.loads(Path("results/t35_fewshot_contracts.json").read_text())
     rows["few-shot"] = [Contract.model_validate(c) if c else None for c in few]
     for p in ("standard", "model", "all"):
-        rows[f"ER {p}"] = [contract(er, p) for er in ers]
+        rows[f"ER {p}, no time key"] = [contract(er, p, False) for er in ers]
+        rows[f"ER {p} + time key"] = [contract(er, p) for er in ers]
     lines = ["# T36 ER-first contracts with code mapping (tuning split, compiled)", "",
              f"Items: {len(ITEMS)}; ER failures: {sum(e is None for e in ers)}", "",
              HEAD, "|---|---|---|---|---|---|"]  # fmt: skip
@@ -74,6 +93,8 @@ def main() -> None:
         a = sum(x[3] > y[3] for x, y in zip(f, b, strict=True))
         c = sum(y[3] > x[3] for x, y in zip(f, b, strict=True))
         lines.append(f"\n{k} vs base, full content: only {k} {a}, only base {c}")
+    lines += ["", "Gold-check violations (content matching, NotNull left out):", ""]
+    lines += [f"- {k}: {violations(rows[k])}" for k in ("base", "ER standard, no time key")]
     OUT.write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

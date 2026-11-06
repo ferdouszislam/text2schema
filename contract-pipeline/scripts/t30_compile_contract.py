@@ -9,6 +9,7 @@ scored like the pipeline output and compared, per item, with that run's final sc
 
 import json
 import sys
+from math import comb
 from pathlib import Path
 
 from t2s.align import align
@@ -55,31 +56,43 @@ def compile_contract(c: Contract) -> Schema:
     return Schema(tables=list(tables.values()))
 
 
-def main(run: str) -> str:
-    n = comp_pass = loop_pass = comp_full = loop_full = 0
+def mcnemar(b: int, c: int) -> float:
+    """Return the two-sided exact McNemar p value for b and c discordant pairs."""
+    n, k = b + c, min(b, c)
+    return min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2**n) if n else 1.0
+
+
+def main(run: str) -> tuple[str, str]:
+    """Return the table row and the paired-test line of one run."""
+    comp: list[tuple[bool, bool]] = []
+    loop: list[tuple[bool, bool]] = []
     for line in Path(f"results/{run}.items.jsonl").read_text().splitlines():
         rec = json.loads(line)
         if not rec.get("contract") or not rec.get("final_schema"):
             continue
         gold = ITEMS[rec["item_id"]].gold_schema
-        n += 1
-        for gen, tag in ((compile_contract(Contract.model_validate(rec["contract"])), "c"),
-                         (Schema.model_validate(rec["final_schema"]), "l")):  # fmt: skip
+        for gen, out in ((compile_contract(Contract.model_validate(rec["contract"])), comp),
+                         (Schema.model_validate(rec["final_schema"]), loop)):  # fmt: skip
             m = contract_metrics(gen, gold, align(gen, gold, EMBED), 3, S.solver_timeout_s)
-            if tag == "c":
-                comp_pass += m["gold_pass_no_nn"]
-                comp_full += m["gold_pass_full"]
-            else:
-                loop_pass += m["gold_pass_no_nn"]
-                loop_full += m["gold_pass_full"]
-    return (f"| {run} | {n} | {loop_pass / n:.3f} | {comp_pass / n:.3f} | "
-            f"{loop_full / n:.3f} | {comp_full / n:.3f} |")  # fmt: skip
+            out.append((bool(m["gold_pass_no_nn"]), bool(m["gold_pass_full"])))
+    n = len(comp)
+    rate = [sum(x[j] for x in xs) / n for xs in (loop, comp) for j in (0, 1)]
+    row = f"| {run} | {n} | {rate[0]:.3f} | {rate[2]:.3f} | {rate[1]:.3f} | {rate[3]:.3f} |"
+    tests = []
+    for j, name in ((0, "no_nn"), (1, "full")):
+        b = sum(c[j] and not lo[j] for c, lo in zip(comp, loop, strict=True))
+        c_ = sum(lo[j] and not c[j] for c, lo in zip(comp, loop, strict=True))
+        tests.append(f"{name}: compiled only {b}, loop only {c_}, p = {mcnemar(b, c_):.4f}")
+    return row, f"- {run}: " + "; ".join(tests)
 
 
 if __name__ == "__main__":
-    rows = [main(r) for r in sys.argv[1:]]
+    res = [main(r) for r in sys.argv[1:]]
     head = ["| run | items | loop no_nn | compiled no_nn | loop full | compiled full |",
             "|---|---|---|---|---|---|"]  # fmt: skip
-    text = "\n".join(["# T30 compile the contract directly", "", *head, *rows, ""])
+    rows, tests = [r for r, _ in res], [t for _, t in res]
+    parts = ["# T30 compile the contract directly", "", *head, *rows, ""]
+    parts += ["Paired exact McNemar, compiled vs loop:", "", *tests, ""]
+    text = "\n".join(parts)
     Path("results/summaries/t30_compile_contract.md").write_text(text)
     print(text)

@@ -69,6 +69,24 @@ def scores(c: Contract | None, i: int) -> list[float]:
     return [*out, score_contract(c, gold, EMBED).score]
 
 
+def missing(cs: list[Contract | None]) -> str:
+    """Return the missing gold column share and classes (T34 classes, content matching)."""
+    import t34_missing_cols as t34
+
+    t34.CONTENT = True
+    total: dict[str, int] = {}
+    n_gold = 0
+    for c, it in zip(cs, ITEMS, strict=True):
+        if c is None:
+            continue
+        n_gold += len(it.gold_schema.attributes())
+        for k, v in t34.classify(compile_contract(c), it.gold_schema, it.description).items():
+            total[k] = total.get(k, 0) + v
+    miss = sum(total.values())
+    parts = ", ".join(f"{k} {v}" for k, v in sorted(total.items()))
+    return f"missing {miss} of {n_gold} gold columns ({miss / n_gold:.1%}): {parts}"
+
+
 def main() -> None:
     texts = [it.description for it in ITEMS]
     vecs = [v for k in range(0, len(texts), 32) for v in EMBED(texts[k : k + 32])]
@@ -95,6 +113,12 @@ def main() -> None:
     Path("results/t35_fewshot_contracts.json").write_text(
         json.dumps([c.model_dump() if c else None for c in few])
     )
+    lines += [
+        "",
+        "Missing gold columns (T34 classes, content table matching, items with a contract):",
+        "",
+    ]
+    lines += [f"- base: {missing(base)}", f"- few-shot: {missing(few)}"]
     OUT.write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

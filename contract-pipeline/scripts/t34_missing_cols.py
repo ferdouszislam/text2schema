@@ -67,10 +67,39 @@ def _gen_of(tmap: dict[str, str], gold_table: str) -> str | None:
     return next((g for g, h in tmap.items() if h == gold_table), None)
 
 
+def junctions(gen: Schema, gold: Schema) -> Counter[str]:
+    """Classify each unmatched junction-style gold table (2+ FKs, at most 4 columns)."""
+    al = align(gen, gold, EMBED, content=CONTENT)
+    t2g = {q.split(".")[0]: p.split(".")[0] for p, q in al.pairs}
+    links = {frozenset((i.from_table, i.to_table)) for t in gen.tables for i in t.inclusions}
+    out: Counter[str] = Counter()
+    for t in gold.tables:
+        if t.name in t2g or len(t.inclusions) < 2 or len(t.attributes) > 4:
+            continue
+        ends = [t2g.get(i.to_table) for i in t.inclusions][:2]
+        if None in ends:
+            out["an end table unmatched"] += 1
+        elif ends[0] == ends[1]:
+            out["self relation"] += 1
+        elif frozenset(ends) in links:
+            out["present as a FK column"] += 1
+        elif any({i.to_table for i in g.inclusions} >= set(ends) for g in gen.tables):
+            out["junction table under another name"] += 1
+        else:
+            out["relationship absent"] += 1
+    return out
+
+
+def _bucket(k: int) -> str:
+    return "0" if k == 0 else "1-2" if k <= 2 else "3-5" if k <= 5 else "6+"
+
+
 def main(run: str) -> str:
     total: Counter[str] = Counter()
     only: Counter[str] = Counter()
     n = n_gold = strict_fail_cols_only = 0
+    junc: Counter[str] = Counter()
+    per_item: Counter[str] = Counter()
     for line in Path(f"results/{run}.items.jsonl").read_text().splitlines():
         rec = json.loads(line)
         if not rec.get("contract"):
@@ -81,6 +110,8 @@ def main(run: str) -> str:
         n_gold += len(it.gold_schema.attributes())
         c = classify(gen, it.gold_schema, it.description)
         total.update(c)
+        junc.update(junctions(gen, it.gold_schema))
+        per_item[_bucket(sum(c.values()))] += 1
         m = contract_metrics(
             gen, it.gold_schema, align(gen, it.gold_schema, EMBED, content=CONTENT), 3, 10
         )
@@ -96,6 +127,17 @@ def main(run: str) -> str:
              "| class | columns | share | only class in item |", "|---|---|---|---|"]  # fmt: skip
     for k in sorted(total):
         lines.append(f"| {k} | {total[k]} | {total[k] / miss:.1%} | {only[k]} |")
+    lines += [
+        "",
+        "Items by number of missing gold columns:",
+        "",
+        "| missing | items |",
+        "|---|---|",
+    ]
+    lines += [f"| {k} | {per_item[k]} |" for k in ("0", "1-2", "3-5", "6+")]
+    lines += ["", "Unmatched junction-style gold tables (2+ FKs, at most 4 columns):", "",
+              "| what the generated schema has | tables |", "|---|---|"]  # fmt: skip
+    lines += [f"| {k} | {v} |" for k, v in junc.most_common()]
     return "\n".join(lines) + "\n"
 
 

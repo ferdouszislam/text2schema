@@ -11,8 +11,7 @@ full name: few-shot only 3, base only 2
 
 full content: few-shot only 4, base only 3
 
-## Notes (hand-written by the developer, not produced by the script)
+Missing gold columns (T34 classes, content table matching, items with a contract):
 
-Numbers in these notes come from one-off commands run in the session, not from the script above; they are not yet reproducible from the repository.
-
-Missing gold columns (content matching, compiled): base 15.4%, few-shot 13.7%; whole-table misses 122 to 102, renamed 128 to 111. Strict pass needs zero missing columns over about 22 columns per item; on final-c2_f2 compiled, 124 of 374 items miss none, 88 miss 1-2, 87 miss 3-5, 75 miss 6 or more.
+- base: missing 328 of 2124 gold columns (15.4%): A2 no table 122, B1 other table 28, B2 renamed 128, B3 absent attr in text 13, B3 absent attr not in text 22, B3 absent id in text 10, B3 absent id not in text 5
+- few-shot: missing 297 of 2170 gold columns (13.7%): A2 no table 102, B1 other table 33, B2 renamed 111, B3 absent attr in text 10, B3 absent attr not in text 31, B3 absent id in text 6, B3 absent id not in text 4

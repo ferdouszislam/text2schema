@@ -14,4 +14,8 @@ Items that pass without NOT NULL but fail strict (missing columns only): 120
 | B3 absent id in text | 37 | 2.4% | 1 |
 | B3 absent id not in text | 11 | 0.7% | 0 |
 
+## Notes (hand-written by the developer, not produced by the script)
+
+Numbers in these notes come from one-off commands run in the session, not from the script above; they are not yet reproducible from the repository.
+
 With content matching, A1 falls from 274 to 15 columns: most A1 cases were table-name misses of the scorer. Of the 123 junction-style gold tables unmatched by name: 36 exist in the generated schema under another name, 43 are present as a FK column on an entity (convention difference), 22 are absent, 19 have an unmatched end table, 3 are self relations.

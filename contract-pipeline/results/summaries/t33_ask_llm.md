@@ -14,4 +14,8 @@ Items: 40; questions: 337; gold says forbidden: 297
 | v1 | 0.100 |
 | v2 | 0.350 |
 
+## Notes (hand-written by the developer, not produced by the script)
+
+Numbers in these notes are read from the table above or copied from other summary files.
+
 Base rate: 88% of the rules are implied by gold, so always answering FORBIDDEN has accuracy 0.88. v2 is near that (it keeps 96% of rules) and v1 deletes most rules. Neither prompt separates right from wrong rules.

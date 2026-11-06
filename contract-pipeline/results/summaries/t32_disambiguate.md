@@ -11,4 +11,8 @@ Items: 363 (vote-5 runs, tune and held-out).
 | disputed | 0.5 | 0.433 | 0.140 |
 | all | 9.0 | 0.567 | 0.157 |
 
+## Notes (hand-written by the developer, not produced by the script)
+
+Numbers in these notes come from one-off commands run in the session, not from the script above; they are not yet reproducible from the repository.
+
 Rule types (union rules, 363 items; wrong = not implied by gold): primary keys 120 of 1646 (7%), inclusions 68 of 1375 (5%), FDs 8 of 85 (9%), non-primary UNIQUE keys 141 of 176 (80%). The UNIQUE finding used held-out items too, so no_unique is a description of the reference convention, not a tuned method.

@@ -20,4 +20,8 @@ Runs: 10; items: 931
 | tune-t8-reason | 0.27 | 0.788 | 0.427 |
 | tune-t9-json | 0.36 | 0.793 | 0.492 |
 
+## Notes (hand-written by the developer, not produced by the script)
+
+Numbers in these notes are read from the table above or copied from other summary files.
+
 Role 2 check: t15 (complete), t17 and t18 were not used to choose the T28 formula. On these 10 runs the T28 score keeps its quality (AUC 0.842, Spearman 0.939). Pass rates here count only items with a contract (t17: 62 of 100).

@@ -52,6 +52,11 @@ class Workspace:
         """Remove the key on exactly these columns."""
         t = self._table(table)
         cols = set(self._cols(t, columns))
+        refs = [i for u in self.schema.tables for i in u.inclusions
+                if i.to_table == t.name and set(i.to_attrs) == cols]  # fmt: skip
+        if refs:
+            raise EditError(f"foreign key {refs[0].from_table}({', '.join(refs[0].from_attrs)}) "
+                            "references this key; drop that foreign key first")  # fmt: skip
         keep = [k for k in t.keys if set(k.attrs) != cols]
         if len(keep) == len(t.keys):
             raise EditError("no key on exactly these columns")
@@ -66,6 +71,9 @@ class Workspace:
         cols, refs = self._cols(t, columns), self._cols(r, ref_columns)
         if len(cols) != len(refs):
             raise EditError("columns and ref_columns must have the same length")
+        if not any(set(k.attrs) == set(refs) for k in r.keys):
+            raise EditError(f"{r.name}({', '.join(refs)}) is not a key; SQLite needs a "
+                            "PRIMARY KEY or UNIQUE key there first")  # fmt: skip
         inc = Inclusion(from_table=t.name, from_attrs=cols, to_table=r.name, to_attrs=refs)
         if inc in t.inclusions:
             raise EditError("this foreign key exists already")

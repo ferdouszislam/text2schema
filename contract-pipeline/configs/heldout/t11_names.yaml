@@ -1,0 +1,5 @@
+name: heldout-names
+configuration: C2
+feedback_level: F2
+split: heldout
+schema_names_from_contract: true

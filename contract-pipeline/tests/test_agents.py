@@ -35,6 +35,8 @@ def test_workspace_edits_change_only_the_named_constraint() -> None:
     assert [(k.attrs, k.primary) for k in emp.keys] == [(["id"], True), (["email"], False)]
     assert emp.inclusions[0].to_table == "dept" and ws.schema.tables[0].not_nulls == []
     assert len(ws.log) == 5
+    with pytest.raises(EditError, match="drop that foreign key first"):
+        ws.drop_key("dept", ["id"])
     ws.drop_key("emp", ["email"])
     ws.drop_foreign_key("emp", ["dept"])
     assert len(emp.keys) == 1 and emp.inclusions == []
@@ -49,6 +51,7 @@ def test_workspace_rejects_bad_edits_with_a_readable_message() -> None:
         lambda: ws.set_not_null("dept", "name", required=True),
         lambda: ws.add_column("emp", "id", "int"),
         lambda: ws.add_foreign_key("emp", ["dept", "id"], "dept", ["id"]),
+        lambda: ws.add_foreign_key("emp", ["email"], "dept", ["name"]),
         lambda: ws.drop_foreign_key("emp", ["dept"]),
     ]
     for edit in edits:

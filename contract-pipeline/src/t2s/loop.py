@@ -21,6 +21,7 @@ from t2s.extract import Extraction, code_block, contract_call, schema_call
 from t2s.extract_staged import staged_contract_call
 from t2s.feedback import FAIL, render
 from t2s.gold import gold_contract
+from t2s.judge import judge
 from t2s.llm import LLMClient
 from t2s.model import CheckResult, Contract, ItemRecord, NotNull, Round, Schema, Table
 from t2s.verify.check import check_contracts
@@ -99,10 +100,14 @@ def _feedback(rnd: Round, s: Settings) -> str:
     return text
 
 
-def _first_schema(item: Item, s: Settings, client: LLMClient) -> Extraction[Schema]:
-    if s.configuration == "C3":
+def _first_schema(
+    item: Item, s: Settings, client: LLMClient, names: Schema | None = None
+) -> Extraction[Schema]:
+    """Ask for the first schema. With C3 or names, the tables and columns are given."""
+    src = item.gold_schema if s.configuration == "C3" else names
+    if src is not None:
         lines = [f"- {t.name}: " + ", ".join(f"{a.name} {DDL_TYPE[a.dtype]}" for a in t.attributes)
-                 for t in item.gold_schema.tables]  # fmt: skip
+                 for t in src.tables]  # fmt: skip
         return schema_call(item.description, client, s.prompts_dir, "schema_gold_attrs",
                            attributes="\n".join(lines))  # fmt: skip
     return schema_call(item.description, client, s.prompts_dir)
@@ -114,7 +119,7 @@ def _contract(item: Item, s: Settings, client: LLMClient, rec: ItemRecord) -> Co
     if s.extraction == "staged":
         call = staged_contract_call(item.description, client, s.prompts_dir, s.contract_votes)
     else:
-        call = contract_call(item.description, client, s.prompts_dir)
+        call = contract_call(item.description, client, s.prompts_dir, s.contract_prompt)
     r = call.response
     rec.extraction = Round(
         index=-1, prompt=call.prompt, prompt_version=call.version, request=r.request,
@@ -136,6 +141,19 @@ def _check_round(
         rnd.error = ddl_error(rnd.schema_out)
     _log.info("round_checked", passed=rnd.check.passed, violations=len(rnd.check.violations))
     return rnd.check.passed and rnd.error is None
+
+
+def _judged(
+    rnd: Round, item: Item, contract: Contract, s: Settings, client: LLMClient, amend: Amendments
+) -> bool:
+    """Let the judge settle the violations, then check again. False when the judge is off."""
+    if s.judge_model is None or rnd.check is None or not rnd.check.violations:
+        return False
+    j = judge(rnd.check.violations, item.description, client, s.prompts_dir, s.judge_max)
+    amend.add += [c for c in j.add if c not in amend.add]
+    amend.drop += [c for c in j.drop if c not in amend.drop]
+    amend.notes += j.notes
+    return _check_round(rnd, contract, s, client, amend)
 
 
 def _revise(item: Item, prev: Round, s: Settings, client: LLMClient) -> Round:
@@ -197,19 +215,28 @@ def _run(item: Item, s: Settings, client: LLMClient, rec: ItemRecord) -> None:
     if s.configuration == "C4":
         _run_c4(item, s, client, rec)
         return
-    rnd = _round(0, _first_schema(item, s, client))
+    if s.engine == "graph" or s.revision == "edit":
+        from t2s.agents.graph import run_flow  # the graph module imports this one
+
+        run_flow(item, s, client, rec)
+        return
+    contract = _contract(item, s, client, rec) if s.schema_names_from_contract else None
+    names = contract_tables(contract) if contract is not None else None
+    rnd = _round(0, _first_schema(item, s, client, names))
     rec.rounds.append(rnd)
     if s.configuration == "C1":
         rec.status = "done" if rnd.schema_out else "error"
         return
-    contract = _contract(item, s, client, rec)
+    contract = contract or _contract(item, s, client, rec)
     if contract is None:
         rec.status, rec.error = "error", "contract extraction failed"
         return
     rec.contract = contract
     amend = Amendments()
     for _ in range(s.max_rounds):
-        if _check_round(rnd, contract, s, client, amend):
+        if _check_round(rnd, contract, s, client, amend) or _judged(
+            rnd, item, contract, s, client, amend
+        ):
             rec.status = "pass"
             return
         prev = rnd
@@ -217,4 +244,7 @@ def _run(item: Item, s: Settings, client: LLMClient, rec: ItemRecord) -> None:
         rec.rounds.append(rnd)
         if s.disputes and prev.check is not None:
             amend.update(rnd.response, prev.check.violations, item.description)
-    rec.status = "pass" if _check_round(rnd, contract, s, client, amend) else "fail"
+    ok = _check_round(rnd, contract, s, client, amend) or _judged(
+        rnd, item, contract, s, client, amend
+    )
+    rec.status = "pass" if ok else "fail"

@@ -44,6 +44,16 @@ def _error_code(e: openai.APIStatusError) -> str:
     return str(code or e.message or "")
 
 
+def contract_response_format() -> dict[str, Any]:
+    """Return the JSON-schema response format of a contract, without the source field."""
+    from t2s.model import Contract
+
+    schema = Contract.model_json_schema()
+    schema["properties"].pop("source")
+    schema["required"] = [r for r in schema.get("required", []) if r != "source"]
+    return {"type": "json_schema", "json_schema": {"name": "contract", "schema": schema}}
+
+
 class LLMClient:
     """Send prompts to an OpenAI-compatible endpoint. Cache every response on disk."""
 
@@ -113,11 +123,20 @@ class LLMClient:
             LLMError: The call failed for another reason.
         """
         params = self.request_params()
+        if purpose == "contract" and self.s.contract_reasoning is not None:
+            params["reasoning_effort"] = self.s.contract_reasoning
+            prompt_version = f"{prompt_version}#r-{self.s.contract_reasoning}"
+        if purpose == "contract" and self.s.contract_structured:
+            params["response_format"] = contract_response_format()
+            prompt_version = f"{prompt_version}#js"
+        if purpose == "judge" and self.s.judge_model is not None:
+            params["model"] = self.s.judge_model
+            params["reasoning_effort"] = self.s.judge_reasoning
         if sample:
             params["temperature"] = self.s.vote_temperature
             params["seed"] = (self.s.seed or 0) + sample
             prompt_version = f"{prompt_version}#s{sample}"
-        path = self.cache_dir / f"{cache_key(self.s.model, prompt_version, prompt)}.json"
+        path = self.cache_dir / f"{cache_key(params["model"], prompt_version, prompt)}.json"
         with tracing.tracer().start_as_current_span("llm_call") as span:
             if path.exists():
                 resp = LLMResponse(**json.loads(path.read_text()), cached=True, request=params)

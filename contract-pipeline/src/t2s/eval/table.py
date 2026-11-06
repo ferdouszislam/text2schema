@@ -99,9 +99,10 @@ def build(runs: list[tuple[str, str]], results_dir: Path) -> str:
     scores = [_load(results_dir / "summaries" / f"{r}.scores.json") for _, r in runs]
     records = [_load(results_dir / f"{r}.json") for _, r in runs]
     text = markdown([row(lb, s, rc) for (lb, _), s, rc in zip(runs, scores, records, strict=True)])
-    ref = gold_pass(scores[0])
-    text += f"\nPaired McNemar on gold pass without NotNull, against {runs[0][0]}:\n\n"
-    for (label, _), s in zip(runs[1:], scores[1:], strict=True):
-        a, b, p = mcnemar(gold_pass(s), ref)
-        text += f"- {label}: passes only here {a}, only in {runs[0][0]} {b}, p = {p:.4f}\n"
+    for key in ("gold_pass_no_nn", "gold_pass_full"):
+        ref = gold_pass(scores[0], key)
+        text += f"\nPaired McNemar on {key}, against {runs[0][0]}:\n\n"
+        for (label, _), s in zip(runs[1:], scores[1:], strict=True):
+            a, b, p = mcnemar(gold_pass(s, key), ref)
+            text += f"- {label}: passes only here {a}, only in {runs[0][0]} {b}, p = {p:.4f}\n"
     return text

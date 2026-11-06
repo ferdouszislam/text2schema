@@ -109,3 +109,36 @@ def test_skip_strong_notnull_ignores_extra_not_null() -> None:
     assert on.status == "pass" and len(on.rounds) == 1
     off = refine(ITEM, _s(max_rounds=1), Mock([GOOD, GOOD], no_nn))  # type: ignore[arg-type]
     assert off.status == "fail"
+
+
+def test_schema_names_from_contract_lists_contract_columns() -> None:
+    client = Mock([GOOD])
+    rec = refine(ITEM, _s(schema_names_from_contract=True), client)  # type: ignore[arg-type]
+    assert rec.status == "pass"
+    assert [p for p, _ in client.prompts] == ["contract", "schema_gold_attrs"]
+    assert "- dept: id INTEGER, name TEXT" in client.prompts[1][1]
+
+
+class JudgeMock(Mock):
+    def __init__(self, schemas: list[str], said: str) -> None:
+        super().__init__(schemas)
+        self.said = said
+
+    def complete(self, prompt: str, prompt_version: str, purpose: str) -> LLMResponse:
+        if purpose == "judge":
+            self.prompts.append((purpose, prompt))
+            return LLMResponse(f"Reason.\n{self.said}", 5, 5)
+        return super().complete(prompt, prompt_version, purpose)
+
+
+def test_judge_drops_a_contract_rule_that_the_text_allows() -> None:
+    client = JudgeMock([BAD], "ALLOWED")
+    rec = refine(ITEM, _s(judge_model="j", max_rounds=0), client)  # type: ignore[arg-type]
+    assert rec.status == "pass" and any(p == "judge" for p, _ in client.prompts)
+    assert any("judge: too_weak" in d for d in rec.rounds[0].dropped)
+
+
+def test_judge_keeps_the_violation_when_the_text_forbids_the_data() -> None:
+    client = JudgeMock([BAD], "FORBIDDEN")
+    rec = refine(ITEM, _s(judge_model="j", max_rounds=0), client)  # type: ignore[arg-type]
+    assert rec.status == "fail"

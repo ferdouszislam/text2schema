@@ -50,6 +50,16 @@ class Settings(BaseSettings):
     vote_temperature: float = 0.7
     seed: int | None = 664
     reasoning_effort: str | None = "none"
+    contract_reasoning: str | None = None  # reasoning effort for the contract call only
+    contract_structured: bool = False  # server-enforced JSON schema for the contract call
+    contract_prompt: str = "contract"  # prompt file name in prompts_dir, without .txt
+    schema_names_from_contract: bool = False  # extract the contract first; schema uses its names
+    judge_model: str | None = None  # model that judges counterexamples; None turns the judge off
+    judge_reasoning: str | None = "low"
+    judge_max: int = 6  # judge calls per check
+    engine: Literal["loop", "graph"] = "loop"  # graph: the LangGraph flow in t2s.agents.graph
+    revision: Literal["rewrite", "edit"] = "rewrite"  # edit: the edit agent changes the schema
+    edit_requests: int = 12  # model requests per edit round
     max_tokens: int = 8192
     llm_timeout_s: float = 300.0
     max_retries: int = 8

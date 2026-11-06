@@ -71,6 +71,21 @@ def test_cache_makes_zero_calls_on_rerun(tmp_path: Path) -> None:
     assert cache_key("m", "v1", "p") != cache_key("m", "v2", "p")
 
 
+def test_contract_reasoning_applies_to_contract_calls_only(tmp_path: Path) -> None:
+    c, t, _ = _client(tmp_path, [_ok(), _ok()], contract_reasoning="medium")
+    c.complete("p", "v1", "schema")
+    c.complete("p", "v1", "contract")
+    assert t.calls[0]["reasoning_effort"] == "none"
+    assert t.calls[1]["reasoning_effort"] == "medium"
+
+
+def test_contract_structured_sends_json_schema(tmp_path: Path) -> None:
+    c, t, _ = _client(tmp_path, [_ok()], contract_structured=True)
+    c.complete("p", "v1", "contract")
+    schema = t.calls[0]["response_format"]["json_schema"]["schema"]
+    assert "keys" in schema["properties"] and "source" not in schema["properties"]
+
+
 def test_transient_errors_retry_with_backoff(tmp_path: Path) -> None:
     c, _, waits = _client(tmp_path, [_status(429, "rate"), _status(500, "x"), _ok()])
     r = c.complete("p", "v1", "schema")

@@ -185,7 +185,7 @@ def schema_call(
 
 
 def contract_call(
-    description: str, client: Client, prompts: Path = PROMPTS
+    description: str, client: Client, prompts: Path = PROMPTS, name: str = "contract"
 ) -> Extraction[Contract]:
     """Ask for a contract. A parse error is kept in the result, not raised.
 
@@ -193,11 +193,12 @@ def contract_call(
         description: The requirements text.
         client: The LLM client.
         prompts: The prompt directory.
+        name: The prompt file name without .txt.
 
     Returns:
         The call and the parsed contract, or the parse error.
     """
-    ask = _ask(client, "contract", "contract", prompts, description=description)
+    ask = _ask(client, name, "contract", prompts, description=description)
     try:
         value, dropped = parse_contract_response(ask.response.content)
         return Extraction(ask.prompt, ask.version, ask.response, value, dropped=dropped)

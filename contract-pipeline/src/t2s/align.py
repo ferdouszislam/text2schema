@@ -12,6 +12,7 @@ import math
 import re
 from collections.abc import Callable
 from difflib import SequenceMatcher
+from functools import partial
 
 from t2s import log
 from t2s.model import (
@@ -133,6 +134,7 @@ def align(
     embed: Embed | None = None,
     lcs_threshold: float = 0.75,
     embed_threshold: float = 0.7,
+    content: bool = False,
 ) -> Alignment:
     """Map generated attributes to gold attributes: tables first, then attributes in each pair.
 
@@ -142,18 +144,22 @@ def align(
         embed: A function that returns embeddings. None uses the lexical stages only.
         lcs_threshold: The minimum stage-2 score.
         embed_threshold: The minimum stage-3 cosine similarity.
+        content: Match tables by their columns before the fuzzy name stages (T34). Without
+            it, two tables pair only when their names are similar.
 
     Returns:
         The attribute pairs as (generated qname, gold qname), the extra generated attributes,
         and the missing gold attributes.
     """
-    kw = {"embed": embed, "lcs_threshold": lcs_threshold, "embed_threshold": embed_threshold}
     gen_t = {t.name: t for t in generated.tables}
     gold_t = {t.name: t for t in gold.tables}
     pairs: list[tuple[str, str]] = []
-    for g, h in match_names(list(gen_t), list(gold_t), **kw):  # type: ignore[arg-type]
+    names = partial(match_names, embed=embed, lcs_threshold=lcs_threshold,
+                    embed_threshold=embed_threshold)  # fmt: skip
+    tables = _match_tables(gen_t, gold_t, names) if content else names(list(gen_t), list(gold_t))
+    for g, h in tables:
         ga, ha = _names(gen_t[g]), _names(gold_t[h])
-        for a, b in match_names(ga, ha, **kw):  # type: ignore[arg-type]
+        for a, b in names(ga, ha):
             pairs.append((f"{g}.{a}", f"{h}.{b}"))
     gen_matched = {p[0] for p in pairs}
     gold_matched = {p[1] for p in pairs}
@@ -162,6 +168,28 @@ def align(
         extra=[a.qname for a in generated.attributes() if a.qname not in gen_matched],
         missing=[a.qname for a in gold.attributes() if a.qname not in gold_matched],
     )
+
+
+Matcher = Callable[[list[str], list[str]], list[tuple[str, str]]]
+
+
+def _match_tables(
+    gen_t: dict[str, Table], gold_t: dict[str, Table], names: Matcher
+) -> list[tuple[str, str]]:
+    """Match tables: equal names, then column overlap of at least one half, then fuzzy names."""
+    pairs = _assign(list(gen_t), list(gold_t), lambda a, b: float(normalize(a) == normalize(b)), 1)
+
+    def overlap(g: str, h: str) -> float:
+        ga, ha = _names(gen_t[g]), _names(gold_t[h])
+        return len(names(ga, ha)) / max(len(ga), len(ha), 1)
+
+    stages: list[Matcher] = [lambda g, h: _assign(g, h, overlap, 0.5), names]
+    for stage in stages:
+        rest_g = [g for g in gen_t if g not in {p[0] for p in pairs}]
+        rest_h = [h for h in gold_t if h not in {p[1] for p in pairs}]
+        if rest_g and rest_h:
+            pairs += stage(rest_g, rest_h)
+    return pairs
 
 
 def _names(t: Table) -> list[str]:

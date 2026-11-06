@@ -61,3 +61,10 @@ def test_restrict_drops_unmatched() -> None:
     c, drops = restrict(s.as_contract(), {"t.a"})
     assert c.keys == [Key(table="t", attrs=["a"], primary=True)] and c.not_nulls == []
     assert len(drops) == 2
+
+
+def test_content_stage_pairs_tables_by_their_columns() -> None:
+    gen = parse_ddl("CREATE TABLE attractions (name TEXT, address TEXT, opening_hours TEXT);")
+    gold = parse_ddl("CREATE TABLE Scenic_Spot (Name TEXT, Address TEXT, Opening_Hours TEXT);")
+    assert align(gen, gold).missing != []
+    assert align(gen, gold, content=True).missing == []

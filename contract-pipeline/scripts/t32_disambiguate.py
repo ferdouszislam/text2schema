@@ -7,6 +7,8 @@ Candidates: the union of the 5 stage-2 samples of the vote-5 runs, with Z3 suppo
 Each contract is compiled (T30) and scored. Strategies:
   sample0   the first sample, no questions
   majority  rules that at least 3 of the samples imply, no questions
+  no_unique majority without non-primary keys (UNIQUE), no questions
+  ask_unique majority without UNIQUE, plus the UNIQUE keys that the oracle keeps
   disputed  unanimous rules, plus disputed rules that the oracle keeps
   all       every union rule that the oracle keeps
 """
@@ -19,10 +21,10 @@ from t30_compile_contract import EMBED, ITEMS, compile_contract
 from t2s.align import align
 from t2s.eval.contract_score import score_contract
 from t2s.eval.metrics import contract_metrics
-from t2s.model import Contract, NotNull, Schema
+from t2s.model import Contract, Key, NotNull, Schema
 
 OUT = Path("results/summaries/t32_disambiguate.md")
-NAMES = ("sample0", "majority", "disputed", "all")
+NAMES = ("sample0", "majority", "no_unique", "ask_unique", "disputed", "all")
 
 
 def keep(c: Contract, rules: list[object]) -> Contract:
@@ -49,15 +51,27 @@ def strategies(ss: list[Contract], gold: Schema) -> tuple[dict[str, Contract], d
     out = {
         "sample0": ss[0],
         "majority": keep(union, [r for i, r in ask if count[i] * 2 > n] + nn),
+        "no_unique": keep(union, [r for i, r in ask if count[i] * 2 > n and not _unique(r)] + nn),
+        "ask_unique": keep(union, [r for i, r in ask if _keep_unique(r, i, ok, count[i], n)] + nn),
         "disputed": keep(union, [r for i, r in ask if count[i] == n or i in ok] + nn),
         "all": keep(union, [r for i, r in ask if i in ok] + nn),
     }  # fmt: skip
-    return out, {"disputed": len(disputed), "all": len(ask)}
+    n_unique = sum(_unique(r) for _, r in ask)
+    return out, {"ask_unique": n_unique, "disputed": len(disputed), "all": len(ask)}
+
+
+def _keep_unique(r: object, i: int, ok: set[int], support: int, n: int) -> bool:
+    """Ask the oracle about a UNIQUE key; keep any other rule by majority."""
+    return i in ok if _unique(r) else support * 2 > n
+
+
+def _unique(r: object) -> bool:
+    return isinstance(r, Key) and not r.primary
 
 
 def main() -> None:
     hits = {k: [0, 0] for k in NAMES}
-    asked = {"disputed": 0, "all": 0}
+    asked = {"ask_unique": 0, "disputed": 0, "all": 0}
     n = 0
     for run in ("tune-t4-vote5", "heldout-t4"):
         for x in records(run):

@@ -129,14 +129,14 @@ class LLMClient:
         if purpose == "contract" and self.s.contract_structured:
             params["response_format"] = contract_response_format()
             prompt_version = f"{prompt_version}#js"
-        if purpose == "judge" and self.s.judge_model is not None:
+        if purpose in ("judge", "reflect") and self.s.judge_model is not None:
             params["model"] = self.s.judge_model
             params["reasoning_effort"] = self.s.judge_reasoning
         if sample:
             params["temperature"] = self.s.vote_temperature
             params["seed"] = (self.s.seed or 0) + sample
             prompt_version = f"{prompt_version}#s{sample}"
-        path = self.cache_dir / f"{cache_key(params["model"], prompt_version, prompt)}.json"
+        path = self.cache_dir / f"{cache_key(params['model'], prompt_version, prompt)}.json"
         with tracing.tracer().start_as_current_span("llm_call") as span:
             if path.exists():
                 resp = LLMResponse(**json.loads(path.read_text()), cached=True, request=params)

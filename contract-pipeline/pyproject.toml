@@ -32,6 +32,9 @@ dev = [
     "ruff>=0.7",
     "types-pyyaml>=6.0",
 ]
+opt = [
+    "dspy==3.4.1",
+]
 
 [build-system]
 requires = ["hatchling"]

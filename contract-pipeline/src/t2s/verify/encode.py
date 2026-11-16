@@ -2,6 +2,10 @@
 
 Each table has k rows. Each cell is a z3.Int. The value -1 is null. Every formula is
 quantifier-free over the k rows, so each query is in QF_LIA.
+With live cells (T85), each table also has a cell "table.#" per row, and a row is in the table
+only when that cell is 1. A table then has 0 to k rows. Without live cells every table has
+exactly k rows, and then a key and a foreign key can force two tables to the same size: the
+check then reports rules as implied that are not (for example the reverse of a foreign key).
 """
 
 from dataclasses import dataclass
@@ -11,6 +15,7 @@ import z3
 from t2s.model import FD, Attribute, Constraint, Contract, Inclusion, Key, NotNull
 
 NULL = -1
+LIVE = "#"
 Cells = dict[str, list[z3.ArithRef]]
 
 
@@ -27,7 +32,9 @@ class Encoding:
         return z3.And(self.domain, *[f for _, f in self.formulas])
 
 
-def make_cells(attributes: list[Attribute], k: int, ctx: z3.Context | None = None) -> Cells:
+def make_cells(
+    attributes: list[Attribute], k: int, ctx: z3.Context | None = None, live: bool = False
+) -> Cells:
     """Make k integer cells for each attribute.
 
     Args:
@@ -35,11 +42,15 @@ def make_cells(attributes: list[Attribute], k: int, ctx: z3.Context | None = Non
         k: The number of rows per table.
         ctx: The Z3 context. None is the default context. Formulas over the cells take their
             context from the cells.
+        live: Also make one cell "table.#" per row of each table; the row is in the table when
+            the cell is 1. False gives exactly k rows per table.
 
     Returns:
         A map from table.attribute to its k cells.
     """
-    return {a.qname: [z3.Int(f"{a.qname}#{i}", ctx) for i in range(k)] for a in attributes}
+    names = [a.qname for a in attributes]
+    names += [f"{t}.{LIVE}" for t in dict.fromkeys(a.table for a in attributes)] if live else []
+    return {q: [z3.Int(f"{q}#{i}", ctx) for i in range(k)] for q in names}
 
 
 def _ctx(cells: Cells) -> z3.Context:
@@ -61,6 +72,12 @@ def _not_null(cells: Cells, table: str, attrs: list[str], i: int) -> z3.BoolRef:
     return z3.And(*[_col(cells, table, a)[i] != NULL for a in attrs], _ctx(cells))
 
 
+def _on(cells: Cells, table: str, *rows: int) -> z3.BoolRef:
+    """Return that each of the rows is in the table (always true without live cells)."""
+    col = cells.get(f"{table}.{LIVE}")
+    return z3.And(*[col[i] == 1 for i in rows] if col else [], _ctx(cells))
+
+
 def _pairs(k: int) -> list[tuple[int, int]]:
     return [(i, j) for i in range(k) for j in range(i + 1, k)]
 
@@ -70,17 +87,21 @@ def encode_key(c: Key, cells: Cells, k: int) -> z3.BoolRef:
 
     A UNIQUE key (primary=False) follows SQL: two rows conflict only when both have no null.
     """
+    t, on = c.table, _on
     if c.primary:
-        distinct = [z3.Not(_agree(cells, c.table, c.attrs, i, j)) for i, j in _pairs(k)]
-        nn = [_not_null(cells, c.table, c.attrs, i) for i in range(k)]
+        distinct = [z3.Implies(on(cells, t, i, j), z3.Not(_agree(cells, t, c.attrs, i, j)))
+                    for i, j in _pairs(k)]  # fmt: skip
+        nn = [z3.Implies(on(cells, t, i), _not_null(cells, t, c.attrs, i)) for i in range(k)]
         return z3.And(*nn, *distinct, _ctx(cells))
     return z3.And(
         *[
             z3.Implies(
                 z3.And(
-                    _not_null(cells, c.table, c.attrs, i), _not_null(cells, c.table, c.attrs, j)
+                    on(cells, t, i, j),
+                    _not_null(cells, t, c.attrs, i),
+                    _not_null(cells, t, c.attrs, j),
                 ),
-                z3.Not(_agree(cells, c.table, c.attrs, i, j)),
+                z3.Not(_agree(cells, t, c.attrs, i, j)),
             )
             for i, j in _pairs(k)
         ],
@@ -92,7 +113,10 @@ def encode_fd(c: FD, cells: Cells, k: int) -> z3.BoolRef:
     """Encode X -> Y: two rows that agree on X also agree on Y."""
     return z3.And(
         *[
-            z3.Implies(_agree(cells, c.table, c.lhs, i, j), _agree(cells, c.table, c.rhs, i, j))
+            z3.Implies(
+                z3.And(_on(cells, c.table, i, j), _agree(cells, c.table, c.lhs, i, j)),
+                _agree(cells, c.table, c.rhs, i, j),
+            )
             for i, j in _pairs(k)
         ],
         _ctx(cells),
@@ -108,23 +132,29 @@ def encode_inclusion(c: Inclusion, cells: Cells, k: int) -> z3.BoolRef:
         found = z3.Or(
             *[
                 z3.And(
+                    _on(cells, c.to_table, j),
                     *[
                         s == _col(cells, c.to_table, b)[j]
                         for s, b in zip(src, c.to_attrs, strict=True)
                     ],
-                    ctx,
                 )
                 for j in range(k)
             ],
             ctx,
         )
-        rows.append(z3.Or(has_null, found))
+        rows.append(z3.Or(z3.Not(_on(cells, c.from_table, i)), has_null, found))
     return z3.And(*rows, ctx)
 
 
 def encode_not_null(c: NotNull, cells: Cells, k: int) -> z3.BoolRef:
     """Encode that no row has a null in the attribute."""
-    return z3.And(*[_col(cells, c.table, c.attr)[i] != NULL for i in range(k)], _ctx(cells))
+    return z3.And(
+        *[
+            z3.Implies(_on(cells, c.table, i), _col(cells, c.table, c.attr)[i] != NULL)
+            for i in range(k)
+        ],
+        _ctx(cells),
+    )
 
 
 def encode_constraint(c: Constraint, cells: Cells, k: int) -> z3.BoolRef:

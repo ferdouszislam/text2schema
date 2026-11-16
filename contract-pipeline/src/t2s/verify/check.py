@@ -20,7 +20,7 @@ from t2s.model import (
     Schema,
     Violation,
 )
-from t2s.verify.encode import Cells, Encoding, encode, make_cells
+from t2s.verify.encode import LIVE, Cells, Encoding, encode, make_cells
 
 _log = log.get("check")
 
@@ -39,6 +39,9 @@ def _instance(model: z3.ModelRef, cells: Cells, k: int) -> Instance:
             }
             for i in range(k)
         ]
+        if LIVE in attrs:  # keep only the rows that are in the table, without the live cell
+            rows[table] = [{a: v for a, v in r.items() if a != LIVE}
+                           for r in rows[table] if r[LIVE] == 1]  # fmt: skip
     return Instance(rows=rows)
 
 
@@ -82,7 +85,7 @@ def _union(a: list[Attribute], b: list[Attribute]) -> list[Attribute]:
 
 
 def check_contracts(
-    implementation: Contract, specification: Contract, k: int, timeout_s: float
+    implementation: Contract, specification: Contract, k: int, timeout_s: float, live: bool = False
 ) -> CheckResult:
     """Run the two-sided check between two contracts over the same attributes.
 
@@ -91,6 +94,7 @@ def check_contracts(
         specification: The contract.
         k: The number of rows per table.
         timeout_s: The timeout per solver query.
+        live: A table has 0 to k rows (T85). False: exactly k rows, as in all runs before T85.
 
     Returns:
         One violation per satisfiable query, the total solver time, and the timeout count.
@@ -100,7 +104,8 @@ def check_contracts(
         # A new context per check: threads do not share Z3 state, and a model (the counterexample
         # data in F3 feedback) depends only on the two contracts, not on earlier checks.
         ctx = z3.Context()
-        cells = make_cells(_union(implementation.attributes, specification.attributes), k, ctx)
+        attrs = _union(implementation.attributes, specification.attributes)
+        cells = make_cells(attrs, k, ctx, live)
         s_enc, c_enc = encode(implementation, k, cells, ctx), encode(specification, k, cells, ctx)
         solver = z3.SolverFor("QF_LIA", ctx=ctx)
         solver.set("timeout", int(timeout_s * 1000))

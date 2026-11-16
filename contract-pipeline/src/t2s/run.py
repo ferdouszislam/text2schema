@@ -134,7 +134,7 @@ class Runner:
             **self._base(), "item_id": item.item_id, "status": rec.status,
             "rounds": len(rec.rounds), "error": rec.error, "description": item.description,
             "gold_ddl": to_ddl(item.gold_schema),
-            "final_ddl": to_ddl(rec.final_schema) if rec.final_schema else None,
+            "final_ddl": to_ddl(rec.final_schema, native=True) if rec.final_schema else None,
             "tokens_in": tin, "tokens_out": tout, "cost": (tin + tout) / 1000 * cost,
             "solver_time_s": sum(r["solver_time_s"] for r in rows), "duration_s": rec.duration_s,
             "timeouts": sum(r["timeouts"] for r in rows),

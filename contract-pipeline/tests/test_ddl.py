@@ -63,3 +63,11 @@ def test_types_and_dialect() -> None:
     s = parse_ddl("CREATE TABLE t (a BLOB, b INT PRIMARY KEY)")
     assert s.tables[0].attributes[0].dtype == "text"
     assert "CREATE TABLE" in to_ddl(s, dialect="postgres")
+
+
+def test_native_sqlite_types() -> None:
+    s = parse_ddl("CREATE TABLE e (id INT PRIMARY KEY, born DATE, ok BOOLEAN, pay REAL, n TEXT);")
+    native = to_ddl(s, native=True)
+    assert "DATE" not in native and "BOOLEAN" not in native
+    assert native.count("INTEGER") == 2 and native.count("TEXT") == 2
+    assert parse_ddl(to_ddl(s)) == s

@@ -16,4 +16,5 @@ uv run t2s prepare             # download and process RSchema
 uv run t2s run --config configs/c2.yaml
 uv run t2s report results/<run>.json
 uv run t2s dashboard           # Streamlit on results/runs.db
+uv run t2s studio              # pipeline studio: steps of C5, your own text, grading
 ```

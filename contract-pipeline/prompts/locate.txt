@@ -1,0 +1,23 @@
+locate-v1
+You are an expert database designer. Below are a requirements text, a relational schema, and a numbered list of requirements. For each requirement, find where the schema stores it. Do not judge the design. Only locate. Another program decides whether the location satisfies the requirement.
+
+Notation: Table(col, col*, ...) where * marks primary key columns; PK(...) primary key, UQ(...) unique key, a->T(b) foreign key from column a to table T.
+
+Give for each requirement an object {{"at": [...], "to": [...]}}. Write a column as Table.column and a table as Table, with the names of the schema.
+- "Store X": "at" is the table that has one row for each X. When the schema keeps X only as a column, give that column.
+- "X has the field F": "at" is the column that stores F. It can be in any table. A column with another name counts when it stores the same detail.
+- "Each X has one Y" and "X and Y are related": "at" is the column or columns that hold, for one X, its Y (usually a foreign key). When a separate table relates X and Y, give its columns that refer to Y.
+- "One X can have many Y, and one Y many X": give the table that has one row for each pair or each event. "at" is its columns that refer to X, and "to" is its columns that refer to Y. When the schema instead keeps one column for Y in the table of X (or the reverse), give that table: its key columns for the thing that has the table, and the reference column for the other thing.
+- "... identify one X": "at" is the columns that store those fields.
+Leave "to" empty for all kinds but the "many" kind. Give empty lists when the schema stores nothing for the requirement. Do not give a location that only looks similar: a wrong location is worse than an empty one.
+
+Requirements text:
+{description}
+
+Schema:
+{schema}
+
+Requirements:
+{requirements}
+
+Return one JSON object that maps each requirement id to its object, for example {{"r1": {{"at": ["Customer"], "to": []}}}}. Put it in one ```json code block. Write compact JSON, one requirement per line. Write nothing after the code block.

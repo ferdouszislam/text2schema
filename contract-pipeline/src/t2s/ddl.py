@@ -21,6 +21,8 @@ _TYPE_MAP: dict[str, Dtype] = {
 DDL_TYPE: dict[Dtype, str] = {
     "int": "INTEGER", "text": "TEXT", "real": "REAL", "date": "DATE", "bool": "BOOLEAN",
 }  # fmt: skip
+# SQLite has no date or boolean type: a date is TEXT (ISO 8601) and a boolean is INTEGER (0, 1).
+SQLITE_TYPE: dict[Dtype, str] = DDL_TYPE | {"date": "TEXT", "bool": "INTEGER"}
 
 
 def canonical_type(dtype: exp.DataType | None) -> Dtype:
@@ -209,10 +211,10 @@ def _qs(names: list[str]) -> str:
     return ", ".join(_q(n) for n in names)
 
 
-def _table_ddl(t: Table) -> str:
+def _table_ddl(t: Table, types: dict[Dtype, str]) -> str:
     nn = {n.attr for n in t.not_nulls}
     lines = [
-        f"  {_q(a.name)} {DDL_TYPE[a.dtype]}{' NOT NULL' if a.name in nn else ''}"
+        f"  {_q(a.name)} {types[a.dtype]}{' NOT NULL' if a.name in nn else ''}"
         for a in t.attributes
     ]
     for k in t.keys:
@@ -223,17 +225,21 @@ def _table_ddl(t: Table) -> str:
     return f"CREATE TABLE {_q(t.name)} (\n" + ",\n".join(lines) + "\n);"
 
 
-def to_ddl(schema: Schema, dialect: str = "sqlite") -> str:
+def to_ddl(schema: Schema, dialect: str = "sqlite", native: bool = False) -> str:
     """Write a Schema as DDL.
 
     Args:
         schema: The schema.
         dialect: The target SQL dialect for sqlglot.
+        native: Write only the types that SQLite has (INTEGER, REAL, TEXT): a date becomes
+            TEXT and a boolean becomes INTEGER. This is for the final CREATE statements. The
+            default keeps DATE and BOOLEAN, so that parse_ddl gives the same schema again.
 
     Returns:
         One CREATE TABLE statement per table, separated by blank lines.
     """
-    text = "\n\n".join(_table_ddl(t) for t in schema.tables)
+    types = SQLITE_TYPE if native else DDL_TYPE
+    text = "\n\n".join(_table_ddl(t, types) for t in schema.tables)
     if dialect == "sqlite":
         return text
     return ";\n\n".join(sqlglot.transpile(text, read="sqlite", write=dialect)) + ";"

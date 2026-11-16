@@ -1,4 +1,4 @@
-"""Command line entry point: t2s prepare | run | report | dashboard."""
+"""Command line entry point: t2s prepare | run | report | dashboard | studio."""
 
 import argparse
 import sys
@@ -69,7 +69,7 @@ def _score(args: argparse.Namespace) -> None:
 def _dashboard(args: argparse.Namespace) -> None:
     import subprocess
 
-    app = Path(__file__).parent / "dashboard" / "app.py"
+    app = Path(__file__).parent / "dashboard" / args.app
     subprocess.run([sys.executable, "-m", "streamlit", "run", str(app)], check=False)
 
 
@@ -100,7 +100,9 @@ def main(argv: list[str] | None = None) -> None:
     t.add_argument("--name", default="table1", help="output file name in results/summaries")
     t.set_defaults(func=_table)
     d = sub.add_parser("dashboard", help="start the Streamlit dashboard on runs.db")
-    d.set_defaults(func=_dashboard)
+    d.set_defaults(func=_dashboard, app="app.py")
+    st = sub.add_parser("studio", help="start the pipeline studio: steps, own text, grading")
+    st.set_defaults(func=_dashboard, app="studio.py")
     args = parser.parse_args(argv)
     log.configure("info", Path("logs/t2s.jsonl"))
     try:

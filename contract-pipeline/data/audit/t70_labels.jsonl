@@ -1,0 +1,240 @@
+{"unit": "67552f0a13602ec03b41a80c#item", "verdict": "correct", "metric": "pass", "missed": [], "note": "all entries right; link tables for authors and editors are a valid design"}
+{"unit": "67552f0a13602ec03b41a80c#0", "text": "Store Book.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a80c#1", "text": "Book has the field Title.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a80c#2", "text": "Book has the field ISBN.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a80c#3", "text": "Book has the field PublicationDate.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a80c#4", "text": "Book has the field Category.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a80c#5", "text": "Store Author.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a80c#6", "text": "Author has the field Name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a80c#7", "text": "Author has the field Email.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a80c#8", "text": "Author has the field Phone.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a80c#9", "text": "Store Editor.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a80c#10", "text": "Editor has the field Name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a80c#11", "text": "Editor has the field Email.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a80c#12", "text": "Editor has the field Phone.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a80c#13", "text": "Each Book has one Author.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a80c#14", "text": "Each Book has one Editor.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8ad#item", "verdict": "correct", "metric": "pass", "missed": [], "note": "all entries right"}
+{"unit": "67552f0a13602ec03b41a8ad#0", "text": "Store Department.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8ad#1", "text": "Store Role.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8ad#2", "text": "Store Employee.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8ad#3", "text": "Department has the field name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8ad#4", "text": "Department has the field description.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8ad#5", "text": "Role has the field name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8ad#6", "text": "Role has the field salary.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8ad#7", "text": "Employee has the field name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8ad#8", "text": "Employee has the field actual salary.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8ad#9", "text": "Employee has the field leave status.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8ad#10", "text": "Each Employee has one Department.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8ad#11", "text": "Each Employee has one Role.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8ad#12", "text": "One Department can have many Role, and one Role many Department.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aab9#item", "verdict": "correct", "metric": "fail", "missed": [], "note": "false fail: one table with owner columns stores all that the text names; entry #7 over-reaches"}
+{"unit": "67552f0b13602ec03b41aab9#0", "text": "Store ParkingSpace.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aab9#1", "text": "Store CarOwner.", "entry": "OK", "loc": "MISSED", "check": "OK", "note": "owner is kept as columns of parking_space; no location given"}
+{"unit": "67552f0b13602ec03b41aab9#2", "text": "CarOwner has the field license plate number.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aab9#3", "text": "CarOwner has the field name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aab9#4", "text": "CarOwner has the field contact information.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aab9#5", "text": "ParkingSpace has the field status.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aab9#6", "text": "Each ParkingSpace has one CarOwner.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aab9#7", "text": "One CarOwner can have many ParkingSpace, and one ParkingSpace many CarOwner.", "entry": "OVER", "loc": "MISSED", "check": "BAD", "note": "repeats #6 as many to many; the text states no number; this entry alone fails the item"}
+{"unit": "67552f0a13602ec03b41a95e#item", "verdict": "correct", "metric": "pass", "missed": [], "note": "all entries right but the number in #11"}
+{"unit": "67552f0a13602ec03b41a95e#0", "text": "Store User.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a95e#1", "text": "User has the field User Name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a95e#2", "text": "User has the field Password.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a95e#3", "text": "User has the field Gender.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a95e#4", "text": "User has the field Balance.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a95e#5", "text": "User has the field Avatar.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a95e#6", "text": "User has the field Registration Time.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a95e#7", "text": "Store Match.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a95e#8", "text": "Match has the field Match Name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a95e#9", "text": "Match has the field Match Time.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a95e#10", "text": "Match has the field Match Result.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a95e#11", "text": "One User can have many Match, and one Match many User.", "entry": "OK", "loc": "OK", "check": "OK", "note": "the text states only that a user has many matches", "num": "BAD"}
+{"unit": "67552f0a13602ec03b41a953#item", "verdict": "error", "metric": "pass", "missed": ["Role has the field operation permissions", "Store Operation with its time", "Each Operation has one User (operator)"], "note": "false pass: the checklist has no entry for the operation permissions of a role (the T50 audit error) and none for the operation log"}
+{"unit": "67552f0a13602ec03b41a953#0", "text": "Store User.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#1", "text": "User has the field username.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#2", "text": "User has the field password.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#3", "text": "User has the field email.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#4", "text": "Store Role.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#5", "text": "Each User has one Role.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#6", "text": "Store SupervisoryDepartment.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#7", "text": "SupervisoryDepartment has the field name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#8", "text": "SupervisoryDepartment has the field responsibility description.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#9", "text": "Store WorkUnit.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#10", "text": "WorkUnit has the field name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#11", "text": "WorkUnit has the field responsibility description.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#12", "text": "Each WorkUnit has one SupervisoryDepartment.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#13", "text": "Store Resource.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#14", "text": "Resource has the field code.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#15", "text": "Resource has the field name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#16", "text": "Store Transaction.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#17", "text": "Transaction has the field work unit.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#18", "text": "Transaction has the field resource code.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#19", "text": "Transaction has the field receiver's user ID.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#20", "text": "Transaction has the field storage location.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#21", "text": "Transaction has the field budget year.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#22", "text": "Transaction has the field acquisition value.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#23", "text": "Each Transaction has one WorkUnit.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#24", "text": "Each Transaction has one Resource.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#25", "text": "Each Transaction has one User.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#26", "text": "Store ApprovalDocument.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#27", "text": "ApprovalDocument has the field name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#28", "text": "ApprovalDocument has the field contents.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#29", "text": "name identify one SupervisoryDepartment (unique).", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#30", "text": "name identify one WorkUnit (unique).", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a814#item", "verdict": "correct", "metric": "fail", "missed": [], "note": "false fail: entry #21 over-reaches; the checklist also splits one record into two things"}
+{"unit": "67552f0a13602ec03b41a814#0", "text": "Store Area.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a814#1", "text": "Store PlantRecord.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a814#2", "text": "Store AnimalRecord.", "entry": "OVER", "loc": "OK", "check": "OK", "note": "the text has one plant and animal record; the split is invented"}
+{"unit": "67552f0a13602ec03b41a814#3", "text": "Store EnvironmentalChangeRecord.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a814#4", "text": "Store Administrator.", "entry": "OVER", "loc": "OK", "check": "OK", "note": "administrator is a detail of an area, not a thing with details"}
+{"unit": "67552f0a13602ec03b41a814#5", "text": "Store Recorder.", "entry": "OVER", "loc": "OK", "check": "OK", "note": "recorder is a detail of a record, not a thing with details"}
+{"unit": "67552f0a13602ec03b41a814#6", "text": "Area has the field name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a814#7", "text": "Area has the field geographic location.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a814#8", "text": "PlantRecord has the field record time.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a814#9", "text": "PlantRecord has the field plant species.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a814#10", "text": "PlantRecord has the field number.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a814#11", "text": "AnimalRecord has the field record time.", "entry": "OVER", "loc": "OK", "check": "OK", "note": "duplicate of #8 from the invented split"}
+{"unit": "67552f0a13602ec03b41a814#12", "text": "AnimalRecord has the field animal species.", "entry": "OVER", "loc": "OK", "check": "OK", "note": "duplicate of #9 from the invented split"}
+{"unit": "67552f0a13602ec03b41a814#13", "text": "AnimalRecord has the field number.", "entry": "OVER", "loc": "OK", "check": "OK", "note": "duplicate of #10 from the invented split"}
+{"unit": "67552f0a13602ec03b41a814#14", "text": "EnvironmentalChangeRecord has the field temperature.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a814#15", "text": "EnvironmentalChangeRecord has the field humidity.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a814#16", "text": "EnvironmentalChangeRecord has the field rainfall.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a814#17", "text": "EnvironmentalChangeRecord has the field time.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a814#18", "text": "EnvironmentalChangeRecord has the field location.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a814#19", "text": "Each PlantRecord has one Area.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a814#20", "text": "Each AnimalRecord has one Area.", "entry": "OVER", "loc": "OK", "check": "OK", "note": "duplicate of #19 from the invented split"}
+{"unit": "67552f0a13602ec03b41a814#21", "text": "Each EnvironmentalChangeRecord has one Area.", "entry": "OVER", "loc": "OK", "check": "OK", "note": "the text asks for the location of a change (stored, #18), not a link to an area; this entry alone fails the item"}
+{"unit": "67552f0a13602ec03b41a814#22", "text": "Each Area has one Administrator.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a814#23", "text": "Each PlantRecord has one Recorder.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a814#24", "text": "Each AnimalRecord has one Recorder.", "entry": "OVER", "loc": "OK", "check": "OK", "note": "duplicate of #23 from the invented split"}
+{"unit": "67552f0a13602ec03b41a8d1#item", "verdict": "correct", "metric": "pass", "missed": ["Channel has the field closed status", "Channel has the field push notifications"], "note": "two channel fields not listed; the schema has them"}
+{"unit": "67552f0a13602ec03b41a8d1#0", "text": "Store Application.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8d1#1", "text": "Application has the field name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8d1#2", "text": "Store Channel.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8d1#3", "text": "Channel has the field persistence.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8d1#4", "text": "Channel has the field privatization.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8d1#5", "text": "Channel has the field online status.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8d1#6", "text": "Store Client.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8d1#7", "text": "Client has the field user name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8d1#8", "text": "Store Event.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8d1#9", "text": "Event has the field event type.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8d1#10", "text": "Event has the field timestamp.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8d1#11", "text": "Event has the field payload content.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8d1#12", "text": "Store Subscription.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8d1#13", "text": "Subscription has the field client.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8d1#14", "text": "Subscription has the field channel.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8d1#15", "text": "Each Channel has one Application.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8d1#16", "text": "Each Client has one Application.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8d1#17", "text": "Each Event has one Channel.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8d1#18", "text": "Each Subscription has one Client.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8d1#19", "text": "Each Subscription has one Channel.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a8d1#20", "text": "name identify one Application (unique).", "entry": "OVER", "loc": "MISSED", "check": "OK", "note": "'a unique AppID and name' does not state that the name is unique; Application.name exists"}
+{"unit": "67552f0a13602ec03b41a8d1#21", "text": "client, channel identify one Subscription (unique).", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a7f9#item", "verdict": "error", "metric": "fail", "missed": [], "note": "true fail: the level indicators that the text names are not stored"}
+{"unit": "67552f0a13602ec03b41a7f9#0", "text": "Store Member.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a7f9#1", "text": "Member has the field Name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a7f9#2", "text": "Member has the field Phone Number.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a7f9#3", "text": "Member has the field Points.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a7f9#4", "text": "Store Product.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a7f9#5", "text": "Product has the field Product Name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a7f9#6", "text": "Store Shopping.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a7f9#7", "text": "Shopping has the field Shopping Time.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a7f9#8", "text": "Shopping has the field Store ID.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a7f9#9", "text": "Shopping has the field Quantity.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a7f9#10", "text": "Shopping has the field Total Price.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a7f9#11", "text": "Store Level.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a7f9#12", "text": "Level has the field cumulative points range.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a7f9#13", "text": "Level has the field shopping frequency range.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a7f9#14", "text": "Each Shopping has one Member.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a7f9#15", "text": "Each Shopping has one Product.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a7f9#16", "text": "Each Member has one Level.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a823#item", "verdict": "correct", "metric": "pass", "missed": [], "note": "all entries right"}
+{"unit": "67552f0a13602ec03b41a823#0", "text": "Store User.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a823#1", "text": "User has the field name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a823#2", "text": "User has the field address.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a823#3", "text": "User has the field contact information.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a823#4", "text": "Store Operator.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a823#5", "text": "Operator has the field name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a823#6", "text": "Operator has the field department.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a823#7", "text": "Operator has the field contact information.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a823#8", "text": "Store Bill.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a823#9", "text": "Bill has the field Bill Date.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a823#10", "text": "Bill has the field Bill Amount.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a823#11", "text": "Each Bill has one User.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a823#12", "text": "Each Bill has one Operator.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#item", "verdict": "error", "metric": "fail", "missed": [], "note": "true fail: the order keeps a username with no foreign key to member (rule R3); the quotes of #24 to #26 are not in the text"}
+{"unit": "67552f0b13602ec03b41aaa7#0", "text": "Store Member.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#1", "text": "Member has the field Username.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#2", "text": "Member has the field Password.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#3", "text": "Member has the field Name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#4", "text": "Member has the field Address.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#5", "text": "Member has the field Postal Code.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#6", "text": "Member has the field Telephone.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#7", "text": "Member has the field Expenditure.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#8", "text": "Member has the field Points.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#9", "text": "Store Book.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#10", "text": "Book has the field Type Name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#11", "text": "Book has the field Book Title.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#12", "text": "Book has the field Author.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#13", "text": "Book has the field Publisher.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#14", "text": "Book has the field Publication Date.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#15", "text": "Book has the field ISBN.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#16", "text": "Book has the field Price.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#17", "text": "Store Order.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#18", "text": "Order has the field Username.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#19", "text": "Order has the field Sales.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#20", "text": "Order has the field Order Date.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#21", "text": "Order has the field Shipping Date.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#22", "text": "Store OrderDetail.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#23", "text": "OrderDetail has the field Quantity.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#24", "text": "Each Order has one Member.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#25", "text": "Each OrderDetail has one Order.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#26", "text": "Each OrderDetail has one Book.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#item", "verdict": "correct", "metric": "pass", "missed": [], "note": "all entries right"}
+{"unit": "67552f0a13602ec03b41aa04#0", "text": "Store User.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#1", "text": "Store Property.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#2", "text": "Store RentalTransaction.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#3", "text": "User has the field Username.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#4", "text": "User has the field Password.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#5", "text": "User has the field Email.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#6", "text": "User has the field Phone Number.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#7", "text": "User has the field Role.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#8", "text": "User has the field creation timestamp.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#9", "text": "User has the field update timestamp.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#10", "text": "Property has the field Property Title.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#11", "text": "Property has the field Description.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#12", "text": "Property has the field Location.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#13", "text": "Property has the field Area.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#14", "text": "Property has the field Rent.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#15", "text": "Property has the field Images.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#16", "text": "Property has the field Status.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#17", "text": "Property has the field creation timestamp.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#18", "text": "Property has the field update timestamp.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#19", "text": "RentalTransaction has the field lease start date.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#20", "text": "RentalTransaction has the field end date.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#21", "text": "RentalTransaction has the field total rent.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#22", "text": "RentalTransaction has the field transaction status.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#23", "text": "RentalTransaction has the field creation timestamp.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#24", "text": "RentalTransaction has the field update timestamp.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#25", "text": "Each Property has one User.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#26", "text": "Each RentalTransaction has one Property.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#27", "text": "Each RentalTransaction has one User.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a86f#item", "verdict": "correct", "metric": "pass", "missed": [], "note": "all entries right"}
+{"unit": "67552f0a13602ec03b41a86f#0", "text": "Store LandParcel.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a86f#1", "text": "Store Project.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a86f#2", "text": "Store LandUsage.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a86f#3", "text": "LandParcel has the field Land Location.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a86f#4", "text": "LandParcel has the field Total Land Area.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a86f#5", "text": "Project has the field Project Name.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a86f#6", "text": "Project has the field Project Location.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a86f#7", "text": "Project has the field Purpose.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a86f#8", "text": "Project has the field Person in Charge.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a86f#9", "text": "LandUsage has the field Used Land Area.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a86f#10", "text": "LandUsage has the field Usage Duration.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a86f#11", "text": "LandUsage has the field Current Status.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a86f#12", "text": "LandUsage has the field Record Time.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a86f#13", "text": "LandUsage has the field Recording Personnel.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a86f#14", "text": "Each LandUsage has one LandParcel.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a86f#15", "text": "Each LandUsage has one Project.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}
+{"unit": "67552f0a13602ec03b41a86f#16", "text": "One Project can have many LandParcel, and one LandParcel many Project.", "entry": "OK", "loc": "OK", "check": "OK", "note": ""}

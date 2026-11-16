@@ -1,0 +1,15 @@
+# metric_direction: higher_is_better
+iteration	timestamp	commit	metric	delta	guard	guard-metric	status	description
+0	2026-11-06T13:21	bb22f7a	0.1700	0.0	pass	attrF1=0.8395 acc=0.5479 no_nn=0.4800	baseline	C5 + GEPA prompt (incumbent), tuning split, all 100 calls cached
+1	2026-11-06T13:40	e086a5e	0.1400	-0.0300	pass	attrF1=0.8240 acc=0.5032 no_nn=0.3200	discard	name tables and attributes with the exact words of the requirements
+2	2026-11-06T14:05	61ff4c7	0.1800	+0.0100	fail	attrF1=0.7782 acc=0.5084 no_nn=0.4400	discard	completeness review call that may only add (guard: attr F1 -0.061)
+c1	2026-11-06T14:40	0d90605	0.1700	0.0000	pass	attrF1=0.8390 acc=0.5516 no_nn=0.4500	calibration	one neutral word (careful): strict flips 2 up 2 down, no_nn 1 up 4 down; keep rule raised to +3 items
+3	2026-11-06T14:50	1466726	0.1000	-0.0700	pass	attrF1=0.7976 acc=0.4735 no_nn=0.3200	discard	C5 with staged extraction (cached T3 contracts)
+4	2026-11-06T14:55	1466726	0.1100	-0.0600	pass	attrF1=0.8261 acc=0.4929 no_nn=0.3400	discard	C5 with staged extraction and 5 votes (cached T4 contracts)
+5	2026-11-06T15:10	0da330e	0.1400	-0.0300	pass	attrF1=0.8445 acc=0.5340 no_nn=0.4200	discard	guided: separate table for many-to-many links and links with own data (contract-ar-g1)
+6	2026-11-06T15:35	43a9786	0.1600	-0.0100	pass	attrF1=0.8491 acc=0.5644 no_nn=0.4500	discard	guided: own choice, foreign-key column in the entity table for one-to-many links (contract-ar-g2)
+7	2026-11-06T14:27	dfc9396	0.1700	0.0000	pass	attrF1=0.8583 acc=0.5622 no_nn=0.4800	discard	random: repair contract JSON cut off by the 2048-token output limit (2 items had parse errors)
+8	2026-11-06T14:40	f900f19	0.1700	0.0000	pass	attrF1=0.8375 acc=0.5574 no_nn=0.4600	discard	random: one table per named entity or record, details stay as attributes (contract-ar-r7)
+f1	2026-11-06T14:45	-	0.1600	-	-	-	fork-1	guided: separate table for many-to-many links (best of branch: 0.1600, iteration 6)
+f2	2026-11-06T14:45	-	0.1700	-	-	-	fork-2	random: truncated-JSON repair and one-table-per-entity (best of branch: 0.1700)
+fs	2026-11-06T14:45	-	0.1700	-	-	-	fork-select	winner: random branch (0.1700, tie); no branch beat the incumbent (0.1700); incumbent unchanged

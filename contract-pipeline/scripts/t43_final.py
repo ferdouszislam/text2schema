@@ -18,9 +18,18 @@ from t2s.eval.metrics import contract_metrics
 from t2s.model import Schema
 from t2s.run import tune_ids
 
-RUNS = ["full-c1", "final-c2_f2", "full-c4", "final-c5-base", "final-c5-gepa", "final-c3"]
+RUNS = [
+    "full-c1",
+    "final-c2_f2",
+    "full-c4",
+    "final-c5-base",
+    "final-c5-gepa",
+    "final-c5-stack",
+    "final-c3",
+]
 PAIRS = [("final-c5-base", "final-c2_f2"), ("final-c5-gepa", "final-c2_f2"),
-         ("final-c5-gepa", "final-c5-base")]  # fmt: skip
+         ("final-c5-gepa", "final-c5-base"), ("final-c5-stack", "final-c5-gepa"),
+         ("final-c5-stack", "final-c2_f2")]  # fmt: skip
 OUT = Path("results/summaries/t43_final.md")
 
 

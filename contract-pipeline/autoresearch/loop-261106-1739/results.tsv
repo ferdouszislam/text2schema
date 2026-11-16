@@ -1,0 +1,9 @@
+# metric_direction: higher_is_better
+iteration	timestamp	commit	metric	delta	guard	guard-metric	status	description
+0	2026-11-06T17:39	7d32a50	0.1700	0.0	pass	attrF1=0.8395 acc=0.5479 no_nn=0.4800	baseline	C5 + GEPA prompt (incumbent, contract_ar), tuning split; same as loop-261106-1330 row 0
+1	2026-11-06T18:20	f48aa64	0.1700	0.0000	pass	attrF1=0.8401 acc=0.5512 no_nn=0.4600	discard	F1: one attribute per named detail, no merging or splitting (B2/B3 attr classes barely moved)
+2	2026-11-06T18:20	f48aa64	0.1900	+0.0200	pass	attrF1=0.8178 acc=0.5328 no_nn=0.4800	discard	F2: ID column for entity tables; missing id columns 27 -> 13 but no-answers 2 -> 5 (output cap); below +3 keep rule
+3	2026-11-06T18:50	efc030f	0.1800	+0.0100	pass	attrF1=0.8494 acc=0.5259 no_nn=0.5100	discard	F3: compact JSON output; truncated calls 2 -> 0, mean output tokens 1083 -> 629; below +3 keep rule
+4	2026-11-06T18:50	efc030f	0.1900	+0.0200	pass	attrF1=0.8482 acc=0.5148 no_nn=0.4900	discard (stack)	F23: F2 + F3; truncation 0, missing id columns 27 -> 13, absent-table columns 133 -> 101; below +3, carried into the stack
+5	2026-11-06T19:05	7bf2564	0.1900	+0.0200	pass	attrF1=0.8575 acc=0.5231 no_nn=0.4900	milestone	Stack F235: F23 + one resample of an unparseable or empty contract; sent to the held-out milestone test (paired, vs C5-GEPA)
+m1	2026-11-06T20:15	7bf2564	0.1670	-0.0110	pass	attrF1=0.8600 acc=0.5570 no_nn=0.3590	milestone-fail	Held-out (281): stack 0.167 vs C5-GEPA 0.178 strict (6 vs 9, p = 0.61); guards up (attr F1 +0.011); missing id columns 86 -> 63, truncated calls 4 -> 1 (381); incumbent unchanged

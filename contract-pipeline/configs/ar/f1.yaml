@@ -1,0 +1,4 @@
+name: ar-f1
+configuration: C5
+split: tune
+contract_prompt: contract_ar_f1

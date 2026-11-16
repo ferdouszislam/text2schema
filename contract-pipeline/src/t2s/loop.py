@@ -23,7 +23,7 @@ from t2s.extract_staged import staged_contract_call
 from t2s.feedback import FAIL, render
 from t2s.gold import gold_contract
 from t2s.judge import judge
-from t2s.llm import LLMClient
+from t2s.llm import LLMClient, LLMResponse
 from t2s.model import CheckResult, Contract, ItemRecord, NotNull, Round, Schema, Table
 from t2s.verify.check import check_contracts
 
@@ -114,6 +114,16 @@ def _first_schema(
     return schema_call(item.description, client, s.prompts_dir)
 
 
+class _Sample:
+    """A client view that asks for sample k: a new answer with its own cache entry."""
+
+    def __init__(self, client: LLMClient, k: int) -> None:
+        self.client, self.k = client, k
+
+    def complete(self, prompt: str, prompt_version: str, purpose: str) -> LLMResponse:
+        return self.client.complete(prompt, prompt_version, purpose, sample=self.k)
+
+
 def _contract(item: Item, s: Settings, client: LLMClient, rec: ItemRecord) -> Contract | None:
     if s.configuration == "C3":
         return gold_contract(item.gold_schema)
@@ -121,6 +131,11 @@ def _contract(item: Item, s: Settings, client: LLMClient, rec: ItemRecord) -> Co
         call = staged_contract_call(item.description, client, s.prompts_dir, s.contract_votes)
     else:
         call = contract_call(item.description, client, s.prompts_dir, s.contract_prompt)
+        for k in range(1, s.contract_retries + 1):
+            if call.value is not None and call.value.attributes:
+                break
+            again = _Sample(client, k)
+            call = contract_call(item.description, again, s.prompts_dir, s.contract_prompt)
     r = call.response
     rec.extraction = Round(
         index=-1, prompt=call.prompt, prompt_version=call.version, request=r.request,
@@ -218,7 +233,7 @@ def _run_c5(item: Item, s: Settings, client: LLMClient, rec: ItemRecord) -> None
     state (a non-key FD, or a foreign key to a non-key). The item passes when there is none.
     """
     contract = _contract(item, s, client, rec)
-    if contract is None:
+    if contract is None or not contract.attributes:
         rec.status, rec.error = "error", "contract extraction failed"
         return
     rec.contract = contract

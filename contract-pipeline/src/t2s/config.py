@@ -53,6 +53,7 @@ class Settings(BaseSettings):
     contract_reasoning: str | None = None  # reasoning effort for the contract call only
     contract_structured: bool = False  # server-enforced JSON schema for the contract call
     contract_prompt: str = "contract"  # prompt file name in prompts_dir, without .txt
+    contract_retries: int = 0  # new samples when the contract does not parse or is empty (T48)
     schema_names_from_contract: bool = False  # extract the contract first; schema uses its names
     judge_model: str | None = None  # model that judges counterexamples; None turns the judge off
     judge_reasoning: str | None = "low"

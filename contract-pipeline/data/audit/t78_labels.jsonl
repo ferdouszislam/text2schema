@@ -1,0 +1,68 @@
+{"unit": "67552f0a13602ec03b41a877#0", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a877#1", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a877#2", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a877#3", "ok": false, "note": "example data misses a row that it refers to"}
+{"unit": "67552f0a13602ec03b41a877#4", "ok": false, "note": "example data misses a row that it refers to"}
+{"unit": "67552f0a13602ec03b41a877#5", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a877#6", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a877#7", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a877#8", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a877#9", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a87e#0", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a87e#1", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a87e#2", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a87e#3", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a87e#4", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a87e#5", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a87e#6", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a87e#7", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a87e#8", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a87e#9", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8a6#0", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8a6#1", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8a6#2", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8a6#3", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8a6#4", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8a6#5", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8a6#6", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8a6#7", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8a6#8", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8a6#9", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8aa#0", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8aa#1", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8aa#2", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8aa#3", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8aa#4", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8aa#5", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8aa#6", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8aa#7", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8aa#8", "ok": false, "note": "the text does not state one evaluation for each date"}
+{"unit": "67552f0a13602ec03b41a8c0#0", "ok": false, "note": "example data misses a row that it refers to"}
+{"unit": "67552f0a13602ec03b41a8c0#1", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8c0#2", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8c0#3", "ok": false, "note": "example data misses a row that it refers to"}
+{"unit": "67552f0a13602ec03b41a8c0#4", "ok": false, "note": "example data misses a row that it refers to"}
+{"unit": "67552f0a13602ec03b41a8c0#5", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8c0#6", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8c0#7", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8c0#8", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a8c0#9", "ok": true, "note": ""}
+{"unit": "67552f0a13602ec03b41a7f7#2", "ok": null, "note": "one order with two product rows: the text can be read both ways"}
+{"unit": "67552f0a13602ec03b41a7f7#8", "ok": false, "note": "the design has no product table, so no product can be missing"}
+{"unit": "67552f0a13602ec03b41a8eb#2", "ok": false, "note": "example data misses a row that it refers to"}
+{"unit": "67552f0a13602ec03b41a8eb#3", "ok": false, "note": "example data misses a row that it refers to"}
+{"unit": "67552f0a13602ec03b41a90e#0", "ok": true, "note": "the key (customer, route) allows one evaluation for each pair"}
+{"unit": "67552f0a13602ec03b41a91d#7", "ok": true, "note": "the speaker link tables have no foreign key"}
+{"unit": "67552f0a13602ec03b41a91d#8", "ok": true, "note": "the speaker link tables have no foreign key"}
+{"unit": "67552f0a13602ec03b41a953#7", "ok": null, "note": "the text does not say that the username is unique"}
+{"unit": "67552f0a13602ec03b41a9d0#7", "ok": null, "note": "the text does not say that the ID number is unique"}
+{"unit": "67552f0a13602ec03b41a9d5#7", "ok": true, "note": "value rule (at most three renewals): not in the contract language"}
+{"unit": "67552f0b13602ec03b41aa22#0", "ok": false, "note": "example data misses a row that it refers to"}
+{"unit": "67552f0b13602ec03b41aa22#2", "ok": false, "note": "example data misses a row that it refers to"}
+{"unit": "67552f0b13602ec03b41aa2e#1", "ok": true, "note": "NOT NULL on the cancellation time of a reservation"}
+{"unit": "67552f0b13602ec03b41aa5a#6", "ok": true, "note": "the document number identifies the document; the design has no rule on it"}
+{"unit": "67552f0b13602ec03b41aa5a#9", "ok": null, "note": "the text does not say that the username is unique"}
+{"unit": "67552f0b13602ec03b41aaa7#5", "ok": true, "note": "the order username has no foreign key to the member"}
+{"unit": "67552f0b13602ec03b41aab0#0", "ok": false, "note": "example data misses a row that it refers to"}
+{"unit": "67552f0b13602ec03b41aab0#2", "ok": false, "note": "example data misses a row that it refers to"}
+{"unit": "67552f0b13602ec03b41aab6#7", "ok": true, "note": "value rule (order date before shipping date): not in the contract language"}

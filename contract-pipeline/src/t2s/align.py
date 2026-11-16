@@ -55,6 +55,25 @@ def normalize(name: str) -> str:
     return " ".join(kept or out)
 
 
+_V2_WORDS = {"created": "creation", "create": "creation", "updated": "update",
+             "modified": "update", "modification": "update", "at": "time"}  # fmt: skip
+
+
+def role_name(col: str, table: str) -> str:
+    """Return the scorer v2 name of a column: normal form, table words out, time words unified.
+
+    Args:
+        col: The column name.
+        table: The name of its table.
+
+    Returns:
+        The words joined by one space. A name that would keep only "id" keeps the table words.
+    """
+    words = [_V2_WORDS.get(w, w) for w in normalize(col).split(" ")]
+    rest = [w for w in words if w not in set(normalize(table).split(" "))]
+    return " ".join(rest if rest and rest != ["id"] else words)
+
+
 def lcs_score(a: str, b: str) -> float:
     """Return the longest common substring length divided by the shorter length."""
     a, b = a.replace(" ", ""), b.replace(" ", "")
@@ -135,6 +154,7 @@ def align(
     lcs_threshold: float = 0.75,
     embed_threshold: float = 0.7,
     content: bool = False,
+    v2: bool = False,
 ) -> Alignment:
     """Map generated attributes to gold attributes: tables first, then attributes in each pair.
 
@@ -146,6 +166,8 @@ def align(
         embed_threshold: The minimum stage-3 cosine similarity.
         content: Match tables by their columns before the fuzzy name stages (T34). Without
             it, two tables pair only when their names are similar.
+        v2: Scorer v2 (T51): match columns by role_name, and pair identifiers and foreign
+            keys by their role before the fuzzy stages. Rules are checked as in v1.
 
     Returns:
         The attribute pairs as (generated qname, gold qname), the extra generated attributes,
@@ -157,9 +179,11 @@ def align(
     names = partial(match_names, embed=embed, lcs_threshold=lcs_threshold,
                     embed_threshold=embed_threshold)  # fmt: skip
     tables = _match_tables(gen_t, gold_t, names) if content else names(list(gen_t), list(gold_t))
+    tmap = dict(tables)
     for g, h in tables:
         ga, ha = _names(gen_t[g]), _names(gold_t[h])
-        for a, b in names(ga, ha):
+        found = _match_v2(gen_t[g], gold_t[h], tmap, names, lcs_threshold) if v2 else names(ga, ha)
+        for a, b in found:
             pairs.append((f"{g}.{a}", f"{h}.{b}"))
     gen_matched = {p[0] for p in pairs}
     gold_matched = {p[1] for p in pairs}
@@ -194,6 +218,61 @@ def _match_tables(
 
 def _names(t: Table) -> list[str]:
     return [a.name for a in t.attributes]
+
+
+def _roles(t: Table) -> dict[str, str]:
+    """Map each column to its role name, or to itself when two columns share a role name."""
+    r = {a: role_name(a, t.name) for a in _names(t)}
+    seen = list(r.values())
+    return {a: n if seen.count(n) == 1 else a for a, n in r.items()}
+
+
+def _fk_targets(t: Table) -> dict[str, str]:
+    return {i.from_attrs[0]: i.to_table for i in t.inclusions if len(i.from_attrs) == 1}
+
+
+def _role_pairs(
+    gt: Table, ht: Table, tmap: dict[str, str], ga: list[str], ha: list[str]
+) -> list[tuple[str, str]]:
+    """Pair the one-column primary keys, then foreign keys whose target tables are matched.
+
+    Only columns in ga and ha (still unmatched) take part. A foreign key pairs only when
+    exactly one candidate is left.
+    """
+    pk = [[k.attrs[0] for k in t.keys if k.primary and len(k.attrs) == 1] for t in (gt, ht)]
+    out = [(pk[0][0], pk[1][0])] if all(pk) and pk[0][0] in ga and pk[1][0] in ha else []
+    hfk = _fk_targets(ht)
+    for c, target in _fk_targets(gt).items():
+        used_h = {b for _, b in out}
+        cands = [d for d, u in hfk.items() if tmap.get(target) == u and d in ha
+                 and d not in used_h]  # fmt: skip
+        if c in ga and c not in {a for a, _ in out} and len(cands) == 1:
+            out.append((c, cands[0]))
+    return out
+
+
+def _match_v2(
+    gt: Table, ht: Table, tmap: dict[str, str], names: Matcher, lcs: float
+) -> list[tuple[str, str]]:
+    """Match the columns of one table pair for scorer v2.
+
+    Stages: equal role names, primary and foreign key roles, longest common substring of role
+    names, then all stages of names on the full names (the embedding stage needs the table words).
+    """
+    rg, rh = _roles(gt), _roles(ht)
+    back_g, back_h = {v: k for k, v in rg.items()}, {v: k for k, v in rh.items()}
+    eq = _assign(list(rg.values()), list(rh.values()),
+                 lambda a, b: float(normalize(a) == normalize(b)), 1)  # fmt: skip
+    pairs = [(back_g[a], back_h[b]) for a, b in eq]
+    left_g = [a for a in _names(gt) if a not in {p[0] for p in pairs}]
+    left_h = [b for b in _names(ht) if b not in {p[1] for p in pairs}]
+    pairs += _role_pairs(gt, ht, tmap, left_g, left_h)
+    rest_g = [rg[a] for a in _names(gt) if a not in {p[0] for p in pairs}]
+    rest_h = [rh[b] for b in _names(ht) if b not in {p[1] for p in pairs}]
+    pairs += [(back_g[a], back_h[b]) for a, b in match_names(rest_g, rest_h, lcs_threshold=lcs)]
+    rest_g = [a for a in _names(gt) if a not in {p[0] for p in pairs}]
+    rest_h = [b for b in _names(ht) if b not in {p[1] for p in pairs}]
+    return pairs + names(rest_g, rest_h)  # embeddings see the full names
 
 
 def _one_table(parts: list[list[str]]) -> tuple[str, list[str]] | None:

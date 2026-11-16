@@ -132,6 +132,8 @@ class LLMClient:
         if purpose in ("judge", "reflect") and self.s.judge_model is not None:
             params["model"] = self.s.judge_model
             params["reasoning_effort"] = self.s.judge_reasoning
+            if self.s.judge_reasoning != "low":  # "low" keys stay as before (T55 fix)
+                prompt_version = f"{prompt_version}#r-{self.s.judge_reasoning}"
         if sample:
             params["temperature"] = self.s.vote_temperature
             params["seed"] = (self.s.seed or 0) + sample

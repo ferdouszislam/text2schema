@@ -69,3 +69,12 @@ def test_c5_retries_a_broken_contract_and_fails_an_empty_one() -> None:
     empty = Mock([], dict(CONTRACT, attributes=[], keys=[], fds=[], inclusions=[], not_nulls=[]))
     s0 = load_settings(prompts_dir=Path("prompts"), configuration="C5")
     assert refine(ITEM, s0, empty).status == "error"  # type: ignore[arg-type]
+
+
+def test_c5_puts_the_table_list_in_the_contract_prompt() -> None:
+    s5 = load_settings(prompts_dir=Path("prompts"), configuration="C5",
+                       inventory_prompt="inventory", contract_prompt="contract_ar_f4")  # fmt: skip
+    client = Mock(["Order_Detail: Order_ID, Quantity"])
+    assert refine(ITEM, s5, client).status == "pass"  # type: ignore[arg-type]
+    (p1, _), (p2, contract) = client.prompts
+    assert (p1, p2) == ("inventory", "contract") and "Order_Detail: Order_ID" in contract

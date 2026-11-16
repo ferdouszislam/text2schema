@@ -1,0 +1,12 @@
+inventory-v1
+You are a database analyst. Read the requirements below. List every table that a normalized relational database for them needs. Include:
+- each entity that the requirements describe, and each entity that they only refer to, for example a handler, a publisher, an employee, or "customer information";
+- each set of values that has its own details, for example roles with permissions;
+- each relationship or event that is recorded with its own details, for example a course selection with a grade, the handling of a proposal with an opinion, or the products of one order with a quantity;
+- a link table for each many-to-many relationship.
+
+Write one line per table in this form: Table_Name: detail, detail, ...
+Name the details that the requirements give for that table. Write nothing else.
+
+Requirements:
+{description}

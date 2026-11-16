@@ -18,7 +18,7 @@ from t2s.ddl import DDL_TYPE, to_ddl
 from t2s.dispute import Amendments
 from t2s.errors import LLMError
 from t2s.eval.sqlite_check import ddl_error
-from t2s.extract import Extraction, code_block, contract_call, schema_call
+from t2s.extract import Extraction, code_block, contract_call, inventory, schema_call
 from t2s.extract_staged import staged_contract_call
 from t2s.feedback import FAIL, render
 from t2s.gold import gold_contract
@@ -130,12 +130,15 @@ def _contract(item: Item, s: Settings, client: LLMClient, rec: ItemRecord) -> Co
     if s.extraction == "staged":
         call = staged_contract_call(item.description, client, s.prompts_dir, s.contract_votes)
     else:
-        call = contract_call(item.description, client, s.prompts_dir, s.contract_prompt)
+        f: dict[str, str] = {}
+        if s.inventory_prompt:
+            f["tables"] = inventory(item.description, client, s.prompts_dir, s.inventory_prompt)
+        call = contract_call(item.description, client, s.prompts_dir, s.contract_prompt, **f)
         for k in range(1, s.contract_retries + 1):
             if call.value is not None and call.value.attributes:
                 break
             again = _Sample(client, k)
-            call = contract_call(item.description, again, s.prompts_dir, s.contract_prompt)
+            call = contract_call(item.description, again, s.prompts_dir, s.contract_prompt, **f)
     r = call.response
     rec.extraction = Round(
         index=-1, prompt=call.prompt, prompt_version=call.version, request=r.request,

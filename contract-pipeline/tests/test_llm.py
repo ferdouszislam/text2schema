@@ -79,6 +79,14 @@ def test_contract_reasoning_applies_to_contract_calls_only(tmp_path: Path) -> No
     assert t.calls[1]["reasoning_effort"] == "medium"
 
 
+def test_judge_reasoning_is_part_of_the_cache_key(tmp_path: Path) -> None:
+    c, t, _ = _client(tmp_path, [_ok(), _ok()], judge_model="j", judge_reasoning="high")
+    c.complete("p", "v1", "judge")
+    c.s = c.s.model_copy(update={"judge_reasoning": "medium"})
+    c.complete("p", "v1", "judge")
+    assert len(t.calls) == 2 and t.calls[1]["reasoning_effort"] == "medium"
+
+
 def test_contract_structured_sends_json_schema(tmp_path: Path) -> None:
     c, t, _ = _client(tmp_path, [_ok()], contract_structured=True)
     c.complete("p", "v1", "contract")

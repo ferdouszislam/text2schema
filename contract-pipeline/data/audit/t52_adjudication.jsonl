@@ -1,0 +1,9 @@
+{"unit": "67552f0a13602ec03b41a953#10", "audit": "WRONG", "judge": "CONV", "final": "CONV", "right": "judge", "rule": "R1"}
+{"unit": "67552f0a13602ec03b41a90e#3", "audit": "WRONG", "judge": "CONV", "final": "WRONG", "right": "audit", "rule": "R2"}
+{"unit": "67552f0b13602ec03b41aab6#2", "audit": "WRONG", "judge": "GOLD", "final": "WRONG", "right": "audit", "rule": "R3"}
+{"unit": "67552f0b13602ec03b41aaa7#1", "audit": "MISS", "judge": "GOLD", "final": "MISS", "right": "audit", "rule": "R3"}
+{"unit": "67552f0a13602ec03b41a87e#0", "audit": "MISS", "judge": "CONV", "final": "MISS", "right": "audit", "rule": "R4"}
+{"unit": "67552f0a13602ec03b41a9bc#2", "audit": "MISS", "judge": "GOLD", "final": "MISS", "right": "audit", "rule": "R4"}
+{"unit": "67552f0b13602ec03b41aa22#1", "audit": "MISS", "judge": "GOLD", "final": "MISS", "right": "audit", "rule": "R5"}
+{"unit": "67552f0a13602ec03b41a877#0", "audit": "CONV", "judge": "MISS", "final": "CONV", "right": "audit", "rule": "text names no occasion or time period fields"}
+{"unit": "67552f0a13602ec03b41a9fb#6", "audit": "CONV", "judge": "WRONG", "final": "CONV", "right": "audit", "rule": "text does not force a foreign key"}

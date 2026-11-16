@@ -54,6 +54,7 @@ class Settings(BaseSettings):
     contract_structured: bool = False  # server-enforced JSON schema for the contract call
     contract_prompt: str = "contract"  # prompt file name in prompts_dir, without .txt
     contract_retries: int = 0  # new samples when the contract does not parse or is empty (T48)
+    inventory_prompt: str | None = None  # table list call; its answer fills {tables} (T49)
     schema_names_from_contract: bool = False  # extract the contract first; schema uses its names
     judge_model: str | None = None  # model that judges counterexamples; None turns the judge off
     judge_reasoning: str | None = "low"

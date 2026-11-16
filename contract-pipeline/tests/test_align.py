@@ -1,6 +1,14 @@
 from pathlib import Path
 
-from t2s.align import align, lcs_score, match_names, normalize, project_with_drops, restrict
+from t2s.align import (
+    align,
+    lcs_score,
+    match_names,
+    normalize,
+    project_with_drops,
+    restrict,
+    role_name,
+)
 from t2s.data import rschema
 from t2s.ddl import parse_ddl
 from t2s.gold import gold_contract
@@ -68,3 +76,31 @@ def test_content_stage_pairs_tables_by_their_columns() -> None:
     gold = parse_ddl("CREATE TABLE Scenic_Spot (Name TEXT, Address TEXT, Opening_Hours TEXT);")
     assert align(gen, gold).missing != []
     assert align(gen, gold, content=True).missing == []
+
+
+def test_role_names_drop_table_words_and_unify_time_words() -> None:
+    assert role_name("created_at", "users") == "creation time"
+    assert role_name("Account_Creation_Time", "User") == "account creation time"
+    assert role_name("Property_Area", "Property") == "area"
+    assert role_name("Property_ID", "Property") == "property id"
+
+
+def test_v2_pairs_identifiers_and_foreign_keys_by_role() -> None:
+    gen = parse_ddl(
+        "CREATE TABLE body (body_id INT PRIMARY KEY, name TEXT);"
+        "CREATE TABLE observation (body_id INT REFERENCES body(body_id), obs_time TEXT,"
+        " PRIMARY KEY (body_id, obs_time));"
+        "CREATE TABLE users (user_id INT PRIMARY KEY, created_at TEXT);"
+    )
+    gold = parse_ddl(
+        "CREATE TABLE Body (Celestial_ID INT PRIMARY KEY, Name TEXT);"
+        "CREATE TABLE Observation (Record_ID INT PRIMARY KEY,"
+        " Celestial_ID INT REFERENCES Body(Celestial_ID), Obs_Time TEXT);"
+        "CREATE TABLE User (User_ID INT PRIMARY KEY, Account_Creation_Time TEXT);"
+    )
+    v1 = set(align(gen, gold).pairs)
+    v2 = set(align(gen, gold, v2=True).pairs)
+    assert ("body.body_id", "Body.Celestial_ID") in v2 - v1
+    assert ("observation.body_id", "Observation.Celestial_ID") in v2 - v1
+    assert ("users.created_at", "User.Account_Creation_Time") in v2 - v1
+    assert align(gen, gold, v2=True).missing == ["Observation.Record_ID"]

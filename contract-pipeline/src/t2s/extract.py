@@ -184,8 +184,17 @@ def schema_call(
         return Extraction(ask.prompt, ask.version, ask.response, None, str(e))
 
 
+def inventory(description: str, client: Client, prompts: Path, name: str) -> str:
+    """Return the answer of the table list prompt, which fills {tables} in the contract prompt."""
+    return _ask(client, name, "inventory", prompts, description=description).response.content
+
+
 def contract_call(
-    description: str, client: Client, prompts: Path = PROMPTS, name: str = "contract"
+    description: str,
+    client: Client,
+    prompts: Path = PROMPTS,
+    name: str = "contract",
+    **fields: str,
 ) -> Extraction[Contract]:
     """Ask for a contract. A parse error is kept in the result, not raised.
 
@@ -194,11 +203,12 @@ def contract_call(
         client: The LLM client.
         prompts: The prompt directory.
         name: The prompt file name without .txt.
+        **fields: Other prompt fields, for example tables.
 
     Returns:
         The call and the parsed contract, or the parse error.
     """
-    ask = _ask(client, name, "contract", prompts, description=description)
+    ask = _ask(client, name, "contract", prompts, description=description, **fields)
     try:
         value, dropped = parse_contract_response(ask.response.content)
         return Extraction(ask.prompt, ask.version, ask.response, value, dropped=dropped)

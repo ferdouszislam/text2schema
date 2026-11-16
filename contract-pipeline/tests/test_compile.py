@@ -78,3 +78,13 @@ def test_c5_puts_the_table_list_in_the_contract_prompt() -> None:
     assert refine(ITEM, s5, client).status == "pass"  # type: ignore[arg-type]
     (p1, _), (p2, contract) = client.prompts
     assert (p1, p2) == ("inventory", "contract") and "Order_Detail: Order_ID" in contract
+
+
+def test_fd_over_the_whole_table_is_no_key_without_a_primary_key() -> None:
+    # T87: rows can repeat, so a -> b on R(a, b) does not make a UNIQUE (Lean proof)
+    attrs = [Attribute(table="R", name=n, dtype="int") for n in "ab"]
+    fd = FD(table="R", lhs=["a"], rhs=["b"])
+    assert compile_contract(Contract(attributes=attrs, fds=[fd], source="llm")).tables[0].keys == []
+    pk = Key(table="R", attrs=["b"], primary=True)
+    keyed = compile_contract(Contract(attributes=attrs, keys=[pk], fds=[fd], source="llm"))
+    assert [k.attrs for k in keyed.tables[0].keys] == [["b"], ["a"]]

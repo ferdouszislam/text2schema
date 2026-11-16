@@ -226,3 +226,6 @@ __marimo__/
 /cache/
 /logs/
 notes/scratch*
+
+# Lean build output
+lean/.lake/

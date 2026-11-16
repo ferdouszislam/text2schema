@@ -114,6 +114,25 @@ data/               RSchema (not in git; made by `t2s prepare`) and audit labels
 Source files: `results/summaries/t72_loop_base_test.md`, `t72_loop_stack2_test.md`,
 `t55_score_*.md`, `t83_oracle_test.md`.
 
+## Lean proofs (T87)
+
+`lean/` holds a Lean 4 model of the rule semantics and of `compile_contract`, with proofs
+(core Lean only, no Mathlib):
+
+- **Sound:** every database that meets the contract meets every rule the compiled DDL states
+  (`compile_sound`), so the DDL is never too strong.
+- **Complete for keys and NOT NULL:** the DDL states every key and NOT NULL of the contract
+  (`compile_complete_unique`, `compile_complete_primary`, `compile_complete_nn`).
+- **The bug it found:** the rule before T87 made an FD that covers its table UNIQUE. That is
+  not sound when rows can repeat, and Lean checks the counterexample (`old_compile_adds_a_rule`).
+
+`scripts/t87_lean_diff.py` runs the Lean compiler on all 11,915 stored contracts and checks that it
+gives the same rules as the Python one.
+
+```bash
+cd lean && lake build          # checks every proof and builds the Lean compiler
+```
+
 ## Experiment scripts
 
 Each experiment has a task id (T01 to T84). Its script is `scripts/tNN_*.py`, and its output is

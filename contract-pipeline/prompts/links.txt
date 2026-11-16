@@ -1,0 +1,21 @@
+links-v1
+You check a database design against its requirements. Find each reference from one table to another table that the requirements need and that the design does not store.
+
+A table needs a reference when each of its records belongs to one record of another table, or names one (a sales contract is for one customer and one property; a treatment is for one patient; a department has a manager, and the manager is an employee).
+
+Notation: Table(col, col*, ...) where * marks primary key columns; a->T(b) is a foreign key.
+
+Requirements:
+{description}
+
+Design:
+{tables}
+
+Rules:
+1. Report a reference only when the requirements state it or clearly need it, and the two tables are in the design.
+2. Do not report a relation that the design already stores: as a foreign key between the two tables in one of the two directions, or through a third table that has foreign keys to the two tables.
+3. When the table already has a column that names the other record without a foreign key (for example manager, member_username, supervisor), give that column in "column". When there is no such column, give null in "column": a new column will be added.
+4. Do not report a many-to-many relation: it needs a table, not a column.
+5. When nothing is missing, return an empty list. An empty list is a good answer.
+
+Return one JSON object: {{"missing": [{{"table": the table that gets the reference, "column": str or null, "references": the other table, "quote": the words of the requirements that state the relation}}]}}. Put the JSON in one ```json code block. Write nothing after the code block.

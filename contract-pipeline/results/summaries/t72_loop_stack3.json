@@ -1,0 +1,747 @@
+{
+"67552f0a13602ec03b41a791": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a798": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a79f": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7a2": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7ad": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7ba": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7bd": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7be": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7c8": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7d5": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7dc": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7e6": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7f7": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7f9": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS T Level(Level_ID, Points_Range, Shopping_Frequency_Range)"
+]
+},
+"67552f0a13602ec03b41a80b": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a80c": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a80d": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a814": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS C Environmental_Change_Record.Region_ID"
+]
+},
+"67552f0a13602ec03b41a821": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a823": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a826": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a82b": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a82c": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a834": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a838": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a83e": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a85b": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a86f": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a877": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a878": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a87a": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a87e": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Consultation_Record.Doctor_ID"
+]
+},
+"67552f0a13602ec03b41a883": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a886": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"WRONG T Task_Uses_Trigger(Calendar_Name, End_Time, Fault_Instruction, Last_Execution_Time, Next_Execution_Time, Priority, Start_Time, Task_ID, Trigger_ID, Trigger_Status)",
+"MISS T Scheduler_Schedules_Task(Scheduler_ID, Task_ID, Trigger_ID)"
+]
+},
+"67552f0a13602ec03b41a88e": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a898": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS T Customer(Address, Company_Name, Customer_ID, Email, Gender, Name, Phone)",
+"MISS T Employee(Department, Email, Employee_ID, Gender, Level, Name, Phone, Position)",
+"MISS T Sales_Opportunity(Actual_Transaction_Period, Creation_Time, Customer_ID, Employee_ID, Estimated_Amount, Estimated_Transaction_Date, Opportunity_Name, Opportunity_Stage, Status)",
+"MISS T Communication_Record(Communication_Content, Communication_Method, Communication_Result, Communication_Stage, Creation_Time, Customer_ID, Employee_ID)",
+"MISS T Service_Request(Creation_Time, Customer_ID, Employee_ID, Request_Description, Request_Type, Solution, Status)"
+]
+},
+"67552f0a13602ec03b41a8a6": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8aa": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8ad": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8ba": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8c0": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8c8": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8d1": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8eb": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8f5": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a906": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a90d": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a90e": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a91b": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C User_Subscribed_Products.Subscription_Status"
+]
+},
+"67552f0a13602ec03b41a91d": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a928": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a938": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a939": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a93d": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS R gold rule not enforced: FK purchase_records(record_id) -> staff(staff_id)"
+]
+},
+"67552f0a13602ec03b41a93e": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a940": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a94a": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: PK follows(follower_id,followed_id)"
+]
+},
+"67552f0a13602ec03b41a951": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a953": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK operations_log(operator_user_id,operation_time)"
+]
+},
+"67552f0a13602ec03b41a95e": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a965": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a96d": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a97f": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a983": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a98a": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a99d": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9af": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS T Dish_Table_Order(Dish_ID, Order_ID, Table_ID)"
+]
+},
+"67552f0a13602ec03b41a9b7": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS C Member.Class_ID",
+"MISS C Announcement.Class_ID"
+]
+},
+"67552f0a13602ec03b41a9bc": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9bf": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9d0": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9d4": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9d5": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9d6": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: FK SportsTeam(coach) -> Student(student_id)",
+"WRONG R rule gold forbids: FK Dormitory(administrator) -> Student(student_id)"
+]
+},
+"67552f0a13602ec03b41a9e6": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS C Sales_Plan.Company_ID",
+"MISS C Sales_Plan.Sales_Point_ID"
+]
+},
+"67552f0a13602ec03b41a9fb": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9ff": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41aa04": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa0c": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa19": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS R gold rule not enforced: FK TeachingInfo(TeachingInfo_id) -> Teacher(employee_id)"
+]
+},
+"67552f0b13602ec03b41aa22": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Course_Schedule.Class_Time"
+]
+},
+"67552f0b13602ec03b41aa2e": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa39": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa3d": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa4e": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa52": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa55": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK planting_record(plot_id,planting_time)",
+"WRONG R rule gold forbids: PK fertilization_record(plot_id,fertilization_time)"
+]
+},
+"67552f0b13602ec03b41aa5a": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aaa7": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aab0": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aab6": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: FK Order(member_username) -> Member(member_id)"
+]
+},
+"67552f0b13602ec03b41aab9": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aaba": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aaee": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aaf7": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41ab03": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41ab04": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41ab2f": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41ab37": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: FK User(user_id) -> Agent(agent_id)"
+]
+},
+"67552f0b13602ec03b41ab4a": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+}
+}

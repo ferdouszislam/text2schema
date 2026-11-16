@@ -1,0 +1,16 @@
+# metric_direction: higher_is_better
+iteration	variant	judged	strict	no_nn	delta_vs_incumbent	status	description
+0	base	0.750	0.170	0.480	0.0	baseline	stored C5-GEPA contracts
+1	retry	0.760	0.170	0.480	+0.010	keep	no contract: take another sample
+2	pair_keys	0.760	0.180	0.490	+0.010	superseded	identifier key when the model says a pair repeats (1 schema)
+3	coverage	0.750	0.170	0.470	0.0	discard	add fields the text names (8 schemas)
+4	own_ids	0.790	0.100	0.360	+0.040	discard	identifier key on tables keyed by references; costs strict and no_nn (40 schemas)
+5	links	0.770	0.180	0.480	+0.020	keep	model lists missing references (8 schemas)
+6	ref_ids	0.780	0.180	0.490	+0.030	keep	identifier key on tables keyed by references with no time column (17 schemas)
+7	stack1	0.810	0.180	0.490	+0.060	keep	retry + links + ref_ids (24 schemas; lost 1, gained 7, p = 0.0703)
+8	stack2	0.820	0.190	0.490	+0.010	keep	retry + links2 + ref_ids (lost 2, gained 9 against base, p = 0.0654)
+9	stack3	0.820	0.190	0.500	0.0	discard	retry2 + links + links2 + ref_ids: no gain in judged pass (the recovered schema fails)
+10	stack2 held-out	0.776	0.167	0.331	+0.018	verify	held-out, run once: base 0.758 / 0.178 / 0.345; lost 2, gained 7, p = 0.1797; 45 of 281 schemas differ
+11	stack5	0.840	0.190	0.480	+0.020	keep orphans, discard infer	stack2 + orphans + infer: orphans gains 2 items; infer gives the empty design tables but the item still fails
+12	stack4	0.840	0.190	0.480	+0.020	keep	retry + links2 + orphans + ref_ids (lost 2, gained 11 against base, p = 0.0225); frozen for held-out
+13	stack4 held-out	0.776	0.167	0.331	0.0	verify	held-out (second held-out run of the loop): same as stack2; lost 2, gained 7 against base, p = 0.1797; 48 of 281 schemas differ

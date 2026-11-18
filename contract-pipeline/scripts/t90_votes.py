@@ -1,7 +1,8 @@
 """T90: elicitation that tolerates wrong answers (vote thresholds, as in PICK, ECOOP 2026).
 
 Run: source scripts/env.sh && PYTHONPATH=scripts uv run python scripts/t90_votes.py [test]
-"test" runs the held-out split (run once); files then end in _test.
+"test" runs the held-out split (run once) with D = 1 and the frozen D = 2 only; files then end
+in _test.
 The loop and the simulated user are those of T89 (gold answer with probability p, errors fixed
 by p, seed, item and rule). In T83 one answer decides a pair of classes. Here each pair gets one
 question per rule that only one of the two has (the Z3 instances of T83, in order), and each
@@ -77,7 +78,7 @@ def main() -> list[str]:
     made = loop.make("base")
     lines = ["| votes to leave (D) | " + " | ".join(f"p = {p:.1f}" for p in PS)
              + " | questions per item at p = 1 |", "|---" * (len(PS) + 2) + "|"]  # fmt: skip
-    for d in DS:
+    for d in (1, 2) if loop.HELD_OUT else DS:  # held-out: baseline and the frozen D = 2
         cells, asked = [], 0
         for p in PS:
             runs = [run(made, d, p, s) for s in range(SEEDS if p < 1 else 1)]

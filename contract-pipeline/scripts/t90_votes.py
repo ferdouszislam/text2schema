@@ -24,6 +24,7 @@ import t72_loop as loop
 import t83_oracle as t83
 import t89_noisy as t89
 from t30_compile_contract import EMBED
+from tqdm import tqdm  # type: ignore[import-untyped]
 
 from t2s.align import align, project_with_drops, restrict
 from t2s.model import Constraint, Inclusion, Key, Schema
@@ -63,13 +64,20 @@ def voter(d: int):  # type: ignore[no-untyped-def]
     return loser
 
 
-def run(made: loop.Made, d: int, p: float, seed: int) -> tuple[float, int]:
+def run(made: loop.Made, d: int, p: float, seed: int, bar: tqdm) -> tuple[float, int]:
     """Return the judged pass with no question limit, and the questions answered."""
     t83.loser = voter(d)
     t83.needed = t89.user(p, seed)
     t83.STATS.clear()
+    bar.set_postfix_str(f"D={d} p={p} seed={seed}")
+
+    def one(i: str) -> list[float]:
+        out = t83.picks(i, made[i])[1]
+        bar.update()
+        return out
+
     with ThreadPoolExecutor(8) as ex:
-        res = list(ex.map(lambda i: t83.picks(i, made[i])[1], made))
+        res = list(ex.map(one, made))
     return mean(r[-1] for r in res), t83.STATS["True"] + t83.STATS["False"]
 
 
@@ -78,10 +86,12 @@ def main() -> list[str]:
     made = loop.make("base")
     lines = ["| votes to leave (D) | " + " | ".join(f"p = {p:.1f}" for p in PS)
              + " | questions per item at p = 1 |", "|---" * (len(PS) + 2) + "|"]  # fmt: skip
-    for d in (1, 2) if loop.HELD_OUT else DS:  # held-out: baseline and the frozen D = 2
+    ds = (1, 2) if loop.HELD_OUT else DS  # held-out: baseline and the frozen D = 2
+    bar = tqdm(total=len(ds) * (SEEDS * (len(PS) - 1) + 1) * len(made), desc="T90", unit="item")
+    for d in ds:
         cells, asked = [], 0
         for p in PS:
-            runs = [run(made, d, p, s) for s in range(SEEDS if p < 1 else 1)]
+            runs = [run(made, d, p, s, bar) for s in range(SEEDS if p < 1 else 1)]
             v = [r[0] for r in runs]
             cells.append(f"{mean(v):.3f} ({min(v):.2f}-{max(v):.2f})")
             asked = runs[-1][1]

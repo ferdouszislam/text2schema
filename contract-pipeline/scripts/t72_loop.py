@@ -50,6 +50,7 @@ from t59_coverage import CLIENT, add, ask
 from t62_consensus import PROMPT, K, sample
 from t68_diverse import DIRECTIVES, directed
 from t69_requirements import repeats
+from tqdm import tqdm  # type: ignore[import-untyped]
 
 from t2s.compile import compile_contract
 from t2s.config import load_settings
@@ -220,7 +221,8 @@ def make(name: str) -> Made:
         ks = {r["item_id"]: Contract.model_validate(r["contract"]) if r.get("contract") else None
               for r in recs if r["item_id"] not in ks}  # fmt: skip
     with ThreadPoolExecutor(8) as ex:
-        return dict(zip(ks, ex.map(lambda i: one(i, ks[i]), ks), strict=True))
+        got = tqdm(ex.map(lambda i: one(i, ks[i]), ks), total=len(ks), desc="make")
+        return dict(zip(ks, got, strict=True))
 
 
 def verdict(iid: str, s: Schema | None) -> dict[str, Any]:
@@ -238,7 +240,8 @@ def verdict(iid: str, s: Schema | None) -> dict[str, Any]:
 def main(name: str, limit: int | None) -> list[str]:
     made = dict(sorted(make(name).items())[:limit])
     with ThreadPoolExecutor(16) as ex:
-        res = dict(zip(made, ex.map(lambda i: verdict(i, made[i]), made), strict=True))
+        got = tqdm(ex.map(lambda i: verdict(i, made[i]), made), total=len(made), desc="judge")
+        res = dict(zip(made, got, strict=True))
     n = len(res)
     mean = {m: sum(v[m] for v in res.values()) / n for m in ("judged", "strict", "no_nn")}
     lines = [f"Items {n}: judged pass {mean['judged']:.3f}, strict {mean['strict']:.3f}, "

@@ -18,6 +18,7 @@ import streamlit as st
 from t2s.compile import compile_contract
 from t2s.config import load_settings
 from t2s.dashboard import steps
+from t2s.dashboard.designs_tab import tab_designs
 from t2s.dashboard.normal_tab import tab_normal
 from t2s.data import rschema
 from t2s.ddl import to_ddl
@@ -318,8 +319,10 @@ def show(case: Case) -> None:
             "3 Compile to SQL": lambda: tab_compile(c, schema),
             "4 Z3 check": lambda: tab_z3(c, schema, res),
             "5 Normal form": lambda: tab_normal(case.key, case.description, c, client()),
-            "6 Compare with gold": lambda: tab_gold(case, schema, cmp),
-            "7 Grade": lambda: tab_grade(case, schema, cmp)}  # fmt: skip
+            "6 Design questions": lambda: tab_designs(case.key, case.title, schema,
+                                                      case.gold is not None),
+            "7 Compare with gold": lambda: tab_gold(case, schema, cmp),
+            "8 Grade": lambda: tab_grade(case, schema, cmp)}  # fmt: skip
     for tab, f in zip(st.tabs(list(draw)), draw.values(), strict=True):
         with tab:
             f()

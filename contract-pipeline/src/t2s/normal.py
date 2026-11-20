@@ -90,6 +90,13 @@ def violation(cols: frozenset[str], fds: Pairs, form: str = "bcnf") -> Witness |
     return None
 
 
+def not_in(c: Contract, extra: list[FD], form: str = "3nf") -> list[str]:
+    """Return the tables of c that are not in the normal form under their keys and FDs."""
+    tf = table_fds(c, extra)
+    return [t for t, qs in _cols(c).items()
+            if violation(frozenset(qs), tf.get(t, []), form) is not None]  # fmt: skip
+
+
 def preserved(layout: list[frozenset[str]], fds: Pairs) -> int:
     """Return how many FDs the tables of the layout still imply (Ullman's test)."""
     n = 0

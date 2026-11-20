@@ -1,5 +1,5 @@
 from t2s.model import FD, Attribute, Contract, Inclusion, Key
-from t2s.normal import preserved, repair, table_fds, violation
+from t2s.normal import not_in, preserved, repair, table_fds, violation
 
 
 def contract(cols: dict[str, list[str]], pks: dict[str, list[str]],
@@ -27,6 +27,7 @@ def test_3nf_allows_a_prime_column_that_bcnf_does_not() -> None:
     fds, t = table_fds(c, [zip_city])["A"], frozenset({"A.street", "A.city", "A.zip"})
     assert violation(t, fds, "bcnf") == (frozenset({"A.zip"}), "A.city", "A.street")
     assert violation(t, fds, "3nf") is None
+    assert not_in(c, [zip_city], "bcnf") == ["A"] and not_in(c, [zip_city]) == []
     new, info = repair(c, [zip_city])  # BCNF would lose street, city -> zip
     assert info["repaired to 3NF"] == 1 and new == c
 

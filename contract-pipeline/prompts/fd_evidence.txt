@@ -1,0 +1,18 @@
+fd-evidence-v1
+You check example data against database requirements. Another program checks your quote against the text, word for word. An answer with no exact quote is discarded.
+
+Requirements:
+{description}
+
+Data (two rows of one table; a number is a placeholder for a value, and equal numbers in a column mean equal values):
+{data}
+
+Question: do the requirements say that these two rows cannot both exist?
+
+Rules:
+1. Answer FORBIDDEN only when one sentence of the requirements states the rule that the two rows break (for example "each order has one customer", "no two users have the same email"). Copy the words of that sentence into "quote", exactly as they are in the text, 30 words or fewer.
+2. A sentence that only names a field does not state a rule. What is usual in such systems is not a rule of this text.
+3. When the requirements say that the rows can both exist, answer ALLOWED.
+4. In all other cases answer UNKNOWN with an empty quote. UNKNOWN is the expected answer for most data.
+
+Return one JSON object: {{"quote": str, "verdict": "FORBIDDEN" | "ALLOWED" | "UNKNOWN"}}. Put it in one ```json code block. Write nothing after the code block.

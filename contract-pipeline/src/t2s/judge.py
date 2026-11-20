@@ -36,6 +36,19 @@ def verdict(text: str) -> str | None:
     return found[-1] if found else None
 
 
+def quoted(text: str, quote: str) -> bool:
+    """Return True when the quote has 3 or more words and is in the text word for word.
+
+    Case, punctuation and spacing are ignored. This is the evidence gate: an answer of a
+    model counts only when the text has the words that the model gives as its reason.
+    """
+    words = re.findall(r"\w+", quote.lower())
+    return (
+        len(words) >= 3
+        and f" {' '.join(words)} " in f" {' '.join(re.findall(r'\w+', text.lower()))} "
+    )
+
+
 def judge(
     violations: list[Violation], description: str, client: Client, prompts: Path, limit: int
 ) -> Amendments:

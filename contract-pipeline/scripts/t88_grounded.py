@@ -1,6 +1,6 @@
 """T88: the questions of T83 answered without gold: a least-commitment default, and quotes.
 
-Run: source scripts/env.sh && PYTHONPATH=scripts uv run python scripts/t88_grounded.py A|B [test]
+Run: source scripts/env.sh && PYTHONPATH=scripts uv run python scripts/t88_grounded.py A|B|C [test]
 "test" runs the held-out split (run once); files then end in _test.
 The loop is that of T83 (Z3 classes of nine designs, the stored class first, one question per
 pair of classes on the first rule that only one of them has); only the answer changes.
@@ -9,6 +9,8 @@ pair of classes on the first rule that only one of them has); only the answer ch
      words. The rule is needed only when the judge copies a sentence that states it, the
      sentence is in the text (same words, case and spaces aside), and it names the table or a
      column of the rule. Else the default of A.
+  C  as B, but with no accepted quote the question gets no answer: the loop of T83 goes to
+     the next rule, and with no answered rule the first design of the pair stays.
 Why: in T82 the judge said FORBIDDEN (the rule is needed) 1227 times and ALLOWED 309 times; in
 T83, gold needed 74 of 212 answered rules on tuning (196 of 552 on held-out). The model adds
 rules that the text does not ask for.
@@ -85,23 +87,28 @@ def grounded(iid: str, x: Schema, r: Constraint) -> bool:
     return got
 
 
+def abstain(iid: str, x: Schema, r: Constraint) -> bool | None:
+    """C: as B, but with no accepted quote the question gets no answer (T83 goes to the next)."""
+    return grounded(iid, x, r) or None
+
+
 GOLD = t83.needed
 
 
 def watched(f: object) -> object:
     """Return the answer function f that also records the gold answer of each question."""
 
-    def ask(iid: str, x: Schema, r: Constraint) -> bool:
-        said = f(iid, x, r)  # type: ignore[operator]
+    def ask(iid: str, x: Schema, r: Constraint) -> bool | None:
+        said: bool | None = f(iid, x, r)  # type: ignore[operator]
         t83.STATS[f"gold {GOLD(iid, x, r)} said {said}"] += 1
-        return bool(said)
+        return said
 
     return ask
 
 
 if __name__ == "__main__":
     variant = sys.argv[1]
-    t83.needed = watched({"A": default, "B": grounded}[variant])  # type: ignore[assignment]
+    t83.needed = watched({"A": default, "B": grounded, "C": abstain}[variant])  # type: ignore[assignment]
     loop.HELD_OUT = sys.argv[2:] == ["test"]
     tag = ("_test" if loop.HELD_OUT else "") + f"_{variant}"
     split = "held-out" if loop.HELD_OUT else "tuning"

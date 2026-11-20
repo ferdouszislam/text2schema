@@ -27,6 +27,7 @@ from t30_compile_contract import EMBED, ITEMS, mcnemar
 from t62_consensus import K, sample
 from t68_diverse import DIRECTIVES, directed
 from t81_agree import classes
+from tqdm import tqdm  # type: ignore[import-untyped]
 
 from t2s.align import align, project_with_drops, restrict
 from t2s.gold import gold_contract
@@ -91,7 +92,8 @@ def picks(iid: str, stored: Schema | None) -> tuple[list[int], list[float]]:
 def main() -> list[str]:
     made = loop.make("base")
     with ThreadPoolExecutor(8) as ex:
-        res = list(ex.map(lambda i: picks(i, made[i])[1], made))
+        res = list(tqdm(ex.map(lambda i: picks(i, made[i])[1], made), total=len(made),
+                        desc="picks"))  # fmt: skip
     n = len(res)
     lines = ["| questions at most | judged pass | lost / gained against stored | p |",
              "|---|---|---|---|"]  # fmt: skip

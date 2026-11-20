@@ -11,6 +11,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from html import escape
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import streamlit as st
@@ -20,6 +21,7 @@ from t2s.config import load_settings
 from t2s.dashboard import steps
 from t2s.dashboard.designs_tab import tab_designs
 from t2s.dashboard.normal_tab import tab_normal
+from t2s.dashboard.rubric_tab import page_grades, tab_rubric
 from t2s.data import rschema
 from t2s.ddl import to_ddl
 from t2s.errors import T2SError
@@ -88,15 +90,16 @@ def stored(run: str, item_id: str) -> Case:
                 ex.get("dropped", []), r.get("error"), it.gold_schema)  # fmt: skip
 
 
-def generate(text: str) -> Case:
-    key = "own/" + hashlib.sha1(text.encode()).hexdigest()[:10]
-    case = Case(key, "Your description", text)
+def generate(text: str, case: Case | None = None, sample: int = 0) -> Case:
+    case = case or Case("own/" + hashlib.sha1(text.encode()).hexdigest()[:10],
+                        "Your description", text)  # fmt: skip
     cl = client()
     if cl is None:
         case.error = "No API key. Start with: source scripts/env.sh && uv run t2s studio"
         return case
     try:
-        call = contract_call(text, cl, S.prompts_dir, S.contract_prompt)
+        ask = SimpleNamespace(complete=lambda p, v, why: cl.complete(p, v, why, sample))
+        call = contract_call(text, ask, S.prompts_dir, S.contract_prompt)
     except T2SError as e:
         case.error = f"{type(e).__name__}: {e}"
         return case
@@ -322,7 +325,9 @@ def show(case: Case) -> None:
             "6 Design questions": lambda: tab_designs(case.key, case.title, schema,
                                                       case.gold is not None),
             "7 Compare with gold": lambda: tab_gold(case, schema, cmp),
-            "8 Grade": lambda: tab_grade(case, schema, cmp)}  # fmt: skip
+            "8 Rubric judge": lambda: tab_rubric(case.key, case.title, schema,
+                                                 case.gold is not None),
+            "9 Grade": lambda: tab_grade(case, schema, cmp)}  # fmt: skip
     for tab, f in zip(st.tabs(list(draw)), draw.values(), strict=True):
         with tab:
             f()
@@ -349,7 +354,15 @@ def pick() -> Case:
         "Item", ids, index=pos,
         format_func=lambda i: f"{ids.index(i) + 1}. ...{i[-6:]}"
         + (" (graded)" if f"{run}/{i}" in grades else "")))  # fmt: skip
-    return stored(run, ids[pos])
+    case = stored(run, ids[pos])
+    k = st.sidebar.number_input("Live contract call: sample (0 = stored contract)", 0, 20, 0)
+    key = f"{case.key}/sample{k}"
+    go = k and st.sidebar.button("Call the model now", type="primary")
+    if go and key not in st.session_state:
+        live = Case(key, case.title, case.description, gold=case.gold)
+        with st.spinner("The model writes the contract. This can take a minute..."):
+            st.session_state[key] = generate(case.description, live, int(k))
+    return st.session_state.get(key, case) if k else case
 
 
 def own() -> Case | None:
@@ -363,20 +376,6 @@ def own() -> Case | None:
         with st.spinner("The model writes the contract. This can take a minute..."):
             st.session_state["own"] = generate(text.strip())
     return st.session_state.get("own")
-
-
-def page_grades() -> None:
-    st.header("My grades", anchor=False)
-    grades = list(steps.load_grades().values())
-    if not grades:
-        st.info("No grades yet. Open an item, go to step 6, and save a grade.")
-        return
-    for col, v in zip(st.columns(3), ("correct", "one model error", "model errors"), strict=True):
-        col.metric(v.capitalize(), sum(g["verdict"] == v for g in grades))
-    st.dataframe([{"Item": g["key"], "Verdict": g["verdict"], "Note": g.get("note", ""),
-                   "Saved": g["time"]} for g in reversed(grades)],
-                 hide_index=True, use_container_width=True)  # fmt: skip
-    st.download_button("Download grades (JSONL)", steps.GRADES.read_text(), steps.GRADES.name)
 
 
 def main() -> None:

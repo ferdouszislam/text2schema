@@ -96,7 +96,7 @@ def test_z3_check_gives_the_witness_of_the_enumeration_on_random_tables() -> Non
 
 
 def test_z3_check_is_exact_on_a_table_too_large_for_the_enumeration() -> None:
-    from t2s.nf_check import MAX, is_prime, violation_enum
+    from t2s.nf_check import MAX, is_prime, smt, violation_enum
 
     cols = frozenset(f"T.c{i:02}" for i in range(MAX + 2))
     key = (frozenset({"T.c00", "T.c01"}), cols)
@@ -105,3 +105,4 @@ def test_z3_check_is_exact_on_a_table_too_large_for_the_enumeration() -> None:
     assert violation(cols, [key, back], "bcnf") == (frozenset({"T.c02"}), "T.c01", "T.c00")
     assert violation(cols, [key, back], "3nf") is None
     assert violation_enum(cols, [key, back], "3nf") is not None  # the old check was wrong here
+    assert "(check-sat)" in smt(cols, [key, back], "3nf")

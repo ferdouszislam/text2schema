@@ -1,6 +1,6 @@
 """Studio tab "Normal form": the FDs of a design, the exact 3NF/BCNF check, the Z3 repair (T91)."""
 
-from typing import Any
+import time
 
 import streamlit as st
 
@@ -10,7 +10,7 @@ from t2s.dashboard import steps
 from t2s.fds import gate, list_fds, named, show, two_rows
 from t2s.llm import LLMClient
 from t2s.model import FD, Contract
-from t2s.nf_check import violation
+from t2s.nf_check import is_prime, smt, violation
 from t2s.normal import repair, table_fds
 
 
@@ -51,40 +51,54 @@ def _pick(key: str, text: str, c: Contract, fds: list[FD], cl: LLMClient | None)
     return [f for f, r in zip(fds, got, strict=True) if r["use"]]
 
 
-def _violations(c: Contract, fds: list[FD]) -> list[dict[str, Any]]:
-    """Return one row per table and normal form that the table is not in, with the witness."""
-    tf, out = table_fds(c, fds), []
-    for t in dict.fromkeys(a.table for a in c.attributes):
+def _check(key: str, c: Contract, fds: list[FD]) -> bool:
+    """Draw the Z3 check of each table for BCNF and 3NF; return True when a table breaks one."""
+    st.subheader("Z3 check of each table", anchor=False)
+    st.caption("For each table Z3 looks for a set of columns X, a column A and a column b with: "
+               "the FDs force X -> A, A is not in X, and the FDs do not force X -> b (so X is "
+               "no key). For 3NF, A must also be in no candidate key. No answer (unsat) is a "
+               "proof that the table is in the normal form for these FDs.")  # fmt: skip
+    tf, rows, tables = table_fds(c, fds), [], list(dict.fromkeys(a.table for a in c.attributes))
+    for t in tables:
         cols = frozenset(a.qname for a in c.attributes if a.table == t)
         for form in ("bcnf", "3nf"):
+            t0 = time.perf_counter()
             w = violation(cols, tf.get(t, []), form)
-            if w:
-                out.append({"table": t, "not in": form.upper(), "X": ", ".join(sorted(w[0])),
-                            "X determines": w[1], "but X does not determine": w[2]})  # fmt: skip
-    return out
+            rows.append({"table": t, "form": form.upper(),
+                         "Z3": "sat: violation" if w else "unsat: proved",
+                         "X": ", ".join(sorted(w[0])) if w else "", "X forces A": w[1] if w else "",
+                         "X does not force b": w[2] if w else "",
+                         "ms": round(1000 * (time.perf_counter() - t0), 1)})  # fmt: skip
+    st.dataframe(rows, hide_index=True, use_container_width=True)
+    with st.expander("What Z3 gets for one table"):
+        hit = [n for n, x in enumerate(tables) if any(r["table"] == x and r["X"] for r in rows)]
+        t = st.selectbox("Table", tables, index=hit[0] if hit else 0, key=f"zt{key}") or tables[0]
+        form = st.radio("Form", ("3nf", "bcnf"), horizontal=True, key=f"zf{key}")
+        cols = frozenset(a.qname for a in c.attributes if a.table == t)
+        st.markdown("**FDs of the table** (each key gives key -> all columns)\n"
+                    + "\n".join(f"- {', '.join(sorted(lhs))} -> {', '.join(sorted(rhs - lhs))}"
+                                for lhs, rhs in tf.get(t, [])))  # fmt: skip
+        prime = [q for q in sorted(cols) if is_prime(q, cols, tf.get(t, []))]
+        st.markdown(f"**Prime columns** (Z3 finds a candidate key with the column): "
+                    f"{', '.join(prime) or 'none'}")  # fmt: skip
+        st.caption("Variables: 'x col' means col is in X, 'a col' picks A, 'b col' picks b. "
+                   "The nested or/and terms are the closure of X, one round per FD.")  # fmt: skip
+        st.code(smt(cols, tf.get(t, []), form), language="lisp", wrap_lines=True)
+    return any(r["X"] for r in rows)
 
 
 def tab_normal(key: str, text: str, c: Contract, cl: LLMClient | None) -> None:
     """Draw the tab for one contract. key names the case in the session state."""
     st.caption(
-        "Step 5. A table is in BCNF when each FD starts from a key. The check is exact, and Z3 "
+        "Step 5. A table is in BCNF when each FD starts from a key. Z3 does the check, and Z3 "
         "moves columns until no table breaks it. The FDs are the weak part: in the hand labels "
         "of T93, 4 of 60 FDs that the model listed were true. Tick only the FDs that you trust."
     )
     fds = _fds(f"fds/{key}", text, c, cl)
-    if not fds:
-        if f"fds/{key}" in st.session_state:
-            st.success("The model lists no FD outside the keys: each table is in BCNF.")
-        else:
-            st.info("The contract has no FD. Press the button to list the FDs.")
+    used = _pick(f"fds/{key}", text, c, fds, cl) if fds else []
+    if not _check(key, c, used):
+        st.success("Z3 proves: each table is in BCNF under its keys and the ticked FDs.")
         return
-    used = _pick(f"fds/{key}", text, c, fds, cl)
-    bad = _violations(c, used)
-    if not bad:
-        st.success("Each table is in BCNF under its keys and the ticked FDs.")
-        return
-    st.subheader("Tables that break a normal form", anchor=False)
-    st.dataframe(bad, hide_index=True, use_container_width=True)
     new, info = repair(c, used)
     st.subheader("Z3 repair", anchor=False)
     st.caption("; ".join(f"{k}: {n}" for k, n in info.items()))

@@ -53,6 +53,26 @@ def is_prime(a: str, cols: frozenset[str], fds: Pairs) -> bool:
         return bool(s.check() == z3.sat)
 
 
+Vars = dict[str, z3.BoolRef]
+
+
+def _problem(order: list[str], free: list[str], fds: Pairs,
+             ctx: z3.Context) -> tuple[z3.Optimize, Vars, Vars, Vars]:  # fmt: skip
+    """Return the Z3 problem "find X, A and b", and its variables. free: the columns for A."""
+    x, a, b = ({c: z3.Bool(f"{n} {c}", ctx) for c in order} for n in "xab")
+    got, opt = _closure(x, fds, ctx), z3.Optimize(ctx=ctx)
+    opt.add(z3.PbEq([(v, 1) for v in a.values()], 1), z3.PbEq([(v, 1) for v in b.values()], 1))
+    for c in order:
+        ok = z3.And(got[c], z3.Not(x[c]), ctx) if c in free else z3.BoolVal(False, ctx)
+        opt.add(z3.Implies(a[c], ok), z3.Implies(b[c], z3.Not(got[c])))
+    n = len(order)
+    opt.minimize(z3.Sum(*[z3.If(v, 1, 0) for v in x.values()]))
+    opt.maximize(z3.Sum(*[z3.If(x[c], 2 ** (n - i), 0) for i, c in enumerate(order)]))
+    for pick in (a, b):
+        opt.minimize(z3.Sum(*[z3.If(pick[c], i, 0) for i, c in enumerate(order)]))
+    return opt, x, a, b
+
+
 def violation(cols: frozenset[str], fds: Pairs, form: str = "bcnf") -> Witness | None:
     """Return (X, A, b): X -> A holds in the table, b is outside the closure of X (so X is no
     superkey), and, for form "3nf", A is not prime. Return None when Z3 proves that the table
@@ -61,24 +81,20 @@ def violation(cols: frozenset[str], fds: Pairs, form: str = "bcnf") -> Witness |
     order = sorted(cols)
     free = [a for a in order if form != "3nf" or not is_prime(a, cols, fds)]
     with LOCK:
-        ctx = z3.Context()
-        x, a, b = ({c: z3.Bool(f"{n} {c}", ctx) for c in order} for n in "xab")
-        got, opt = _closure(x, fds, ctx), z3.Optimize(ctx=ctx)
-        opt.add(z3.PbEq([(v, 1) for v in a.values()], 1), z3.PbEq([(v, 1) for v in b.values()], 1))
-        for c in order:
-            ok = z3.And(got[c], z3.Not(x[c]), ctx) if c in free else z3.BoolVal(False, ctx)
-            opt.add(z3.Implies(a[c], ok), z3.Implies(b[c], z3.Not(got[c])))
-        n = len(order)
-        opt.minimize(z3.Sum(*[z3.If(v, 1, 0) for v in x.values()]))
-        opt.maximize(z3.Sum(*[z3.If(x[c], 2 ** (n - i), 0) for i, c in enumerate(order)]))
-        for pick in (a, b):
-            opt.minimize(z3.Sum(*[z3.If(pick[c], i, 0) for i, c in enumerate(order)]))
+        opt, *sets = _problem(order, free, fds, z3.Context())
         if opt.check() != z3.sat:
             return None
         m = opt.model()
-        on = [[c for c in order if z3.is_true(m.eval(v[c], model_completion=True))]
-              for v in (x, a, b)]  # fmt: skip
+        on = [[c for c in order if z3.is_true(m.eval(v[c], model_completion=True))] for v in sets]
         return frozenset(on[0]), on[1][0], on[2][0]
+
+
+def smt(cols: frozenset[str], fds: Pairs, form: str = "bcnf") -> str:
+    """Return the problem of violation as SMT-LIB text (what Z3 gets), for display."""
+    order = sorted(cols)
+    free = [a for a in order if form != "3nf" or not is_prime(a, cols, fds)]
+    with LOCK:
+        return str(_problem(order, free, fds, z3.Context())[0].sexpr())
 
 
 def candidate_keys(cols: frozenset[str], fds: Pairs) -> list[frozenset[str]]:

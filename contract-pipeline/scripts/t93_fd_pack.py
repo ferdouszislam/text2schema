@@ -38,12 +38,9 @@ from t74_disputes import ASK
 from tqdm import tqdm  # type: ignore[import-untyped]
 
 from t2s.compile import compile_contract
-from t2s.errors import LLMError, LLMResponseError
-from t2s.extract import parse_json
-from t2s.feedback import table_text
-from t2s.judge import quoted
+from t2s.fds import gate, two_rows
 from t2s.llm import load_prompt
-from t2s.model import FD, Contract, Instance
+from t2s.model import FD, Contract
 
 PER, SEED, RUN = 15, 93, "final-c5-gepa"
 GATE = load_prompt(Path("prompts/fd_evidence.txt"))
@@ -64,13 +61,6 @@ def units() -> list[Unit]:
                     g = f.model_copy(update={"rhs": [a]})
                     out.append((iid, f"{src}, {'kept' if t91.named(c, g) else 'removed'}", c, g))
     return out
-
-
-def rows(c: Contract, f: FD) -> str:
-    """Return two rows of the table of f: equal in the left columns, different in the others."""
-    cols = [a.name for a in c.attributes if a.table == f.table]
-    two = [{a: 1 if a in f.lhs else n for a in cols} for n in (1, 2)]
-    return table_text(Instance(rows={f.table: two}), f.table)
 
 
 def sample() -> tuple[list[Unit], list[Unit]]:
@@ -103,19 +93,11 @@ def judged() -> str:
 def gated() -> str:
     """Return the labels against the evidence gate: FORBIDDEN with a quote that is in the text."""
     got = {r["unit"]: r["label"] for r in map(json.loads, LABELS.read_text().splitlines())}
+    names = {"confirmed": "confirms, quote in the text", "not confirmed": "does not confirm",
+             "no quote": "confirms, quote not in the text"}  # fmt: skip
     c: Counter[tuple[str, str]] = Counter()
     for n, (iid, _, k, f) in enumerate(tqdm(sample()[1], desc="gate")):
-        text = ITEMS[iid].description
-        try:
-            said = parse_json(ASK.complete(GATE[1].format(description=text, data=rows(k, f)),
-                                           GATE[0], "judge").content)  # fmt: skip
-        except (LLMError, LLMResponseError, ValueError):
-            said = {}
-        row = "does not confirm"
-        if said.get("verdict") == "FORBIDDEN":
-            ok = quoted(text, str(said.get("quote", "")))
-            row = "confirms, quote in the text" if ok else "confirms, quote not in the text"
-        c[row, got[f"{iid}#{n}"]] += 1
+        c[names[gate(ITEMS[iid].description, k, f, ASK)[0]], got[f"{iid}#{n}"]] += 1
     lines = [
         "# T93 the evidence gate against the hand labels (60 units, tuning split)",
         "",
@@ -142,7 +124,7 @@ def pack() -> str:
         out += [f"## {unit}", "", ITEMS[iid].description, "", "Schema:",
                 *show(compile_contract(c)), "",
                 f"FD in {f.table}: {', '.join(f.lhs)} -> {f.rhs[0]}", "",
-                "Can these two rows both exist?", "", "```", rows(c, f), "```", ""]  # fmt: skip
+                "Can these two rows both exist?", "", "```", two_rows(c, f), "```", ""]  # fmt: skip
     KEY.write_text(json.dumps(key, indent=0))
     if not LABELS.exists():
         LABELS.write_text("".join(json.dumps({"unit": u, "label": ""}) + "\n" for u in key))

@@ -7,6 +7,7 @@ with gold -> your grade. Grades go to data/audit/studio_grades.jsonl (steps.GRAD
 
 import hashlib
 import json
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from html import escape
 from pathlib import Path
@@ -17,6 +18,7 @@ import streamlit as st
 from t2s.compile import compile_contract
 from t2s.config import load_settings
 from t2s.dashboard import steps
+from t2s.dashboard.normal_tab import tab_normal
 from t2s.data import rschema
 from t2s.ddl import to_ddl
 from t2s.errors import T2SError
@@ -311,20 +313,16 @@ def show(case: Case) -> None:
     res = checked(schema.model_dump_json(), c.model_dump_json())
     cmp = compared(schema.model_dump_json(), case.title) if case.gold else None
     strip(case, c, schema, res, cmp)
-    tabs = st.tabs(["1 Requirements", "2 Contract (LLM)", "3 Compile to SQL", "4 Z3 check",
-                    "5 Compare with gold", "6 Grade"])  # fmt: skip
-    with tabs[0]:
-        tab_text(case)
-    with tabs[1]:
-        tab_contract(case, c)
-    with tabs[2]:
-        tab_compile(c, schema)
-    with tabs[3]:
-        tab_z3(c, schema, res)
-    with tabs[4]:
-        tab_gold(case, schema, cmp)
-    with tabs[5]:
-        tab_grade(case, schema, cmp)
+    draw: dict[str, Callable[[], None]] = {"1 Requirements": lambda: tab_text(case),
+            "2 Contract (LLM)": lambda: tab_contract(case, c),
+            "3 Compile to SQL": lambda: tab_compile(c, schema),
+            "4 Z3 check": lambda: tab_z3(c, schema, res),
+            "5 Normal form": lambda: tab_normal(case.key, case.description, c, client()),
+            "6 Compare with gold": lambda: tab_gold(case, schema, cmp),
+            "7 Grade": lambda: tab_grade(case, schema, cmp)}  # fmt: skip
+    for tab, f in zip(st.tabs(list(draw)), draw.values(), strict=True):
+        with tab:
+            f()
 
 
 def pick() -> Case:

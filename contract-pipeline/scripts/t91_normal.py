@@ -27,29 +27,12 @@ from pathlib import Path
 import t72_loop as loop
 import t75_normal as t75
 
+from t2s.fds import named as named
 from t2s.model import FD, Contract
 from t2s.normal import repair
 
 STATS: Counter[str] = Counter()
 _LOCK = threading.Lock()
-
-
-def named(c: Contract, f: FD) -> FD | None:
-    """Return f with the right columns that describe what its left side references (nf_named)."""
-    refs = {(i.from_attrs[0], i.to_table) for i in c.inclusions
-            if i.from_table == f.table and len(i.from_attrs) == 1}  # fmt: skip
-    fk = {x for x, _ in refs}
-    if set(f.lhs) <= fk and len(f.lhs) > 1:
-        return None
-    if len(f.lhs) != 1 or f.lhs[0] not in fk:
-        return f
-    x = f.lhs[0]
-    stems = {x.lower().removesuffix("_id")}
-    stems |= {t.lower() for y, t in refs if y == x} | {
-        t.lower().rstrip("s") for y, t in refs if y == x
-    }
-    rhs = [a for a in f.rhs if any(a.lower().startswith(f"{s}_") for s in stems)]
-    return f.model_copy(update={"rhs": rhs}) if rhs else None
 
 
 def step(iid: str, c: Contract, checked: bool = False, by_name: bool = False) -> Contract:

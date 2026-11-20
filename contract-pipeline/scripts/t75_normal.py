@@ -32,14 +32,12 @@ from pathlib import Path
 import t72_loop as loop
 import z3
 from t30_compile_contract import ITEMS
-from t50_audit_pack import show
 from t59_coverage import CLIENT
 from t74_disputes import ASK
 
 from t2s.baselines.bernstein import closure
-from t2s.compile import compile_contract
 from t2s.errors import LLMError, LLMResponseError
-from t2s.extract import parse_json
+from t2s.fds import list_fds
 from t2s.feedback import table_text
 from t2s.judge import verdict
 from t2s.llm import load_prompt
@@ -54,23 +52,8 @@ Z3 = threading.Lock()  # the Z3 Python objects of two threads must not be freed 
 
 def listed(iid: str, c: Contract) -> list[FD]:
     """Return the dependencies that the model lists, on columns that the tables have."""
-    prompt = TEMPLATE.format(description=ITEMS[iid].description,
-                             tables="\n".join(show(compile_contract(c))))  # fmt: skip
-    try:
-        got = parse_json(CLIENT.complete(prompt, VERSION, "fds").content).get("fds", [])
-    except (LLMError, LLMResponseError, ValueError):
-        return []
-    cols = {
-        t: {a.name for a in c.attributes if a.table == t} for t in {a.table for a in c.attributes}
-    }
-    out = []
-    for f in [f for f in got if isinstance(f, dict)]:
-        t, lhs, rhs = str(f.get("table")), f.get("lhs") or [], f.get("rhs") or []
-        pk = next((set(k.attrs) for k in c.keys if k.table == t and k.primary), set())
-        rhs = [x for x in rhs if x not in lhs]
-        STATS["dependencies listed"] += 1
-        if t in cols and lhs and rhs and set(lhs) | set(rhs) <= cols[t] and not pk <= set(lhs):
-            out.append(FD(table=t, lhs=lhs, rhs=rhs))
+    out, n = list_fds(ITEMS[iid].description, c, CLIENT)
+    STATS["dependencies listed"] += n
     STATS["dependencies kept"] += len(out)
     return out
 

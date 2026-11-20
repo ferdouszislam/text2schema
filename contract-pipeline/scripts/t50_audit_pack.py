@@ -19,25 +19,13 @@ from t30_compile_contract import EMBED, ITEMS
 
 from t2s.align import align, project_with_drops, restrict
 from t2s.config import load_settings
+from t2s.fds import show as show
 from t2s.gold import gold_contract
 from t2s.model import Inclusion, Key, NotNull, Schema
 from t2s.run import tune_ids
 from t2s.verify.check import check_contracts
 
 RUN, N, SEED = "final-c5-gepa", 30, 50
-
-
-def show(s: Schema) -> list[str]:
-    """Return one line per table: columns (key columns starred), keys, and foreign keys."""
-    out = []
-    for t in s.tables:
-        pk = {a for k in t.keys if k.primary for a in k.attrs}
-        cols = ", ".join(a.name + ("*" if a.name in pk else "") for a in t.attributes)
-        ks = "; ".join(f"{'PK' if k.primary else 'UQ'}({','.join(k.attrs)})" for k in t.keys)
-        fks = "; ".join(f"{','.join(i.from_attrs)}->{i.to_table}({','.join(i.to_attrs)})"
-                        for i in t.inclusions)  # fmt: skip
-        out.append(f"  {t.name}({cols})  {ks}  {fks}".rstrip())
-    return out
 
 
 def rule(c: object) -> str:

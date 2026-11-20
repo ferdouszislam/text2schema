@@ -9,6 +9,9 @@ Run: source scripts/env.sh && PYTHONPATH=scripts uv run python scripts/t93_fd_pa
            labels cannot follow it; the groups go to data/audit/t93_key.json. Each unit shows
            the text, the schema, the FD and two rows that break it (equal in the left columns,
            different in all other columns, so each key of the table holds).
+  judge    For each unit of the pack: the judge of T75 (t75.confirmed) reads the text and two
+           rows that Z3 builds, and confirms the FD when it says FORBIDDEN. The table compares
+           its answers with the hand labels. This measures a check with no person.
   summary  The precision of the FD list in each group, from data/audit/t93_labels.jsonl
            (no LLM calls). An UNCLEAR unit is counted apart and is not in the precision.
 Labels, one line per unit: {"unit": ..., "label": ...}
@@ -28,6 +31,7 @@ import t91_normal as t91
 from t30_compile_contract import ITEMS
 from t50_audit_pack import show
 from t58_conventions import contracts
+from tqdm import tqdm  # type: ignore[import-untyped]
 
 from t2s.compile import compile_contract
 from t2s.feedback import table_text
@@ -60,12 +64,36 @@ def rows(c: Contract, f: FD) -> str:
     return table_text(Instance(rows={f.table: two}), f.table)
 
 
-def pack() -> str:
+def sample() -> tuple[list[Unit], list[Unit]]:
+    """Return the pool and the sampled units, in the order of the pack."""
     rng, pool = random.Random(SEED), units()
     groups = sorted({u[1] for u in pool})
     by = {g: [u for u in pool if u[1] == g] for g in groups}
     picked = [u for g in groups for u in rng.sample(by[g], min(PER, len(by[g])))]
     rng.shuffle(picked)
+    return pool, picked
+
+
+def judged() -> str:
+    """Return the labels against the answer of the judge of T75 for each unit (no person)."""
+    got = {r["unit"]: r["label"] for r in map(json.loads, LABELS.read_text().splitlines())}
+    c: Counter[tuple[bool, str]] = Counter()
+    for n, (iid, _, k, f) in enumerate(tqdm(sample()[1], desc="judge")):
+        cols = [a.name for a in k.attributes if a.table == f.table]
+        known = [FD(table=f.table, lhs=x.attrs, rhs=cols) for x in k.keys if x.table == f.table]
+        c[t75.confirmed(iid, cols, known, f), got[f"{iid}#{n}"]] += 1
+    lines = ["# T93 the judge of T75 against the hand labels (60 units, tuning split)", "",
+             "| judge | label TRUE | label FALSE | label UNCLEAR |",
+             "|---|---|---|---|"]  # fmt: skip
+    for said, name in ((True, "confirms the FD"), (False, "does not confirm")):
+        lines.append(f"| {name} | " + " | ".join(str(c[said, x]) for x in
+                                                  ("TRUE", "FALSE", "UNCLEAR")) + " |")  # fmt: skip
+    return "\n".join([*lines, ""])
+
+
+def pack() -> str:
+    pool, picked = sample()
+    groups = sorted({u[1] for u in pool})
     out = [f"# T93 pack: {len(picked)} FDs from the tuning split, seed {SEED}", "",
            "Units in the pool: " + ", ".join(f"{g} {sum(u[1] == g for u in pool)}"
                                               for g in groups) + ".", ""]  # fmt: skip
@@ -99,6 +127,6 @@ def summary() -> str:
 
 if __name__ == "__main__":
     name = sys.argv[1]
-    text = pack() if name == "pack" else summary()
+    text = {"pack": pack, "summary": summary, "judge": judged}[name]()
     Path(f"results/summaries/t93_fd_{name}.md").write_text(text)
     print(text[:3000])

@@ -10,7 +10,8 @@ from t2s.dashboard import steps
 from t2s.fds import gate, list_fds, named, show, two_rows
 from t2s.llm import LLMClient
 from t2s.model import FD, Contract
-from t2s.normal import repair, table_fds, violation
+from t2s.nf_check import violation
+from t2s.normal import repair, table_fds
 
 
 @st.cache_resource

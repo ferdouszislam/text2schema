@@ -1,5 +1,6 @@
 from t2s.model import FD, Attribute, Contract, Inclusion, Key
-from t2s.normal import not_in, preserved, repair, table_fds, violation
+from t2s.nf_check import violation
+from t2s.normal import not_in, preserved, repair, table_fds
 
 
 def contract(cols: dict[str, list[str]], pks: dict[str, list[str]],
@@ -70,3 +71,37 @@ def test_preserved_counts_an_fd_that_a_split_loses() -> None:
     fds = table_fds(c, [FD(table="A", lhs=["zip"], rhs=["city"])])["A"]
     lost = [frozenset({"A.zip", "A.city"}), frozenset({"A.zip", "A.street"})]
     assert preserved(lost, fds) == len(fds) - 1
+
+
+def test_z3_check_gives_the_witness_of_the_enumeration_on_random_tables() -> None:
+    import random
+
+    from t2s.nf_check import violation_enum
+
+    rng = random.Random(95)
+    for _ in range(150):
+        cols = [f"T.c{i}" for i in range(rng.randint(2, 6))]
+        fds = [
+            (
+                frozenset(rng.sample(cols, rng.randint(1, 2))),
+                frozenset(rng.sample(cols, rng.randint(1, 2))),
+            )
+            for _ in range(rng.randint(0, 4))
+        ]
+        fds.append((frozenset(rng.sample(cols, rng.randint(1, len(cols)))), frozenset(cols)))
+        for form in ("bcnf", "3nf"):
+            assert violation(frozenset(cols), fds, form) == violation_enum(
+                frozenset(cols), fds, form
+            ), (cols, fds, form)
+
+
+def test_z3_check_is_exact_on_a_table_too_large_for_the_enumeration() -> None:
+    from t2s.nf_check import MAX, is_prime, violation_enum
+
+    cols = frozenset(f"T.c{i:02}" for i in range(MAX + 2))
+    key = (frozenset({"T.c00", "T.c01"}), cols)
+    back = (frozenset({"T.c02"}), frozenset({"T.c01"}))  # c01 is prime: 3NF holds, BCNF not
+    assert is_prime("T.c01", cols, [key, back]) and not is_prime("T.c03", cols, [key, back])
+    assert violation(cols, [key, back], "bcnf") == (frozenset({"T.c02"}), "T.c01", "T.c00")
+    assert violation(cols, [key, back], "3nf") is None
+    assert violation_enum(cols, [key, back], "3nf") is not None  # the old check was wrong here

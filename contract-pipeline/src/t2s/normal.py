@@ -8,8 +8,8 @@ things, which Bernstein's universal relation merges.
 
 The check. A table is in BCNF when, for each set X of its columns, the closure of X in the
 table is X or all the columns. It is in 3NF when each column that breaks this is prime (in a
-candidate key of the table). All sets X are tried for a table with at most MAX columns; for a
-larger table only the left sides of the FDs are tried, and every column counts as not prime.
+candidate key of the table). Z3 decides both (t2s.nf_check): it finds X, or proves that
+there is none.
 
 The repair. Z3 (Optimize) places each column that a non-key left side X of its table
 determines: it stays, or it moves to the table that X references by a foreign key (the
@@ -33,18 +33,13 @@ What this does that Bernstein synthesis (C4) does not:
   7. FDs never cross a foreign key, so two references to one table stay apart.
 """
 
-import threading
-from itertools import combinations
-
 import z3
 
 from t2s.baselines.bernstein import closure
 from t2s.model import FD, Attribute, Contract, Inclusion, Key, NotNull
+from t2s.nf_check import LOCK, Pairs, Witness, violation
 
-MAX = 14
-Pairs = list[tuple[frozenset[str], frozenset[str]]]
-Witness = tuple[frozenset[str], str, str]
-_LOCK = threading.Lock()  # Z3 objects of two threads must not be freed at the same time
+_LOCK = LOCK
 
 
 def table_fds(c: Contract, extra: list[FD]) -> dict[str, Pairs]:
@@ -58,36 +53,6 @@ def table_fds(c: Contract, extra: list[FD]) -> dict[str, Pairs]:
         lhs, rhs = (frozenset(f"{f.table}.{a}" for a in xs) for xs in (f.lhs, f.rhs))
         out.setdefault(f.table, []).append((lhs, rhs))
     return out
-
-
-def candidate_keys(cols: frozenset[str], fds: Pairs) -> list[frozenset[str]]:
-    """Return the candidate keys of a table (minimal column sets whose closure holds all)."""
-    keys: list[frozenset[str]] = []
-    for n in range(1, len(cols) + 1):
-        for xs in combinations(sorted(cols), n):
-            s = frozenset(xs)
-            if not any(k <= s for k in keys) and closure(s, fds) >= cols:
-                keys.append(s)
-    return keys
-
-
-def violation(cols: frozenset[str], fds: Pairs, form: str = "bcnf") -> Witness | None:
-    """Return (X, A, b): X -> A holds in the table, b is outside the closure of X (so X is no
-    superkey), and, for form "3nf", A is not prime. Return None when the table is in the form.
-    """
-    small = len(cols) <= MAX
-    lefts = (
-        (frozenset(x) for n in range(1, len(cols)) for x in combinations(sorted(cols), n))
-        if small
-        else (lhs for lhs, _ in fds if lhs < cols)
-    )
-    prime = frozenset[str]().union(*candidate_keys(cols, fds)) if form == "3nf" and small else None
-    for x in lefts:
-        got = closure(x, fds) & cols
-        bad = sorted(got - x - (prime or frozenset()))
-        if bad and got != cols:
-            return x, bad[0], min(cols - got)
-    return None
 
 
 def not_in(c: Contract, extra: list[FD], form: str = "3nf") -> list[str]:

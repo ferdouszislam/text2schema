@@ -35,7 +35,8 @@ from t2s.ddl import parse_ddl
 from t2s.errors import T2SError
 from t2s.model import Inclusion, Schema
 
-REPO = Path("../teammate-text2schema").resolve()
+REPO = Path("../teammate-text2schema").resolve()  # read only: nothing is written there
+sys.dont_write_bytecode = True  # no __pycache__ in the teammate's repo
 OUT = Path("results/summaries/t96_teammate")
 
 

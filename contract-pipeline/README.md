@@ -35,6 +35,13 @@ flowchart TD
 
 `loop.py` runs one item through these steps (`_run_c5`).
 
+An optional fifth step proves normal forms for the contract and sends problems back to the
+model (`nf_loop.py`, with the Z3 verifier of Ferdous Islam in `third_party/`).
+
+More detail, with one item followed through every step: [docs/PIPELINE.md](docs/PIPELINE.md).
+How schemas are scored: [docs/EVALUATION.md](docs/EVALUATION.md).
+Every experiment script: [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).
+
 ## Configurations
 
 Each configuration is one YAML file in `configs/`.
@@ -67,19 +74,28 @@ src/t2s/
   model.py          data types (Pydantic)
   extract.py        LLM calls that write a schema or a contract
   compile.py        contract -> schema (C5)
-  verify/           Z3 encoding and the two-sided check
+  verify/           Z3 encoding and the two-sided check; exact.py decides it for any table size
+  nf_loop.py        normal-form verification of a contract with a guarded revision loop
+  nfverify.py       the only door to the third-party verifier in third_party/
+  normal.py         our Z3 repair to BCNF or 3NF (moves columns); nf_check.py is its Z3 check
+  fds.py            FDs that a model lists, the name filter and the evidence gate
   loop.py           one item through C1-C5; the C2 refinement loop
   feedback.py       turns counterexamples into feedback text (F1-F3)
   baselines/        Bernstein 3NF synthesis (C4)
   align.py          matches generated columns to gold columns (names, then bge-m3 embeddings)
   gold.py           gold contract from the gold DDL
   ddl.py            SQL text <-> Schema
-  eval/             metrics, the RSchema paper metric, the requirement check, results tables
+  eval/             metrics, the RSchema paper metric, the requirement check, results tables,
+                    calibrate.py (judged pass corrected with a person's labels)
   llm.py            LLM client: disk cache, retries, call log
   run.py, store.py  run a configuration; store results in results/runs.db
   dashboard/        Streamlit dashboard and pipeline studio
   agents/           LangGraph and edit-agent variants of the C2 loop (explorations)
-scripts/            one script per experiment, named tNN_*.py (see below)
+scripts/            one script per experiment, named tNN_*.py (see docs/EXPERIMENTS.md)
+scripts/archive/    early and dead-end experiments, kept so that their numbers can be made again
+third_party/        the normal-form verifier of Ferdous Islam, copied with no change (MIT)
+docs/               the pipeline step by step, the evaluation, the list of experiments
+lean/               Lean proofs about the compiler
 prompts/            every prompt, as plain text files
 configs/            run configurations; tune/ and heldout/ hold variants per split
 tests/              unit tests (no LLM calls)
@@ -97,7 +113,8 @@ data/               RSchema (not in git; made by `t2s prepare`) and audit labels
 
 | Metric | Meaning |
 |---|---|
-| Judged pass (headline) | A frozen rubric judge (gemma-4-31b, 5 votes) finds no missing table, no missing column and no wrong rule |
+| Judged pass | A frozen rubric judge (gemma-4-31b, 5 votes) finds no missing table, no missing column and no wrong rule. A model decides; no person has checked it yet |
+| Share of correct schemas (planned headline) | Judged pass corrected with a person's labels on 100 items, with an interval (`scripts/t102_calibrate.py`). It waits for the labels |
 | Strict | The schema matches gold on every rule. This is a lower bound, because a correct design with a different layout fails |
 | no_nn | Strict, with NOT NULL rules left out |
 | Attribute F1, table accuracy | The metrics of the RSchema paper, reimplemented, for comparison |
@@ -113,6 +130,20 @@ data/               RSchema (not in git; made by `t2s prepare`) and audit labels
 
 Source files: `results/summaries/t72_loop_base_test.md`, `t72_loop_stack2_test.md`,
 `t55_score_*.md`, `t83_oracle_test.md`.
+
+Later results, all on the 100 tuning items unless a row says held-out (judged pass):
+
+| System | Judged pass | Source |
+|---|---|---|
+| C5-GEPA (stored) | 0.750 | `t72_loop_base.md` |
+| C5-GEPA with normal-form verification and a guarded revision loop | 0.760 (lost 0, gained 1) | `t100_combined_v2.md` |
+| The pipeline of Ferdous Islam, as written (no foreign keys) | 0.130 | `t96_teammate.md` |
+| The same, with foreign keys asked for in its table prompt | 0.560 | `t99_teammate_fk.md` |
+| C5-GEPA on the cleaned gold, held-out (275 items) | 0.764 | `t98_cleaned_gold.md` |
+
+Negative results that the paper reports: no automatic answerer replaces the gold-answering user
+of T83 (T82, T88); the FDs that a model lists are mostly false (4 of 60 in hand labels, T93), so
+the Z3 normal-form repair changes designs without a gain (T91, T92).
 
 ## Lean proofs (T87)
 
@@ -135,8 +166,9 @@ cd lean && lake build          # checks every proof and builds the Lean compiler
 
 ## Experiment scripts
 
-Each experiment has a task id (T01 to T84). Its script is `scripts/tNN_*.py`, and its output is
-`results/summaries/tNN_*.md`. The docstring at the top of each script says what it tests and how
+Each experiment has a task id (T01 to T102). Its script is `scripts/tNN_*.py` (or
+`scripts/archive/tNN_*.py`), and its output is `results/summaries/tNN_*.md`.
+[docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) lists them all. The docstring at the top of each script says what it tests and how
 to run it. The commit message for each task gives the result.
 
 ## Run it
@@ -164,4 +196,6 @@ LLM answers are cached on disk, so a script you run again uses the cache and cos
 - Every reported number must come from a committed script.
 - Never print or log the API key. `scripts/env.sh` is the only place it comes from.
 - Before a commit, `ruff`, `mypy --strict` and the secrets scan must pass. They run as pre-commit hooks.
+- Do not edit the files in `third_party/`. Import them only through `src/t2s/nfverify.py`.
+- After you add or move a script, run `uv run python scripts/make_experiments_index.py`.
 - Commit messages start with the task id, for example `T84: ...`.

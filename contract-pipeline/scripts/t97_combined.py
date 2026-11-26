@@ -2,11 +2,13 @@
 
 Run: source scripts/env.sh && PYTHONPATH=scripts uv run python scripts/t97_combined.py [N]
 For each tuning item, the stored C5-GEPA contract goes to their verify_schema
-(../teammate-text2schema/verifier/verify.py: 2NF, 3NF, lossless join, dependency preservation).
+(third_party/ferdous_text2schema, through t2s.nfverify): 2NF, 3NF, lossless join and
+dependency preservation.
   Names. Their verifier treats one name in two tables as one attribute. A column is named
   Table.column; a foreign-key column takes the name of the key column it references, so that
   the tables join on it (not when that name is already in the table: a self-reference, or two
   references to one table).
+  The names and the FDs are those of t2s.nf_loop:
   FDs. Each key K of a table gives K -> the other columns of the table. The contract's FDs are
   added. Their extraction call (T96, cached) lists FDs from the text in their own names; an FD
   is added when each of its names matches exactly one column (t2s.align.normalize of the name
@@ -20,7 +22,6 @@ output against base (stored C5-GEPA). N limits the run to the first N items (no 
 """
 
 import json
-import re
 import sys
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
@@ -30,15 +31,15 @@ import t72_loop as loop
 from t30_compile_contract import ITEMS, S, mcnemar
 from t58_conventions import contracts
 from t62_consensus import PROMPT
-from t96_teammate import REPO, ask
 from tqdm import tqdm  # type: ignore[import-untyped]
 
-from t2s.align import normalize
 from t2s.compile import compile_contract
 from t2s.errors import LLMError
 from t2s.extract import contract_call
-from t2s.llm import LLMResponse
+from t2s.llm import LLMResponse, load_prompt
 from t2s.model import Contract
+from t2s.nf_loop import verify
+from t2s.nfverify import Pairs, extracted_fds
 
 OUT = Path("results/summaries/t97_combined")
 NOTE = (
@@ -49,73 +50,17 @@ NOTE = (
 )
 
 
-def names(c: Contract) -> dict[str, str]:
-    """Return the verifier name of each column (table.column): foreign keys join on the key."""
-    out = {a.qname: a.qname for a in c.attributes}
-    for i in c.inclusions:
-        for x, y in zip(i.from_attrs, i.to_attrs, strict=True):
-            target = out.get(f"{i.to_table}.{y}", f"{i.to_table}.{y}")
-            mine = {out[a.qname] for a in c.attributes if a.table == i.from_table}
-            if target not in mine:
-                out[f"{i.from_table}.{x}"] = target
-    return out
+def theirs(iid: str) -> Pairs:
+    """Return the FDs that the extraction call lists for the item (cached in T96)."""
+    from t59_coverage import CLIENT
 
-
-def relations(c: Contract, n: dict[str, str]) -> str:
-    """Return the contract's tables in the verifier's format, primary-key columns in <u>."""
-    pk = {(k.table, a) for k in c.keys if k.primary for a in k.attrs}
-    rows = []
-    for t in dict.fromkeys(a.table for a in c.attributes):
-        cols = [f"<u>{n[a.qname]}</u>" if (t, a.name) in pk else n[a.qname]
-                for a in c.attributes if a.table == t]  # fmt: skip
-        rows.append(f"{t}({', '.join(cols)})")
-    return "\n".join(rows)
-
-
-def theirs(iid: str) -> list[tuple[list[str], list[str]]]:
-    """Return the FDs that their extraction call (cached in T96) lists, in their names."""
-    sys.path.insert(0, str(REPO))
-    from pipeline.run import _extract, _messages, load_prompts  # type: ignore[import-not-found]
-
-    msgs = _messages(load_prompts()[0], {"database_specification": ITEMS[iid].description})
+    version, body = load_prompt(Path("prompts/fd_extract_teammate.txt"))
+    spec = json.dumps({"database_specification": ITEMS[iid].description}, ensure_ascii=False)
     try:
-        deps = _extract(ask(msgs))[1]
-    except Exception:  # noqa: BLE001 (an extraction error gives no FD)
+        return extracted_fds(CLIENT.complete(f"{body.strip()}\n\n{spec}", version,
+                                             "teammate").content)  # fmt: skip
+    except LLMError:
         return []
-    pairs = [re.findall(r"\[([^\]]*)\]", d) for d in deps]
-    return [([x.strip() for x in a.split(",") if x.strip()],
-             [x.strip() for x in b.split(",") if x.strip()])
-            for a, b in pairs]  # fmt: skip
-
-
-def fds(c: Contract, n: dict[str, str], extracted: list[tuple[list[str], list[str]]]) -> list[str]:
-    """Return the FDs for the verifier: keys, the contract's FDs, the matched extracted FDs."""
-    out = []
-    for k in c.keys:
-        rest = [n[a.qname] for a in c.attributes if a.table == k.table and a.name not in k.attrs]
-        if rest:
-            out.append((sorted({n[f"{k.table}.{a}"] for a in k.attrs}), rest))
-    out += [([n[f"{f.table}.{a}"] for a in f.lhs], [n[f"{f.table}.{a}"] for a in f.rhs])
-            for f in c.fds]  # fmt: skip
-    index: dict[str, set[str]] = {}
-    for a in c.attributes:
-        for key in (normalize(a.name), normalize(f"{a.table} {a.name}")):
-            index.setdefault(key, set()).add(n[a.qname])
-    one = {k: next(iter(v)) for k, v in index.items() if len(v) == 1}
-    for lhs, rhs in extracted:
-        got = [[one.get(normalize(x)) for x in side] for side in (lhs, rhs)]
-        if all(all(side) for side in got) and got[1]:
-            out.append(tuple(got))  # type: ignore[arg-type]
-    return list(dict.fromkeys(f"[{', '.join(a)}] -> [{', '.join(b)}]" for a, b in out))
-
-
-def verify(c: Contract, extracted: list[tuple[list[str], list[str]]]) -> tuple[dict, list[str]]:  # type: ignore[type-arg]
-    """Return their verifier's result for the contract, and the FDs it used."""
-    from verifier.verify import verify_schema  # type: ignore[import-not-found]
-
-    n = names(c)
-    deps = fds(c, n, extracted)
-    return verify_schema(relations(c, n), deps), deps
 
 
 class _Revise:
@@ -133,7 +78,6 @@ class _Revise:
 
 def one(iid: str) -> dict[str, Any]:
     """Run the check and the revision loop on one stored contract."""
-    sys.path.insert(0, str(REPO))
     c = contracts(loop.RUN)[iid]
     if c is None:
         return {"first": None, "rounds": [], "final": None}

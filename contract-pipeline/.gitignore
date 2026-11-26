@@ -229,3 +229,5 @@ notes/scratch*
 
 # Lean build output
 lean/.lake/
+.idea/
+.claude/

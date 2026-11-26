@@ -1,0 +1,69 @@
+# How a schema is scored
+
+All scoring compares a generated schema with the **gold** schema of the item (RSchema). Gold is
+one valid design, not the only one, so the metrics differ in how strictly they follow gold.
+
+## Data and splits
+
+- 381 RSchema items with gold SQL. A fixed seed splits them into 100 **tuning** items and 281
+  **held-out** items. Variants are developed on tuning only, frozen, then run once on held-out.
+- The cleaned gold of Ferdous Islam keeps 375 items. It changes no tuning item (T98). On it,
+  the held-out split has 275 items.
+
+## Deterministic metrics (no model decides)
+
+| Metric | Meaning | Code |
+|---|---|---|
+| Strict | Z3 finds no difference from gold | `src/t2s/eval/metrics.py`, `scripts/t57_z3_value.py` |
+| no_nn | Strict, with NOT NULL rules left out | same |
+| Rule-level rates | Share of gold rules that the schema enforces, and of its rules that gold allows | `scripts/t45_gepa_effect.py` |
+| Paper metrics | Table F1, attribute F1, key accuracy of the RSchema paper | `src/t2s/eval/rschema_metric.py`, `scripts/t56_rschema_metric.py` |
+
+Columns of the two schemas are paired by name and then by bge-m3 embeddings (`src/t2s/align.py`).
+The pairing gives the same answer on each run, but a wrong pair shows as a false difference.
+
+Strict is a lower bound. In an audit of 285 differences on held-out, 6% were real errors; the
+others were design choices, details that only gold has, or the same thing under another name.
+
+## The rubric judge (a model decides)
+
+Code: `scripts/t55_judge.py`, `scripts/t72_loop.py` (`verdict`). Prompt: `prompts/audit_judge_v2.txt`.
+
+1. Z3 lists each difference from gold as an **error unit**.
+2. The judge (gemma-4-31b, medium reasoning, 5 votes) reads the requirements, both schemas and
+   the units, and labels each unit: MISS, WRONG, CONV, SCORER or GOLD.
+3. The schema passes when no unit is MISS or WRONG. This is **judged pass**.
+
+What is known about the judge:
+
+- It gives the same verdict on 89 of 90 items when it votes again (T101).
+- It agrees with the audit labels on 0.87 of 60 held-out items (kappa 0.68, T55).
+- **Those audit labels were written by Claude, the experiment agent, not by a person**
+  (`data/audit/t50_rubric.md`). So judged pass is a model-judged number until the labels below
+  exist.
+
+## The headline metric: the share of correct schemas, corrected with a person's labels
+
+Code: `src/t2s/eval/calibrate.py`, `scripts/t102_calibrate.py`.
+
+Each held-out item is in one group: no difference from gold (correct), no schema (wrong),
+differences and the judge passes, differences and the judge fails. A person labels a random
+sample of the last two groups. The estimate weights the share of correct labels in each group
+by the size of the group, and a bootstrap gives a 95% interval.
+
+To make the number:
+
+1. Label the 100 items of `results/summaries/t101_judge_pack.md` and `t102_pack2.md` in
+   `data/audit/t101_labels.jsonl` (`correct` or `error`). A second person labels a copy,
+   `data/audit/t101_labels_2.jsonl`.
+2. Run `source scripts/env.sh && PYTHONPATH=scripts uv run python scripts/t102_calibrate.py calibrate`.
+
+The correction is measured on the stored C5-GEPA designs. To use it for another pipeline, one
+must assume that the judge errs at the same rates on that pipeline's schemas.
+
+## Labels made by a person so far
+
+| File | What | Who |
+|---|---|---|
+| `data/audit/t93_labels.jsonl` | 60 model-listed FDs: true, false or unclear | Tanzim |
+| `data/audit/t101_labels.jsonl` | 100 schemas: correct or error | open |

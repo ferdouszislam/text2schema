@@ -87,3 +87,4 @@ One row for each script. "current" scripts are in `scripts/`; "archive" scripts 
 | `t100_combined_v2.py` | current | T100: version 2 of T97 (our contract, the teammate's verifier, a revision loop). | 1 file(s): `t100_combined_v2.md` |
 | `t101_judge_recheck.py` | current | T101: a second look at the frozen rubric judge (T55) before the final evaluations. | 3 file(s): `t101_judge_check.md` ... |
 | `t102_calibrate.py` | current | T102: the headline metric: the share of correct schemas, from the judge and a person's labels. | 3 file(s): `t102_calibrate.md` ... |
+| `t104_latency.py` | current | T104: latency, tokens and quality of three pipelines on the cleaned dataset, one open model. | 1 file(s): `t104_latency.md` |

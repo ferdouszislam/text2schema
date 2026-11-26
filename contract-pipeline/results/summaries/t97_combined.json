@@ -83,12 +83,12 @@
 },
 {
 "table": "MaintenanceRecord",
-"name": "maintenance_content",
+"name": "technician",
 "dtype": "text"
 },
 {
 "table": "MaintenanceRecord",
-"name": "technician",
+"name": "maintenance_content",
 "dtype": "text"
 }
 ],
@@ -215,11 +215,11 @@
 },
 {
 "table": "MaintenanceRecord",
-"attr": "maintenance_content"
+"attr": "technician"
 },
 {
 "table": "MaintenanceRecord",
-"attr": "technician"
+"attr": "maintenance_content"
 }
 ],
 "source": "llm"
@@ -5447,7 +5447,7 @@
 "3NF": true,
 "lossless_decomposition": false,
 "dependency_preservation": true,
-"fds": 8
+"fds": 6
 }
 ],
 "final": {
@@ -5631,76 +5631,7 @@
 "primary": true
 }
 ],
-"fds": [
-{
-"table": "mine",
-"lhs": [
-"mine_id"
-],
-"rhs": [
-"mine_name",
-"location",
-"person_in_charge_id"
-]
-},
-{
-"table": "ore_type",
-"lhs": [
-"ore_id"
-],
-"rhs": [
-"ore_name",
-"characteristics"
-]
-},
-{
-"table": "processing_plant",
-"lhs": [
-"plant_id"
-],
-"rhs": [
-"plant_name",
-"location",
-"person_in_charge_id"
-]
-},
-{
-"table": "employee",
-"lhs": [
-"employee_id"
-],
-"rhs": [
-"name",
-"phone_number",
-"gender",
-"age",
-"contact_info"
-]
-},
-{
-"table": "ore_output",
-"lhs": [
-"mine_id",
-"ore_id",
-"production_date"
-],
-"rhs": [
-"quantity"
-]
-},
-{
-"table": "ore_processing",
-"lhs": [
-"plant_id",
-"ore_id",
-"processing_date"
-],
-"rhs": [
-"quantity",
-"cost"
-]
-}
-],
+"fds": [],
 "inclusions": [
 {
 "from_table": "mine",
@@ -8424,7 +8355,7 @@
 "3NF": true,
 "lossless_decomposition": false,
 "dependency_preservation": true,
-"fds": 4
+"fds": 5
 }
 ],
 "final": {
@@ -8531,6 +8462,11 @@
 },
 {
 "table": "feedback",
+"name": "user_id",
+"dtype": "text"
+},
+{
+"table": "feedback",
 "name": "request_id",
 "dtype": "text"
 },
@@ -8575,6 +8511,7 @@
 {
 "table": "feedback",
 "attrs": [
+"user_id",
 "request_id"
 ],
 "primary": true
@@ -8625,6 +8562,7 @@
 {
 "table": "feedback",
 "lhs": [
+"user_id",
 "request_id"
 ],
 "rhs": [
@@ -8637,6 +8575,16 @@
 "inclusions": [
 {
 "from_table": "request_log",
+"from_attrs": [
+"user_id"
+],
+"to_table": "user",
+"to_attrs": [
+"user_id"
+]
+},
+{
+"from_table": "feedback",
 "from_attrs": [
 "user_id"
 ],
@@ -8736,6 +8684,10 @@
 {
 "table": "request_log",
 "attr": "probe_info"
+},
+{
+"table": "feedback",
+"attr": "user_id"
 },
 {
 "table": "feedback",
@@ -9484,6 +9436,17 @@
 ],
 "fds": [
 {
+"table": "users",
+"lhs": [
+"user_id"
+],
+"rhs": [
+"name",
+"email_address",
+"account_status"
+]
+},
+{
 "table": "mailing_lists",
 "lhs": [
 "list_id"
@@ -9491,6 +9454,18 @@
 "rhs": [
 "list_name",
 "list_status"
+]
+},
+{
+"table": "campaigns",
+"lhs": [
+"campaign_id"
+],
+"rhs": [
+"subject",
+"content",
+"campaign_status",
+"scheduled_time"
 ]
 },
 {
@@ -9502,6 +9477,17 @@
 "name",
 "email_address",
 "subscription_status"
+]
+},
+{
+"table": "campaign_messages",
+"lhs": [
+"campaign_id",
+"subscriber_id"
+],
+"rhs": [
+"creation_time",
+"message_status"
 ]
 }
 ],
@@ -9799,8 +9785,8 @@
 "fds": 6
 },
 {
-"2NF": true,
-"3NF": true,
+"2NF": false,
+"3NF": false,
 "lossless_decomposition": false,
 "dependency_preservation": true,
 "fds": 7
@@ -9824,11 +9810,6 @@
 {
 "table": "Channel",
 "name": "channel_id",
-"dtype": "text"
-},
-{
-"table": "Channel",
-"name": "app_id",
 "dtype": "text"
 },
 {
@@ -9864,11 +9845,6 @@
 {
 "table": "Client",
 "name": "client_id",
-"dtype": "text"
-},
-{
-"table": "Client",
-"name": "app_id",
 "dtype": "text"
 },
 {
@@ -9954,7 +9930,6 @@
 "channel_id"
 ],
 "rhs": [
-"app_id",
 "name",
 "is_closed",
 "is_persistent",
@@ -9969,7 +9944,6 @@
 "client_id"
 ],
 "rhs": [
-"app_id",
 "user_name"
 ]
 },
@@ -9997,21 +9971,21 @@
 {
 "from_table": "Channel",
 "from_attrs": [
-"app_id"
+"channel_id"
 ],
-"to_table": "Application",
+"to_table": "Channel",
 "to_attrs": [
-"app_id"
+"channel_id"
 ]
 },
 {
 "from_table": "Client",
 "from_attrs": [
-"app_id"
+"client_id"
 ],
-"to_table": "Application",
+"to_table": "Client",
 "to_attrs": [
-"app_id"
+"client_id"
 ]
 },
 {
@@ -10060,19 +10034,11 @@
 },
 {
 "table": "Channel",
-"attr": "app_id"
-},
-{
-"table": "Channel",
 "attr": "name"
 },
 {
 "table": "Client",
 "attr": "client_id"
-},
-{
-"table": "Client",
-"attr": "app_id"
 },
 {
 "table": "Client",
@@ -11508,16 +11474,9 @@
 "fds": 9
 },
 {
-"2NF": false,
-"3NF": false,
-"lossless_decomposition": false,
-"dependency_preservation": true,
-"fds": 9
-},
-{
-"2NF": false,
-"3NF": false,
-"lossless_decomposition": false,
+"2NF": true,
+"3NF": true,
+"lossless_decomposition": true,
 "dependency_preservation": true,
 "fds": 9
 }
@@ -11865,10 +11824,12 @@
 {
 "from_table": "subscriptions",
 "from_attrs": [
+"product_id",
 "order_number"
 ],
 "to_table": "purchases",
 "to_attrs": [
+"product_id",
 "order_number"
 ]
 },
@@ -13463,7 +13424,7 @@
 "3NF": true,
 "lossless_decomposition": false,
 "dependency_preservation": true,
-"fds": 7
+"fds": 8
 }
 ],
 "final": {
@@ -13590,16 +13551,6 @@
 },
 {
 "table": "purchase_records",
-"name": "supplier_id",
-"dtype": "int"
-},
-{
-"table": "purchase_records",
-"name": "product_id",
-"dtype": "int"
-},
-{
-"table": "purchase_records",
 "name": "purchase_date",
 "dtype": "date"
 },
@@ -13612,6 +13563,16 @@
 "table": "purchase_records",
 "name": "unit_cost",
 "dtype": "real"
+},
+{
+"table": "purchase_records",
+"name": "supplier_id",
+"dtype": "int"
+},
+{
+"table": "purchase_records",
+"name": "product_id",
+"dtype": "int"
 }
 ],
 "keys": [
@@ -13666,7 +13627,30 @@
 "primary": true
 }
 ],
-"fds": [],
+"fds": [
+{
+"table": "products",
+"lhs": [
+"product_id"
+],
+"rhs": [
+"name",
+"description",
+"inventory_quantity"
+]
+},
+{
+"table": "purchase_records",
+"lhs": [
+"record_id"
+],
+"rhs": [
+"purchase_date",
+"quantity",
+"unit_cost"
+]
+}
+],
 "inclusions": [
 {
 "from_table": "orders",
@@ -13796,19 +13780,19 @@
 },
 {
 "table": "purchase_records",
-"attr": "supplier_id"
-},
-{
-"table": "purchase_records",
-"attr": "product_id"
-},
-{
-"table": "purchase_records",
 "attr": "purchase_date"
 },
 {
 "table": "purchase_records",
 "attr": "quantity"
+},
+{
+"table": "purchase_records",
+"attr": "supplier_id"
+},
+{
+"table": "purchase_records",
+"attr": "product_id"
 }
 ],
 "source": "llm"
@@ -14653,11 +14637,6 @@
 },
 {
 "table": "todo_item",
-"name": "creation_time",
-"dtype": "date"
-},
-{
-"table": "todo_item",
 "name": "task_description",
 "dtype": "text"
 },
@@ -14665,6 +14644,11 @@
 "table": "todo_item",
 "name": "completion_status",
 "dtype": "bool"
+},
+{
+"table": "todo_item",
+"name": "creation_time",
+"dtype": "date"
 },
 {
 "table": "todo_item",
@@ -14841,15 +14825,15 @@
 },
 {
 "table": "todo_item",
-"attr": "creation_time"
-},
-{
-"table": "todo_item",
 "attr": "task_description"
 },
 {
 "table": "todo_item",
 "attr": "completion_status"
+},
+{
+"table": "todo_item",
+"attr": "creation_time"
 },
 {
 "table": "todo_item",
@@ -16321,7 +16305,97 @@
 "primary": true
 }
 ],
-"fds": [],
+"fds": [
+{
+"table": "department",
+"lhs": [
+"department_id"
+],
+"rhs": [
+"department_name",
+"total_personnel",
+"person_in_charge_id",
+"location",
+"phone_number"
+]
+},
+{
+"table": "doctor",
+"lhs": [
+"doctor_id"
+],
+"rhs": [
+"name",
+"gender",
+"title",
+"years_of_service",
+"phone_number",
+"department_id"
+]
+},
+{
+"table": "ward",
+"lhs": [
+"ward_id"
+],
+"rhs": [
+"number_of_beds",
+"ward_level",
+"location"
+]
+},
+{
+"table": "patient",
+"lhs": [
+"patient_id"
+],
+"rhs": [
+"name",
+"gender",
+"age",
+"contact_information",
+"consultation_date",
+"diagnosis_description",
+"ward_id"
+]
+},
+{
+"table": "medicine",
+"lhs": [
+"medicine_id"
+],
+"rhs": [
+"medicine_name",
+"inventory_quantity",
+"sales_price",
+"remarks"
+]
+},
+{
+"table": "consultation",
+"lhs": [
+"patient_id",
+"doctor_id",
+"consultation_time"
+],
+"rhs": [
+"diagnosis_description",
+"treatment_results",
+"remarks"
+]
+},
+{
+"table": "medication_retrieval",
+"lhs": [
+"patient_id",
+"medicine_id",
+"retrieval_time"
+],
+"rhs": [
+"retrieval_quantity"
+]
+}
+],
 "inclusions": [
 {
 "from_table": "doctor",
@@ -17466,61 +17540,7 @@
 "primary": true
 }
 ],
-"fds": [
-{
-"table": "Menu",
-"lhs": [
-"dish_id"
-],
-"rhs": [
-"dish_name",
-"dish_category",
-"dish_price"
-]
-},
-{
-"table": "Table",
-"lhs": [
-"table_id"
-],
-"rhs": [
-"seat_number"
-]
-},
-{
-"table": "Customer",
-"lhs": [
-"customer_id"
-],
-"rhs": [
-"customer_name",
-"gender",
-"phone_number"
-]
-},
-{
-"table": "Employee",
-"lhs": [
-"employee_id"
-],
-"rhs": [
-"employee_name",
-"age",
-"gender",
-"salary"
-]
-},
-{
-"table": "Order",
-"lhs": [
-"order_id"
-],
-"rhs": [
-"table_id",
-"dining_time"
-]
-}
-],
+"fds": [],
 "inclusions": [
 {
 "from_table": "Order",
@@ -18076,7 +18096,7 @@
 "3NF": true,
 "lossless_decomposition": false,
 "dependency_preservation": true,
-"fds": 9
+"fds": 8
 }
 ],
 "final": {
@@ -18306,18 +18326,7 @@
 "primary": true
 }
 ],
-"fds": [
-{
-"table": "Drug_List",
-"lhs": [
-"drug_list_number",
-"drug_barcode"
-],
-"rhs": [
-"drug_quantity"
-]
-}
-],
+"fds": [],
 "inclusions": [
 {
 "from_table": "Drug_List",
@@ -21417,6 +21426,11 @@
 "dtype": "text"
 },
 {
+"table": "Teacher",
+"name": "course_id",
+"dtype": "text"
+},
+{
 "table": "Course",
 "name": "course_id",
 "dtype": "text"
@@ -21535,21 +21549,6 @@
 ],
 "fds": [
 {
-"table": "Student",
-"lhs": [
-"student_id"
-],
-"rhs": [
-"name",
-"gender",
-"department",
-"age",
-"enrollment_date",
-"major",
-"password"
-]
-},
-{
 "table": "Teacher",
 "lhs": [
 "employee_id"
@@ -21559,7 +21558,8 @@
 "gender",
 "password",
 "title",
-"department"
+"department",
+"course_id"
 ]
 },
 {
@@ -21606,6 +21606,16 @@
 }
 ],
 "inclusions": [
+{
+"from_table": "Teacher",
+"from_attrs": [
+"course_id"
+],
+"to_table": "Course",
+"to_attrs": [
+"course_id"
+]
+},
 {
 "from_table": "CourseSelection",
 "from_attrs": [
@@ -21723,6 +21733,10 @@
 {
 "table": "Teacher",
 "attr": "department"
+},
+{
+"table": "Teacher",
+"attr": "course_id"
 },
 {
 "table": "Course",
@@ -23105,76 +23119,7 @@
 "primary": true
 }
 ],
-"fds": [
-{
-"table": "probe",
-"lhs": [
-"probe_id"
-],
-"rhs": [
-"name",
-"weight",
-"launch_date",
-"service_life",
-"operational_status",
-"remaining_fuel"
-]
-},
-{
-"table": "instrument",
-"lhs": [
-"instrument_id"
-],
-"rhs": [
-"name",
-"weight",
-"power_consumption",
-"accuracy",
-"operating_parameters",
-"calibration_data"
-]
-},
-{
-"table": "celestial_body",
-"lhs": [
-"body_id"
-],
-"rhs": [
-"name",
-"type",
-"orbital_parameters",
-"physical_characteristics",
-"research_value"
-]
-},
-{
-"table": "observation",
-"lhs": [
-"body_id",
-"observation_time"
-],
-"rhs": [
-"observation_data",
-"observation_results",
-"observation_accuracy"
-]
-},
-{
-"table": "mission",
-"lhs": [
-"mission_id"
-],
-"rhs": [
-"probe_id",
-"target_body_id",
-"flight_trajectory",
-"execution_status",
-"data_acquisition_status",
-"priority",
-"resource_allocation"
-]
-}
-],
+"fds": [],
 "inclusions": [
 {
 "from_table": "probe_instrument",
@@ -24612,6 +24557,16 @@
 "to_attrs": [
 "user_id"
 ]
+},
+{
+"from_table": "SystemConfiguration",
+"from_attrs": [
+"system_name"
+],
+"to_table": "SystemConfiguration",
+"to_attrs": [
+"system_name"
+]
 }
 ],
 "not_nulls": [
@@ -24929,22 +24884,6 @@
 "publication_date",
 "price",
 "type_name"
-]
-},
-{
-"table": "Member",
-"lhs": [
-"member_id"
-],
-"rhs": [
-"username",
-"password",
-"name",
-"address",
-"postal_code",
-"telephone",
-"expenditure",
-"points"
 ]
 },
 {
@@ -27068,62 +27007,6 @@
 ],
 "fds": [
 {
-"table": "supermarket",
-"lhs": [
-"supermarket_name"
-],
-"rhs": [
-"manager",
-"address",
-"phone_number"
-]
-},
-{
-"table": "department",
-"lhs": [
-"department_name"
-],
-"rhs": [
-"manager"
-]
-},
-{
-"table": "employee",
-"lhs": [
-"employee_id"
-],
-"rhs": [
-"name",
-"position",
-"contact_info",
-"salary",
-"department_name"
-]
-},
-{
-"table": "product",
-"lhs": [
-"product_id"
-],
-"rhs": [
-"product_name",
-"model",
-"unit_price",
-"quantity"
-]
-},
-{
-"table": "allocation",
-"lhs": [
-"allocation_time",
-"sales_rep",
-"product_id"
-],
-"rhs": [
-"quantity"
-]
-},
-{
 "table": "allocation",
 "lhs": [
 "allocation_time",
@@ -28123,11 +28006,13 @@
 ]
 },
 "67552f0a13602ec03b41a8a6": {
-"judged": 1.0,
+"judged": 0.0,
 "strict": 0.0,
 "no_nn": 0.0,
 "none": 0,
-"bad": []
+"bad": [
+"WRONG R gold rule not enforced: PK feedback(request_id)"
+]
 },
 "67552f0a13602ec03b41a8aa": {
 "judged": 1.0,
@@ -28170,6 +28055,7 @@
 "no_nn": 0.0,
 "none": 0,
 "bad": [
+"MISS C Channel_Table.Belonging_Application",
 "WRONG R rule gold forbids: PK Event(channel_id,event_type,timestamp)"
 ]
 },
@@ -28220,7 +28106,6 @@
 "no_nn": 0.0,
 "none": 0,
 "bad": [
-"MISS C User_Subscribed_Products.Renewal_Status",
 "MISS C User_Subscribed_Products.Subscription_Status",
 "WRONG R gold rule not enforced: FK subscriptions(product_id) -> products(product_id)"
 ]
@@ -28463,8 +28348,6 @@
 "no_nn": 0.0,
 "none": 0,
 "bad": [
-"MISS C Teacher.Course_ID",
-"MISS C Teacher_Teaching.Employee_ID",
 "WRONG R rule gold forbids: PK TeachingInfo(course_id)"
 ]
 },

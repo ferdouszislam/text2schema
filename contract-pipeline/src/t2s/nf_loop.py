@@ -17,7 +17,7 @@ are not a failure; they give a note that asks the model to link them only when t
 requirements do.
 Loop (normalize). At most `checks` checks. A revision is refused when it removes a column or
 a foreign key (stop "guard"), and the loop ends when a revision changes no column, key or
-foreign key (stop "same"). On the tuning split this changes 3 of 98 contracts and loses no
+foreign key (stop "same"). On the tuning split this changes 2 of 98 contracts and loses no
 judged pass (T100).
 """
 

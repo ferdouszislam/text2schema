@@ -72,12 +72,13 @@ def one(iid: str) -> dict[str, Any]:
 
 
 def compare(res: dict[str, Any], name: str) -> str:
-    """Return the paired test of res against the verdicts in a results file."""
+    """Return the judged pass in a results file and the paired test of res against it."""
     old = json.loads(Path(name).read_text())
     old = old.get("verdicts", old)
     lost = sum(old[i]["judged"] > v["judged"] for i, v in res.items())
     won = sum(v["judged"] > old[i]["judged"] for i, v in res.items())
-    return f"lost {lost}, gained {won}, p = {mcnemar(lost, won):.4f}"
+    rate = sum(old[i]["judged"] for i in res) / len(res)
+    return f"({rate:.3f}): lost {lost}, gained {won}, p = {mcnemar(lost, won):.4f}"
 
 
 def main(limit: int | None) -> list[str]:
@@ -104,9 +105,9 @@ def main(limit: int | None) -> list[str]:
              f"{sum(v['strict'] for v in res.values()) / n:.3f}; no_nn "
              f"{sum(v['no_nn'] for v in res.values()) / n:.3f}."]  # fmt: skip
     if limit is None:
-        lines += [f"Against stored C5-GEPA (0.750): "
+        lines += [f"Against stored C5-GEPA "
                   f"{compare(res, 'results/summaries/t72_loop_base.json')}.",
-                  f"Against T97 (0.770): "
+                  f"Against T97 "
                   f"{compare(res, 'results/summaries/t97_combined.json')}."]  # fmt: skip
         OUT.with_suffix(".json").write_text(json.dumps({"runs": runs, "verdicts": res}, indent=0))
     return lines

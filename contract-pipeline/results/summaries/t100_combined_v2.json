@@ -10579,10 +10579,6 @@
 {
 "problems": 1,
 "fds": 5
-},
-{
-"problems": 1,
-"fds": 6
 }
 ],
 "final": {
@@ -10692,13 +10688,6 @@
 "account_id"
 ],
 "primary": true
-},
-{
-"table": "BankAccount",
-"attrs": [
-"account_number"
-],
-"primary": false
 }
 ],
 "fds": [
@@ -11302,7 +11291,7 @@
 ],
 "source": "llm"
 },
-"stop": "guard"
+"stop": "same"
 },
 "67552f0a13602ec03b41a91d": {
 "rounds": [
@@ -22453,10 +22442,6 @@
 {
 "problems": 6,
 "fds": 7
-},
-{
-"problems": 3,
-"fds": 7
 }
 ],
 "final": {
@@ -22615,26 +22600,6 @@
 "table": "SystemConfiguration",
 "name": "file_upload_directory",
 "dtype": "text"
-},
-{
-"table": "SystemConfigDetails",
-"name": "system_name",
-"dtype": "text"
-},
-{
-"table": "SystemConfigDetails",
-"name": "database_directory",
-"dtype": "text"
-},
-{
-"table": "SystemConfigDetails",
-"name": "data_type",
-"dtype": "text"
-},
-{
-"table": "SystemConfigDetails",
-"name": "file_upload_directory",
-"dtype": "text"
 }
 ],
 "keys": [
@@ -22674,38 +22639,9 @@
 "config_id"
 ],
 "primary": true
-},
-{
-"table": "SystemConfigDetails",
-"attrs": [
-"system_name"
-],
-"primary": true
 }
 ],
-"fds": [
-{
-"table": "Notification",
-"lhs": [
-"issue_date",
-"notification_content"
-],
-"rhs": [
-"notification_status"
-]
-},
-{
-"table": "SystemConfigDetails",
-"lhs": [
-"system_name"
-],
-"rhs": [
-"database_directory",
-"data_type",
-"file_upload_directory"
-]
-}
-],
+"fds": [],
 "inclusions": [
 {
 "from_table": "DocumentOperation",
@@ -22735,16 +22671,6 @@
 "to_table": "User",
 "to_attrs": [
 "user_id"
-]
-},
-{
-"from_table": "SystemConfiguration",
-"from_attrs": [
-"system_name"
-],
-"to_table": "SystemConfigDetails",
-"to_attrs": [
-"system_name"
 ]
 }
 ],
@@ -22854,25 +22780,21 @@
 "attr": "system_name"
 },
 {
-"table": "SystemConfigDetails",
-"attr": "system_name"
-},
-{
-"table": "SystemConfigDetails",
+"table": "SystemConfiguration",
 "attr": "database_directory"
 },
 {
-"table": "SystemConfigDetails",
+"table": "SystemConfiguration",
 "attr": "data_type"
 },
 {
-"table": "SystemConfigDetails",
+"table": "SystemConfiguration",
 "attr": "file_upload_directory"
 }
 ],
 "source": "llm"
 },
-"stop": "guard"
+"stop": "same"
 },
 "67552f0b13602ec03b41aaa7": {
 "rounds": [

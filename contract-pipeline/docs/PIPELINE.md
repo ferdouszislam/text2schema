@@ -84,7 +84,7 @@ lossless join and dependency preservation for the contract's tables, for tables 
 4. A contract with a problem goes back to the model with the problems. A revision that removes
    a column or a foreign key is refused. At most 3 checks.
 
-On the tuning split this step changes 3 of 98 contracts and loses no judged pass (T100). It
+On the tuning split this step changes 2 of 98 contracts and loses no judged pass (T100). It
 adds a formal guarantee; it does not raise the score. Known limit: the guard compares
 `Table.column` names, so it also refuses a revision that moves a column to another table.
 

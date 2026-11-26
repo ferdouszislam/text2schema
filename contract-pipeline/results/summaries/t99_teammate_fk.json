@@ -1,0 +1,3788 @@
+{
+"runs": {
+"67552f0a13602ec03b41a791": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Tool(<u>Tool_Id</u>, Tool_Name, Tool_Model, Usage_Frequency, Maintenance_Count)\nTool_Usage(<u>Tool_Id</u>, <u>Usage_Time</u>, Usage_User, Usage_Location)\nTool_Maintenance(<u>Tool_Id</u>, <u>Maintenance_Time</u>, Maintenance_Content, Maintenance_Person)",
+"queries": [
+"CREATE TABLE \"Tool\" (\n    \"Tool_Id\" INTEGER NOT NULL,\n    \"Tool_Name\" TEXT,\n    \"Tool_Model\" TEXT,\n    \"Usage_Frequency\" INTEGER,\n    \"Maintenance_Count\" INTEGER,\n    PRIMARY KEY (\"Tool_Id\")\n);",
+"CREATE TABLE \"Tool_Usage\" (\n    \"Tool_Id\" INTEGER NOT NULL,\n    \"Usage_Time\" DATETIME NOT NULL,\n    \"Usage_User\" TEXT,\n    \"Usage_Location\" TEXT,\n    PRIMARY KEY (\"Tool_Id\", \"Usage_Time\")\n);",
+"CREATE TABLE \"Tool_Maintenance\" (\n    \"Tool_Id\" INTEGER NOT NULL,\n    \"Maintenance_Time\" DATETIME NOT NULL,\n    \"Maintenance_Content\" TEXT,\n    \"Maintenance_Person\" TEXT,\n    PRIMARY KEY (\"Tool_Id\", \"Maintenance_Time\")\n);"
+],
+"refs": [
+[
+"Tool_Usage",
+"Tool_Id",
+"Tool",
+"Tool_Id"
+],
+[
+"Tool_Maintenance",
+"Tool_Id",
+"Tool",
+"Tool_Id"
+]
+]
+},
+"67552f0a13602ec03b41a798": {
+"status": "verified",
+"attempts": 1,
+"schema": "Customer(<u>Customer_Number</u>, Customer_Name, Phone_Number, Address, Email)\nService_Plan(<u>Plan_Number</u>, Plan_Name, Price, Included_Services)\nSubscription(<u>Customer_Number</u>, <u>Plan_Number</u>, <u>Subscription_Time</u>, Cancellation_Time, Operating_Personnel)",
+"queries": [
+"CREATE TABLE \"Customer\" (\n    \"Customer_Number\" INTEGER NOT NULL,\n    \"Customer_Name\" TEXT,\n    \"Phone_Number\" TEXT,\n    \"Address\" TEXT,\n    \"Email\" TEXT,\n    PRIMARY KEY (\"Customer_Number\")\n);",
+"CREATE TABLE \"Service_Plan\" (\n    \"Plan_Number\" INTEGER NOT NULL,\n    \"Plan_Name\" TEXT,\n    \"Price\" DECIMAL(10, 2),\n    \"Included_Services\" TEXT,\n    PRIMARY KEY (\"Plan_Number\")\n);",
+"CREATE TABLE \"Subscription\" (\n    \"Customer_Number\" INTEGER NOT NULL,\n    \"Plan_Number\" INTEGER NOT NULL,\n    \"Subscription_Time\" DATETIME NOT NULL,\n    \"Cancellation_Time\" DATETIME,\n    \"Operating_Personnel\" TEXT,\n    PRIMARY KEY (\"Customer_Number\", \"Plan_Number\", \"Subscription_Time\")\n);"
+],
+"refs": [
+[
+"Subscription",
+"Customer_Number",
+"Customer",
+"Customer_Number"
+],
+[
+"Subscription",
+"Plan_Number",
+"Service_Plan",
+"Plan_Number"
+]
+]
+},
+"67552f0a13602ec03b41a79f": {
+"status": "verified",
+"attempts": 1,
+"schema": "Equipment(<u>Equipment_Id</u>, Equipment_Name, Equipment_Model, Usage_Status)\nPersonnel(<u>Personnel_Id</u>, Personnel_Name, Personnel_Telephone, Personnel_Email)\nMaintenance_Record(<u>Equipment_Id</u>, <u>Maintenance_Time</u>, Maintenance_Result, Personnel_Id)",
+"queries": [
+"CREATE TABLE \"Equipment\" (\n    \"Equipment_Id\" INTEGER NOT NULL,\n    \"Equipment_Name\" TEXT,\n    \"Equipment_Model\" TEXT,\n    \"Usage_Status\" TEXT,\n    PRIMARY KEY (\"Equipment_Id\")\n);",
+"CREATE TABLE \"Personnel\" (\n    \"Personnel_Id\" INTEGER NOT NULL,\n    \"Personnel_Name\" TEXT,\n    \"Personnel_Telephone\" TEXT,\n    \"Personnel_Email\" TEXT,\n    PRIMARY KEY (\"Personnel_Id\")\n);",
+"CREATE TABLE \"Maintenance_Record\" (\n    \"Equipment_Id\" INTEGER NOT NULL,\n    \"Maintenance_Time\" DATETIME NOT NULL,\n    \"Maintenance_Result\" TEXT,\n    \"Personnel_Id\" INTEGER,\n    PRIMARY KEY (\"Equipment_Id\", \"Maintenance_Time\")\n);"
+],
+"refs": [
+[
+"Maintenance_Record",
+"Equipment_Id",
+"Equipment",
+"Equipment_Id"
+],
+[
+"Maintenance_Record",
+"Personnel_Id",
+"Personnel",
+"Personnel_Id"
+]
+]
+},
+"67552f0a13602ec03b41a7a2": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Proposal(<u>Proposal_Id</u>, Proposal_Content, Proposal_Time, Status, Handling_Time, Handler, Handling_Opinion)\nMember(<u>Member_Id</u>, Name, Gender, Date_Of_Birth, Party_Affiliation, Position)",
+"queries": [
+"CREATE TABLE \"Proposal\" (\n    \"Proposal_Id\" INTEGER NOT NULL,\n    \"Proposal_Content\" TEXT,\n    \"Proposal_Time\" DATETIME,\n    \"Status\" TEXT,\n    \"Handling_Time\" DATETIME,\n    \"Handler\" INTEGER,\n    \"Handling_Opinion\" TEXT,\n    PRIMARY KEY (\"Proposal_Id\")\n);",
+"CREATE TABLE \"Member\" (\n    \"Member_Id\" INTEGER NOT NULL,\n    \"Name\" TEXT,\n    \"Gender\" TEXT,\n    \"Date_Of_Birth\" DATE,\n    \"Party_Affiliation\" TEXT,\n    \"Position\" TEXT,\n    PRIMARY KEY (\"Member_Id\")\n);"
+],
+"refs": [
+[
+"Proposal",
+"Handler",
+"Member",
+"Member_Id"
+]
+]
+},
+"67552f0a13602ec03b41a7ad": {
+"status": "verified",
+"attempts": 1,
+"schema": "Irrigation_System(<u>System_Id</u>, System_Name, System_Type, Installation_Date, Maintenance_Records)\nPlot(<u>Plot_Id</u>, Area, Soil_Type, Irrigation_Status)\nIrrigation_Record(<u>System_Id</u>, <u>Plot_Id</u>, <u>Irrigation_Date</u>, Irrigation_Duration, Irrigation_Amount)",
+"queries": [
+"CREATE TABLE \"Irrigation_System\" (\n    \"System_Id\" INTEGER NOT NULL,\n    \"System_Name\" TEXT,\n    \"System_Type\" TEXT,\n    \"Installation_Date\" DATE,\n    \"Maintenance_Records\" TEXT,\n    PRIMARY KEY (\"System_Id\")\n);",
+"CREATE TABLE \"Plot\" (\n    \"Plot_Id\" INTEGER NOT NULL,\n    \"Area\" REAL,\n    \"Soil_Type\" TEXT,\n    \"Irrigation_Status\" TEXT,\n    PRIMARY KEY (\"Plot_Id\")\n);",
+"CREATE TABLE \"Irrigation_Record\" (\n    \"System_Id\" INTEGER NOT NULL,\n    \"Plot_Id\" INTEGER NOT NULL,\n    \"Irrigation_Date\" DATE NOT NULL,\n    \"Irrigation_Duration\" INTEGER,\n    \"Irrigation_Amount\" REAL,\n    PRIMARY KEY (\"System_Id\", \"Plot_Id\", \"Irrigation_Date\")\n);"
+],
+"refs": [
+[
+"Irrigation_Record",
+"System_Id",
+"Irrigation_System",
+"System_Id"
+],
+[
+"Irrigation_Record",
+"Plot_Id",
+"Plot",
+"Plot_Id"
+]
+]
+},
+"67552f0a13602ec03b41a7ba": {
+"status": "verified",
+"attempts": 1,
+"schema": "Order(<u>Order_Id</u>, Customer_Info, Order_Time, Total_Amount, Order_Status)\nDish(<u>Dish_Name</u>, Dish_Price)\nOrder_Dish(<u>Order_Id</u>, <u>Dish_Name</u>)",
+"queries": [
+"CREATE TABLE \"Order\" (\n    \"Order_Id\" INTEGER NOT NULL,\n    \"Customer_Info\" TEXT,\n    \"Order_Time\" DATETIME,\n    \"Total_Amount\" DECIMAL(10, 2),\n    \"Order_Status\" TEXT,\n    PRIMARY KEY (\"Order_Id\")\n);",
+"CREATE TABLE \"Dish\" (\n    \"Dish_Name\" TEXT NOT NULL,\n    \"Dish_Price\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Dish_Name\")\n);",
+"CREATE TABLE \"Order_Dish\" (\n    \"Order_Id\" INTEGER NOT NULL,\n    \"Dish_Name\" TEXT NOT NULL,\n    PRIMARY KEY (\"Order_Id\", \"Dish_Name\")\n);"
+],
+"refs": [
+[
+"Order_Dish",
+"Order_Id",
+"Order",
+"Order_Id"
+],
+[
+"Order_Dish",
+"Dish_Name",
+"Dish",
+"Dish_Name"
+]
+]
+},
+"67552f0a13602ec03b41a7bd": {
+"status": "verified",
+"attempts": 1,
+"schema": "Feedback(<u>Feedback_Id</u>, Customer_Information, Feedback_Content, Feedback_Time, Processing_Status)",
+"queries": [
+"CREATE TABLE \"Feedback\" (\n    \"Feedback_Id\" INTEGER NOT NULL,\n    \"Customer_Information\" TEXT,\n    \"Feedback_Content\" TEXT,\n    \"Feedback_Time\" DATETIME,\n    \"Processing_Status\" TEXT,\n    PRIMARY KEY (\"Feedback_Id\")\n);"
+],
+"refs": []
+},
+"67552f0a13602ec03b41a7be": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "User(<u>User_Id</u>, Username, Contact_Number, Email)\nEmployee(<u>Employee_Id</u>, Employee_Name, Employee_Contact_Info, Work_Status)\nFeedback(<u>Feedback_Id</u>, User_Id, Feedback_Content, Feedback_Time, Processing_Status, Processing_Result, Processing_Time, Processor)",
+"queries": [
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Username\" TEXT,\n    \"Contact_Number\" TEXT,\n    \"Email\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Employee\" (\n    \"Employee_Id\" INTEGER NOT NULL,\n    \"Employee_Name\" TEXT,\n    \"Employee_Contact_Info\" TEXT,\n    \"Work_Status\" TEXT,\n    PRIMARY KEY (\"Employee_Id\")\n);",
+"CREATE TABLE \"Feedback\" (\n    \"Feedback_Id\" INTEGER NOT NULL,\n    \"User_Id\" INTEGER,\n    \"Feedback_Content\" TEXT,\n    \"Feedback_Time\" DATETIME,\n    \"Processing_Status\" TEXT,\n    \"Processing_Result\" TEXT,\n    \"Processing_Time\" DATETIME,\n    \"Processor\" INTEGER,\n    PRIMARY KEY (\"Feedback_Id\")\n);"
+],
+"refs": [
+[
+"Feedback",
+"User_Id",
+"User",
+"User_Id"
+],
+[
+"Feedback",
+"Processor",
+"Employee",
+"Employee_Id"
+]
+]
+},
+"67552f0a13602ec03b41a7c8": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Clothing(<u>Clothing_Id</u>, Clothing_Name, Style, Production_Date, Price)\nDepartment(<u>Department_Id</u>, Department_Name, Person_In_Charge, Contact_Info, Appraisal_Score)\nEmployee(<u>Employee_Id</u>, Employee_Name, Gender, Phone_Number, Position)\nProduction(<u>Production_Id</u>, Clothing_Id, Quantity_Produced, Producer_Id, Production_Time)\nInventory(<u>Inventory_Id</u>, Clothing_Id, Quantity_Stock, Storage_Time)\nSales(<u>Sales_Id</u>, Clothing_Id, Quantity_Sold, Salesperson_Id, Customer_Name, Sales_Time)",
+"queries": [
+"CREATE TABLE \"Clothing\" (\n    \"Clothing_Id\" INTEGER NOT NULL,\n    \"Clothing_Name\" TEXT,\n    \"Style\" TEXT,\n    \"Production_Date\" DATE,\n    \"Price\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Clothing_Id\")\n);",
+"CREATE TABLE \"Department\" (\n    \"Department_Id\" INTEGER NOT NULL,\n    \"Department_Name\" TEXT,\n    \"Person_In_Charge\" TEXT,\n    \"Contact_Info\" TEXT,\n    \"Appraisal_Score\" DECIMAL(5, 2),\n    PRIMARY KEY (\"Department_Id\")\n);",
+"CREATE TABLE \"Employee\" (\n    \"Employee_Id\" INTEGER NOT NULL,\n    \"Employee_Name\" TEXT,\n    \"Gender\" TEXT,\n    \"Phone_Number\" TEXT,\n    \"Position\" TEXT,\n    PRIMARY KEY (\"Employee_Id\")\n);",
+"CREATE TABLE \"Production\" (\n    \"Production_Id\" INTEGER NOT NULL,\n    \"Clothing_Id\" INTEGER,\n    \"Quantity_Produced\" INTEGER,\n    \"Producer_Id\" INTEGER,\n    \"Production_Time\" DATETIME,\n    PRIMARY KEY (\"Production_Id\")\n);",
+"CREATE TABLE \"Inventory\" (\n    \"Inventory_Id\" INTEGER NOT NULL,\n    \"Clothing_Id\" INTEGER,\n    \"Quantity_Stock\" INTEGER,\n    \"Storage_Time\" DATETIME,\n    PRIMARY KEY (\"Inventory_Id\")\n);",
+"CREATE TABLE \"Sales\" (\n    \"Sales_Id\" INTEGER NOT NULL,\n    \"Clothing_Id\" INTEGER,\n    \"Quantity_Sold\" INTEGER,\n    \"Salesperson_Id\" INTEGER,\n    \"Customer_Name\" TEXT,\n    \"Sales_Time\" DATETIME,\n    PRIMARY KEY (\"Sales_Id\")\n);"
+],
+"refs": [
+[
+"Production",
+"Clothing_Id",
+"Clothing",
+"Clothing_Id"
+],
+[
+"Production",
+"Producer_Id",
+"Employee",
+"Employee_Id"
+],
+[
+"Inventory",
+"Clothing_Id",
+"Clothing",
+"Clothing_Id"
+],
+[
+"Sales",
+"Clothing_Id",
+"Clothing",
+"Clothing_Id"
+],
+[
+"Sales",
+"Salesperson_Id",
+"Employee",
+"Employee_Id"
+]
+]
+},
+"67552f0a13602ec03b41a7d5": {
+"status": "verified",
+"attempts": 1,
+"schema": "Task(<u>Task_Id</u>, Customer_Name, Customer_Telephone, Product_Name, Model, Price, Sales_Date, Sales_Quantity, Sales_Cost, Customer_Evaluation, Sales_Personnel_Id)\nSales_Personnel(<u>Sales_Personnel_Id</u>, Sales_Personnel_Name, Team_Id, Tasks_Completed_Count, Customer_Satisfaction)\nTeam(<u>Team_Id</u>, Team_Name)",
+"queries": [
+"CREATE TABLE \"Task\" (\n    \"Task_Id\" INTEGER NOT NULL,\n    \"Customer_Name\" TEXT,\n    \"Customer_Telephone\" TEXT,\n    \"Product_Name\" TEXT,\n    \"Model\" TEXT,\n    \"Price\" DECIMAL(10, 2),\n    \"Sales_Date\" DATE,\n    \"Sales_Quantity\" INTEGER,\n    \"Sales_Cost\" DECIMAL(10, 2),\n    \"Customer_Evaluation\" TEXT,\n    \"Sales_Personnel_Id\" INTEGER,\n    PRIMARY KEY (\"Task_Id\")\n);",
+"CREATE TABLE \"Sales_Personnel\" (\n    \"Sales_Personnel_Id\" INTEGER NOT NULL,\n    \"Sales_Personnel_Name\" TEXT,\n    \"Team_Id\" INTEGER,\n    \"Tasks_Completed_Count\" INTEGER,\n    \"Customer_Satisfaction\" DECIMAL(3, 2),\n    PRIMARY KEY (\"Sales_Personnel_Id\")\n);",
+"CREATE TABLE \"Team\" (\n    \"Team_Id\" INTEGER NOT NULL,\n    \"Team_Name\" TEXT,\n    PRIMARY KEY (\"Team_Id\")\n);"
+],
+"refs": [
+[
+"Task",
+"Sales_Personnel_Id",
+"Sales_Personnel",
+"Sales_Personnel_Id"
+],
+[
+"Sales_Personnel",
+"Team_Id",
+"Team",
+"Team_Id"
+]
+]
+},
+"67552f0a13602ec03b41a7dc": {
+"status": "verified",
+"attempts": 1,
+"schema": "Project(<u>Project_Id</u>, Project_Name, Project_Manager, Start_Date, Expected_Completion_Date, Actual_Completion_Date, Project_Budget, Project_Location)\nInspector(<u>Inspector_Id</u>, Inspector_Name, Inspector_Position, Inspector_Contact)\nInspection(<u>Inspection_Id</u>, Project_Id, Inspector_Id, Inspection_Date, Inspection_Content, Inspection_Result)",
+"queries": [
+"CREATE TABLE \"Project\" (\n    \"Project_Id\" INTEGER NOT NULL,\n    \"Project_Name\" TEXT,\n    \"Project_Manager\" TEXT,\n    \"Start_Date\" DATE,\n    \"Expected_Completion_Date\" DATE,\n    \"Actual_Completion_Date\" DATE,\n    \"Project_Budget\" DECIMAL(15, 2),\n    \"Project_Location\" TEXT,\n    PRIMARY KEY (\"Project_Id\")\n);",
+"CREATE TABLE \"Inspector\" (\n    \"Inspector_Id\" INTEGER NOT NULL,\n    \"Inspector_Name\" TEXT,\n    \"Inspector_Position\" TEXT,\n    \"Inspector_Contact\" TEXT,\n    PRIMARY KEY (\"Inspector_Id\")\n);",
+"CREATE TABLE \"Inspection\" (\n    \"Inspection_Id\" INTEGER NOT NULL,\n    \"Project_Id\" INTEGER,\n    \"Inspector_Id\" INTEGER,\n    \"Inspection_Date\" DATE,\n    \"Inspection_Content\" TEXT,\n    \"Inspection_Result\" TEXT,\n    PRIMARY KEY (\"Inspection_Id\")\n);"
+],
+"refs": [
+[
+"Inspection",
+"Project_Id",
+"Project",
+"Project_Id"
+],
+[
+"Inspection",
+"Inspector_Id",
+"Inspector",
+"Inspector_Id"
+]
+]
+},
+"67552f0a13602ec03b41a7e6": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Property(<u>Property_Id</u>, Property_Address, Property_Area, Property_Sales_Price, Property_Sales_Status)\nSalesperson(<u>Salesperson_Id</u>, Salesperson_Name, Salesperson_Phone, Salesperson_Email)\nCustomer(<u>Customer_Id</u>, Customer_Name, Customer_Phone, Customer_Email, Customer_Address)\nContract(<u>Contract_Id</u>, Contract_Date, Contract_Price, Signing_Time, Contract_Content, Property_Id, Customer_Id)\nSalespersonProperty(<u>Property_Id</u>, <u>Salesperson_Id</u>, Property_Sold_By_Salesperson)",
+"queries": [
+"CREATE TABLE \"Property\" (\n    \"Property_Id\" INTEGER NOT NULL,\n    \"Property_Address\" TEXT,\n    \"Property_Area\" REAL,\n    \"Property_Sales_Price\" DECIMAL(12, 2),\n    \"Property_Sales_Status\" TEXT,\n    PRIMARY KEY (\"Property_Id\")\n);",
+"CREATE TABLE \"Salesperson\" (\n    \"Salesperson_Id\" INTEGER NOT NULL,\n    \"Salesperson_Name\" TEXT,\n    \"Salesperson_Phone\" TEXT,\n    \"Salesperson_Email\" TEXT,\n    PRIMARY KEY (\"Salesperson_Id\")\n);",
+"CREATE TABLE \"Customer\" (\n    \"Customer_Id\" INTEGER NOT NULL,\n    \"Customer_Name\" TEXT,\n    \"Customer_Phone\" TEXT,\n    \"Customer_Email\" TEXT,\n    \"Customer_Address\" TEXT,\n    PRIMARY KEY (\"Customer_Id\")\n);",
+"CREATE TABLE \"Contract\" (\n    \"Contract_Id\" INTEGER NOT NULL,\n    \"Contract_Date\" DATE,\n    \"Contract_Price\" DECIMAL(12, 2),\n    \"Signing_Time\" TIMESTAMP,\n    \"Contract_Content\" TEXT,\n    \"Property_Id\" INTEGER,\n    \"Customer_Id\" INTEGER,\n    PRIMARY KEY (\"Contract_Id\")\n);",
+"CREATE TABLE \"SalespersonProperty\" (\n    \"Property_Id\" INTEGER NOT NULL,\n    \"Salesperson_Id\" INTEGER NOT NULL,\n    \"Property_Sold_By_Salesperson\" TEXT,\n    PRIMARY KEY (\"Property_Id\", \"Salesperson_Id\")\n);"
+],
+"refs": [
+[
+"Contract",
+"Property_Id",
+"Property",
+"Property_Id"
+],
+[
+"Contract",
+"Customer_Id",
+"Customer",
+"Customer_Id"
+],
+[
+"SalespersonProperty",
+"Property_Id",
+"Property",
+"Property_Id"
+],
+[
+"SalespersonProperty",
+"Salesperson_Id",
+"Salesperson",
+"Salesperson_Id"
+]
+]
+},
+"67552f0a13602ec03b41a7f7": {
+"status": "verified",
+"attempts": 1,
+"schema": "Customer(<u>Customer_Number</u>, Customer_Name, Address, Contact_Person, Phone_Number, Credit_Rating, Historical_Order_Count, Total_Order_Amount)\nOrder(<u>Order_Number</u>, Customer_Number, Order_Time, Product_Number, Quantity, Total_Price)",
+"queries": [
+"CREATE TABLE \"Customer\" (\n    \"Customer_Number\" INTEGER NOT NULL,\n    \"Customer_Name\" TEXT,\n    \"Address\" TEXT,\n    \"Contact_Person\" TEXT,\n    \"Phone_Number\" TEXT,\n    \"Credit_Rating\" TEXT,\n    \"Historical_Order_Count\" INTEGER,\n    \"Total_Order_Amount\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Customer_Number\")\n);",
+"CREATE TABLE \"Order\" (\n    \"Order_Number\" INTEGER NOT NULL,\n    \"Customer_Number\" INTEGER,\n    \"Order_Time\" DATETIME,\n    \"Product_Number\" INTEGER,\n    \"Quantity\" INTEGER,\n    \"Total_Price\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Order_Number\")\n);"
+],
+"refs": [
+[
+"Order",
+"Customer_Number",
+"Customer",
+"Customer_Number"
+]
+]
+},
+"67552f0a13602ec03b41a7f9": {
+"status": "verified",
+"attempts": 1,
+"schema": "Member(<u>Member_Id</u>, Member_Name, Phone_Number, Points, Member_Level)\nProduct(<u>Product_Id</u>, Product_Name)\nShopping(<u>Member_Id</u>, <u>Product_Id</u>, <u>Shopping_Time</u>, <u>Store_Id</u>, Quantity, Total_Price)",
+"queries": [
+"CREATE TABLE \"Member\" (\n    \"Member_Id\" INTEGER NOT NULL,\n    \"Member_Name\" TEXT,\n    \"Phone_Number\" TEXT,\n    \"Points\" INTEGER,\n    \"Member_Level\" TEXT,\n    PRIMARY KEY (\"Member_Id\")\n);",
+"CREATE TABLE \"Product\" (\n    \"Product_Id\" INTEGER NOT NULL,\n    \"Product_Name\" TEXT,\n    PRIMARY KEY (\"Product_Id\")\n);",
+"CREATE TABLE \"Shopping\" (\n    \"Member_Id\" INTEGER NOT NULL,\n    \"Product_Id\" INTEGER NOT NULL,\n    \"Shopping_Time\" DATETIME NOT NULL,\n    \"Store_Id\" INTEGER NOT NULL,\n    \"Quantity\" INTEGER,\n    \"Total_Price\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Member_Id\", \"Product_Id\", \"Shopping_Time\", \"Store_Id\")\n);"
+],
+"refs": [
+[
+"Shopping",
+"Member_Id",
+"Member",
+"Member_Id"
+],
+[
+"Shopping",
+"Product_Id",
+"Product",
+"Product_Id"
+]
+]
+},
+"67552f0a13602ec03b41a80b": {
+"status": "verified",
+"attempts": 1,
+"schema": "Book(<u>Book_Isbn</u>, Book_Title, Publication_Date, Category)\nAuthor(<u>Author_Id</u>, Author_Name, Author_Email, Author_Address)\nEditor(<u>Editor_Id</u>, Editor_Name, Editor_Email, Editor_Office_Location)\nBook_Author_Editor(<u>Book_Isbn</u>, <u>Author_Id</u>, <u>Editor_Id</u>)",
+"queries": [
+"CREATE TABLE \"Book\" (\n    \"Book_Isbn\" VARCHAR(20) NOT NULL,\n    \"Book_Title\" TEXT,\n    \"Publication_Date\" DATE,\n    \"Category\" TEXT,\n    PRIMARY KEY (\"Book_Isbn\")\n);",
+"CREATE TABLE \"Author\" (\n    \"Author_Id\" INTEGER NOT NULL,\n    \"Author_Name\" TEXT,\n    \"Author_Email\" TEXT,\n    \"Author_Address\" TEXT,\n    PRIMARY KEY (\"Author_Id\")\n);",
+"CREATE TABLE \"Editor\" (\n    \"Editor_Id\" INTEGER NOT NULL,\n    \"Editor_Name\" TEXT,\n    \"Editor_Email\" TEXT,\n    \"Editor_Office_Location\" TEXT,\n    PRIMARY KEY (\"Editor_Id\")\n);",
+"CREATE TABLE \"Book_Author_Editor\" (\n    \"Book_Isbn\" VARCHAR(20) NOT NULL,\n    \"Author_Id\" INTEGER NOT NULL,\n    \"Editor_Id\" INTEGER NOT NULL,\n    PRIMARY KEY (\"Book_Isbn\", \"Author_Id\", \"Editor_Id\")\n);"
+],
+"refs": [
+[
+"Book_Author_Editor",
+"Book_Isbn",
+"Book",
+"Book_Isbn"
+],
+[
+"Book_Author_Editor",
+"Author_Id",
+"Author",
+"Author_Id"
+],
+[
+"Book_Author_Editor",
+"Editor_Id",
+"Editor",
+"Editor_Id"
+]
+]
+},
+"67552f0a13602ec03b41a80c": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Book(<u>BookID</u>, Title, ISBN, PublicationDate, Category, AuthorID, EditorID)\nAuthor(<u>AuthorID</u>, AuthorName, AuthorEmail, AuthorPhone)\nEditor(<u>EditorID</u>, EditorName, EditorEmail, EditorPhone)",
+"queries": [
+"CREATE TABLE \"Book\" (\n    \"BookID\" INTEGER NOT NULL,\n    \"Title\" TEXT,\n    \"ISBN\" TEXT,\n    \"PublicationDate\" DATE,\n    \"Category\" TEXT,\n    \"AuthorID\" INTEGER,\n    \"EditorID\" INTEGER,\n    PRIMARY KEY (\"BookID\")\n);",
+"CREATE TABLE \"Author\" (\n    \"AuthorID\" INTEGER NOT NULL,\n    \"AuthorName\" TEXT,\n    \"AuthorEmail\" TEXT,\n    \"AuthorPhone\" TEXT,\n    PRIMARY KEY (\"AuthorID\")\n);",
+"CREATE TABLE \"Editor\" (\n    \"EditorID\" INTEGER NOT NULL,\n    \"EditorName\" TEXT,\n    \"EditorEmail\" TEXT,\n    \"EditorPhone\" TEXT,\n    PRIMARY KEY (\"EditorID\")\n);"
+],
+"refs": [
+[
+"Book",
+"AuthorID",
+"Author",
+"AuthorID"
+],
+[
+"Book",
+"EditorID",
+"Editor",
+"EditorID"
+]
+]
+},
+"67552f0a13602ec03b41a80d": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Advertisement(<u>Advertisement_Id</u>, Advertisement_Name, Advertisement_Content)\nClient(<u>Client_Id</u>, Client_Name, Client_Contact)\nTime_Slot(<u>Time_Slot_Id</u>, Time_Slot_Start, Time_Slot_End)\nAd_Client(<u>Advertisement_Id</u>, <u>Client_Id</u>)\nAd_Time_Slot(<u>Advertisement_Id</u>, <u>Time_Slot_Id</u>, Broadcast_Time)",
+"queries": [
+"CREATE TABLE \"Advertisement\" (\n    \"Advertisement_Id\" INTEGER NOT NULL,\n    \"Advertisement_Name\" TEXT,\n    \"Advertisement_Content\" TEXT,\n    PRIMARY KEY (\"Advertisement_Id\")\n);",
+"CREATE TABLE \"Client\" (\n    \"Client_Id\" INTEGER NOT NULL,\n    \"Client_Name\" TEXT,\n    \"Client_Contact\" TEXT,\n    PRIMARY KEY (\"Client_Id\")\n);",
+"CREATE TABLE \"Time_Slot\" (\n    \"Time_Slot_Id\" INTEGER NOT NULL,\n    \"Time_Slot_Start\" TIME,\n    \"Time_Slot_End\" TIME,\n    PRIMARY KEY (\"Time_Slot_Id\")\n);",
+"CREATE TABLE \"Ad_Client\" (\n    \"Advertisement_Id\" INTEGER NOT NULL,\n    \"Client_Id\" INTEGER NOT NULL,\n    PRIMARY KEY (\"Advertisement_Id\", \"Client_Id\")\n);",
+"CREATE TABLE \"Ad_Time_Slot\" (\n    \"Advertisement_Id\" INTEGER NOT NULL,\n    \"Time_Slot_Id\" INTEGER NOT NULL,\n    \"Broadcast_Time\" TIME,\n    PRIMARY KEY (\"Advertisement_Id\", \"Time_Slot_Id\")\n);"
+],
+"refs": [
+[
+"Ad_Client",
+"Advertisement_Id",
+"Advertisement",
+"Advertisement_Id"
+],
+[
+"Ad_Client",
+"Client_Id",
+"Client",
+"Client_Id"
+],
+[
+"Ad_Time_Slot",
+"Advertisement_Id",
+"Advertisement",
+"Advertisement_Id"
+],
+[
+"Ad_Time_Slot",
+"Time_Slot_Id",
+"Time_Slot",
+"Time_Slot_Id"
+]
+]
+},
+"67552f0a13602ec03b41a814": {
+"status": "exhausted",
+"attempts": 3,
+"schema": "Area(<u>Area_Number</u>, Area_Name, Geographic_Location, Administrator)\nPlantAnimalRecord(<u>Record_Number</u>, Record_Time, Recorder, Species, Count)\nEnvironmentalChange(<u>Env_Change_Number</u>, Temperature, Humidity, Rainfall, Change_Time, Change_Location)",
+"queries": [
+"CREATE TABLE \"Area\" (\n    \"Area_Number\" INTEGER NOT NULL,\n    \"Area_Name\" TEXT,\n    \"Geographic_Location\" TEXT,\n    \"Administrator\" TEXT,\n    PRIMARY KEY (\"Area_Number\")\n);",
+"CREATE TABLE \"PlantAnimalRecord\" (\n    \"Record_Number\" INTEGER NOT NULL,\n    \"Record_Time\" DATETIME,\n    \"Recorder\" TEXT,\n    \"Species\" TEXT,\n    \"Count\" INTEGER,\n    PRIMARY KEY (\"Record_Number\")\n);",
+"CREATE TABLE \"EnvironmentalChange\" (\n    \"Env_Change_Number\" INTEGER NOT NULL,\n    \"Temperature\" DECIMAL(5, 2),\n    \"Humidity\" DECIMAL(5, 2),\n    \"Rainfall\" DECIMAL(5, 2),\n    \"Change_Time\" DATETIME,\n    \"Change_Location\" TEXT,\n    PRIMARY KEY (\"Env_Change_Number\")\n);"
+],
+"refs": []
+},
+"67552f0a13602ec03b41a821": {
+"status": "verified",
+"attempts": 1,
+"schema": "User(<u>User_Id</u>, User_Name, User_Address, User_Contact)\nOperator(<u>Operator_Id</u>, Operator_Name, Operator_Department, Operator_Contact)\nUsage_Record(<u>User_Id</u>, <u>Record_Time</u>, Electricity_Consumption, Operator_Id)",
+"queries": [
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"User_Name\" TEXT,\n    \"User_Address\" TEXT,\n    \"User_Contact\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Operator\" (\n    \"Operator_Id\" INTEGER NOT NULL,\n    \"Operator_Name\" TEXT,\n    \"Operator_Department\" TEXT,\n    \"Operator_Contact\" TEXT,\n    PRIMARY KEY (\"Operator_Id\")\n);",
+"CREATE TABLE \"Usage_Record\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Record_Time\" DATETIME NOT NULL,\n    \"Electricity_Consumption\" DECIMAL(10, 2),\n    \"Operator_Id\" INTEGER,\n    PRIMARY KEY (\"User_Id\", \"Record_Time\")\n);"
+],
+"refs": [
+[
+"Usage_Record",
+"User_Id",
+"User",
+"User_Id"
+],
+[
+"Usage_Record",
+"Operator_Id",
+"Operator",
+"Operator_Id"
+]
+]
+},
+"67552f0a13602ec03b41a823": {
+"status": "verified",
+"attempts": 1,
+"schema": "User(<u>User_Id</u>, User_Name, User_Address, User_Contact)\nBill(<u>Bill_Id</u>, Bill_Date, Bill_Amount, User_Id, Operator_Id)\nOperator(<u>Operator_Id</u>, Operator_Name, Operator_Department, Operator_Contact)",
+"queries": [
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"User_Name\" TEXT,\n    \"User_Address\" TEXT,\n    \"User_Contact\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Bill\" (\n    \"Bill_Id\" INTEGER NOT NULL,\n    \"Bill_Date\" DATE,\n    \"Bill_Amount\" DECIMAL(10, 2),\n    \"User_Id\" INTEGER,\n    \"Operator_Id\" INTEGER,\n    PRIMARY KEY (\"Bill_Id\")\n);",
+"CREATE TABLE \"Operator\" (\n    \"Operator_Id\" INTEGER NOT NULL,\n    \"Operator_Name\" TEXT,\n    \"Operator_Department\" TEXT,\n    \"Operator_Contact\" TEXT,\n    PRIMARY KEY (\"Operator_Id\")\n);"
+],
+"refs": [
+[
+"Bill",
+"User_Id",
+"User",
+"User_Id"
+],
+[
+"Bill",
+"Operator_Id",
+"Operator",
+"Operator_Id"
+]
+]
+},
+"67552f0a13602ec03b41a826": {
+"status": "verified",
+"attempts": 1,
+"schema": "Fault(<u>Fault_Id</u>, Fault_Description, Occurrence_Date, Resolution_Date, Handler_Id, User_Id)\nHandler(<u>Handler_Id</u>, Handler_Name, Handler_Department, Handler_Contact)\nUser(<u>User_Id</u>, User_Name, User_Address, User_Contact)",
+"queries": [
+"CREATE TABLE \"Fault\" (\n    \"Fault_Id\" INTEGER NOT NULL,\n    \"Fault_Description\" TEXT,\n    \"Occurrence_Date\" DATE,\n    \"Resolution_Date\" DATE,\n    \"Handler_Id\" INTEGER,\n    \"User_Id\" INTEGER,\n    PRIMARY KEY (\"Fault_Id\")\n);",
+"CREATE TABLE \"Handler\" (\n    \"Handler_Id\" INTEGER NOT NULL,\n    \"Handler_Name\" TEXT,\n    \"Handler_Department\" TEXT,\n    \"Handler_Contact\" TEXT,\n    PRIMARY KEY (\"Handler_Id\")\n);",
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"User_Name\" TEXT,\n    \"User_Address\" TEXT,\n    \"User_Contact\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);"
+],
+"refs": [
+[
+"Fault",
+"Handler_Id",
+"Handler",
+"Handler_Id"
+],
+[
+"Fault",
+"User_Id",
+"User",
+"User_Id"
+]
+]
+},
+"67552f0a13602ec03b41a82b": {
+"status": "verified",
+"attempts": 1,
+"schema": "Achievement(<u>Achievement_Number</u>, Achievement_Name, R_D_Date, Technical_Field)\nProduct(<u>Product_Number</u>, Product_Name, Model, Barcode, Price)\nTransformation(<u>Achievement_Number</u>, <u>Product_Number</u>, Transformation_Date)",
+"queries": [
+"CREATE TABLE \"Achievement\" (\n    \"Achievement_Number\" INTEGER NOT NULL,\n    \"Achievement_Name\" TEXT,\n    \"R_D_Date\" DATE,\n    \"Technical_Field\" TEXT,\n    PRIMARY KEY (\"Achievement_Number\")\n);",
+"CREATE TABLE \"Product\" (\n    \"Product_Number\" INTEGER NOT NULL,\n    \"Product_Name\" TEXT,\n    \"Model\" TEXT,\n    \"Barcode\" TEXT,\n    \"Price\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Product_Number\")\n);",
+"CREATE TABLE \"Transformation\" (\n    \"Achievement_Number\" INTEGER NOT NULL,\n    \"Product_Number\" INTEGER NOT NULL,\n    \"Transformation_Date\" DATE,\n    PRIMARY KEY (\"Achievement_Number\", \"Product_Number\")\n);"
+],
+"refs": [
+[
+"Transformation",
+"Achievement_Number",
+"Achievement",
+"Achievement_Number"
+],
+[
+"Transformation",
+"Product_Number",
+"Product",
+"Product_Number"
+]
+]
+},
+"67552f0a13602ec03b41a82c": {
+"status": "verified",
+"attempts": 1,
+"schema": "Projects(<u>ProjectID</u>, Name, Budget)\nFundFlows(<u>FlowID</u>, ProjectID, Type, Amount, Date, Remarks)",
+"queries": [
+"CREATE TABLE \"Projects\" (\n    \"ProjectID\" INTEGER NOT NULL,\n    \"Name\" TEXT,\n    \"Budget\" DECIMAL(15, 2),\n    PRIMARY KEY (\"ProjectID\")\n);",
+"CREATE TABLE \"FundFlows\" (\n    \"FlowID\" INTEGER NOT NULL,\n    \"ProjectID\" INTEGER,\n    \"Type\" TEXT,\n    \"Amount\" DECIMAL(15, 2),\n    \"Date\" DATE,\n    \"Remarks\" TEXT,\n    PRIMARY KEY (\"FlowID\")\n);"
+],
+"refs": [
+[
+"FundFlows",
+"ProjectID",
+"Projects",
+"ProjectID"
+]
+]
+},
+"67552f0a13602ec03b41a834": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Customer(<u>Customer_Id</u>, Customer_Name, Phone_Number, Credit_Score)\nRental(<u>Rental_Id</u>, Customer_Id, Rental_Time, Return_Time, Rental_Fee)\nCredit_Change(<u>Credit_Change_Id</u>, Customer_Id, Change_Time, Change_Reason, Old_Credit_Value, New_Credit_Value)",
+"queries": [
+"CREATE TABLE \"Customer\" (\n    \"Customer_Id\" INTEGER NOT NULL,\n    \"Customer_Name\" TEXT,\n    \"Phone_Number\" TEXT,\n    \"Credit_Score\" INTEGER,\n    PRIMARY KEY (\"Customer_Id\")\n);",
+"CREATE TABLE \"Rental\" (\n    \"Rental_Id\" INTEGER NOT NULL,\n    \"Customer_Id\" INTEGER,\n    \"Rental_Time\" DATETIME,\n    \"Return_Time\" DATETIME,\n    \"Rental_Fee\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Rental_Id\")\n);",
+"CREATE TABLE \"Credit_Change\" (\n    \"Credit_Change_Id\" INTEGER NOT NULL,\n    \"Customer_Id\" INTEGER,\n    \"Change_Time\" DATETIME,\n    \"Change_Reason\" TEXT,\n    \"Old_Credit_Value\" INTEGER,\n    \"New_Credit_Value\" INTEGER,\n    PRIMARY KEY (\"Credit_Change_Id\")\n);"
+],
+"refs": [
+[
+"Rental",
+"Customer_Id",
+"Customer",
+"Customer_Id"
+],
+[
+"Credit_Change",
+"Customer_Id",
+"Customer",
+"Customer_Id"
+]
+]
+},
+"67552f0a13602ec03b41a838": {
+"status": "verified",
+"attempts": 1,
+"schema": "Facility(<u>Facility_Id</u>, Facility_Name, Facility_Location)\nPersonnel(<u>Personnel_Id</u>, Personnel_Name, Personnel_Contact)\nMaintenance_Event(<u>Maintenance_Event_Id</u>, Maintenance_Time, Maintenance_Content, Maintenance_Cost, Personnel_Id, Facility_Id)",
+"queries": [
+"CREATE TABLE \"Facility\" (\n    \"Facility_Id\" INTEGER NOT NULL,\n    \"Facility_Name\" TEXT,\n    \"Facility_Location\" TEXT,\n    PRIMARY KEY (\"Facility_Id\")\n);",
+"CREATE TABLE \"Personnel\" (\n    \"Personnel_Id\" INTEGER NOT NULL,\n    \"Personnel_Name\" TEXT,\n    \"Personnel_Contact\" TEXT,\n    PRIMARY KEY (\"Personnel_Id\")\n);",
+"CREATE TABLE \"Maintenance_Event\" (\n    \"Maintenance_Event_Id\" INTEGER NOT NULL,\n    \"Maintenance_Time\" DATETIME,\n    \"Maintenance_Content\" TEXT,\n    \"Maintenance_Cost\" DECIMAL(10, 2),\n    \"Personnel_Id\" INTEGER,\n    \"Facility_Id\" INTEGER,\n    PRIMARY KEY (\"Maintenance_Event_Id\")\n);"
+],
+"refs": [
+[
+"Maintenance_Event",
+"Personnel_Id",
+"Personnel",
+"Personnel_Id"
+],
+[
+"Maintenance_Event",
+"Facility_Id",
+"Facility",
+"Facility_Id"
+]
+]
+},
+"67552f0a13602ec03b41a83e": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Mine(<u>Mine_Id</u>, Mine_Name, Mine_Location, Mine_Manager_Id)\nOre(<u>Ore_Id</u>, Ore_Name, Ore_Characteristics)\nProcessing_Plant(<u>Plant_Id</u>, Plant_Name, Plant_Location, Plant_Manager_Id)\nOutput(<u>Output_Id</u>, Output_Mine_Id, Output_Ore_Id, Output_Date, Output_Quantity)\nProcessing(<u>Processing_Id</u>, Processing_Plant_Id, Processing_Ore_Id, Processing_Date, Processing_Quantity, Processing_Cost)\nEmployee(<u>Employee_Id</u>, Employee_Name, Employee_Phone, Employee_Gender, Employee_Age, Employee_Contact)",
+"queries": [
+"CREATE TABLE \"Mine\" (\n    \"Mine_Id\" INTEGER NOT NULL,\n    \"Mine_Name\" TEXT,\n    \"Mine_Location\" TEXT,\n    \"Mine_Manager_Id\" INTEGER,\n    PRIMARY KEY (\"Mine_Id\")\n);",
+"CREATE TABLE \"Ore\" (\n    \"Ore_Id\" INTEGER NOT NULL,\n    \"Ore_Name\" TEXT,\n    \"Ore_Characteristics\" TEXT,\n    PRIMARY KEY (\"Ore_Id\")\n);",
+"CREATE TABLE \"Processing_Plant\" (\n    \"Plant_Id\" INTEGER NOT NULL,\n    \"Plant_Name\" TEXT,\n    \"Plant_Location\" TEXT,\n    \"Plant_Manager_Id\" INTEGER,\n    PRIMARY KEY (\"Plant_Id\")\n);",
+"CREATE TABLE \"Output\" (\n    \"Output_Id\" INTEGER NOT NULL,\n    \"Output_Mine_Id\" INTEGER,\n    \"Output_Ore_Id\" INTEGER,\n    \"Output_Date\" DATE,\n    \"Output_Quantity\" INTEGER,\n    PRIMARY KEY (\"Output_Id\")\n);",
+"CREATE TABLE \"Processing\" (\n    \"Processing_Id\" INTEGER NOT NULL,\n    \"Processing_Plant_Id\" INTEGER,\n    \"Processing_Ore_Id\" INTEGER,\n    \"Processing_Date\" DATE,\n    \"Processing_Quantity\" INTEGER,\n    \"Processing_Cost\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Processing_Id\")\n);",
+"CREATE TABLE \"Employee\" (\n    \"Employee_Id\" INTEGER NOT NULL,\n    \"Employee_Name\" TEXT,\n    \"Employee_Phone\" TEXT,\n    \"Employee_Gender\" TEXT,\n    \"Employee_Age\" INTEGER,\n    \"Employee_Contact\" TEXT,\n    PRIMARY KEY (\"Employee_Id\")\n);"
+],
+"refs": [
+[
+"Mine",
+"Mine_Manager_Id",
+"Employee",
+"Employee_Id"
+],
+[
+"Processing_Plant",
+"Plant_Manager_Id",
+"Employee",
+"Employee_Id"
+],
+[
+"Output",
+"Output_Mine_Id",
+"Mine",
+"Mine_Id"
+],
+[
+"Output",
+"Output_Ore_Id",
+"Ore",
+"Ore_Id"
+],
+[
+"Processing",
+"Processing_Plant_Id",
+"Processing_Plant",
+"Plant_Id"
+],
+[
+"Processing",
+"Processing_Ore_Id",
+"Ore",
+"Ore_Id"
+]
+]
+},
+"67552f0a13602ec03b41a85b": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "User(<u>User_Id</u>, Membership_Number, User_Name, Password, Email, Phone_Number, Postal_Code, Address_Details)\nProduct(<u>Product_Id</u>, Product_Name, Price, Category_Id, Manufacturer, Product_Image_Url)\nOrder(<u>Purchase_Id</u>, Product_Id, User_Id, Quantity, Purchase_Date, Delivery_Status)\nAnnouncement(<u>Announcement_Number</u>, Title, Content, Registration_Date, Publisher_Id)",
+"queries": [
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Membership_Number\" INTEGER,\n    \"User_Name\" TEXT,\n    \"Password\" TEXT,\n    \"Email\" TEXT,\n    \"Phone_Number\" TEXT,\n    \"Postal_Code\" TEXT,\n    \"Address_Details\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Product\" (\n    \"Product_Id\" INTEGER NOT NULL,\n    \"Product_Name\" TEXT,\n    \"Price\" DECIMAL(10, 2),\n    \"Category_Id\" INTEGER,\n    \"Manufacturer\" TEXT,\n    \"Product_Image_Url\" TEXT,\n    PRIMARY KEY (\"Product_Id\")\n);",
+"CREATE TABLE \"Order\" (\n    \"Purchase_Id\" INTEGER NOT NULL,\n    \"Product_Id\" INTEGER,\n    \"User_Id\" INTEGER,\n    \"Quantity\" INTEGER,\n    \"Purchase_Date\" DATE,\n    \"Delivery_Status\" TEXT,\n    PRIMARY KEY (\"Purchase_Id\")\n);",
+"CREATE TABLE \"Announcement\" (\n    \"Announcement_Number\" INTEGER NOT NULL,\n    \"Title\" TEXT,\n    \"Content\" TEXT,\n    \"Registration_Date\" DATETIME,\n    \"Publisher_Id\" INTEGER,\n    PRIMARY KEY (\"Announcement_Number\")\n);"
+],
+"refs": [
+[
+"Order",
+"Product_Id",
+"Product",
+"Product_Id"
+],
+[
+"Order",
+"User_Id",
+"User",
+"User_Id"
+],
+[
+"Announcement",
+"Publisher_Id",
+"User",
+"User_Id"
+]
+]
+},
+"67552f0a13602ec03b41a86f": {
+"status": "verified",
+"attempts": 1,
+"schema": "Land(<u>Land_Id</u>, Land_Location, Total_Land_Area)\nProject(<u>Project_Id</u>, Project_Name, Project_Location, Purpose, Person_In_Charge)\nLand_Usage(<u>Land_Id</u>, <u>Project_Id</u>, <u>Record_Time</u>, Used_Land_Area, Usage_Duration, Current_Status, Recording_Personnel)",
+"queries": [
+"CREATE TABLE \"Land\" (\n    \"Land_Id\" INTEGER NOT NULL,\n    \"Land_Location\" TEXT,\n    \"Total_Land_Area\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Land_Id\")\n);",
+"CREATE TABLE \"Project\" (\n    \"Project_Id\" INTEGER NOT NULL,\n    \"Project_Name\" TEXT,\n    \"Project_Location\" TEXT,\n    \"Purpose\" TEXT,\n    \"Person_In_Charge\" TEXT,\n    PRIMARY KEY (\"Project_Id\")\n);",
+"CREATE TABLE \"Land_Usage\" (\n    \"Land_Id\" INTEGER NOT NULL,\n    \"Project_Id\" INTEGER NOT NULL,\n    \"Record_Time\" TIMESTAMP NOT NULL,\n    \"Used_Land_Area\" DECIMAL(10, 2),\n    \"Usage_Duration\" INTEGER,\n    \"Current_Status\" TEXT,\n    \"Recording_Personnel\" TEXT,\n    PRIMARY KEY (\"Land_Id\", \"Project_Id\", \"Record_Time\")\n);"
+],
+"refs": [
+[
+"Land_Usage",
+"Land_Id",
+"Land",
+"Land_Id"
+],
+[
+"Land_Usage",
+"Project_Id",
+"Project",
+"Project_Id"
+]
+]
+},
+"67552f0a13602ec03b41a877": {
+"status": "verified",
+"attempts": 1,
+"schema": "Seat(<u>Seat_Id</u>, Area_Id, X_Coordinate, Y_Coordinate, Row_Number, Column_Number, Seat_Type, Price, Creation_Time, Update_Time, Is_Valid, Template_Id)\nSeat_Template(<u>Template_Id</u>, Template_Name, Template_Description)\nUser(<u>User_Id</u>, User_Name, Contact_Number, Email_Address)\nReservation(<u>Reservation_Id</u>, User_Id, Seat_Id, Reservation_Time)",
+"queries": [
+"CREATE TABLE \"Seat\" (\n    \"Seat_Id\" INTEGER NOT NULL,\n    \"Area_Id\" INTEGER,\n    \"X_Coordinate\" INTEGER,\n    \"Y_Coordinate\" INTEGER,\n    \"Row_Number\" INTEGER,\n    \"Column_Number\" INTEGER,\n    \"Seat_Type\" TEXT,\n    \"Price\" DECIMAL(10, 2),\n    \"Creation_Time\" DATETIME,\n    \"Update_Time\" DATETIME,\n    \"Is_Valid\" BOOLEAN,\n    \"Template_Id\" INTEGER,\n    PRIMARY KEY (\"Seat_Id\")\n);",
+"CREATE TABLE \"Seat_Template\" (\n    \"Template_Id\" INTEGER NOT NULL,\n    \"Template_Name\" TEXT,\n    \"Template_Description\" TEXT,\n    PRIMARY KEY (\"Template_Id\")\n);",
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"User_Name\" TEXT,\n    \"Contact_Number\" TEXT,\n    \"Email_Address\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Reservation\" (\n    \"Reservation_Id\" INTEGER NOT NULL,\n    \"User_Id\" INTEGER,\n    \"Seat_Id\" INTEGER,\n    \"Reservation_Time\" DATETIME,\n    PRIMARY KEY (\"Reservation_Id\")\n);"
+],
+"refs": [
+[
+"Seat",
+"Template_Id",
+"Seat_Template",
+"Template_Id"
+],
+[
+"Reservation",
+"User_Id",
+"User",
+"User_Id"
+],
+[
+"Reservation",
+"Seat_Id",
+"Seat",
+"Seat_Id"
+]
+]
+},
+"67552f0a13602ec03b41a878": {
+"status": "exhausted",
+"attempts": 3,
+"schema": "Supplier(<u>Supplier_Id</u>, Supplier_Name, Supplier_Address, Supplier_Phone, Supplier_Fax, Supplier_Tax_Id, Region_Id, Country_Id)\nRegion(<u>Region_Id</u>, Region_Name)\nCountry(<u>Country_Id</u>, Country_Code, Country_Name)\nMaterial(<u>Material_Id</u>, Material_Type, Material_Name, Material_Description, Material_Unit)\nCompany(<u>Company_Id</u>, Company_Name, Company_Address, Company_Phone, Company_Email, Company_Tax_Id, Company_Erp_Id)\nProcurement_App(<u>Procurement_App_Id</u>, Material_Id, Application_Time, Application_Quantity, Application_Remarks, Company_Id)\nSupplier_Production(<u>Supplier_Id</u>, <u>Material_Id</u>, Production_Time, Production_Quantity)",
+"queries": [
+"CREATE TABLE \"Supplier\" (\n    \"Supplier_Id\" INTEGER NOT NULL,\n    \"Supplier_Name\" TEXT,\n    \"Supplier_Address\" TEXT,\n    \"Supplier_Phone\" TEXT,\n    \"Supplier_Fax\" TEXT,\n    \"Supplier_Tax_Id\" TEXT,\n    \"Region_Id\" INTEGER,\n    \"Country_Id\" INTEGER,\n    PRIMARY KEY (\"Supplier_Id\")\n);",
+"CREATE TABLE \"Region\" (\n    \"Region_Id\" INTEGER NOT NULL,\n    \"Region_Name\" TEXT,\n    PRIMARY KEY (\"Region_Id\")\n);",
+"CREATE TABLE \"Country\" (\n    \"Country_Id\" INTEGER NOT NULL,\n    \"Country_Code\" CHAR(2),\n    \"Country_Name\" TEXT,\n    PRIMARY KEY (\"Country_Id\")\n);",
+"CREATE TABLE \"Material\" (\n    \"Material_Id\" INTEGER NOT NULL,\n    \"Material_Type\" TEXT,\n    \"Material_Name\" TEXT,\n    \"Material_Description\" TEXT,\n    \"Material_Unit\" TEXT,\n    PRIMARY KEY (\"Material_Id\")\n);",
+"CREATE TABLE \"Company\" (\n    \"Company_Id\" INTEGER NOT NULL,\n    \"Company_Name\" TEXT,\n    \"Company_Address\" TEXT,\n    \"Company_Phone\" TEXT,\n    \"Company_Email\" TEXT,\n    \"Company_Tax_Id\" TEXT,\n    \"Company_Erp_Id\" TEXT,\n    PRIMARY KEY (\"Company_Id\")\n);",
+"CREATE TABLE \"Procurement_App\" (\n    \"Procurement_App_Id\" INTEGER NOT NULL,\n    \"Material_Id\" INTEGER,\n    \"Application_Time\" DATETIME,\n    \"Application_Quantity\" INTEGER,\n    \"Application_Remarks\" TEXT,\n    \"Company_Id\" INTEGER,\n    PRIMARY KEY (\"Procurement_App_Id\")\n);",
+"CREATE TABLE \"Supplier_Production\" (\n    \"Supplier_Id\" INTEGER NOT NULL,\n    \"Material_Id\" INTEGER NOT NULL,\n    \"Production_Time\" DATETIME,\n    \"Production_Quantity\" INTEGER,\n    PRIMARY KEY (\"Supplier_Id\", \"Material_Id\")\n);"
+],
+"refs": [
+[
+"Supplier",
+"Region_Id",
+"Region",
+"Region_Id"
+],
+[
+"Supplier",
+"Country_Id",
+"Country",
+"Country_Id"
+],
+[
+"Procurement_App",
+"Material_Id",
+"Material",
+"Material_Id"
+],
+[
+"Procurement_App",
+"Company_Id",
+"Company",
+"Company_Id"
+],
+[
+"Supplier_Production",
+"Supplier_Id",
+"Supplier",
+"Supplier_Id"
+],
+[
+"Supplier_Production",
+"Material_Id",
+"Material",
+"Material_Id"
+]
+]
+},
+"67552f0a13602ec03b41a87a": {
+"status": "exhausted",
+"attempts": 3,
+"schema": "User(<u>User_Id</u>, Email_Account, User_Name, Password, User_Creation_Time)\nEmail(<u>Email_Id</u>, Sender_Id, Subject, Body, Email_Status, Sending_Time, Email_Creation_Time)\nRecipient(<u>Email_Id</u>, <u>Recipient_Id</u>, Delivery_Success, Read_Status)\nAttachment(<u>Attachment_Id</u>, Attachment_File_Name, Attachment_Size, Attachment_File_Path, Attachment_Delivery_Success, Attachment_Read_Status)\nEmail_Attachment(<u>Email_Id</u>, <u>Attachment_Id</u>)",
+"queries": [
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Email_Account\" TEXT,\n    \"User_Name\" TEXT,\n    \"Password\" TEXT,\n    \"User_Creation_Time\" TIMESTAMP,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Email\" (\n    \"Email_Id\" INTEGER NOT NULL,\n    \"Sender_Id\" INTEGER,\n    \"Subject\" TEXT,\n    \"Body\" TEXT,\n    \"Email_Status\" TEXT,\n    \"Sending_Time\" TIMESTAMP,\n    \"Email_Creation_Time\" TIMESTAMP,\n    PRIMARY KEY (\"Email_Id\")\n);",
+"CREATE TABLE \"Recipient\" (\n    \"Email_Id\" INTEGER NOT NULL,\n    \"Recipient_Id\" INTEGER NOT NULL,\n    \"Delivery_Success\" BOOLEAN,\n    \"Read_Status\" BOOLEAN,\n    PRIMARY KEY (\"Email_Id\", \"Recipient_Id\")\n);",
+"CREATE TABLE \"Attachment\" (\n    \"Attachment_Id\" INTEGER NOT NULL,\n    \"Attachment_File_Name\" TEXT,\n    \"Attachment_Size\" INTEGER,\n    \"Attachment_File_Path\" TEXT,\n    \"Attachment_Delivery_Success\" BOOLEAN,\n    \"Attachment_Read_Status\" BOOLEAN,\n    PRIMARY KEY (\"Attachment_Id\")\n);",
+"CREATE TABLE \"Email_Attachment\" (\n    \"Email_Id\" INTEGER NOT NULL,\n    \"Attachment_Id\" INTEGER NOT NULL,\n    PRIMARY KEY (\"Email_Id\", \"Attachment_Id\")\n);"
+],
+"refs": [
+[
+"Email",
+"Sender_Id",
+"User",
+"User_Id"
+],
+[
+"Recipient",
+"Email_Id",
+"Email",
+"Email_Id"
+],
+[
+"Email_Attachment",
+"Email_Id",
+"Email",
+"Email_Id"
+],
+[
+"Email_Attachment",
+"Attachment_Id",
+"Attachment",
+"Attachment_Id"
+]
+]
+},
+"67552f0a13602ec03b41a87e": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Doctor(<u>Doctor_Id</u>, Doctor_Name, Doctor_Gender, Doctor_Telephone, Doctor_Date_Of_Birth, Doctor_Age, Doctor_Department, Doctor_Level)\nMedicine(<u>Medicine_Id</u>, Medicine_Name, Medicine_Function, Medicine_Unit_Price, Medicine_Inventory)\nPatient(<u>Patient_Id</u>, Patient_Name, Patient_Gender, Patient_Date_Of_Birth, Patient_Age, Patient_Phone, Patient_Address, Patient_Emergency_Contact)\nMedication_Record(<u>Medication_Record_Id</u>, Patient_Id, Medicine_Id, Dosage, Frequency, Precautions, Prescription_Time)\nConsultation_Record(<u>Consultation_Record_Id</u>, Patient_Id, Doctor_Id, Consultation_Time, Diagnosis_Result, Treatment_Recommendation)",
+"queries": [
+"CREATE TABLE \"Doctor\" (\n    \"Doctor_Id\" INTEGER NOT NULL,\n    \"Doctor_Name\" TEXT,\n    \"Doctor_Gender\" TEXT,\n    \"Doctor_Telephone\" TEXT,\n    \"Doctor_Date_Of_Birth\" DATE,\n    \"Doctor_Age\" INTEGER,\n    \"Doctor_Department\" TEXT,\n    \"Doctor_Level\" TEXT,\n    PRIMARY KEY (\"Doctor_Id\")\n);",
+"CREATE TABLE \"Medicine\" (\n    \"Medicine_Id\" INTEGER NOT NULL,\n    \"Medicine_Name\" TEXT,\n    \"Medicine_Function\" TEXT,\n    \"Medicine_Unit_Price\" DECIMAL(10, 2),\n    \"Medicine_Inventory\" INTEGER,\n    PRIMARY KEY (\"Medicine_Id\")\n);",
+"CREATE TABLE \"Patient\" (\n    \"Patient_Id\" INTEGER NOT NULL,\n    \"Patient_Name\" TEXT,\n    \"Patient_Gender\" TEXT,\n    \"Patient_Date_Of_Birth\" DATE,\n    \"Patient_Age\" INTEGER,\n    \"Patient_Phone\" TEXT,\n    \"Patient_Address\" TEXT,\n    \"Patient_Emergency_Contact\" TEXT,\n    PRIMARY KEY (\"Patient_Id\")\n);",
+"CREATE TABLE \"Medication_Record\" (\n    \"Medication_Record_Id\" INTEGER NOT NULL,\n    \"Patient_Id\" INTEGER,\n    \"Medicine_Id\" INTEGER,\n    \"Dosage\" TEXT,\n    \"Frequency\" TEXT,\n    \"Precautions\" TEXT,\n    \"Prescription_Time\" TIMESTAMP,\n    PRIMARY KEY (\"Medication_Record_Id\")\n);",
+"CREATE TABLE \"Consultation_Record\" (\n    \"Consultation_Record_Id\" INTEGER NOT NULL,\n    \"Patient_Id\" INTEGER,\n    \"Doctor_Id\" INTEGER,\n    \"Consultation_Time\" TIMESTAMP,\n    \"Diagnosis_Result\" TEXT,\n    \"Treatment_Recommendation\" TEXT,\n    PRIMARY KEY (\"Consultation_Record_Id\")\n);"
+],
+"refs": [
+[
+"Medication_Record",
+"Patient_Id",
+"Patient",
+"Patient_Id"
+],
+[
+"Medication_Record",
+"Medicine_Id",
+"Medicine",
+"Medicine_Id"
+],
+[
+"Consultation_Record",
+"Patient_Id",
+"Patient",
+"Patient_Id"
+],
+[
+"Consultation_Record",
+"Doctor_Id",
+"Doctor",
+"Doctor_Id"
+]
+]
+},
+"67552f0a13602ec03b41a883": {
+"status": "verified",
+"attempts": 1,
+"schema": "Role(<u>Role_Id</u>, Role_Name, Role_Description, Role_Created_At, Role_Updated_At)\nPermission(<u>Permission_Id</u>, Permission_Name, Permission_Description, Permission_Created_At, Permission_Updated_At)\nRole_Permission_Association(<u>Role_Id</u>, <u>Permission_Id</u>, Association_Created_At, Association_Updated_At)",
+"queries": [
+"CREATE TABLE \"Role\" (\n    \"Role_Id\" INTEGER NOT NULL,\n    \"Role_Name\" TEXT,\n    \"Role_Description\" TEXT,\n    \"Role_Created_At\" TIMESTAMP,\n    \"Role_Updated_At\" TIMESTAMP,\n    PRIMARY KEY (\"Role_Id\")\n);",
+"CREATE TABLE \"Permission\" (\n    \"Permission_Id\" INTEGER NOT NULL,\n    \"Permission_Name\" TEXT,\n    \"Permission_Description\" TEXT,\n    \"Permission_Created_At\" TIMESTAMP,\n    \"Permission_Updated_At\" TIMESTAMP,\n    PRIMARY KEY (\"Permission_Id\")\n);",
+"CREATE TABLE \"Role_Permission_Association\" (\n    \"Role_Id\" INTEGER NOT NULL,\n    \"Permission_Id\" INTEGER NOT NULL,\n    \"Association_Created_At\" TIMESTAMP,\n    \"Association_Updated_At\" TIMESTAMP,\n    PRIMARY KEY (\"Role_Id\", \"Permission_Id\")\n);"
+],
+"refs": [
+[
+"Role_Permission_Association",
+"Role_Id",
+"Role",
+"Role_Id"
+],
+[
+"Role_Permission_Association",
+"Permission_Id",
+"Permission",
+"Permission_Id"
+]
+]
+},
+"67552f0a13602ec03b41a886": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Task(<u>Task_Id</u>, Task_Name, Task_Description, Class_Name, Persistence_Flag, Concurrent_Execution_Flag)\nScheduler(<u>Scheduler_Id</u>, Scheduler_Name, Scheduler_Status, Scheduler_Configuration, Scheduler_Logs)\nTrigger(<u>Trigger_Id</u>, Trigger_Name, Trigger_Type, Repeat_Count, Repeat_Interval, Triggered_Count, Cron_Expression, Timezone, String_Attribute, Integer_Attribute, Long_Integer_Attribute, Decimal_Attribute, Boolean_Attribute, Binary_Attribute)\nLock(<u>Lock_Id</u>, Lock_Name, Lock_Status, Lock_Description)\nTask_Trigger(<u>Task_Id</u>, <u>Trigger_Id</u>, Next_Execution_Time, Last_Execution_Time, Priority, Trigger_Status, Start_Time, End_Time, Calendar_Name, Fault_Instruction)\nScheduler_Task(<u>Scheduler_Id</u>, <u>Task_Id</u>, <u>Trigger_Id</u>)\nScheduler_Lock(<u>Scheduler_Id</u>, <u>Lock_Id</u>, Acquisition_Time, Release_Time)",
+"queries": [
+"CREATE TABLE \"Task\" (\n    \"Task_Id\" INTEGER NOT NULL,\n    \"Task_Name\" TEXT,\n    \"Task_Description\" TEXT,\n    \"Class_Name\" TEXT,\n    \"Persistence_Flag\" BOOLEAN,\n    \"Concurrent_Execution_Flag\" BOOLEAN,\n    PRIMARY KEY (\"Task_Id\")\n);",
+"CREATE TABLE \"Scheduler\" (\n    \"Scheduler_Id\" INTEGER NOT NULL,\n    \"Scheduler_Name\" TEXT,\n    \"Scheduler_Status\" TEXT,\n    \"Scheduler_Configuration\" TEXT,\n    \"Scheduler_Logs\" TEXT,\n    PRIMARY KEY (\"Scheduler_Id\")\n);",
+"CREATE TABLE \"Trigger\" (\n    \"Trigger_Id\" INTEGER NOT NULL,\n    \"Trigger_Name\" TEXT,\n    \"Trigger_Type\" TEXT,\n    \"Repeat_Count\" INTEGER,\n    \"Repeat_Interval\" INTEGER,\n    \"Triggered_Count\" INTEGER,\n    \"Cron_Expression\" TEXT,\n    \"Timezone\" TEXT,\n    \"String_Attribute\" TEXT,\n    \"Integer_Attribute\" INTEGER,\n    \"Long_Integer_Attribute\" BIGINT,\n    \"Decimal_Attribute\" DECIMAL(10, 2),\n    \"Boolean_Attribute\" BOOLEAN,\n    \"Binary_Attribute\" BLOB,\n    PRIMARY KEY (\"Trigger_Id\")\n);",
+"CREATE TABLE \"Lock\" (\n    \"Lock_Id\" INTEGER NOT NULL,\n    \"Lock_Name\" TEXT,\n    \"Lock_Status\" TEXT,\n    \"Lock_Description\" TEXT,\n    PRIMARY KEY (\"Lock_Id\")\n);",
+"CREATE TABLE \"Task_Trigger\" (\n    \"Task_Id\" INTEGER NOT NULL,\n    \"Trigger_Id\" INTEGER NOT NULL,\n    \"Next_Execution_Time\" DATETIME,\n    \"Last_Execution_Time\" DATETIME,\n    \"Priority\" INTEGER,\n    \"Trigger_Status\" TEXT,\n    \"Start_Time\" DATETIME,\n    \"End_Time\" DATETIME,\n    \"Calendar_Name\" TEXT,\n    \"Fault_Instruction\" TEXT,\n    PRIMARY KEY (\"Task_Id\", \"Trigger_Id\")\n);",
+"CREATE TABLE \"Scheduler_Task\" (\n    \"Scheduler_Id\" INTEGER NOT NULL,\n    \"Task_Id\" INTEGER NOT NULL,\n    \"Trigger_Id\" INTEGER NOT NULL,\n    PRIMARY KEY (\"Scheduler_Id\", \"Task_Id\", \"Trigger_Id\")\n);",
+"CREATE TABLE \"Scheduler_Lock\" (\n    \"Scheduler_Id\" INTEGER NOT NULL,\n    \"Lock_Id\" INTEGER NOT NULL,\n    \"Acquisition_Time\" DATETIME,\n    \"Release_Time\" DATETIME,\n    PRIMARY KEY (\"Scheduler_Id\", \"Lock_Id\")\n);"
+],
+"refs": [
+[
+"Task_Trigger",
+"Task_Id",
+"Task",
+"Task_Id"
+],
+[
+"Task_Trigger",
+"Trigger_Id",
+"Trigger",
+"Trigger_Id"
+],
+[
+"Scheduler_Task",
+"Scheduler_Id",
+"Scheduler",
+"Scheduler_Id"
+],
+[
+"Scheduler_Task",
+"Task_Id",
+"Task",
+"Task_Id"
+],
+[
+"Scheduler_Task",
+"Trigger_Id",
+"Trigger",
+"Trigger_Id"
+],
+[
+"Scheduler_Lock",
+"Scheduler_Id",
+"Scheduler",
+"Scheduler_Id"
+],
+[
+"Scheduler_Lock",
+"Lock_Id",
+"Lock",
+"Lock_Id"
+]
+]
+},
+"67552f0a13602ec03b41a88e": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Recipe(<u>Recipe_Id</u>, Recipe_Name, Recipe_Description, Recipe_Image, Recipe_Type_Id)\nRecipe_Type(<u>Recipe_Type_Id</u>, Recipe_Type_Name)\nRecipe_Step(<u>Recipe_Id</u>, <u>Step_Id</u>, Step_Description, Step_Order)\nIngredient(<u>Ingredient_Id</u>, Ingredient_Name, Ingredient_Description, Ingredient_Image)\nRecipe_Ingredient(<u>Recipe_Id</u>, <u>Ingredient_Id</u>, Quantity)",
+"queries": [
+"CREATE TABLE \"Recipe\" (\n    \"Recipe_Id\" INTEGER NOT NULL,\n    \"Recipe_Name\" TEXT,\n    \"Recipe_Description\" TEXT,\n    \"Recipe_Image\" BLOB,\n    \"Recipe_Type_Id\" INTEGER,\n    PRIMARY KEY (\"Recipe_Id\")\n);",
+"CREATE TABLE \"Recipe_Type\" (\n    \"Recipe_Type_Id\" INTEGER NOT NULL,\n    \"Recipe_Type_Name\" TEXT,\n    PRIMARY KEY (\"Recipe_Type_Id\")\n);",
+"CREATE TABLE \"Recipe_Step\" (\n    \"Recipe_Id\" INTEGER NOT NULL,\n    \"Step_Id\" INTEGER NOT NULL,\n    \"Step_Description\" TEXT,\n    \"Step_Order\" INTEGER,\n    PRIMARY KEY (\"Recipe_Id\", \"Step_Id\")\n);",
+"CREATE TABLE \"Ingredient\" (\n    \"Ingredient_Id\" INTEGER NOT NULL,\n    \"Ingredient_Name\" TEXT,\n    \"Ingredient_Description\" TEXT,\n    \"Ingredient_Image\" BLOB,\n    PRIMARY KEY (\"Ingredient_Id\")\n);",
+"CREATE TABLE \"Recipe_Ingredient\" (\n    \"Recipe_Id\" INTEGER NOT NULL,\n    \"Ingredient_Id\" INTEGER NOT NULL,\n    \"Quantity\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Recipe_Id\", \"Ingredient_Id\")\n);"
+],
+"refs": [
+[
+"Recipe",
+"Recipe_Type_Id",
+"Recipe_Type",
+"Recipe_Type_Id"
+],
+[
+"Recipe_Step",
+"Recipe_Id",
+"Recipe",
+"Recipe_Id"
+],
+[
+"Recipe_Ingredient",
+"Recipe_Id",
+"Recipe",
+"Recipe_Id"
+],
+[
+"Recipe_Ingredient",
+"Ingredient_Id",
+"Ingredient",
+"Ingredient_Id"
+]
+]
+},
+"67552f0a13602ec03b41a898": {
+"status": "verified",
+"attempts": 1,
+"schema": "Customer(<u>Customer_Id</u>, Customer_Name, Communication_Record, Sales_Opportunity, Service_Request)",
+"queries": [
+"CREATE TABLE \"Customer\" (\n    \"Customer_Id\" INTEGER NOT NULL,\n    \"Customer_Name\" TEXT,\n    \"Communication_Record\" TEXT,\n    \"Sales_Opportunity\" TEXT,\n    \"Service_Request\" TEXT,\n    PRIMARY KEY (\"Customer_Id\")\n);"
+],
+"refs": []
+},
+"67552f0a13602ec03b41a8a6": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Company(<u>Company_Id</u>, Company_Name, Auth_Token, Auth_Token_Hash, Company_Created_At, Company_Modified_At)\nUser(<u>User_Id</u>, User_Name, User_Email, Password_Salt, Password_Hash, User_Permissions, User_Created_At, User_Modified_At)\nRequest_Log(<u>Request_Id</u>, Request_User_Id, Request_Status, Request_Timestamp, Request_Data, Compression_Result, Probe_Info)\nFeedback(<u>Feedback_Id</u>, Feedback_User_Id, Feedback_Rating, Feedback_Comments, Feedback_Created_At)",
+"queries": [
+"CREATE TABLE \"Company\" (\n    \"Company_Id\" INTEGER NOT NULL,\n    \"Company_Name\" TEXT,\n    \"Auth_Token\" TEXT,\n    \"Auth_Token_Hash\" TEXT,\n    \"Company_Created_At\" TIMESTAMP,\n    \"Company_Modified_At\" TIMESTAMP,\n    PRIMARY KEY (\"Company_Id\")\n);",
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"User_Name\" TEXT,\n    \"User_Email\" TEXT,\n    \"Password_Salt\" TEXT,\n    \"Password_Hash\" TEXT,\n    \"User_Permissions\" TEXT,\n    \"User_Created_At\" TIMESTAMP,\n    \"User_Modified_At\" TIMESTAMP,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Request_Log\" (\n    \"Request_Id\" INTEGER NOT NULL,\n    \"Request_User_Id\" INTEGER,\n    \"Request_Status\" TEXT,\n    \"Request_Timestamp\" TIMESTAMP,\n    \"Request_Data\" TEXT,\n    \"Compression_Result\" TEXT,\n    \"Probe_Info\" TEXT,\n    PRIMARY KEY (\"Request_Id\")\n);",
+"CREATE TABLE \"Feedback\" (\n    \"Feedback_Id\" INTEGER NOT NULL,\n    \"Feedback_User_Id\" INTEGER,\n    \"Feedback_Rating\" INTEGER,\n    \"Feedback_Comments\" TEXT,\n    \"Feedback_Created_At\" TIMESTAMP,\n    PRIMARY KEY (\"Feedback_Id\")\n);"
+],
+"refs": [
+[
+"Request_Log",
+"Request_User_Id",
+"User",
+"User_Id"
+],
+[
+"Feedback",
+"Feedback_User_Id",
+"User",
+"User_Id"
+]
+]
+},
+"67552f0a13602ec03b41a8aa": {
+"status": "verified",
+"attempts": 1,
+"schema": "Technology_Solution(<u>Solution_Id</u>, Solution_Name, Solution_Type, Selection_Date, Implementation_Status, Maintenance_Date, Cost, Effectiveness_Score, Cost_Effectiveness_Ratio, Progress_Percentage, User_Feedback)",
+"queries": [
+"CREATE TABLE \"Technology_Solution\" (\n    \"Solution_Id\" INTEGER NOT NULL,\n    \"Solution_Name\" TEXT,\n    \"Solution_Type\" TEXT,\n    \"Selection_Date\" DATE,\n    \"Implementation_Status\" TEXT,\n    \"Maintenance_Date\" DATE,\n    \"Cost\" DECIMAL(10, 2),\n    \"Effectiveness_Score\" DECIMAL(5, 2),\n    \"Cost_Effectiveness_Ratio\" DECIMAL(5, 2),\n    \"Progress_Percentage\" DECIMAL(5, 2),\n    \"User_Feedback\" TEXT,\n    PRIMARY KEY (\"Solution_Id\")\n);"
+],
+"refs": []
+},
+"67552f0a13602ec03b41a8ad": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Department(<u>Department_Id</u>, Department_Name, Department_Description)\nRole(<u>Department_Id</u>, <u>Role_Name</u>, Role_Salary)\nEmployee(<u>Employee_Id</u>, Employee_Name, Actual_Salary, Leave_Status, Department_Id, Role_Name)",
+"queries": [
+"CREATE TABLE \"Department\" (\n    \"Department_Id\" INTEGER NOT NULL,\n    \"Department_Name\" TEXT,\n    \"Department_Description\" TEXT,\n    PRIMARY KEY (\"Department_Id\")\n);",
+"CREATE TABLE \"Role\" (\n    \"Department_Id\" INTEGER NOT NULL,\n    \"Role_Name\" TEXT NOT NULL,\n    \"Role_Salary\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Department_Id\", \"Role_Name\")\n);",
+"CREATE TABLE \"Employee\" (\n    \"Employee_Id\" INTEGER NOT NULL,\n    \"Employee_Name\" TEXT,\n    \"Actual_Salary\" DECIMAL(10, 2),\n    \"Leave_Status\" TEXT,\n    \"Department_Id\" INTEGER,\n    \"Role_Name\" TEXT,\n    PRIMARY KEY (\"Employee_Id\")\n);"
+],
+"refs": [
+[
+"Employee",
+"Department_Id",
+"Department",
+"Department_Id"
+],
+[
+"Employee",
+"Role_Name",
+"Role",
+"Role_Name"
+]
+]
+},
+"67552f0a13602ec03b41a8ba": {
+"status": "exhausted",
+"attempts": 3,
+"schema": "User(<u>User_Id</u>, Username, Password, Role, User_Created_At, User_Updated_At)\nTorrent(<u>Torrent_Id</u>, Torrent_Name, Torrent_Uploaded_At, Torrent_Updated_At, Uploaded_By)",
+"queries": [
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Username\" TEXT,\n    \"Password\" TEXT,\n    \"Role\" TEXT,\n    \"User_Created_At\" DATETIME,\n    \"User_Updated_At\" DATETIME,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Torrent\" (\n    \"Torrent_Id\" INTEGER NOT NULL,\n    \"Torrent_Name\" TEXT,\n    \"Torrent_Uploaded_At\" DATETIME,\n    \"Torrent_Updated_At\" DATETIME,\n    \"Uploaded_By\" INTEGER,\n    PRIMARY KEY (\"Torrent_Id\")\n);"
+],
+"refs": [
+[
+"Torrent",
+"Uploaded_By",
+"User",
+"User_Id"
+]
+]
+},
+"67552f0a13602ec03b41a8c0": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "User(<u>User_Id</u>, User_Name, User_Email, User_Status)\nCampaign(<u>Campaign_Id</u>, Campaign_Subject, Campaign_Content, Campaign_Status, Scheduled_Time)\nMailing_List(<u>List_Id</u>, List_Name, List_Status, User_Id)\nSubscriber(<u>Subscriber_Id</u>, Subscriber_Name, Subscriber_Email, Subscriber_Status, User_Id)\nSubscription(<u>Subscription_Id</u>, Subscriber_Id, List_Id)\nMessage_Status(<u>Message_Status_Id</u>, Campaign_Id, Subscriber_Id, Message_Creation_Time, Message_Status)",
+"queries": [
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"User_Name\" TEXT,\n    \"User_Email\" TEXT,\n    \"User_Status\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Campaign\" (\n    \"Campaign_Id\" INTEGER NOT NULL,\n    \"Campaign_Subject\" TEXT,\n    \"Campaign_Content\" TEXT,\n    \"Campaign_Status\" TEXT,\n    \"Scheduled_Time\" DATETIME,\n    PRIMARY KEY (\"Campaign_Id\")\n);",
+"CREATE TABLE \"Mailing_List\" (\n    \"List_Id\" INTEGER NOT NULL,\n    \"List_Name\" TEXT,\n    \"List_Status\" TEXT,\n    \"User_Id\" INTEGER,\n    PRIMARY KEY (\"List_Id\")\n);",
+"CREATE TABLE \"Subscriber\" (\n    \"Subscriber_Id\" INTEGER NOT NULL,\n    \"Subscriber_Name\" TEXT,\n    \"Subscriber_Email\" TEXT,\n    \"Subscriber_Status\" TEXT,\n    \"User_Id\" INTEGER,\n    PRIMARY KEY (\"Subscriber_Id\")\n);",
+"CREATE TABLE \"Subscription\" (\n    \"Subscription_Id\" INTEGER NOT NULL,\n    \"Subscriber_Id\" INTEGER,\n    \"List_Id\" INTEGER,\n    PRIMARY KEY (\"Subscription_Id\")\n);",
+"CREATE TABLE \"Message_Status\" (\n    \"Message_Status_Id\" INTEGER NOT NULL,\n    \"Campaign_Id\" INTEGER,\n    \"Subscriber_Id\" INTEGER,\n    \"Message_Creation_Time\" DATETIME,\n    \"Message_Status\" TEXT,\n    PRIMARY KEY (\"Message_Status_Id\")\n);"
+],
+"refs": [
+[
+"Mailing_List",
+"User_Id",
+"User",
+"User_Id"
+],
+[
+"Subscriber",
+"User_Id",
+"User",
+"User_Id"
+],
+[
+"Subscription",
+"Subscriber_Id",
+"Subscriber",
+"Subscriber_Id"
+],
+[
+"Subscription",
+"List_Id",
+"Mailing_List",
+"List_Id"
+],
+[
+"Message_Status",
+"Campaign_Id",
+"Campaign",
+"Campaign_Id"
+],
+[
+"Message_Status",
+"Subscriber_Id",
+"Subscriber",
+"Subscriber_Id"
+]
+]
+},
+"67552f0a13602ec03b41a8c8": {
+"status": "verified",
+"attempts": 1,
+"schema": "Character(<u>Character_Id</u>, Class_Id, Character_Name, Star_Level, Rarity_Id)\nClass(<u>Class_Id</u>)",
+"queries": [
+"CREATE TABLE \"Character\" (\n    \"Character_Id\" INTEGER NOT NULL,\n    \"Class_Id\" INTEGER,\n    \"Character_Name\" VARCHAR(100),\n    \"Star_Level\" SMALLINT,\n    \"Rarity_Id\" SMALLINT,\n    PRIMARY KEY (\"Character_Id\")\n);",
+"CREATE TABLE \"Class\" (\n    \"Class_Id\" INTEGER NOT NULL,\n    PRIMARY KEY (\"Class_Id\")\n);"
+],
+"refs": [
+[
+"Character",
+"Class_Id",
+"Class",
+"Class_Id"
+]
+]
+},
+"67552f0a13602ec03b41a8d1": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Application(<u>App_Id</u>, App_Name)\nChannel(<u>Channel_Id</u>, Channel_Name, Is_Closed, Is_Persistent, Is_Private, Is_Online, App_Id)\nClient(<u>Client_Id</u>, Client_Name)\nSubscription(<u>Channel_Id</u>, <u>Client_Id</u>)\nEvent(<u>Channel_Id</u>, <u>Event_Timestamp</u>, Event_Type, Event_Payload)",
+"queries": [
+"CREATE TABLE \"Application\" (\n    \"App_Id\" INTEGER NOT NULL,\n    \"App_Name\" TEXT,\n    PRIMARY KEY (\"App_Id\")\n);",
+"CREATE TABLE \"Channel\" (\n    \"Channel_Id\" INTEGER NOT NULL,\n    \"Channel_Name\" TEXT,\n    \"Is_Closed\" BOOLEAN,\n    \"Is_Persistent\" BOOLEAN,\n    \"Is_Private\" BOOLEAN,\n    \"Is_Online\" BOOLEAN,\n    \"App_Id\" INTEGER,\n    PRIMARY KEY (\"Channel_Id\")\n);",
+"CREATE TABLE \"Client\" (\n    \"Client_Id\" INTEGER NOT NULL,\n    \"Client_Name\" TEXT,\n    PRIMARY KEY (\"Client_Id\")\n);",
+"CREATE TABLE \"Subscription\" (\n    \"Channel_Id\" INTEGER NOT NULL,\n    \"Client_Id\" INTEGER NOT NULL,\n    PRIMARY KEY (\"Channel_Id\", \"Client_Id\")\n);",
+"CREATE TABLE \"Event\" (\n    \"Channel_Id\" INTEGER NOT NULL,\n    \"Event_Timestamp\" TIMESTAMP NOT NULL,\n    \"Event_Type\" TEXT,\n    \"Event_Payload\" TEXT,\n    PRIMARY KEY (\"Channel_Id\", \"Event_Timestamp\")\n);"
+],
+"refs": [
+[
+"Channel",
+"App_Id",
+"Application",
+"App_Id"
+],
+[
+"Subscription",
+"Channel_Id",
+"Channel",
+"Channel_Id"
+],
+[
+"Subscription",
+"Client_Id",
+"Client",
+"Client_Id"
+],
+[
+"Event",
+"Channel_Id",
+"Channel",
+"Channel_Id"
+]
+]
+},
+"67552f0a13602ec03b41a8eb": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "User(<u>User_Id</u>, First_Name, Last_Name, Email_Address, Avatar_Path, Password, Date_Of_Birth)\nPost(<u>Post_Id</u>, Poster_User_Id, Post_Title, Post_Content)\nComment(<u>Commenter_User_Id</u>, <u>Commented_Post_Id</u>, Comment_Content)",
+"queries": [
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"First_Name\" TEXT,\n    \"Last_Name\" TEXT,\n    \"Email_Address\" TEXT,\n    \"Avatar_Path\" TEXT,\n    \"Password\" TEXT,\n    \"Date_Of_Birth\" DATE,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Post\" (\n    \"Post_Id\" INTEGER NOT NULL,\n    \"Poster_User_Id\" INTEGER,\n    \"Post_Title\" TEXT,\n    \"Post_Content\" TEXT,\n    PRIMARY KEY (\"Post_Id\")\n);",
+"CREATE TABLE \"Comment\" (\n    \"Commenter_User_Id\" INTEGER NOT NULL,\n    \"Commented_Post_Id\" INTEGER NOT NULL,\n    \"Comment_Content\" TEXT,\n    PRIMARY KEY (\"Commenter_User_Id\", \"Commented_Post_Id\")\n);"
+],
+"refs": [
+[
+"Post",
+"Poster_User_Id",
+"User",
+"User_Id"
+],
+[
+"Comment",
+"Commenter_User_Id",
+"User",
+"User_Id"
+],
+[
+"Comment",
+"Commented_Post_Id",
+"Post",
+"Post_Id"
+]
+]
+},
+"67552f0a13602ec03b41a8f5": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "College(<u>College_Id</u>, College_Name, College_Location, Total_Staff, Total_Students)\nStudent(<u>Student_Id</u>, Student_Name, Student_Gender, Student_Dob, Student_Age, Student_Telephone, Registration_Time, College_Id)\nTeacher(<u>Teacher_Id</u>, Teacher_Gender, Teacher_Name, Teacher_Age, Teacher_Contact, Teacher_Title, College_Id)\nCourse(<u>Course_Id</u>, Course_Name, Credit_Number, Teaching_Teacher_Id, Course_Summary, Class_Hours, Classroom)\nEnrollment(<u>Student_Id</u>, <u>Course_Id</u>, Enrollment_Time, Course_Grade)",
+"queries": [
+"CREATE TABLE \"College\" (\n    \"College_Id\" INTEGER NOT NULL,\n    \"College_Name\" TEXT,\n    \"College_Location\" TEXT,\n    \"Total_Staff\" INTEGER,\n    \"Total_Students\" INTEGER,\n    PRIMARY KEY (\"College_Id\")\n);",
+"CREATE TABLE \"Student\" (\n    \"Student_Id\" INTEGER NOT NULL,\n    \"Student_Name\" TEXT,\n    \"Student_Gender\" TEXT,\n    \"Student_Dob\" DATE,\n    \"Student_Age\" INTEGER,\n    \"Student_Telephone\" TEXT,\n    \"Registration_Time\" DATETIME,\n    \"College_Id\" INTEGER,\n    PRIMARY KEY (\"Student_Id\")\n);",
+"CREATE TABLE \"Teacher\" (\n    \"Teacher_Id\" INTEGER NOT NULL,\n    \"Teacher_Gender\" TEXT,\n    \"Teacher_Name\" TEXT,\n    \"Teacher_Age\" INTEGER,\n    \"Teacher_Contact\" TEXT,\n    \"Teacher_Title\" TEXT,\n    \"College_Id\" INTEGER,\n    PRIMARY KEY (\"Teacher_Id\")\n);",
+"CREATE TABLE \"Course\" (\n    \"Course_Id\" INTEGER NOT NULL,\n    \"Course_Name\" TEXT,\n    \"Credit_Number\" INTEGER,\n    \"Teaching_Teacher_Id\" INTEGER,\n    \"Course_Summary\" TEXT,\n    \"Class_Hours\" INTEGER,\n    \"Classroom\" TEXT,\n    PRIMARY KEY (\"Course_Id\")\n);",
+"CREATE TABLE \"Enrollment\" (\n    \"Student_Id\" INTEGER NOT NULL,\n    \"Course_Id\" INTEGER NOT NULL,\n    \"Enrollment_Time\" DATETIME,\n    \"Course_Grade\" TEXT,\n    PRIMARY KEY (\"Student_Id\", \"Course_Id\")\n);"
+],
+"refs": [
+[
+"Student",
+"College_Id",
+"College",
+"College_Id"
+],
+[
+"Teacher",
+"College_Id",
+"College",
+"College_Id"
+],
+[
+"Course",
+"Teaching_Teacher_Id",
+"Teacher",
+"Teacher_Id"
+],
+[
+"Enrollment",
+"Student_Id",
+"Student",
+"Student_Id"
+],
+[
+"Enrollment",
+"Course_Id",
+"Course",
+"Course_Id"
+]
+]
+},
+"67552f0a13602ec03b41a906": {
+"status": "exhausted",
+"attempts": 3,
+"schema": "User(<u>User_Id</u>, Username, Email, User_Info)\nRole(<u>Role_Id</u>, Role_Name)\nPermission(<u>Permission_Id</u>, Permission_Type, Resource_Path)\nUser_Group(<u>Group_Id</u>, Group_Name)\nUser_Role(<u>User_Id</u>, <u>Role_Id</u>)\nRole_Permission(<u>Role_Id</u>, <u>Permission_Id</u>)\nUser_Group_Assignment(<u>User_Id</u>, <u>Group_Id</u>)",
+"queries": [
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Username\" TEXT,\n    \"Email\" TEXT,\n    \"User_Info\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Role\" (\n    \"Role_Id\" INTEGER NOT NULL,\n    \"Role_Name\" TEXT,\n    PRIMARY KEY (\"Role_Id\")\n);",
+"CREATE TABLE \"Permission\" (\n    \"Permission_Id\" INTEGER NOT NULL,\n    \"Permission_Type\" TEXT,\n    \"Resource_Path\" TEXT,\n    PRIMARY KEY (\"Permission_Id\")\n);",
+"CREATE TABLE \"User_Group\" (\n    \"Group_Id\" INTEGER NOT NULL,\n    \"Group_Name\" TEXT,\n    PRIMARY KEY (\"Group_Id\")\n);",
+"CREATE TABLE \"User_Role\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Role_Id\" INTEGER NOT NULL,\n    PRIMARY KEY (\"User_Id\", \"Role_Id\")\n);",
+"CREATE TABLE \"Role_Permission\" (\n    \"Role_Id\" INTEGER NOT NULL,\n    \"Permission_Id\" INTEGER NOT NULL,\n    PRIMARY KEY (\"Role_Id\", \"Permission_Id\")\n);",
+"CREATE TABLE \"User_Group_Assignment\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Group_Id\" INTEGER NOT NULL,\n    PRIMARY KEY (\"User_Id\", \"Group_Id\")\n);"
+],
+"refs": [
+[
+"User_Role",
+"User_Id",
+"User",
+"User_Id"
+],
+[
+"User_Role",
+"Role_Id",
+"Role",
+"Role_Id"
+],
+[
+"Role_Permission",
+"Role_Id",
+"Role",
+"Role_Id"
+],
+[
+"Role_Permission",
+"Permission_Id",
+"Permission",
+"Permission_Id"
+],
+[
+"User_Group_Assignment",
+"User_Id",
+"User",
+"User_Id"
+],
+[
+"User_Group_Assignment",
+"Group_Id",
+"User_Group",
+"Group_Id"
+]
+]
+},
+"67552f0a13602ec03b41a90d": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Customer(<u>Customer_Id</u>, First_Name, Last_Name, Email, Birthday, Customer_Created_At, Customer_Updated_At, Customer_Deleted_At)\nAddress(<u>Address_Id</u>, Address_Line, Postal_Code, City, State, Country, Address_Type, Address_Created_At, Address_Updated_At, Address_Deleted_At)\nProduct(<u>Product_Id</u>, Product_Name, Product_Code, Price, Description, Product_Created_At, Product_Updated_At, Product_Deleted_At)\nOrder(<u>Order_Id</u>, Order_Customer_Id, Order_Created_At, Order_Updated_At, Order_Deleted_At)\nOrder_Product(<u>Order_Id</u>, <u>Order_Product_Id</u>, Order_Product_Quantity)",
+"queries": [
+"CREATE TABLE \"Customer\" (\n    \"Customer_Id\" INTEGER NOT NULL,\n    \"First_Name\" TEXT,\n    \"Last_Name\" TEXT,\n    \"Email\" TEXT,\n    \"Birthday\" DATE,\n    \"Customer_Created_At\" TIMESTAMP,\n    \"Customer_Updated_At\" TIMESTAMP,\n    \"Customer_Deleted_At\" TIMESTAMP,\n    PRIMARY KEY (\"Customer_Id\")\n);",
+"CREATE TABLE \"Address\" (\n    \"Address_Id\" INTEGER NOT NULL,\n    \"Address_Line\" TEXT,\n    \"Postal_Code\" TEXT,\n    \"City\" TEXT,\n    \"State\" TEXT,\n    \"Country\" TEXT,\n    \"Address_Type\" TEXT,\n    \"Address_Created_At\" TIMESTAMP,\n    \"Address_Updated_At\" TIMESTAMP,\n    \"Address_Deleted_At\" TIMESTAMP,\n    PRIMARY KEY (\"Address_Id\")\n);",
+"CREATE TABLE \"Product\" (\n    \"Product_Id\" INTEGER NOT NULL,\n    \"Product_Name\" TEXT,\n    \"Product_Code\" TEXT,\n    \"Price\" DECIMAL(10, 2),\n    \"Description\" TEXT,\n    \"Product_Created_At\" TIMESTAMP,\n    \"Product_Updated_At\" TIMESTAMP,\n    \"Product_Deleted_At\" TIMESTAMP,\n    PRIMARY KEY (\"Product_Id\")\n);",
+"CREATE TABLE \"Order\" (\n    \"Order_Id\" INTEGER NOT NULL,\n    \"Order_Customer_Id\" INTEGER,\n    \"Order_Created_At\" TIMESTAMP,\n    \"Order_Updated_At\" TIMESTAMP,\n    \"Order_Deleted_At\" TIMESTAMP,\n    PRIMARY KEY (\"Order_Id\")\n);",
+"CREATE TABLE \"Order_Product\" (\n    \"Order_Id\" INTEGER NOT NULL,\n    \"Order_Product_Id\" INTEGER NOT NULL,\n    \"Order_Product_Quantity\" INTEGER,\n    PRIMARY KEY (\"Order_Id\", \"Order_Product_Id\")\n);"
+],
+"refs": [
+[
+"Order",
+"Order_Customer_Id",
+"Customer",
+"Customer_Id"
+],
+[
+"Order_Product",
+"Order_Id",
+"Order",
+"Order_Id"
+]
+]
+},
+"67552f0a13602ec03b41a90e": {
+"status": "exhausted",
+"attempts": 3,
+"schema": "Customer(<u>Customer_Id</u>, Customer_Name, Contact_Number)\nRoute(<u>Route_Id</u>, Route_Name, Route_Path, Route_Time)\nEvaluation(<u>Customer_Id</u>, <u>Route_Id</u>, Evaluation_Content, Evaluation_Score)\nAccount(<u>Account_Id</u>, Customer_Id, Account_Number, Balance)\nAccount_Number(<u>Account_Number</u>, Account_Id, Balance)",
+"queries": [
+"CREATE TABLE \"Customer\" (\n    \"Customer_Id\" INTEGER NOT NULL,\n    \"Customer_Name\" TEXT,\n    \"Contact_Number\" TEXT,\n    PRIMARY KEY (\"Customer_Id\")\n);",
+"CREATE TABLE \"Route\" (\n    \"Route_Id\" INTEGER NOT NULL,\n    \"Route_Name\" TEXT,\n    \"Route_Path\" TEXT,\n    \"Route_Time\" TIME,\n    PRIMARY KEY (\"Route_Id\")\n);",
+"CREATE TABLE \"Evaluation\" (\n    \"Customer_Id\" INTEGER NOT NULL,\n    \"Route_Id\" INTEGER NOT NULL,\n    \"Evaluation_Content\" TEXT,\n    \"Evaluation_Score\" DECIMAL(5, 2),\n    PRIMARY KEY (\"Customer_Id\", \"Route_Id\")\n);",
+"CREATE TABLE \"Account\" (\n    \"Account_Id\" INTEGER NOT NULL,\n    \"Customer_Id\" INTEGER,\n    \"Account_Number\" TEXT,\n    \"Balance\" DECIMAL(15, 2),\n    PRIMARY KEY (\"Account_Id\")\n);",
+"CREATE TABLE \"Account_Number\" (\n    \"Account_Number\" TEXT NOT NULL,\n    \"Account_Id\" INTEGER,\n    \"Balance\" DECIMAL(15, 2),\n    PRIMARY KEY (\"Account_Number\")\n);"
+],
+"refs": [
+[
+"Evaluation",
+"Customer_Id",
+"Customer",
+"Customer_Id"
+],
+[
+"Evaluation",
+"Route_Id",
+"Route",
+"Route_Id"
+],
+[
+"Account",
+"Customer_Id",
+"Customer",
+"Customer_Id"
+],
+[
+"Account",
+"Account_Id",
+"Account",
+"Account_Id"
+],
+[
+"Account_Number",
+"Account_Id",
+"Account",
+"Account_Id"
+]
+]
+},
+"67552f0a13602ec03b41a91b": {
+"status": "verified",
+"attempts": 1,
+"schema": "User(<u>User_Id</u>, Username, Email, Phone_Number, Registration_Time, Device_Platform)\nProduct(<u>Product_Id</u>, Product_Name, Inventory_Units, Product_Price, Product_Currency)\nPurchase(<u>Order_Number</u>, User_Id, Purchase_Date, Price, Currency, Receipt_Voucher, Receipt_Data, Receipt_Hash, Product_Id, Is_Sandbox)\nRefund(<u>Refund_Id</u>, Order_Number, Refund_Amount, Refund_Date)\nSubscription(<u>User_Id</u>, <u>Product_Id</u>, Trial_Period_Start, Trial_Period_End, Promotional_Period_Start, Promotional_Period_End, Subscription_Start_Date, Subscription_End_Date, Cycle_Type, Renewal_Status, Change_Log)",
+"queries": [
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Username\" TEXT,\n    \"Email\" TEXT,\n    \"Phone_Number\" TEXT,\n    \"Registration_Time\" TIMESTAMP,\n    \"Device_Platform\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Product\" (\n    \"Product_Id\" INTEGER NOT NULL,\n    \"Product_Name\" TEXT,\n    \"Inventory_Units\" INTEGER,\n    \"Product_Price\" DECIMAL(10, 2),\n    \"Product_Currency\" TEXT,\n    PRIMARY KEY (\"Product_Id\")\n);",
+"CREATE TABLE \"Purchase\" (\n    \"Order_Number\" TEXT NOT NULL,\n    \"User_Id\" INTEGER,\n    \"Purchase_Date\" DATE,\n    \"Price\" DECIMAL(10, 2),\n    \"Currency\" TEXT,\n    \"Receipt_Voucher\" TEXT,\n    \"Receipt_Data\" TEXT,\n    \"Receipt_Hash\" TEXT,\n    \"Product_Id\" INTEGER,\n    \"Is_Sandbox\" BOOLEAN,\n    PRIMARY KEY (\"Order_Number\")\n);",
+"CREATE TABLE \"Refund\" (\n    \"Refund_Id\" INTEGER NOT NULL,\n    \"Order_Number\" TEXT,\n    \"Refund_Amount\" DECIMAL(10, 2),\n    \"Refund_Date\" DATE,\n    PRIMARY KEY (\"Refund_Id\")\n);",
+"CREATE TABLE \"Subscription\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Product_Id\" INTEGER NOT NULL,\n    \"Trial_Period_Start\" DATE,\n    \"Trial_Period_End\" DATE,\n    \"Promotional_Period_Start\" DATE,\n    \"Promotional_Period_End\" DATE,\n    \"Subscription_Start_Date\" DATE,\n    \"Subscription_End_Date\" DATE,\n    \"Cycle_Type\" TEXT,\n    \"Renewal_Status\" TEXT,\n    \"Change_Log\" TEXT,\n    PRIMARY KEY (\"User_Id\", \"Product_Id\")\n);"
+],
+"refs": [
+[
+"Purchase",
+"User_Id",
+"User",
+"User_Id"
+],
+[
+"Purchase",
+"Product_Id",
+"Product",
+"Product_Id"
+],
+[
+"Refund",
+"Order_Number",
+"Purchase",
+"Order_Number"
+],
+[
+"Subscription",
+"User_Id",
+"User",
+"User_Id"
+],
+[
+"Subscription",
+"Product_Id",
+"Product",
+"Product_Id"
+]
+]
+},
+"67552f0a13602ec03b41a91d": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Participant(<u>Participant_Id</u>, Participant_Name, Participant_Company, Participant_Email)\nTicket(<u>Ticket_Id</u>, Ticket_Name, Ticket_Description, Ticket_Price, Ticket_Includes_Workshops)\nDiscount_Code(<u>Discount_Code</u>, Discount_Name, Discount_Type, Discount_Amount)\nParticipant_Ticket(<u>Participant_Ticket_Id</u>, Participant_Id, Ticket_Id, Discount_Code, Net_Price)\nMeeting(<u>Meeting_Name</u>, <u>Meeting_Date</u>, <u>Meeting_Start_Time</u>, Meeting_Description, Meeting_End_Time, Meeting_Room)\nWorkshop(<u>Workshop_Name</u>, <u>Workshop_Date</u>, <u>Workshop_Start_Time</u>, Workshop_Description, Workshop_Requirements, Workshop_Location, Workshop_End_Time, Workshop_Capacity)\nSpeaker(<u>Speaker_Name</u>, <u>Speaker_Company</u>, Speaker_Description)",
+"queries": [
+"CREATE TABLE \"Participant\" (\n    \"Participant_Id\" INTEGER NOT NULL,\n    \"Participant_Name\" TEXT,\n    \"Participant_Company\" TEXT,\n    \"Participant_Email\" TEXT,\n    PRIMARY KEY (\"Participant_Id\")\n);",
+"CREATE TABLE \"Ticket\" (\n    \"Ticket_Id\" INTEGER NOT NULL,\n    \"Ticket_Name\" TEXT,\n    \"Ticket_Description\" TEXT,\n    \"Ticket_Price\" DECIMAL(10, 2),\n    \"Ticket_Includes_Workshops\" BOOLEAN,\n    PRIMARY KEY (\"Ticket_Id\")\n);",
+"CREATE TABLE \"Discount_Code\" (\n    \"Discount_Code\" TEXT NOT NULL,\n    \"Discount_Name\" TEXT,\n    \"Discount_Type\" TEXT,\n    \"Discount_Amount\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Discount_Code\")\n);",
+"CREATE TABLE \"Participant_Ticket\" (\n    \"Participant_Ticket_Id\" INTEGER NOT NULL,\n    \"Participant_Id\" INTEGER,\n    \"Ticket_Id\" INTEGER,\n    \"Discount_Code\" TEXT,\n    \"Net_Price\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Participant_Ticket_Id\")\n);",
+"CREATE TABLE \"Meeting\" (\n    \"Meeting_Name\" TEXT NOT NULL,\n    \"Meeting_Date\" DATE NOT NULL,\n    \"Meeting_Start_Time\" TIME NOT NULL,\n    \"Meeting_Description\" TEXT,\n    \"Meeting_End_Time\" TIME,\n    \"Meeting_Room\" TEXT,\n    PRIMARY KEY (\"Meeting_Name\", \"Meeting_Date\", \"Meeting_Start_Time\")\n);",
+"CREATE TABLE \"Workshop\" (\n    \"Workshop_Name\" TEXT NOT NULL,\n    \"Workshop_Date\" DATE NOT NULL,\n    \"Workshop_Start_Time\" TIME NOT NULL,\n    \"Workshop_Description\" TEXT,\n    \"Workshop_Requirements\" TEXT,\n    \"Workshop_Location\" TEXT,\n    \"Workshop_End_Time\" TIME,\n    \"Workshop_Capacity\" INTEGER,\n    PRIMARY KEY (\"Workshop_Name\", \"Workshop_Date\", \"Workshop_Start_Time\")\n);",
+"CREATE TABLE \"Speaker\" (\n    \"Speaker_Name\" TEXT NOT NULL,\n    \"Speaker_Company\" TEXT NOT NULL,\n    \"Speaker_Description\" TEXT,\n    PRIMARY KEY (\"Speaker_Name\", \"Speaker_Company\")\n);"
+],
+"refs": [
+[
+"Participant_Ticket",
+"Participant_Id",
+"Participant",
+"Participant_Id"
+],
+[
+"Participant_Ticket",
+"Ticket_Id",
+"Ticket",
+"Ticket_Id"
+],
+[
+"Participant_Ticket",
+"Discount_Code",
+"Discount_Code",
+"Discount_Code"
+]
+]
+},
+"67552f0a13602ec03b41a928": {
+"status": "exhausted",
+"attempts": 3,
+"schema": "Race(<u>Race_Id</u>, Race_Name, Start_Time, End_Time)\nHorse(<u>Race_Id</u>, <u>Horse_Number</u>, Horse_Name)\nRace_Result(<u>Race_Id</u>, <u>Horse_Number</u>, Ranking, Actual_Ranking)\nBettor(<u>Bettor_Phone</u>, Bettor_Identity_Info)\nBet(<u>Bet_Amount</u>, <u>Race_Id</u>, Expected_Ranking, Actual_Ranking, Bet_Won)",
+"queries": [
+"CREATE TABLE \"Race\" (\n    \"Race_Id\" INTEGER NOT NULL,\n    \"Race_Name\" TEXT,\n    \"Start_Time\" DATETIME,\n    \"End_Time\" DATETIME,\n    PRIMARY KEY (\"Race_Id\")\n);",
+"CREATE TABLE \"Horse\" (\n    \"Race_Id\" INTEGER NOT NULL,\n    \"Horse_Number\" INTEGER NOT NULL,\n    \"Horse_Name\" TEXT,\n    PRIMARY KEY (\"Race_Id\", \"Horse_Number\")\n);",
+"CREATE TABLE \"Race_Result\" (\n    \"Race_Id\" INTEGER NOT NULL,\n    \"Horse_Number\" INTEGER NOT NULL,\n    \"Ranking\" INTEGER,\n    \"Actual_Ranking\" INTEGER,\n    PRIMARY KEY (\"Race_Id\", \"Horse_Number\")\n);",
+"CREATE TABLE \"Bettor\" (\n    \"Bettor_Phone\" TEXT NOT NULL,\n    \"Bettor_Identity_Info\" TEXT,\n    PRIMARY KEY (\"Bettor_Phone\")\n);",
+"CREATE TABLE \"Bet\" (\n    \"Bet_Amount\" DECIMAL(10, 2) NOT NULL,\n    \"Race_Id\" INTEGER NOT NULL,\n    \"Expected_Ranking\" INTEGER,\n    \"Actual_Ranking\" INTEGER,\n    \"Bet_Won\" BOOLEAN,\n    PRIMARY KEY (\"Bet_Amount\", \"Race_Id\")\n);"
+],
+"refs": [
+[
+"Race_Result",
+"Race_Id",
+"Race",
+"Race_Id"
+],
+[
+"Race_Result",
+"Horse_Number",
+"Horse",
+"Horse_Number"
+],
+[
+"Bet",
+"Race_Id",
+"Race",
+"Race_Id"
+]
+]
+},
+"67552f0a13602ec03b41a938": {
+"status": "verified",
+"attempts": 1,
+"schema": "Log(<u>Log_Id</u>, Log_Level, Log_Content, Log_Category, Creation_Time, Modification_Time, Deletion_Time, Operation_Time, Operation_Type, Execution_Content, Operator_Id)\nOperator(<u>Operator_Id</u>, Operator_Account, Operator_Password, Operator_Contact, Operator_Permissions, Operator_Role)",
+"queries": [
+"CREATE TABLE \"Log\" (\n    \"Log_Id\" INTEGER NOT NULL,\n    \"Log_Level\" TEXT,\n    \"Log_Content\" TEXT,\n    \"Log_Category\" TEXT,\n    \"Creation_Time\" TIMESTAMP,\n    \"Modification_Time\" TIMESTAMP,\n    \"Deletion_Time\" TIMESTAMP,\n    \"Operation_Time\" TIMESTAMP,\n    \"Operation_Type\" TEXT,\n    \"Execution_Content\" TEXT,\n    \"Operator_Id\" INTEGER,\n    PRIMARY KEY (\"Log_Id\")\n);",
+"CREATE TABLE \"Operator\" (\n    \"Operator_Id\" INTEGER NOT NULL,\n    \"Operator_Account\" TEXT,\n    \"Operator_Password\" TEXT,\n    \"Operator_Contact\" TEXT,\n    \"Operator_Permissions\" TEXT,\n    \"Operator_Role\" TEXT,\n    PRIMARY KEY (\"Operator_Id\")\n);"
+],
+"refs": [
+[
+"Log",
+"Operator_Id",
+"Operator",
+"Operator_Id"
+]
+]
+},
+"67552f0a13602ec03b41a939": {
+"status": "exhausted",
+"attempts": 3,
+"schema": "Restaurant(<u>Restaurant_Id</u>, Restaurant_Name, Address, Phone_Number, Business_Hours, Average_Cost, Latitude, Longitude, Restaurant_Rating, Review_Count)\nRestaurant_Tag(<u>Restaurant_Id</u>, <u>Restaurant_Tag</u>)\nDish(<u>Dish_Id</u>, Dish_Name, Dish_Price, Dish_Description, Dish_Tag, Dish_Image, Satisfaction_Rate, Monthly_Sales)\nReview(<u>Review_Id</u>, Review_Content, Review_Rating, Dining_Time, Review_Photo, Reply_Time, Reply_Content)",
+"queries": [
+"CREATE TABLE \"Restaurant\" (\n    \"Restaurant_Id\" INTEGER NOT NULL,\n    \"Restaurant_Name\" TEXT,\n    \"Address\" TEXT,\n    \"Phone_Number\" TEXT,\n    \"Business_Hours\" TEXT,\n    \"Average_Cost\" DECIMAL(10, 2),\n    \"Latitude\" REAL,\n    \"Longitude\" REAL,\n    \"Restaurant_Rating\" DECIMAL(3, 2),\n    \"Review_Count\" INTEGER,\n    PRIMARY KEY (\"Restaurant_Id\")\n);",
+"CREATE TABLE \"Restaurant_Tag\" (\n    \"Restaurant_Id\" INTEGER NOT NULL,\n    \"Restaurant_Tag\" TEXT NOT NULL,\n    PRIMARY KEY (\"Restaurant_Id\", \"Restaurant_Tag\")\n);",
+"CREATE TABLE \"Dish\" (\n    \"Dish_Id\" INTEGER NOT NULL,\n    \"Dish_Name\" TEXT,\n    \"Dish_Price\" DECIMAL(10, 2),\n    \"Dish_Description\" TEXT,\n    \"Dish_Tag\" TEXT,\n    \"Dish_Image\" BLOB,\n    \"Satisfaction_Rate\" DECIMAL(5, 2),\n    \"Monthly_Sales\" INTEGER,\n    PRIMARY KEY (\"Dish_Id\")\n);",
+"CREATE TABLE \"Review\" (\n    \"Review_Id\" INTEGER NOT NULL,\n    \"Review_Content\" TEXT,\n    \"Review_Rating\" DECIMAL(3, 2),\n    \"Dining_Time\" TIMESTAMP,\n    \"Review_Photo\" BLOB,\n    \"Reply_Time\" TIMESTAMP,\n    \"Reply_Content\" TEXT,\n    PRIMARY KEY (\"Review_Id\")\n);"
+],
+"refs": [
+[
+"Restaurant_Tag",
+"Restaurant_Id",
+"Restaurant",
+"Restaurant_Id"
+]
+]
+},
+"67552f0a13602ec03b41a93d": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Customer(<u>Customer_Id</u>, Customer_Name, Customer_Contact, Customer_Address)\nSupplier(<u>Supplier_Id</u>, Supplier_Name, Supplier_Contact, Supplier_Address)\nProduct(<u>Product_Id</u>, Product_Name, Product_Description, Inventory_Quantity)\nStaff(<u>Staff_Id</u>, Staff_Name, Staff_Role, Sales_Performance)\nOrder(<u>Order_Id</u>, Customer_Id, Staff_Id, Order_Date, Order_Total)\nOrder_Item(<u>Order_Id</u>, <u>Product_Id</u>, Order_Quantity)",
+"queries": [
+"CREATE TABLE \"Customer\" (\n    \"Customer_Id\" INTEGER NOT NULL,\n    \"Customer_Name\" TEXT,\n    \"Customer_Contact\" TEXT,\n    \"Customer_Address\" TEXT,\n    PRIMARY KEY (\"Customer_Id\")\n);",
+"CREATE TABLE \"Supplier\" (\n    \"Supplier_Id\" INTEGER NOT NULL,\n    \"Supplier_Name\" TEXT,\n    \"Supplier_Contact\" TEXT,\n    \"Supplier_Address\" TEXT,\n    PRIMARY KEY (\"Supplier_Id\")\n);",
+"CREATE TABLE \"Product\" (\n    \"Product_Id\" INTEGER NOT NULL,\n    \"Product_Name\" TEXT,\n    \"Product_Description\" TEXT,\n    \"Inventory_Quantity\" INTEGER,\n    PRIMARY KEY (\"Product_Id\")\n);",
+"CREATE TABLE \"Staff\" (\n    \"Staff_Id\" INTEGER NOT NULL,\n    \"Staff_Name\" TEXT,\n    \"Staff_Role\" TEXT,\n    \"Sales_Performance\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Staff_Id\")\n);",
+"CREATE TABLE \"Order\" (\n    \"Order_Id\" INTEGER NOT NULL,\n    \"Customer_Id\" INTEGER,\n    \"Staff_Id\" INTEGER,\n    \"Order_Date\" DATE,\n    \"Order_Total\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Order_Id\")\n);",
+"CREATE TABLE \"Order_Item\" (\n    \"Order_Id\" INTEGER NOT NULL,\n    \"Product_Id\" INTEGER NOT NULL,\n    \"Order_Quantity\" INTEGER,\n    PRIMARY KEY (\"Order_Id\", \"Product_Id\")\n);"
+],
+"refs": [
+[
+"Order",
+"Customer_Id",
+"Customer",
+"Customer_Id"
+],
+[
+"Order",
+"Staff_Id",
+"Staff",
+"Staff_Id"
+],
+[
+"Order_Item",
+"Order_Id",
+"Order",
+"Order_Id"
+],
+[
+"Order_Item",
+"Product_Id",
+"Product",
+"Product_Id"
+]
+]
+},
+"67552f0a13602ec03b41a93e": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Book(<u>ISBN</u>, Title, Author, Publisher, Publication_Date, Price, Copies_Available, Copies_In_Circulation, Library_Location, Shelf_Number)\nReader(<u>Reader_Id</u>, Library_Card_Number, Reader_Name, Gender, Age, Phone, Email, Address, Reader_Type, Max_Borrowing_Limit, Loan_Period)\nBorrowing(<u>Reader_Id</u>, <u>ISBN</u>, <u>Borrowing_Time</u>, Due_Date, Actual_Return_Date, Borrowing_Status)\nReservation(<u>Reader_Id</u>, <u>ISBN</u>, <u>Reservation_Time</u>, Reservation_Expiration_Time, Reservation_Status)",
+"queries": [
+"CREATE TABLE \"Book\" (\n    \"ISBN\" TEXT NOT NULL,\n    \"Title\" TEXT,\n    \"Author\" TEXT,\n    \"Publisher\" TEXT,\n    \"Publication_Date\" DATE,\n    \"Price\" DECIMAL(10, 2),\n    \"Copies_Available\" INTEGER,\n    \"Copies_In_Circulation\" INTEGER,\n    \"Library_Location\" TEXT,\n    \"Shelf_Number\" TEXT,\n    PRIMARY KEY (\"ISBN\")\n);",
+"CREATE TABLE \"Reader\" (\n    \"Reader_Id\" INTEGER NOT NULL,\n    \"Library_Card_Number\" TEXT,\n    \"Reader_Name\" TEXT,\n    \"Gender\" TEXT,\n    \"Age\" INTEGER,\n    \"Phone\" TEXT,\n    \"Email\" TEXT,\n    \"Address\" TEXT,\n    \"Reader_Type\" TEXT,\n    \"Max_Borrowing_Limit\" INTEGER,\n    \"Loan_Period\" INTEGER,\n    PRIMARY KEY (\"Reader_Id\")\n);",
+"CREATE TABLE \"Borrowing\" (\n    \"Reader_Id\" INTEGER NOT NULL,\n    \"ISBN\" TEXT NOT NULL,\n    \"Borrowing_Time\" DATETIME NOT NULL,\n    \"Due_Date\" DATE,\n    \"Actual_Return_Date\" DATE,\n    \"Borrowing_Status\" TEXT,\n    PRIMARY KEY (\"Reader_Id\", \"ISBN\", \"Borrowing_Time\")\n);",
+"CREATE TABLE \"Reservation\" (\n    \"Reader_Id\" INTEGER NOT NULL,\n    \"ISBN\" TEXT NOT NULL,\n    \"Reservation_Time\" DATETIME NOT NULL,\n    \"Reservation_Expiration_Time\" DATETIME,\n    \"Reservation_Status\" TEXT,\n    PRIMARY KEY (\"Reader_Id\", \"ISBN\", \"Reservation_Time\")\n);"
+],
+"refs": [
+[
+"Borrowing",
+"Reader_Id",
+"Reader",
+"Reader_Id"
+],
+[
+"Borrowing",
+"ISBN",
+"Book",
+"ISBN"
+],
+[
+"Reservation",
+"Reader_Id",
+"Reader",
+"Reader_Id"
+],
+[
+"Reservation",
+"ISBN",
+"Book",
+"ISBN"
+]
+]
+},
+"67552f0a13602ec03b41a940": {
+"status": "verified",
+"attempts": 1,
+"schema": "Company(<u>Company_Id</u>, Company_Name)\nUser(<u>User_Id</u>, Company_Id, Username, Phone_Number, Job_Title)\nLoginResponseType(<u>Type_Id</u>, Type_Name)\nLoginResponseRecord(<u>User_Id</u>, <u>Login_Time</u>, Type_Id, Response_Label)",
+"queries": [
+"CREATE TABLE \"Company\" (\n    \"Company_Id\" INTEGER NOT NULL,\n    \"Company_Name\" TEXT,\n    PRIMARY KEY (\"Company_Id\")\n);",
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Company_Id\" INTEGER,\n    \"Username\" TEXT,\n    \"Phone_Number\" TEXT,\n    \"Job_Title\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"LoginResponseType\" (\n    \"Type_Id\" INTEGER NOT NULL,\n    \"Type_Name\" TEXT,\n    PRIMARY KEY (\"Type_Id\")\n);",
+"CREATE TABLE \"LoginResponseRecord\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Login_Time\" DATETIME NOT NULL,\n    \"Type_Id\" INTEGER,\n    \"Response_Label\" TEXT,\n    PRIMARY KEY (\"User_Id\", \"Login_Time\")\n);"
+],
+"refs": [
+[
+"User",
+"Company_Id",
+"Company",
+"Company_Id"
+],
+[
+"LoginResponseRecord",
+"Type_Id",
+"LoginResponseType",
+"Type_Id"
+]
+]
+},
+"67552f0a13602ec03b41a94a": {
+"status": "verified",
+"attempts": 1,
+"schema": "User(<u>User_Id</u>)\nFollow(<u>User_Id</u>, <u>Followed_User_Id</u>, Created_At, Updated_At)",
+"queries": [
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Follow\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Followed_User_Id\" INTEGER NOT NULL,\n    \"Created_At\" TIMESTAMP,\n    \"Updated_At\" TIMESTAMP,\n    PRIMARY KEY (\"User_Id\", \"Followed_User_Id\")\n);"
+],
+"refs": [
+[
+"Follow",
+"User_Id",
+"User",
+"User_Id"
+],
+[
+"Follow",
+"Followed_User_Id",
+"User",
+"User_Id"
+]
+]
+},
+"67552f0a13602ec03b41a951": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Enterprise(<u>Enterprise_Id</u>, Enterprise_Name, Enterprise_Creation_Time)\nRole(<u>Role_Id</u>, Role_Hourly_Wage, Role_Daily_Working_Hours, Role_Lunchtime)\nEmployee(<u>Employee_Id</u>, Employee_Name, Employee_Email, Employee_Password, Employee_Identification_Number, Employee_Role, Employee_Creation_Time, Employee_Update_Time, Enterprise_Id)\nAttendance(<u>Attendance_Id</u>, Attendance_Check_In_Time, Attendance_Remarks, Attendance_Check_In_Location, Employee_Id)\nTodo(<u>Todo_Id</u>, Todo_Task_Description, Todo_Completion_Status, Todo_Creation_Time, Todo_Update_Time, Employee_Id)",
+"queries": [
+"CREATE TABLE \"Enterprise\" (\n    \"Enterprise_Id\" INTEGER NOT NULL,\n    \"Enterprise_Name\" TEXT,\n    \"Enterprise_Creation_Time\" DATETIME,\n    PRIMARY KEY (\"Enterprise_Id\")\n);",
+"CREATE TABLE \"Role\" (\n    \"Role_Id\" INTEGER NOT NULL,\n    \"Role_Hourly_Wage\" DECIMAL(10, 2),\n    \"Role_Daily_Working_Hours\" DECIMAL(5, 2),\n    \"Role_Lunchtime\" TIME,\n    PRIMARY KEY (\"Role_Id\")\n);",
+"CREATE TABLE \"Employee\" (\n    \"Employee_Id\" INTEGER NOT NULL,\n    \"Employee_Name\" TEXT,\n    \"Employee_Email\" TEXT,\n    \"Employee_Password\" TEXT,\n    \"Employee_Identification_Number\" TEXT,\n    \"Employee_Role\" TEXT,\n    \"Employee_Creation_Time\" DATETIME,\n    \"Employee_Update_Time\" DATETIME,\n    \"Enterprise_Id\" INTEGER,\n    PRIMARY KEY (\"Employee_Id\")\n);",
+"CREATE TABLE \"Attendance\" (\n    \"Attendance_Id\" INTEGER NOT NULL,\n    \"Attendance_Check_In_Time\" DATETIME,\n    \"Attendance_Remarks\" TEXT,\n    \"Attendance_Check_In_Location\" TEXT,\n    \"Employee_Id\" INTEGER,\n    PRIMARY KEY (\"Attendance_Id\")\n);",
+"CREATE TABLE \"Todo\" (\n    \"Todo_Id\" INTEGER NOT NULL,\n    \"Todo_Task_Description\" TEXT,\n    \"Todo_Completion_Status\" BOOL,\n    \"Todo_Creation_Time\" DATETIME,\n    \"Todo_Update_Time\" DATETIME,\n    \"Employee_Id\" INTEGER,\n    PRIMARY KEY (\"Todo_Id\")\n);"
+],
+"refs": [
+[
+"Employee",
+"Enterprise_Id",
+"Enterprise",
+"Enterprise_Id"
+],
+[
+"Attendance",
+"Employee_Id",
+"Employee",
+"Employee_Id"
+],
+[
+"Todo",
+"Employee_Id",
+"Employee",
+"Employee_Id"
+]
+]
+},
+"67552f0a13602ec03b41a953": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "User(<u>User_Id</u>, Username, Password, Email, Role)\nOperation_Log(<u>Operation_Time</u>, <u>Operator_Id</u>, User_Id)\nDepartment(<u>Department_Id</u>, Department_Name, Department_Description)\nWork_Unit(<u>Work_Unit_Id</u>, Work_Unit_Name, Work_Unit_Description, Department_Id)\nResource(<u>Resource_Code</u>, Resource_Name)\nTransaction(<u>Transaction_Id</u>, Work_Unit_Id_Transaction, Resource_Code, Receiver_User_Id, Storage_Location, Budget_Year, Acquisition_Value)\nDocument(<u>Document_Id</u>, Document_Name, Document_Content)",
+"queries": [
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Username\" TEXT,\n    \"Password\" TEXT,\n    \"Email\" TEXT,\n    \"Role\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Operation_Log\" (\n    \"Operation_Time\" TIMESTAMP NOT NULL,\n    \"Operator_Id\" INTEGER NOT NULL,\n    \"User_Id\" INTEGER,\n    PRIMARY KEY (\"Operation_Time\", \"Operator_Id\")\n);",
+"CREATE TABLE \"Department\" (\n    \"Department_Id\" INTEGER NOT NULL,\n    \"Department_Name\" TEXT,\n    \"Department_Description\" TEXT,\n    PRIMARY KEY (\"Department_Id\")\n);",
+"CREATE TABLE \"Work_Unit\" (\n    \"Work_Unit_Id\" INTEGER NOT NULL,\n    \"Work_Unit_Name\" TEXT,\n    \"Work_Unit_Description\" TEXT,\n    \"Department_Id\" INTEGER,\n    PRIMARY KEY (\"Work_Unit_Id\")\n);",
+"CREATE TABLE \"Resource\" (\n    \"Resource_Code\" TEXT NOT NULL,\n    \"Resource_Name\" TEXT,\n    PRIMARY KEY (\"Resource_Code\")\n);",
+"CREATE TABLE \"Transaction\" (\n    \"Transaction_Id\" INTEGER NOT NULL,\n    \"Work_Unit_Id_Transaction\" INTEGER,\n    \"Resource_Code\" TEXT,\n    \"Receiver_User_Id\" INTEGER,\n    \"Storage_Location\" TEXT,\n    \"Budget_Year\" INTEGER,\n    \"Acquisition_Value\" DECIMAL(15, 2),\n    PRIMARY KEY (\"Transaction_Id\")\n);",
+"CREATE TABLE \"Document\" (\n    \"Document_Id\" INTEGER NOT NULL,\n    \"Document_Name\" TEXT,\n    \"Document_Content\" TEXT,\n    PRIMARY KEY (\"Document_Id\")\n);"
+],
+"refs": [
+[
+"Operation_Log",
+"User_Id",
+"User",
+"User_Id"
+],
+[
+"Work_Unit",
+"Department_Id",
+"Department",
+"Department_Id"
+],
+[
+"Transaction",
+"Work_Unit_Id_Transaction",
+"Work_Unit",
+"Work_Unit_Id"
+],
+[
+"Transaction",
+"Resource_Code",
+"Resource",
+"Resource_Code"
+],
+[
+"Transaction",
+"Receiver_User_Id",
+"User",
+"User_Id"
+]
+]
+},
+"67552f0a13602ec03b41a95e": {
+"status": "verified",
+"attempts": 1,
+"schema": "User(<u>User_Name</u>, Password, Gender, Balance, Avatar, Registration_Time)\nMatch_Participation(<u>User_Name</u>, <u>Match_Name</u>, <u>Match_Time</u>, Match_Result)",
+"queries": [
+"CREATE TABLE \"User\" (\n    \"User_Name\" TEXT NOT NULL,\n    \"Password\" TEXT,\n    \"Gender\" TEXT,\n    \"Balance\" DECIMAL(10, 2),\n    \"Avatar\" TEXT,\n    \"Registration_Time\" TIMESTAMP,\n    PRIMARY KEY (\"User_Name\")\n);",
+"CREATE TABLE \"Match_Participation\" (\n    \"User_Name\" TEXT NOT NULL,\n    \"Match_Name\" TEXT NOT NULL,\n    \"Match_Time\" TIMESTAMP NOT NULL,\n    \"Match_Result\" TEXT,\n    PRIMARY KEY (\"User_Name\", \"Match_Name\", \"Match_Time\")\n);"
+],
+"refs": [
+[
+"Match_Participation",
+"User_Name",
+"User",
+"User_Name"
+]
+]
+},
+"67552f0a13602ec03b41a965": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "User(<u>User_Id</u>, Username, Password, Name, Gender, Age, Occupation, Interests, Personal_Profile, Avatar)\nPost(<u>Post_Id</u>, User_Id, Title, Description, Images)\nComment(<u>Comment_Id</u>, Post_Id, User_Id, Comment_Time, Comment_Content)",
+"queries": [
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Username\" TEXT,\n    \"Password\" TEXT,\n    \"Name\" TEXT,\n    \"Gender\" TEXT,\n    \"Age\" INTEGER,\n    \"Occupation\" TEXT,\n    \"Interests\" TEXT,\n    \"Personal_Profile\" TEXT,\n    \"Avatar\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Post\" (\n    \"Post_Id\" INTEGER NOT NULL,\n    \"User_Id\" INTEGER,\n    \"Title\" TEXT,\n    \"Description\" TEXT,\n    \"Images\" TEXT,\n    PRIMARY KEY (\"Post_Id\")\n);",
+"CREATE TABLE \"Comment\" (\n    \"Comment_Id\" INTEGER NOT NULL,\n    \"Post_Id\" INTEGER,\n    \"User_Id\" INTEGER,\n    \"Comment_Time\" DATETIME,\n    \"Comment_Content\" TEXT,\n    PRIMARY KEY (\"Comment_Id\")\n);"
+],
+"refs": [
+[
+"Post",
+"User_Id",
+"User",
+"User_Id"
+],
+[
+"Comment",
+"Post_Id",
+"Post",
+"Post_Id"
+],
+[
+"Comment",
+"User_Id",
+"User",
+"User_Id"
+]
+]
+},
+"67552f0a13602ec03b41a96d": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Task(<u>Task_Id</u>, Task_Title, Creation_Date, Task_Status, End_Date, Status_Reason, Query_Statement, Database, Executable_File, Algorithm, Options, Task_Owner)\nTaskParameter(<u>Parameter_Id</u>, Task_Id, Parameter_Name, Parameter_Value)\nTaskRelatedOrganism(<u>Organism_Id</u>, Task_Id, Organism_Name)\nTaskExcludedOrganism(<u>Organism_Id</u>, Task_Id, Organism_Name)",
+"queries": [
+"CREATE TABLE \"Task\" (\n    \"Task_Id\" INTEGER NOT NULL,\n    \"Task_Title\" TEXT,\n    \"Creation_Date\" DATE,\n    \"Task_Status\" TEXT,\n    \"End_Date\" DATE,\n    \"Status_Reason\" TEXT,\n    \"Query_Statement\" TEXT,\n    \"Database\" TEXT,\n    \"Executable_File\" TEXT,\n    \"Algorithm\" TEXT,\n    \"Options\" TEXT,\n    \"Task_Owner\" TEXT,\n    PRIMARY KEY (\"Task_Id\")\n);",
+"CREATE TABLE \"TaskParameter\" (\n    \"Parameter_Id\" INTEGER NOT NULL,\n    \"Task_Id\" INTEGER,\n    \"Parameter_Name\" TEXT,\n    \"Parameter_Value\" TEXT,\n    PRIMARY KEY (\"Parameter_Id\")\n);",
+"CREATE TABLE \"TaskRelatedOrganism\" (\n    \"Organism_Id\" INTEGER NOT NULL,\n    \"Task_Id\" INTEGER,\n    \"Organism_Name\" TEXT,\n    PRIMARY KEY (\"Organism_Id\")\n);",
+"CREATE TABLE \"TaskExcludedOrganism\" (\n    \"Organism_Id\" INTEGER NOT NULL,\n    \"Task_Id\" INTEGER,\n    \"Organism_Name\" TEXT,\n    PRIMARY KEY (\"Organism_Id\")\n);"
+],
+"refs": [
+[
+"TaskParameter",
+"Task_Id",
+"Task",
+"Task_Id"
+],
+[
+"TaskRelatedOrganism",
+"Task_Id",
+"Task",
+"Task_Id"
+],
+[
+"TaskExcludedOrganism",
+"Task_Id",
+"Task",
+"Task_Id"
+]
+]
+},
+"67552f0a13602ec03b41a97f": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Doctor(<u>Doctor_Id</u>, Doctor_Name, Doctor_Gender, Doctor_Title, Doctor_Years_Of_Service, Doctor_Phone, Department_Id)\nDepartment(<u>Department_Id</u>, Department_Name, Department_Total_Personnel, Department_Person_In_Charge_Id, Department_Location, Department_Phone)\nWard(<u>Ward_Id</u>, Ward_Bed_Count, Ward_Level, Ward_Location)\nPatient(<u>Patient_Id</u>, Patient_Name, Patient_Gender, Patient_Age, Patient_Contact, Patient_Consultation_Date, Patient_Diagnosis_Description, Patient_Ward_Id)\nMedicine(<u>Medicine_Id</u>, Medicine_Name, Medicine_Inventory_Quantity, Medicine_Sales_Price, Medicine_Remarks)\nConsultation(<u>Patient_Id</u>, <u>Doctor_Id</u>, <u>Consultation_Time</u>, Consultation_Diagnosis_Description, Consultation_Treatment_Results, Consultation_Remarks)\nMedicineRetrieval(<u>Patient_Id</u>, <u>Medicine_Id</u>, <u>Retrieval_Time</u>, Retrieval_Quantity)",
+"queries": [
+"CREATE TABLE \"Doctor\" (\n    \"Doctor_Id\" INTEGER NOT NULL,\n    \"Doctor_Name\" TEXT,\n    \"Doctor_Gender\" TEXT,\n    \"Doctor_Title\" TEXT,\n    \"Doctor_Years_Of_Service\" INTEGER,\n    \"Doctor_Phone\" TEXT,\n    \"Department_Id\" INTEGER,\n    PRIMARY KEY (\"Doctor_Id\")\n);",
+"CREATE TABLE \"Department\" (\n    \"Department_Id\" INTEGER NOT NULL,\n    \"Department_Name\" TEXT,\n    \"Department_Total_Personnel\" INTEGER,\n    \"Department_Person_In_Charge_Id\" INTEGER,\n    \"Department_Location\" TEXT,\n    \"Department_Phone\" TEXT,\n    PRIMARY KEY (\"Department_Id\")\n);",
+"CREATE TABLE \"Ward\" (\n    \"Ward_Id\" INTEGER NOT NULL,\n    \"Ward_Bed_Count\" INTEGER,\n    \"Ward_Level\" TEXT,\n    \"Ward_Location\" TEXT,\n    PRIMARY KEY (\"Ward_Id\")\n);",
+"CREATE TABLE \"Patient\" (\n    \"Patient_Id\" INTEGER NOT NULL,\n    \"Patient_Name\" TEXT,\n    \"Patient_Gender\" TEXT,\n    \"Patient_Age\" INTEGER,\n    \"Patient_Contact\" TEXT,\n    \"Patient_Consultation_Date\" DATE,\n    \"Patient_Diagnosis_Description\" TEXT,\n    \"Patient_Ward_Id\" INTEGER,\n    PRIMARY KEY (\"Patient_Id\")\n);",
+"CREATE TABLE \"Medicine\" (\n    \"Medicine_Id\" INTEGER NOT NULL,\n    \"Medicine_Name\" TEXT,\n    \"Medicine_Inventory_Quantity\" INTEGER,\n    \"Medicine_Sales_Price\" DECIMAL(10, 2),\n    \"Medicine_Remarks\" TEXT,\n    PRIMARY KEY (\"Medicine_Id\")\n);",
+"CREATE TABLE \"Consultation\" (\n    \"Patient_Id\" INTEGER NOT NULL,\n    \"Doctor_Id\" INTEGER NOT NULL,\n    \"Consultation_Time\" DATETIME NOT NULL,\n    \"Consultation_Diagnosis_Description\" TEXT,\n    \"Consultation_Treatment_Results\" TEXT,\n    \"Consultation_Remarks\" TEXT,\n    PRIMARY KEY (\"Patient_Id\", \"Doctor_Id\", \"Consultation_Time\")\n);",
+"CREATE TABLE \"MedicineRetrieval\" (\n    \"Patient_Id\" INTEGER NOT NULL,\n    \"Medicine_Id\" INTEGER NOT NULL,\n    \"Retrieval_Time\" DATETIME NOT NULL,\n    \"Retrieval_Quantity\" INTEGER,\n    PRIMARY KEY (\"Patient_Id\", \"Medicine_Id\", \"Retrieval_Time\")\n);"
+],
+"refs": [
+[
+"Doctor",
+"Department_Id",
+"Department",
+"Department_Id"
+],
+[
+"Patient",
+"Patient_Ward_Id",
+"Ward",
+"Ward_Id"
+],
+[
+"Consultation",
+"Patient_Id",
+"Patient",
+"Patient_Id"
+],
+[
+"Consultation",
+"Doctor_Id",
+"Doctor",
+"Doctor_Id"
+],
+[
+"MedicineRetrieval",
+"Patient_Id",
+"Patient",
+"Patient_Id"
+],
+[
+"MedicineRetrieval",
+"Medicine_Id",
+"Medicine",
+"Medicine_Id"
+]
+]
+},
+"67552f0a13602ec03b41a983": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Users(<u>User_Id</u>, Username, Password_Hash, Email, Phone_Number, Role)\nHouses(<u>House_Id</u>, Landlord_Id, Property_Address, Property_Type, Price_Per_Month, Facilities, Description)\nOrders(<u>Order_Id</u>, User_Id_Order, House_Id_Order, Order_Status, Payment_Status, Order_Date)\nDemands(<u>Demand_Id</u>, User_Id_Demand, Preferred_Location, Budget_Min, Budget_Max, Preferred_Type, Demand_Status)",
+"queries": [
+"CREATE TABLE \"Users\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Username\" TEXT,\n    \"Password_Hash\" TEXT,\n    \"Email\" TEXT,\n    \"Phone_Number\" TEXT,\n    \"Role\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Houses\" (\n    \"House_Id\" INTEGER NOT NULL,\n    \"Landlord_Id\" INTEGER,\n    \"Property_Address\" TEXT,\n    \"Property_Type\" TEXT,\n    \"Price_Per_Month\" DECIMAL(10, 2),\n    \"Facilities\" TEXT,\n    \"Description\" TEXT,\n    PRIMARY KEY (\"House_Id\")\n);",
+"CREATE TABLE \"Orders\" (\n    \"Order_Id\" INTEGER NOT NULL,\n    \"User_Id_Order\" INTEGER,\n    \"House_Id_Order\" INTEGER,\n    \"Order_Status\" TEXT,\n    \"Payment_Status\" TEXT,\n    \"Order_Date\" DATETIME,\n    PRIMARY KEY (\"Order_Id\")\n);",
+"CREATE TABLE \"Demands\" (\n    \"Demand_Id\" INTEGER NOT NULL,\n    \"User_Id_Demand\" INTEGER,\n    \"Preferred_Location\" TEXT,\n    \"Budget_Min\" DECIMAL(10, 2),\n    \"Budget_Max\" DECIMAL(10, 2),\n    \"Preferred_Type\" TEXT,\n    \"Demand_Status\" TEXT,\n    PRIMARY KEY (\"Demand_Id\")\n);"
+],
+"refs": [
+[
+"Houses",
+"Landlord_Id",
+"Users",
+"User_Id"
+],
+[
+"Orders",
+"User_Id_Order",
+"Users",
+"User_Id"
+],
+[
+"Orders",
+"House_Id_Order",
+"Houses",
+"House_Id"
+],
+[
+"Demands",
+"User_Id_Demand",
+"Users",
+"User_Id"
+]
+]
+},
+"67552f0a13602ec03b41a98a": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Consumer(<u>Consumer_Id</u>, Consumer_Address, Consumer_Phone)\nCourier(<u>Courier_Number</u>, Recipient_Id, Recipient_Name, Recipient_Phone)\nAdministrator(<u>Administrator_Id</u>, Administrator_Name, Login_Password, Courier_User_Name)\nCompany(Company_Name, Arrival_Time, Charging_Price)",
+"queries": [
+"CREATE TABLE \"Consumer\" (\n    \"Consumer_Id\" INTEGER NOT NULL,\n    \"Consumer_Address\" TEXT,\n    \"Consumer_Phone\" TEXT,\n    PRIMARY KEY (\"Consumer_Id\")\n);",
+"CREATE TABLE \"Courier\" (\n    \"Courier_Number\" TEXT NOT NULL,\n    \"Recipient_Id\" INTEGER,\n    \"Recipient_Name\" TEXT,\n    \"Recipient_Phone\" TEXT,\n    PRIMARY KEY (\"Courier_Number\")\n);",
+"CREATE TABLE \"Administrator\" (\n    \"Administrator_Id\" INTEGER NOT NULL,\n    \"Administrator_Name\" TEXT,\n    \"Login_Password\" TEXT,\n    \"Courier_User_Name\" TEXT,\n    PRIMARY KEY (\"Administrator_Id\")\n);",
+"CREATE TABLE \"Company\" (\n    \"Company_Name\" TEXT,\n    \"Arrival_Time\" DATETIME,\n    \"Charging_Price\" DECIMAL(10, 2)\n);"
+],
+"refs": []
+},
+"67552f0a13602ec03b41a99d": {
+"status": "verified",
+"attempts": 2,
+"schema": "Student(<u>Identification_Number</u>, Student_Name, Gender, Age, Address)\nAcademic_Info(<u>Identification_Number</u>, School, Department, Major)",
+"queries": [
+"CREATE TABLE \"Student\" (\n    \"Identification_Number\" TEXT NOT NULL,\n    \"Student_Name\" TEXT,\n    \"Gender\" TEXT,\n    \"Age\" INTEGER,\n    \"Address\" TEXT,\n    PRIMARY KEY (\"Identification_Number\")\n);",
+"CREATE TABLE \"Academic_Info\" (\n    \"Identification_Number\" TEXT NOT NULL,\n    \"School\" TEXT,\n    \"Department\" TEXT,\n    \"Major\" TEXT,\n    PRIMARY KEY (\"Identification_Number\")\n);"
+],
+"refs": [
+[
+"Academic_Info",
+"Identification_Number",
+"Student",
+"Identification_Number"
+]
+]
+},
+"67552f0a13602ec03b41a9af": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Dish(<u>Dish_Id</u>, Dish_Name, Dish_Category, Dish_Price)\nTable_Room(<u>Table_Id</u>, Seat_Number)\nCustomer(<u>Customer_Id</u>, Customer_Name, Gender, Phone_Number)\nEmployee(<u>Employee_Id</u>, Employee_Name, Age, Gender, Salary)\nOrder(<u>Order_Id</u>, Table_Id, Dining_Time)\nService(<u>Service_Employee_Id</u>, Order_Id)",
+"queries": [
+"CREATE TABLE \"Dish\" (\n    \"Dish_Id\" INTEGER NOT NULL,\n    \"Dish_Name\" TEXT,\n    \"Dish_Category\" TEXT,\n    \"Dish_Price\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Dish_Id\")\n);",
+"CREATE TABLE \"Table_Room\" (\n    \"Table_Id\" INTEGER NOT NULL,\n    \"Seat_Number\" INTEGER,\n    PRIMARY KEY (\"Table_Id\")\n);",
+"CREATE TABLE \"Customer\" (\n    \"Customer_Id\" INTEGER NOT NULL,\n    \"Customer_Name\" TEXT,\n    \"Gender\" TEXT,\n    \"Phone_Number\" TEXT,\n    PRIMARY KEY (\"Customer_Id\")\n);",
+"CREATE TABLE \"Employee\" (\n    \"Employee_Id\" INTEGER NOT NULL,\n    \"Employee_Name\" TEXT,\n    \"Age\" INTEGER,\n    \"Gender\" TEXT,\n    \"Salary\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Employee_Id\")\n);",
+"CREATE TABLE \"Order\" (\n    \"Order_Id\" INTEGER NOT NULL,\n    \"Table_Id\" INTEGER,\n    \"Dining_Time\" DATETIME,\n    PRIMARY KEY (\"Order_Id\")\n);",
+"CREATE TABLE \"Service\" (\n    \"Service_Employee_Id\" INTEGER NOT NULL,\n    \"Order_Id\" INTEGER,\n    PRIMARY KEY (\"Service_Employee_Id\")\n);"
+],
+"refs": [
+[
+"Order",
+"Table_Id",
+"Table_Room",
+"Table_Id"
+],
+[
+"Service",
+"Order_Id",
+"Order",
+"Order_Id"
+]
+]
+},
+"67552f0a13602ec03b41a9b7": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Class(<u>Class_Id</u>, Class_Name, Department_Name, Grade)\nMember(<u>Member_Id</u>, Member_Name, Password, Email, Age, Workplace, Contact_Number)\nAnnouncement(<u>Announcement_Id</u>, Announcement_Time, Announcement_Content)\nMessage(<u>Message_Id</u>, Sender_Id, Receiver_Id, Message_Content, Send_Time, Read_Status)\nLog(<u>Log_Id</u>, Member_Id, Log_Content, Log_Time, Mood)\nLeave_Message(<u>Leave_Message_Id</u>, Member_Id, Leave_Message_Time, Leave_Message_Content, Message_Count)\nApplication(<u>Application_Id</u>, Member_Id, Application_Time, Approval_Status, Application_Content)",
+"queries": [
+"CREATE TABLE \"Class\" (\n    \"Class_Id\" INTEGER NOT NULL,\n    \"Class_Name\" TEXT,\n    \"Department_Name\" TEXT,\n    \"Grade\" TEXT,\n    PRIMARY KEY (\"Class_Id\")\n);",
+"CREATE TABLE \"Member\" (\n    \"Member_Id\" INTEGER NOT NULL,\n    \"Member_Name\" TEXT,\n    \"Password\" TEXT,\n    \"Email\" TEXT,\n    \"Age\" INTEGER,\n    \"Workplace\" TEXT,\n    \"Contact_Number\" TEXT,\n    PRIMARY KEY (\"Member_Id\")\n);",
+"CREATE TABLE \"Announcement\" (\n    \"Announcement_Id\" INTEGER NOT NULL,\n    \"Announcement_Time\" DATETIME,\n    \"Announcement_Content\" TEXT,\n    PRIMARY KEY (\"Announcement_Id\")\n);",
+"CREATE TABLE \"Message\" (\n    \"Message_Id\" INTEGER NOT NULL,\n    \"Sender_Id\" INTEGER,\n    \"Receiver_Id\" INTEGER,\n    \"Message_Content\" TEXT,\n    \"Send_Time\" DATETIME,\n    \"Read_Status\" BOOLEAN,\n    PRIMARY KEY (\"Message_Id\")\n);",
+"CREATE TABLE \"Log\" (\n    \"Log_Id\" INTEGER NOT NULL,\n    \"Member_Id\" INTEGER,\n    \"Log_Content\" TEXT,\n    \"Log_Time\" DATETIME,\n    \"Mood\" TEXT,\n    PRIMARY KEY (\"Log_Id\")\n);",
+"CREATE TABLE \"Leave_Message\" (\n    \"Leave_Message_Id\" INTEGER NOT NULL,\n    \"Member_Id\" INTEGER,\n    \"Leave_Message_Time\" DATETIME,\n    \"Leave_Message_Content\" TEXT,\n    \"Message_Count\" INTEGER,\n    PRIMARY KEY (\"Leave_Message_Id\")\n);",
+"CREATE TABLE \"Application\" (\n    \"Application_Id\" INTEGER NOT NULL,\n    \"Member_Id\" INTEGER,\n    \"Application_Time\" DATETIME,\n    \"Approval_Status\" TEXT,\n    \"Application_Content\" TEXT,\n    PRIMARY KEY (\"Application_Id\")\n);"
+],
+"refs": [
+[
+"Message",
+"Sender_Id",
+"Member",
+"Member_Id"
+],
+[
+"Message",
+"Receiver_Id",
+"Member",
+"Member_Id"
+],
+[
+"Log",
+"Member_Id",
+"Member",
+"Member_Id"
+],
+[
+"Leave_Message",
+"Member_Id",
+"Member",
+"Member_Id"
+],
+[
+"Application",
+"Member_Id",
+"Member",
+"Member_Id"
+]
+]
+},
+"67552f0a13602ec03b41a9bc": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Doctor(<u>Doctor_Work_Permit</u>, Doctor_Name, Doctor_Gender, Doctor_Title, Doctor_Date_Of_Birth, Doctor_Years_Of_Employment)\nDepartment(<u>Department_Number</u>, Department_Name, Department_Personnel, Department_Phone_Number, Department_Address)\nPatient(<u>Case_Number</u>, Patient_Name, Patient_Gender, Patient_Age, Patient_Contact_Information, Patient_Diagnosis_Description, Patient_Date_Of_Consultation)\nDiagnosis(<u>Case_Number</u>, Diagnosis_And_Treatment_Content)\nWard(<u>Ward_Number</u>, Ward_Number_Of_Beds, Ward_Level)\nRegistration_Category(<u>Category_Number</u>, Category_Name)\nDrug(<u>Drug_Barcode</u>, Drug_Name, Drug_Quantity, Drug_Price)\nDrug_List(<u>Drug_List_Number</u>, Drug_List_Drug_Information)",
+"queries": [
+"CREATE TABLE \"Doctor\" (\n    \"Doctor_Work_Permit\" TEXT NOT NULL,\n    \"Doctor_Name\" TEXT,\n    \"Doctor_Gender\" TEXT,\n    \"Doctor_Title\" TEXT,\n    \"Doctor_Date_Of_Birth\" DATE,\n    \"Doctor_Years_Of_Employment\" INTEGER,\n    PRIMARY KEY (\"Doctor_Work_Permit\")\n);",
+"CREATE TABLE \"Department\" (\n    \"Department_Number\" INTEGER NOT NULL,\n    \"Department_Name\" TEXT,\n    \"Department_Personnel\" INTEGER,\n    \"Department_Phone_Number\" TEXT,\n    \"Department_Address\" TEXT,\n    PRIMARY KEY (\"Department_Number\")\n);",
+"CREATE TABLE \"Patient\" (\n    \"Case_Number\" INTEGER NOT NULL,\n    \"Patient_Name\" TEXT,\n    \"Patient_Gender\" TEXT,\n    \"Patient_Age\" INTEGER,\n    \"Patient_Contact_Information\" TEXT,\n    \"Patient_Diagnosis_Description\" TEXT,\n    \"Patient_Date_Of_Consultation\" DATE,\n    PRIMARY KEY (\"Case_Number\")\n);",
+"CREATE TABLE \"Diagnosis\" (\n    \"Case_Number\" INTEGER NOT NULL,\n    \"Diagnosis_And_Treatment_Content\" TEXT,\n    PRIMARY KEY (\"Case_Number\")\n);",
+"CREATE TABLE \"Ward\" (\n    \"Ward_Number\" INTEGER NOT NULL,\n    \"Ward_Number_Of_Beds\" INTEGER,\n    \"Ward_Level\" INTEGER,\n    PRIMARY KEY (\"Ward_Number\")\n);",
+"CREATE TABLE \"Registration_Category\" (\n    \"Category_Number\" INTEGER NOT NULL,\n    \"Category_Name\" TEXT,\n    PRIMARY KEY (\"Category_Number\")\n);",
+"CREATE TABLE \"Drug\" (\n    \"Drug_Barcode\" TEXT NOT NULL,\n    \"Drug_Name\" TEXT,\n    \"Drug_Quantity\" INTEGER,\n    \"Drug_Price\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Drug_Barcode\")\n);",
+"CREATE TABLE \"Drug_List\" (\n    \"Drug_List_Number\" INTEGER NOT NULL,\n    \"Drug_List_Drug_Information\" TEXT,\n    PRIMARY KEY (\"Drug_List_Number\")\n);"
+],
+"refs": []
+},
+"67552f0a13602ec03b41a9bf": {
+"status": "exhausted",
+"attempts": 3,
+"schema": "Student(<u>Student_Id</u>, Student_Name, Student_Gender, Student_Major_Id, Student_College_Id)\nMajor(<u>Major_Id</u>, Major_Name, Major_College_Id)\nTeacher(<u>Teacher_Id</u>, Teacher_Name, Teacher_Gender, Teacher_Position, Teacher_College_Id, Teacher_Hire_Date, Teacher_Contact_Info)\nCourse(<u>Course_Id</u>, Course_Name, Course_Credit, Course_Class_Hours, Course_Major_Id, Course_Teacher_Id)\nCollege(<u>College_Id</u>, College_Name)",
+"queries": [
+"CREATE TABLE \"Student\" (\n    \"Student_Id\" INTEGER NOT NULL,\n    \"Student_Name\" TEXT,\n    \"Student_Gender\" TEXT,\n    \"Student_Major_Id\" INTEGER,\n    \"Student_College_Id\" INTEGER,\n    PRIMARY KEY (\"Student_Id\")\n);",
+"CREATE TABLE \"Major\" (\n    \"Major_Id\" INTEGER NOT NULL,\n    \"Major_Name\" TEXT,\n    \"Major_College_Id\" INTEGER,\n    PRIMARY KEY (\"Major_Id\")\n);",
+"CREATE TABLE \"Teacher\" (\n    \"Teacher_Id\" INTEGER NOT NULL,\n    \"Teacher_Name\" TEXT,\n    \"Teacher_Gender\" TEXT,\n    \"Teacher_Position\" TEXT,\n    \"Teacher_College_Id\" INTEGER,\n    \"Teacher_Hire_Date\" DATE,\n    \"Teacher_Contact_Info\" TEXT,\n    PRIMARY KEY (\"Teacher_Id\")\n);",
+"CREATE TABLE \"Course\" (\n    \"Course_Id\" INTEGER NOT NULL,\n    \"Course_Name\" TEXT,\n    \"Course_Credit\" INTEGER,\n    \"Course_Class_Hours\" INTEGER,\n    \"Course_Major_Id\" INTEGER,\n    \"Course_Teacher_Id\" INTEGER,\n    PRIMARY KEY (\"Course_Id\")\n);",
+"CREATE TABLE \"College\" (\n    \"College_Id\" INTEGER NOT NULL,\n    \"College_Name\" TEXT,\n    PRIMARY KEY (\"College_Id\")\n);"
+],
+"refs": [
+[
+"Student",
+"Student_Major_Id",
+"Major",
+"Major_Id"
+],
+[
+"Student",
+"Student_College_Id",
+"College",
+"College_Id"
+],
+[
+"Major",
+"Major_College_Id",
+"College",
+"College_Id"
+],
+[
+"Teacher",
+"Teacher_College_Id",
+"College",
+"College_Id"
+],
+[
+"Course",
+"Course_Major_Id",
+"Major",
+"Major_Id"
+],
+[
+"Course",
+"Course_Teacher_Id",
+"Teacher",
+"Teacher_Id"
+]
+]
+},
+"67552f0a13602ec03b41a9d0": {
+"status": "verified",
+"attempts": 1,
+"schema": "Customer(<u>Customer_Id</u>, Customer_Name, Customer_Address, Customer_Phone, Customer_Id_Number)\nBank(<u>Bank_Id</u>, Bank_Name, Bank_Address, Bank_Phone)\nTransaction(<u>Transaction_Id</u>, Customer_Id, Bank_Id, Transaction_Amount, Transaction_Expiration_Date, Transaction_Password, Transaction_Interest_Rate, Transaction_Type)",
+"queries": [
+"CREATE TABLE \"Customer\" (\n    \"Customer_Id\" INTEGER NOT NULL,\n    \"Customer_Name\" TEXT,\n    \"Customer_Address\" TEXT,\n    \"Customer_Phone\" TEXT,\n    \"Customer_Id_Number\" TEXT,\n    PRIMARY KEY (\"Customer_Id\")\n);",
+"CREATE TABLE \"Bank\" (\n    \"Bank_Id\" INTEGER NOT NULL,\n    \"Bank_Name\" TEXT,\n    \"Bank_Address\" TEXT,\n    \"Bank_Phone\" TEXT,\n    PRIMARY KEY (\"Bank_Id\")\n);",
+"CREATE TABLE \"Transaction\" (\n    \"Transaction_Id\" INTEGER NOT NULL,\n    \"Customer_Id\" INTEGER,\n    \"Bank_Id\" INTEGER,\n    \"Transaction_Amount\" DECIMAL(15, 2),\n    \"Transaction_Expiration_Date\" DATE,\n    \"Transaction_Password\" TEXT,\n    \"Transaction_Interest_Rate\" DECIMAL(5, 2),\n    \"Transaction_Type\" TEXT,\n    PRIMARY KEY (\"Transaction_Id\")\n);"
+],
+"refs": [
+[
+"Transaction",
+"Customer_Id",
+"Customer",
+"Customer_Id"
+],
+[
+"Transaction",
+"Bank_Id",
+"Bank",
+"Bank_Id"
+]
+]
+},
+"67552f0a13602ec03b41a9d4": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "User(<u>User_Id</u>, Username, Password, Email)\nProduct(<u>Product_Id</u>, Product_Name, Price, Inventory_Quantity, Description)\nCart(<u>User_Id</u>, <u>Product_Id</u>, Cart_Product_Quantity)\nOrder(<u>Order_Id</u>, Creation_Time, Order_Status)\nOrder_Item(<u>Order_Id</u>, <u>Product_Id</u>, Order_Product_Quantity, Order_Unit_Price)",
+"queries": [
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Username\" TEXT,\n    \"Password\" TEXT,\n    \"Email\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Product\" (\n    \"Product_Id\" INTEGER NOT NULL,\n    \"Product_Name\" TEXT,\n    \"Price\" DECIMAL(10, 2),\n    \"Inventory_Quantity\" INTEGER,\n    \"Description\" TEXT,\n    PRIMARY KEY (\"Product_Id\")\n);",
+"CREATE TABLE \"Cart\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Product_Id\" INTEGER NOT NULL,\n    \"Cart_Product_Quantity\" INTEGER,\n    PRIMARY KEY (\"User_Id\", \"Product_Id\")\n);",
+"CREATE TABLE \"Order\" (\n    \"Order_Id\" INTEGER NOT NULL,\n    \"Creation_Time\" DATETIME,\n    \"Order_Status\" TEXT,\n    PRIMARY KEY (\"Order_Id\")\n);",
+"CREATE TABLE \"Order_Item\" (\n    \"Order_Id\" INTEGER NOT NULL,\n    \"Product_Id\" INTEGER NOT NULL,\n    \"Order_Product_Quantity\" INTEGER,\n    \"Order_Unit_Price\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Order_Id\", \"Product_Id\")\n);"
+],
+"refs": [
+[
+"Cart",
+"User_Id",
+"User",
+"User_Id"
+],
+[
+"Cart",
+"Product_Id",
+"Product",
+"Product_Id"
+],
+[
+"Order_Item",
+"Order_Id",
+"Order",
+"Order_Id"
+],
+[
+"Order_Item",
+"Product_Id",
+"Product",
+"Product_Id"
+]
+]
+},
+"67552f0a13602ec03b41a9d5": {
+"status": "verified",
+"attempts": 1,
+"schema": "Reader(<u>Reader_Id</u>, Reader_Name, Reader_Email, Reader_Phone, Reader_Registration_Date, Reader_Last_Update)\nBook(<u>Book_Id</u>, Book_Title, Book_Author, Book_Isbn, Book_Publication_Date, Book_Inventory, Book_Classification, Book_Last_Update)\nBorrowing(<u>Borrowing_Id</u>, Reader_Id, Book_Id, Borrowing_Date, Return_Date, Overdue_Fine, Renewal_Count, Borrowing_Last_Update)",
+"queries": [
+"CREATE TABLE \"Reader\" (\n    \"Reader_Id\" INTEGER NOT NULL,\n    \"Reader_Name\" TEXT,\n    \"Reader_Email\" TEXT,\n    \"Reader_Phone\" TEXT,\n    \"Reader_Registration_Date\" DATE,\n    \"Reader_Last_Update\" TIMESTAMP,\n    PRIMARY KEY (\"Reader_Id\")\n);",
+"CREATE TABLE \"Book\" (\n    \"Book_Id\" INTEGER NOT NULL,\n    \"Book_Title\" TEXT,\n    \"Book_Author\" TEXT,\n    \"Book_Isbn\" TEXT,\n    \"Book_Publication_Date\" DATE,\n    \"Book_Inventory\" INTEGER,\n    \"Book_Classification\" TEXT,\n    \"Book_Last_Update\" TIMESTAMP,\n    PRIMARY KEY (\"Book_Id\")\n);",
+"CREATE TABLE \"Borrowing\" (\n    \"Borrowing_Id\" INTEGER NOT NULL,\n    \"Reader_Id\" INTEGER,\n    \"Book_Id\" INTEGER,\n    \"Borrowing_Date\" DATE,\n    \"Return_Date\" DATE,\n    \"Overdue_Fine\" DECIMAL(10, 2),\n    \"Renewal_Count\" INTEGER,\n    \"Borrowing_Last_Update\" TIMESTAMP,\n    PRIMARY KEY (\"Borrowing_Id\")\n);"
+],
+"refs": [
+[
+"Borrowing",
+"Reader_Id",
+"Reader",
+"Reader_Id"
+],
+[
+"Borrowing",
+"Book_Id",
+"Book",
+"Book_Id"
+]
+]
+},
+"67552f0a13602ec03b41a9d6": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Student(<u>Student_Id</u>, Student_Name, Student_Gender, Student_Age)\nClass(<u>Class_Name</u>, Class_Major, Classroom)\nTeam(<u>Team_Name</u>, Activity_Time, Coach)\nDormitory(<u>Dormitory_Number</u>, Building_Number, Administrator, Number_Of_Residents)\nStudent_Class(<u>Student_Id</u>, <u>Class_Name</u>)\nStudent_Team(<u>Student_Id</u>, <u>Team_Name</u>)\nStudent_Dormitory(<u>Student_Id</u>, <u>Dormitory_Number</u>)",
+"queries": [
+"CREATE TABLE \"Student\" (\n    \"Student_Id\" INTEGER NOT NULL,\n    \"Student_Name\" TEXT,\n    \"Student_Gender\" TEXT,\n    \"Student_Age\" INTEGER,\n    PRIMARY KEY (\"Student_Id\")\n);",
+"CREATE TABLE \"Class\" (\n    \"Class_Name\" TEXT NOT NULL,\n    \"Class_Major\" TEXT,\n    \"Classroom\" TEXT,\n    PRIMARY KEY (\"Class_Name\")\n);",
+"CREATE TABLE \"Team\" (\n    \"Team_Name\" TEXT NOT NULL,\n    \"Activity_Time\" TIME,\n    \"Coach\" TEXT,\n    PRIMARY KEY (\"Team_Name\")\n);",
+"CREATE TABLE \"Dormitory\" (\n    \"Dormitory_Number\" INTEGER NOT NULL,\n    \"Building_Number\" INTEGER,\n    \"Administrator\" TEXT,\n    \"Number_Of_Residents\" INTEGER,\n    PRIMARY KEY (\"Dormitory_Number\")\n);",
+"CREATE TABLE \"Student_Class\" (\n    \"Student_Id\" INTEGER NOT NULL,\n    \"Class_Name\" TEXT NOT NULL,\n    PRIMARY KEY (\"Student_Id\", \"Class_Name\")\n);",
+"CREATE TABLE \"Student_Team\" (\n    \"Student_Id\" INTEGER NOT NULL,\n    \"Team_Name\" TEXT NOT NULL,\n    PRIMARY KEY (\"Student_Id\", \"Team_Name\")\n);",
+"CREATE TABLE \"Student_Dormitory\" (\n    \"Student_Id\" INTEGER NOT NULL,\n    \"Dormitory_Number\" INTEGER NOT NULL,\n    PRIMARY KEY (\"Student_Id\", \"Dormitory_Number\")\n);"
+],
+"refs": [
+[
+"Student_Class",
+"Student_Id",
+"Student",
+"Student_Id"
+],
+[
+"Student_Class",
+"Class_Name",
+"Class",
+"Class_Name"
+],
+[
+"Student_Team",
+"Student_Id",
+"Student",
+"Student_Id"
+],
+[
+"Student_Team",
+"Team_Name",
+"Team",
+"Team_Name"
+],
+[
+"Student_Dormitory",
+"Student_Id",
+"Student",
+"Student_Id"
+],
+[
+"Student_Dormitory",
+"Dormitory_Number",
+"Dormitory",
+"Dormitory_Number"
+]
+]
+},
+"67552f0a13602ec03b41a9e6": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Sales_Plan(<u>Sales_Plan_Name</u>, Sales_Plan_Description, Start_Date, End_Date)\nCity(<u>City_Id</u>, City_Name, Province)\nCompany(<u>Company_Id</u>, Company_Name, Company_Address)\nVenue(<u>Venue_Id</u>, Venue_Name, Venue_Description)\nSales_Point(<u>Sales_Point_Id</u>, Sales_Point_Name, Sales_Point_Address, Venue_Id, Company_Id, City_Id)\nDevice(<u>Device_Id</u>, Device_Name, Device_Model, Sales_Point_Id)",
+"queries": [
+"CREATE TABLE \"Sales_Plan\" (\n    \"Sales_Plan_Name\" TEXT NOT NULL,\n    \"Sales_Plan_Description\" TEXT,\n    \"Start_Date\" DATE,\n    \"End_Date\" DATE,\n    PRIMARY KEY (\"Sales_Plan_Name\")\n);",
+"CREATE TABLE \"City\" (\n    \"City_Id\" INTEGER NOT NULL,\n    \"City_Name\" TEXT,\n    \"Province\" TEXT,\n    PRIMARY KEY (\"City_Id\")\n);",
+"CREATE TABLE \"Company\" (\n    \"Company_Id\" INTEGER NOT NULL,\n    \"Company_Name\" TEXT,\n    \"Company_Address\" TEXT,\n    PRIMARY KEY (\"Company_Id\")\n);",
+"CREATE TABLE \"Venue\" (\n    \"Venue_Id\" INTEGER NOT NULL,\n    \"Venue_Name\" TEXT,\n    \"Venue_Description\" TEXT,\n    PRIMARY KEY (\"Venue_Id\")\n);",
+"CREATE TABLE \"Sales_Point\" (\n    \"Sales_Point_Id\" INTEGER NOT NULL,\n    \"Sales_Point_Name\" TEXT,\n    \"Sales_Point_Address\" TEXT,\n    \"Venue_Id\" INTEGER,\n    \"Company_Id\" INTEGER,\n    \"City_Id\" INTEGER,\n    PRIMARY KEY (\"Sales_Point_Id\")\n);",
+"CREATE TABLE \"Device\" (\n    \"Device_Id\" INTEGER NOT NULL,\n    \"Device_Name\" TEXT,\n    \"Device_Model\" TEXT,\n    \"Sales_Point_Id\" INTEGER,\n    PRIMARY KEY (\"Device_Id\")\n);"
+],
+"refs": [
+[
+"Sales_Point",
+"Venue_Id",
+"Venue",
+"Venue_Id"
+],
+[
+"Sales_Point",
+"Company_Id",
+"Company",
+"Company_Id"
+],
+[
+"Sales_Point",
+"City_Id",
+"City",
+"City_Id"
+],
+[
+"Device",
+"Sales_Point_Id",
+"Sales_Point",
+"Sales_Point_Id"
+]
+]
+},
+"67552f0a13602ec03b41a9fb": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "User(<u>User_Id</u>, Username, Password, Registration_Time, Last_Login_Time, Role)\nBook(<u>Book_Id</u>, Book_Title, Book_Author, Book_Description)\nArticle(<u>Article_Id</u>, Article_Title, Article_Content, Article_Author, Article_Publish_Time)\nActivity(<u>Activity_Id</u>, Activity_Name, Activity_Time, Activity_Description)\nVideo(<u>Video_Id</u>, Video_Title, Video_Link, Video_Publish_Time)\nLottery(<u>Lottery_Winner_Id</u>, Lottery_Gift)",
+"queries": [
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Username\" TEXT,\n    \"Password\" TEXT,\n    \"Registration_Time\" DATETIME,\n    \"Last_Login_Time\" DATETIME,\n    \"Role\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Book\" (\n    \"Book_Id\" INTEGER NOT NULL,\n    \"Book_Title\" TEXT,\n    \"Book_Author\" TEXT,\n    \"Book_Description\" TEXT,\n    PRIMARY KEY (\"Book_Id\")\n);",
+"CREATE TABLE \"Article\" (\n    \"Article_Id\" INTEGER NOT NULL,\n    \"Article_Title\" TEXT,\n    \"Article_Content\" TEXT,\n    \"Article_Author\" TEXT,\n    \"Article_Publish_Time\" DATETIME,\n    PRIMARY KEY (\"Article_Id\")\n);",
+"CREATE TABLE \"Activity\" (\n    \"Activity_Id\" INTEGER NOT NULL,\n    \"Activity_Name\" TEXT,\n    \"Activity_Time\" DATETIME,\n    \"Activity_Description\" TEXT,\n    PRIMARY KEY (\"Activity_Id\")\n);",
+"CREATE TABLE \"Video\" (\n    \"Video_Id\" INTEGER NOT NULL,\n    \"Video_Title\" TEXT,\n    \"Video_Link\" TEXT,\n    \"Video_Publish_Time\" DATETIME,\n    PRIMARY KEY (\"Video_Id\")\n);",
+"CREATE TABLE \"Lottery\" (\n    \"Lottery_Winner_Id\" INTEGER NOT NULL,\n    \"Lottery_Gift\" TEXT,\n    PRIMARY KEY (\"Lottery_Winner_Id\")\n);"
+],
+"refs": []
+},
+"67552f0a13602ec03b41a9ff": {
+"status": "exhausted",
+"attempts": 3,
+"schema": "User(<u>User_Id</u>, User_Name, Gender, Age, Contact_Info, Address, Email, Login_Name, Password, User_Type, Status, Security_Question, Security_Answer)\nFinancial_Record(<u>Record_Id</u>, User_Id, Record_Name, Amount, Record_Type, Remark, Record_Time, Status)\nType(<u>Type_Id</u>, Type_Name, Status)\nAnnouncement(<u>Announcement_Id</u>, Title, Content, Publication_Time, Status)",
+"queries": [
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"User_Name\" TEXT,\n    \"Gender\" TEXT,\n    \"Age\" INTEGER,\n    \"Contact_Info\" TEXT,\n    \"Address\" TEXT,\n    \"Email\" TEXT,\n    \"Login_Name\" TEXT,\n    \"Password\" TEXT,\n    \"User_Type\" TEXT,\n    \"Status\" TEXT,\n    \"Security_Question\" TEXT,\n    \"Security_Answer\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Financial_Record\" (\n    \"Record_Id\" INTEGER NOT NULL,\n    \"User_Id\" INTEGER,\n    \"Record_Name\" TEXT,\n    \"Amount\" DECIMAL(15, 2),\n    \"Record_Type\" TEXT,\n    \"Remark\" TEXT,\n    \"Record_Time\" DATETIME,\n    \"Status\" TEXT,\n    PRIMARY KEY (\"Record_Id\")\n);",
+"CREATE TABLE \"Type\" (\n    \"Type_Id\" INTEGER NOT NULL,\n    \"Type_Name\" TEXT,\n    \"Status\" TEXT,\n    PRIMARY KEY (\"Type_Id\")\n);",
+"CREATE TABLE \"Announcement\" (\n    \"Announcement_Id\" INTEGER NOT NULL,\n    \"Title\" TEXT,\n    \"Content\" TEXT,\n    \"Publication_Time\" DATETIME,\n    \"Status\" TEXT,\n    PRIMARY KEY (\"Announcement_Id\")\n);"
+],
+"refs": [
+[
+"Financial_Record",
+"User_Id",
+"User",
+"User_Id"
+]
+]
+},
+"67552f0a13602ec03b41aa04": {
+"status": "error: ExtractionError",
+"attempts": 0,
+"queries": [],
+"refs": []
+},
+"67552f0b13602ec03b41aa0c": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Course(<u>Course_Id</u>, Course_Name, Course_Description, Lesson_Count, Total_Duration, Difficulty_Level, Course_Category, Target_Audience, Recommendation_Status)\nChapter(<u>Chapter_Id</u>, Chapter_Name, Chapter_Description, Video_Url, Course_Materials, Chapter_Duration, Previous_Chapter_Id, Next_Chapter_Id, Chapter_Hierarchy)\nInstructor(<u>Instructor_Id</u>, Instructor_Name, Instructor_Avatar, Teaching_Experience, Professional_Field, Personal_Profile)\nStudent(<u>Student_Id</u>, Student_Name, Student_Avatar, Gender, Age, Contact_Info, Registration_Time, Account_Status, Membership_Level, Points, Total_Learning_Duration, Course_Completion_Rate)\nStudentCourse(<u>Student_Id</u>, <u>Selected_Course_Id</u>, Current_Chapter_Id, Last_Learning_Time)\nStudentChapter(<u>Student_Id</u>, <u>Selected_Course_Id</u>, <u>Chapter_Id</u>, Lesson_View_Duration, View_Count, Completion_Status)\nInstructorCourse(<u>Instructor_Id</u>, <u>Course_Id</u>, Instructor_Rating, Student_Feedback)",
+"queries": [
+"CREATE TABLE \"Course\" (\n    \"Course_Id\" INTEGER NOT NULL,\n    \"Course_Name\" TEXT,\n    \"Course_Description\" TEXT,\n    \"Lesson_Count\" INTEGER,\n    \"Total_Duration\" INTEGER,\n    \"Difficulty_Level\" TEXT,\n    \"Course_Category\" TEXT,\n    \"Target_Audience\" TEXT,\n    \"Recommendation_Status\" BOOL,\n    PRIMARY KEY (\"Course_Id\")\n);",
+"CREATE TABLE \"Chapter\" (\n    \"Chapter_Id\" INTEGER NOT NULL,\n    \"Chapter_Name\" TEXT,\n    \"Chapter_Description\" TEXT,\n    \"Video_Url\" TEXT,\n    \"Course_Materials\" TEXT,\n    \"Chapter_Duration\" INTEGER,\n    \"Previous_Chapter_Id\" INTEGER,\n    \"Next_Chapter_Id\" INTEGER,\n    \"Chapter_Hierarchy\" INTEGER,\n    PRIMARY KEY (\"Chapter_Id\")\n);",
+"CREATE TABLE \"Instructor\" (\n    \"Instructor_Id\" INTEGER NOT NULL,\n    \"Instructor_Name\" TEXT,\n    \"Instructor_Avatar\" TEXT,\n    \"Teaching_Experience\" INTEGER,\n    \"Professional_Field\" TEXT,\n    \"Personal_Profile\" TEXT,\n    PRIMARY KEY (\"Instructor_Id\")\n);",
+"CREATE TABLE \"Student\" (\n    \"Student_Id\" INTEGER NOT NULL,\n    \"Student_Name\" TEXT,\n    \"Student_Avatar\" TEXT,\n    \"Gender\" TEXT,\n    \"Age\" INTEGER,\n    \"Contact_Info\" TEXT,\n    \"Registration_Time\" TIMESTAMP,\n    \"Account_Status\" TEXT,\n    \"Membership_Level\" TEXT,\n    \"Points\" INTEGER,\n    \"Total_Learning_Duration\" INTEGER,\n    \"Course_Completion_Rate\" DECIMAL(5, 2),\n    PRIMARY KEY (\"Student_Id\")\n);",
+"CREATE TABLE \"StudentCourse\" (\n    \"Student_Id\" INTEGER NOT NULL,\n    \"Selected_Course_Id\" INTEGER NOT NULL,\n    \"Current_Chapter_Id\" INTEGER,\n    \"Last_Learning_Time\" TIMESTAMP,\n    PRIMARY KEY (\"Student_Id\", \"Selected_Course_Id\")\n);",
+"CREATE TABLE \"StudentChapter\" (\n    \"Student_Id\" INTEGER NOT NULL,\n    \"Selected_Course_Id\" INTEGER NOT NULL,\n    \"Chapter_Id\" INTEGER NOT NULL,\n    \"Lesson_View_Duration\" INTEGER,\n    \"View_Count\" INTEGER,\n    \"Completion_Status\" BOOL,\n    PRIMARY KEY (\"Student_Id\", \"Selected_Course_Id\", \"Chapter_Id\")\n);",
+"CREATE TABLE \"InstructorCourse\" (\n    \"Instructor_Id\" INTEGER NOT NULL,\n    \"Course_Id\" INTEGER NOT NULL,\n    \"Instructor_Rating\" DECIMAL(3, 2),\n    \"Student_Feedback\" TEXT,\n    PRIMARY KEY (\"Instructor_Id\", \"Course_Id\")\n);"
+],
+"refs": [
+[
+"StudentCourse",
+"Student_Id",
+"Student",
+"Student_Id"
+],
+[
+"StudentCourse",
+"Selected_Course_Id",
+"Course",
+"Course_Id"
+],
+[
+"StudentChapter",
+"Student_Id",
+"Student",
+"Student_Id"
+],
+[
+"StudentChapter",
+"Selected_Course_Id",
+"Course",
+"Course_Id"
+],
+[
+"StudentChapter",
+"Chapter_Id",
+"Chapter",
+"Chapter_Id"
+],
+[
+"InstructorCourse",
+"Instructor_Id",
+"Instructor",
+"Instructor_Id"
+],
+[
+"InstructorCourse",
+"Course_Id",
+"Course",
+"Course_Id"
+]
+]
+},
+"67552f0b13602ec03b41aa19": {
+"status": "exhausted",
+"attempts": 3,
+"schema": "Student(<u>Student_Id</u>, Student_Name, Student_Gender, Student_Department, Student_Age, Enrollment_Date, Student_Major, Student_Password)\nTeacher(<u>Teacher_Id</u>, Teacher_Name, Teacher_Gender, Teacher_Password, Teacher_Title, Teacher_Department)\nCourse(<u>Course_Id</u>, Course_Name, Prerequisite_Course_Id, Credits)\nEnrollment(<u>Student_Id</u>, <u>Course_Id</u>, Grade)\nTeaching(<u>Teacher_Id</u>, <u>Course_Id</u>, Teaching_Location, Class_Time)\nStudent_Timetable(<u>Student_Id</u>, <u>Course_Id</u>, Class_Time, Teaching_Location)",
+"queries": [
+"CREATE TABLE \"Student\" (\n    \"Student_Id\" INTEGER NOT NULL,\n    \"Student_Name\" TEXT,\n    \"Student_Gender\" TEXT,\n    \"Student_Department\" TEXT,\n    \"Student_Age\" INTEGER,\n    \"Enrollment_Date\" DATE,\n    \"Student_Major\" TEXT,\n    \"Student_Password\" TEXT,\n    PRIMARY KEY (\"Student_Id\")\n);",
+"CREATE TABLE \"Teacher\" (\n    \"Teacher_Id\" INTEGER NOT NULL,\n    \"Teacher_Name\" TEXT,\n    \"Teacher_Gender\" TEXT,\n    \"Teacher_Password\" TEXT,\n    \"Teacher_Title\" TEXT,\n    \"Teacher_Department\" TEXT,\n    PRIMARY KEY (\"Teacher_Id\")\n);",
+"CREATE TABLE \"Course\" (\n    \"Course_Id\" INTEGER NOT NULL,\n    \"Course_Name\" TEXT,\n    \"Prerequisite_Course_Id\" INTEGER,\n    \"Credits\" INTEGER,\n    PRIMARY KEY (\"Course_Id\")\n);",
+"CREATE TABLE \"Enrollment\" (\n    \"Student_Id\" INTEGER NOT NULL,\n    \"Course_Id\" INTEGER NOT NULL,\n    \"Grade\" DECIMAL(5, 2),\n    PRIMARY KEY (\"Student_Id\", \"Course_Id\")\n);",
+"CREATE TABLE \"Teaching\" (\n    \"Teacher_Id\" INTEGER NOT NULL,\n    \"Course_Id\" INTEGER NOT NULL,\n    \"Teaching_Location\" TEXT,\n    \"Class_Time\" TIME,\n    PRIMARY KEY (\"Teacher_Id\", \"Course_Id\")\n);",
+"CREATE TABLE \"Student_Timetable\" (\n    \"Student_Id\" INTEGER NOT NULL,\n    \"Course_Id\" INTEGER NOT NULL,\n    \"Class_Time\" TIME,\n    \"Teaching_Location\" TEXT,\n    PRIMARY KEY (\"Student_Id\", \"Course_Id\")\n);"
+],
+"refs": [
+[
+"Enrollment",
+"Student_Id",
+"Student",
+"Student_Id"
+],
+[
+"Enrollment",
+"Course_Id",
+"Course",
+"Course_Id"
+],
+[
+"Teaching",
+"Teacher_Id",
+"Teacher",
+"Teacher_Id"
+],
+[
+"Teaching",
+"Course_Id",
+"Course",
+"Course_Id"
+],
+[
+"Student_Timetable",
+"Student_Id",
+"Student",
+"Student_Id"
+],
+[
+"Student_Timetable",
+"Course_Id",
+"Course",
+"Course_Id"
+]
+]
+},
+"67552f0b13602ec03b41aa22": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Student(<u>Student_Id</u>, Student_Name, Student_Gender, Student_Class, Student_Branch, Student_Dormitory)\nSchool(<u>School_Id</u>, School_Name, School_Introduction, School_Facilities)\nBranch(<u>Branch_Id</u>, Branch_Name, Branch_Introduction)\nClass(<u>Class_Id</u>, Class_Name, Class_Introduction)\nTeacher(<u>Teacher_Id</u>, Teacher_Name, Teacher_Title, Teacher_Profile)\nCourse(<u>Course_Id</u>, Course_Name, Course_Description, Course_Credits)\nDormitory(<u>Dormitory_Id</u>, Dormitory_Building, Dormitory_Room_Number, Dormitory_Bed_Count)\nSchedule(<u>Schedule_Id</u>, Schedule_Date, Schedule_Time)",
+"queries": [
+"CREATE TABLE \"Student\" (\n    \"Student_Id\" INTEGER NOT NULL,\n    \"Student_Name\" TEXT,\n    \"Student_Gender\" TEXT,\n    \"Student_Class\" INTEGER,\n    \"Student_Branch\" INTEGER,\n    \"Student_Dormitory\" INTEGER,\n    PRIMARY KEY (\"Student_Id\")\n);",
+"CREATE TABLE \"School\" (\n    \"School_Id\" INTEGER NOT NULL,\n    \"School_Name\" TEXT,\n    \"School_Introduction\" TEXT,\n    \"School_Facilities\" TEXT,\n    PRIMARY KEY (\"School_Id\")\n);",
+"CREATE TABLE \"Branch\" (\n    \"Branch_Id\" INTEGER NOT NULL,\n    \"Branch_Name\" TEXT,\n    \"Branch_Introduction\" TEXT,\n    PRIMARY KEY (\"Branch_Id\")\n);",
+"CREATE TABLE \"Class\" (\n    \"Class_Id\" INTEGER NOT NULL,\n    \"Class_Name\" TEXT,\n    \"Class_Introduction\" TEXT,\n    PRIMARY KEY (\"Class_Id\")\n);",
+"CREATE TABLE \"Teacher\" (\n    \"Teacher_Id\" INTEGER NOT NULL,\n    \"Teacher_Name\" TEXT,\n    \"Teacher_Title\" TEXT,\n    \"Teacher_Profile\" TEXT,\n    PRIMARY KEY (\"Teacher_Id\")\n);",
+"CREATE TABLE \"Course\" (\n    \"Course_Id\" INTEGER NOT NULL,\n    \"Course_Name\" TEXT,\n    \"Course_Description\" TEXT,\n    \"Course_Credits\" INTEGER,\n    PRIMARY KEY (\"Course_Id\")\n);",
+"CREATE TABLE \"Dormitory\" (\n    \"Dormitory_Id\" INTEGER NOT NULL,\n    \"Dormitory_Building\" TEXT,\n    \"Dormitory_Room_Number\" TEXT,\n    \"Dormitory_Bed_Count\" INTEGER,\n    PRIMARY KEY (\"Dormitory_Id\")\n);",
+"CREATE TABLE \"Schedule\" (\n    \"Schedule_Id\" INTEGER NOT NULL,\n    \"Schedule_Date\" DATE,\n    \"Schedule_Time\" TIME,\n    PRIMARY KEY (\"Schedule_Id\")\n);"
+],
+"refs": [
+[
+"Student",
+"Student_Class",
+"Class",
+"Class_Id"
+],
+[
+"Student",
+"Student_Branch",
+"Branch",
+"Branch_Id"
+],
+[
+"Student",
+"Student_Dormitory",
+"Dormitory",
+"Dormitory_Id"
+]
+]
+},
+"67552f0b13602ec03b41aa2e": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Venue(<u>Venue_Id</u>, Venue_Name, Venue_Type, Area_Size, Address, Status, Creation_Time, Last_Maintenance_Time, Maximum_Capacity)\nUser(<u>User_Id</u>, User_Name, Phone_Number, Email)\nEquipment(<u>Equipment_Id</u>, Equipment_Name, Start_Usage_Time, Last_Maintenance_Time, Venue_Id)\nReservation(<u>User_Id</u>, <u>Venue_Id</u>, <u>Reservation_Time</u>, Start_Time, End_Time, Reservation_Status, Reservation_Success_Time, Reservation_Cancellation_Time)\nEvaluation(<u>User_Id</u>, <u>Venue_Id</u>, <u>Evaluation_Time</u>, Evaluation_Content, Rating)",
+"queries": [
+"CREATE TABLE \"Venue\" (\n    \"Venue_Id\" INTEGER NOT NULL,\n    \"Venue_Name\" TEXT,\n    \"Venue_Type\" TEXT,\n    \"Area_Size\" INTEGER,\n    \"Address\" TEXT,\n    \"Status\" TEXT,\n    \"Creation_Time\" TIMESTAMP,\n    \"Last_Maintenance_Time\" TIMESTAMP,\n    \"Maximum_Capacity\" INTEGER,\n    PRIMARY KEY (\"Venue_Id\")\n);",
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"User_Name\" TEXT,\n    \"Phone_Number\" TEXT,\n    \"Email\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Equipment\" (\n    \"Equipment_Id\" INTEGER NOT NULL,\n    \"Equipment_Name\" TEXT,\n    \"Start_Usage_Time\" TIMESTAMP,\n    \"Last_Maintenance_Time\" TIMESTAMP,\n    \"Venue_Id\" INTEGER,\n    PRIMARY KEY (\"Equipment_Id\")\n);",
+"CREATE TABLE \"Reservation\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Venue_Id\" INTEGER NOT NULL,\n    \"Reservation_Time\" TIMESTAMP NOT NULL,\n    \"Start_Time\" TIMESTAMP,\n    \"End_Time\" TIMESTAMP,\n    \"Reservation_Status\" TEXT,\n    \"Reservation_Success_Time\" TIMESTAMP,\n    \"Reservation_Cancellation_Time\" TIMESTAMP,\n    PRIMARY KEY (\"User_Id\", \"Venue_Id\", \"Reservation_Time\")\n);",
+"CREATE TABLE \"Evaluation\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Venue_Id\" INTEGER NOT NULL,\n    \"Evaluation_Time\" TIMESTAMP NOT NULL,\n    \"Evaluation_Content\" TEXT,\n    \"Rating\" INTEGER,\n    PRIMARY KEY (\"User_Id\", \"Venue_Id\", \"Evaluation_Time\")\n);"
+],
+"refs": [
+[
+"Equipment",
+"Venue_Id",
+"Venue",
+"Venue_Id"
+],
+[
+"Reservation",
+"User_Id",
+"User",
+"User_Id"
+],
+[
+"Reservation",
+"Venue_Id",
+"Venue",
+"Venue_Id"
+],
+[
+"Evaluation",
+"User_Id",
+"User",
+"User_Id"
+],
+[
+"Evaluation",
+"Venue_Id",
+"Venue",
+"Venue_Id"
+]
+]
+},
+"67552f0b13602ec03b41aa39": {
+"status": "exhausted",
+"attempts": 3,
+"schema": "Business_Entity(<u>Business_Entity_Id</u>, Entity_Type, Module_Code, Entity_Name, Creation_Time, Update_Time, Creator_User_Id)\nAttachment(<u>Attachment_Id</u>, File_Name, File_Size, File_Path, Creation_Time, File_Status, Uploader_User_Id, Business_Entity_Id)\nUser(<u>User_Id</u>, User_Name, Department, Role, Contact_Details)",
+"queries": [
+"CREATE TABLE \"Business_Entity\" (\n    \"Business_Entity_Id\" INTEGER NOT NULL,\n    \"Entity_Type\" TEXT,\n    \"Module_Code\" TEXT,\n    \"Entity_Name\" TEXT,\n    \"Creation_Time\" DATETIME,\n    \"Update_Time\" DATETIME,\n    \"Creator_User_Id\" INTEGER,\n    PRIMARY KEY (\"Business_Entity_Id\")\n);",
+"CREATE TABLE \"Attachment\" (\n    \"Attachment_Id\" INTEGER NOT NULL,\n    \"File_Name\" TEXT,\n    \"File_Size\" INTEGER,\n    \"File_Path\" TEXT,\n    \"Creation_Time\" DATETIME,\n    \"File_Status\" TEXT,\n    \"Uploader_User_Id\" INTEGER,\n    \"Business_Entity_Id\" INTEGER,\n    PRIMARY KEY (\"Attachment_Id\")\n);",
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"User_Name\" TEXT,\n    \"Department\" TEXT,\n    \"Role\" TEXT,\n    \"Contact_Details\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);"
+],
+"refs": [
+[
+"Attachment",
+"Business_Entity_Id",
+"Business_Entity",
+"Business_Entity_Id"
+],
+[
+"Attachment",
+"Uploader_User_Id",
+"User",
+"User_Id"
+],
+[
+"Business_Entity",
+"Creator_User_Id",
+"User",
+"User_Id"
+]
+]
+},
+"67552f0b13602ec03b41aa3d": {
+"status": "exhausted",
+"attempts": 3,
+"schema": "Probe(<u>Probe_Id</u>, Probe_Name, Probe_Weight, Launch_Date, Service_Life, Operational_Status, Remaining_Fuel)\nCelestial_Body(<u>Celestial_Body_Id</u>, Celestial_Body_Name, Celestial_Body_Type, Orbital_Parameters, Physical_Characteristics, Research_Value)\nObservation(<u>Celestial_Body_Id</u>, <u>Observation_Time</u>, Observation_Data, Observation_Results, Observation_Accuracy)\nInstrument(<u>Instrument_Id</u>, Instrument_Name, Instrument_Weight, Power_Consumption, Instrument_Accuracy, Operating_Parameters, Calibration_Data)\nMission(<u>Mission_Id</u>, Flight_Trajectory, Target_Celestial_Bodies, Mission_Status, Data_Acquisition_Status, Mission_Priority, Resource_Allocation)",
+"queries": [
+"CREATE TABLE \"Probe\" (\n    \"Probe_Id\" INTEGER NOT NULL,\n    \"Probe_Name\" TEXT,\n    \"Probe_Weight\" DECIMAL(10, 2),\n    \"Launch_Date\" DATE,\n    \"Service_Life\" INTEGER,\n    \"Operational_Status\" TEXT,\n    \"Remaining_Fuel\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Probe_Id\")\n);",
+"CREATE TABLE \"Celestial_Body\" (\n    \"Celestial_Body_Id\" INTEGER NOT NULL,\n    \"Celestial_Body_Name\" TEXT,\n    \"Celestial_Body_Type\" TEXT,\n    \"Orbital_Parameters\" TEXT,\n    \"Physical_Characteristics\" TEXT,\n    \"Research_Value\" TEXT,\n    PRIMARY KEY (\"Celestial_Body_Id\")\n);",
+"CREATE TABLE \"Observation\" (\n    \"Celestial_Body_Id\" INTEGER NOT NULL,\n    \"Observation_Time\" TIMESTAMP NOT NULL,\n    \"Observation_Data\" TEXT,\n    \"Observation_Results\" TEXT,\n    \"Observation_Accuracy\" DECIMAL(5, 2),\n    PRIMARY KEY (\"Celestial_Body_Id\", \"Observation_Time\")\n);",
+"CREATE TABLE \"Instrument\" (\n    \"Instrument_Id\" INTEGER NOT NULL,\n    \"Instrument_Name\" TEXT,\n    \"Instrument_Weight\" DECIMAL(10, 2),\n    \"Power_Consumption\" DECIMAL(10, 2),\n    \"Instrument_Accuracy\" DECIMAL(5, 2),\n    \"Operating_Parameters\" TEXT,\n    \"Calibration_Data\" TEXT,\n    PRIMARY KEY (\"Instrument_Id\")\n);",
+"CREATE TABLE \"Mission\" (\n    \"Mission_Id\" INTEGER NOT NULL,\n    \"Flight_Trajectory\" TEXT,\n    \"Target_Celestial_Bodies\" TEXT,\n    \"Mission_Status\" TEXT,\n    \"Data_Acquisition_Status\" TEXT,\n    \"Mission_Priority\" INTEGER,\n    \"Resource_Allocation\" TEXT,\n    PRIMARY KEY (\"Mission_Id\")\n);"
+],
+"refs": [
+[
+"Observation",
+"Celestial_Body_Id",
+"Celestial_Body",
+"Celestial_Body_Id"
+]
+]
+},
+"67552f0b13602ec03b41aa4e": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Project(<u>Project_Id</u>, Project_Name, Budget, Remaining_Funds)\nTransaction(<u>Record_Id</u>, Record_Time, Transaction_Amount, Purpose_Description, Transaction_Operator, Project_Id)\nUser(<u>User_Id</u>, User_Name, Role)",
+"queries": [
+"CREATE TABLE \"Project\" (\n    \"Project_Id\" INTEGER NOT NULL,\n    \"Project_Name\" TEXT,\n    \"Budget\" DECIMAL(15, 2),\n    \"Remaining_Funds\" DECIMAL(15, 2),\n    PRIMARY KEY (\"Project_Id\")\n);",
+"CREATE TABLE \"Transaction\" (\n    \"Record_Id\" INTEGER NOT NULL,\n    \"Record_Time\" DATETIME,\n    \"Transaction_Amount\" DECIMAL(15, 2),\n    \"Purpose_Description\" TEXT,\n    \"Transaction_Operator\" INTEGER,\n    \"Project_Id\" INTEGER,\n    PRIMARY KEY (\"Record_Id\")\n);",
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"User_Name\" TEXT,\n    \"Role\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);"
+],
+"refs": [
+[
+"Transaction",
+"Project_Id",
+"Project",
+"Project_Id"
+]
+]
+},
+"67552f0b13602ec03b41aa52": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Student(<u>Student_Id</u>, Student_Name, Student_Age, Student_Phone, Student_Game_Preference, Student_Gender)\nInstructor(<u>Instructor_Id</u>, Instructor_Name, Instructor_Gender, Instructor_Title, Instructor_Work_Duration)\nCourse(<u>Course_Id</u>, Course_Name, Course_Location, Course_Credits, Instructor_Id)\nAttendance(<u>Student_Id</u>, <u>Course_Id</u>, <u>Check_In_Time</u>, Attendance_Status, Class_Time, Attendance_Remarks)\nLeave_Request(<u>Student_Id</u>, <u>Course_Id</u>, <u>Leave_Time</u>, Class_Time, Leave_Reason, Leave_Status)",
+"queries": [
+"CREATE TABLE \"Student\" (\n    \"Student_Id\" INTEGER NOT NULL,\n    \"Student_Name\" TEXT,\n    \"Student_Age\" INTEGER,\n    \"Student_Phone\" TEXT,\n    \"Student_Game_Preference\" TEXT,\n    \"Student_Gender\" TEXT,\n    PRIMARY KEY (\"Student_Id\")\n);",
+"CREATE TABLE \"Instructor\" (\n    \"Instructor_Id\" INTEGER NOT NULL,\n    \"Instructor_Name\" TEXT,\n    \"Instructor_Gender\" TEXT,\n    \"Instructor_Title\" TEXT,\n    \"Instructor_Work_Duration\" INTEGER,\n    PRIMARY KEY (\"Instructor_Id\")\n);",
+"CREATE TABLE \"Course\" (\n    \"Course_Id\" INTEGER NOT NULL,\n    \"Course_Name\" TEXT,\n    \"Course_Location\" TEXT,\n    \"Course_Credits\" INTEGER,\n    \"Instructor_Id\" INTEGER,\n    PRIMARY KEY (\"Course_Id\")\n);",
+"CREATE TABLE \"Attendance\" (\n    \"Student_Id\" INTEGER NOT NULL,\n    \"Course_Id\" INTEGER NOT NULL,\n    \"Check_In_Time\" DATETIME NOT NULL,\n    \"Attendance_Status\" TEXT,\n    \"Class_Time\" DATETIME,\n    \"Attendance_Remarks\" TEXT,\n    PRIMARY KEY (\"Student_Id\", \"Course_Id\", \"Check_In_Time\")\n);",
+"CREATE TABLE \"Leave_Request\" (\n    \"Student_Id\" INTEGER NOT NULL,\n    \"Course_Id\" INTEGER NOT NULL,\n    \"Leave_Time\" DATETIME NOT NULL,\n    \"Class_Time\" DATETIME,\n    \"Leave_Reason\" TEXT,\n    \"Leave_Status\" TEXT,\n    PRIMARY KEY (\"Student_Id\", \"Course_Id\", \"Leave_Time\")\n);"
+],
+"refs": [
+[
+"Course",
+"Instructor_Id",
+"Instructor",
+"Instructor_Id"
+],
+[
+"Attendance",
+"Student_Id",
+"Student",
+"Student_Id"
+],
+[
+"Attendance",
+"Course_Id",
+"Course",
+"Course_Id"
+],
+[
+"Leave_Request",
+"Student_Id",
+"Student",
+"Student_Id"
+],
+[
+"Leave_Request",
+"Course_Id",
+"Course",
+"Course_Id"
+]
+]
+},
+"67552f0b13602ec03b41aa55": {
+"status": "exhausted",
+"attempts": 3,
+"schema": "Plot(<u>Plot_Id</u>, Region, Area, Soil_Type, Person_In_Charge_Id, Soil_PH, Organic_Matter_Content)\nVariety(<u>Variety_Id</u>, Variety_Name, Suitable_Climate, Maturity_Cycle, Suitable_Soil)\nEmployee(<u>Employee_Id</u>, Name, Gender, Working_Hours, Telephone_Number)\nPlanting(<u>Plot_Id</u>, <u>Variety_Id</u>, Planting_Time, Planting_Quantity, Planting_Method, Planter_Id)\nFertilization(<u>Plot_Id</u>, <u>Fertilization_Time</u>, Fertilization_Type, Fertilization_Amount, Fertilization_Method, Remarks, Person_In_Charge_Id)",
+"queries": [
+"CREATE TABLE \"Plot\" (\n    \"Plot_Id\" INTEGER NOT NULL,\n    \"Region\" TEXT,\n    \"Area\" DECIMAL(10, 2),\n    \"Soil_Type\" TEXT,\n    \"Person_In_Charge_Id\" INTEGER,\n    \"Soil_PH\" DECIMAL(3, 2),\n    \"Organic_Matter_Content\" DECIMAL(5, 2),\n    PRIMARY KEY (\"Plot_Id\")\n);",
+"CREATE TABLE \"Variety\" (\n    \"Variety_Id\" INTEGER NOT NULL,\n    \"Variety_Name\" TEXT,\n    \"Suitable_Climate\" TEXT,\n    \"Maturity_Cycle\" INTEGER,\n    \"Suitable_Soil\" TEXT,\n    PRIMARY KEY (\"Variety_Id\")\n);",
+"CREATE TABLE \"Employee\" (\n    \"Employee_Id\" INTEGER NOT NULL,\n    \"Name\" TEXT,\n    \"Gender\" TEXT,\n    \"Working_Hours\" INTEGER,\n    \"Telephone_Number\" TEXT,\n    PRIMARY KEY (\"Employee_Id\")\n);",
+"CREATE TABLE \"Planting\" (\n    \"Plot_Id\" INTEGER NOT NULL,\n    \"Variety_Id\" INTEGER NOT NULL,\n    \"Planting_Time\" DATETIME,\n    \"Planting_Quantity\" DECIMAL(10, 2),\n    \"Planting_Method\" TEXT,\n    \"Planter_Id\" INTEGER,\n    PRIMARY KEY (\"Plot_Id\", \"Variety_Id\")\n);",
+"CREATE TABLE \"Fertilization\" (\n    \"Plot_Id\" INTEGER NOT NULL,\n    \"Fertilization_Time\" DATETIME NOT NULL,\n    \"Fertilization_Type\" TEXT,\n    \"Fertilization_Amount\" DECIMAL(10, 2),\n    \"Fertilization_Method\" TEXT,\n    \"Remarks\" TEXT,\n    \"Person_In_Charge_Id\" INTEGER,\n    PRIMARY KEY (\"Plot_Id\", \"Fertilization_Time\")\n);"
+],
+"refs": [
+[
+"Plot",
+"Person_In_Charge_Id",
+"Employee",
+"Employee_Id"
+],
+[
+"Planting",
+"Plot_Id",
+"Plot",
+"Plot_Id"
+],
+[
+"Planting",
+"Variety_Id",
+"Variety",
+"Variety_Id"
+],
+[
+"Planting",
+"Planter_Id",
+"Employee",
+"Employee_Id"
+],
+[
+"Fertilization",
+"Plot_Id",
+"Plot",
+"Plot_Id"
+],
+[
+"Fertilization",
+"Person_In_Charge_Id",
+"Employee",
+"Employee_Id"
+]
+]
+},
+"67552f0b13602ec03b41aa5a": {
+"status": "exhausted",
+"attempts": 3,
+"schema": "User(<u>User_Id</u>, Username, Password, Phone_Number, Associated_Unit, Role)\nFinancial_Document(<u>Document_Number</u>, Document_Title, Issuing_Unit, Issue_Date, Document_Category, Document_Level, Validity_Status, Remarks, Document_Content, Attachment_Path)\nDocument_Operation(<u>Document_Number</u>, <u>Operation_Time</u>, <u>Operation_Type</u>)\nNotification(<u>Notification_Issue_Date</u>, <u>Notification_Content</u>, Notification_Status)\nSystem_Config(<u>System_Name</u>, Database_Directory, Data_Type, File_Upload_Directory)",
+"queries": [
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Username\" TEXT,\n    \"Password\" TEXT,\n    \"Phone_Number\" TEXT,\n    \"Associated_Unit\" TEXT,\n    \"Role\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);",
+"CREATE TABLE \"Financial_Document\" (\n    \"Document_Number\" TEXT NOT NULL,\n    \"Document_Title\" TEXT,\n    \"Issuing_Unit\" TEXT,\n    \"Issue_Date\" DATE,\n    \"Document_Category\" TEXT,\n    \"Document_Level\" TEXT,\n    \"Validity_Status\" TEXT,\n    \"Remarks\" TEXT,\n    \"Document_Content\" TEXT,\n    \"Attachment_Path\" TEXT,\n    PRIMARY KEY (\"Document_Number\")\n);",
+"CREATE TABLE \"Document_Operation\" (\n    \"Document_Number\" TEXT NOT NULL,\n    \"Operation_Time\" TIMESTAMP NOT NULL,\n    \"Operation_Type\" TEXT NOT NULL,\n    PRIMARY KEY (\"Document_Number\", \"Operation_Time\", \"Operation_Type\")\n);",
+"CREATE TABLE \"Notification\" (\n    \"Notification_Issue_Date\" DATE NOT NULL,\n    \"Notification_Content\" TEXT NOT NULL,\n    \"Notification_Status\" TEXT,\n    PRIMARY KEY (\"Notification_Issue_Date\", \"Notification_Content\")\n);",
+"CREATE TABLE \"System_Config\" (\n    \"System_Name\" TEXT NOT NULL,\n    \"Database_Directory\" TEXT,\n    \"Data_Type\" TEXT,\n    \"File_Upload_Directory\" TEXT,\n    PRIMARY KEY (\"System_Name\")\n);"
+],
+"refs": [
+[
+"Document_Operation",
+"Document_Number",
+"Financial_Document",
+"Document_Number"
+]
+]
+},
+"67552f0b13602ec03b41aaa7": {
+"status": "exhausted",
+"attempts": 3,
+"schema": "Member(<u>Member_Id</u>, Username, Password, Name, Address, Postal_Code, Telephone, Expenditure, Points)\nBook(<u>Book_Id</u>, Type_Name, Book_Title, Author, Publisher, Publication_Date, ISBN, Price)\nOrder(<u>Order_Id</u>, Member_Id, Sales, Order_Date, Shipping_Date)\nOrder_Detail(<u>Order_Detail_Id</u>, Order_Id, Book_Id, Quantity)",
+"queries": [
+"CREATE TABLE \"Member\" (\n    \"Member_Id\" INTEGER NOT NULL,\n    \"Username\" TEXT,\n    \"Password\" TEXT,\n    \"Name\" TEXT,\n    \"Address\" TEXT,\n    \"Postal_Code\" TEXT,\n    \"Telephone\" TEXT,\n    \"Expenditure\" DECIMAL(10, 2),\n    \"Points\" INTEGER,\n    PRIMARY KEY (\"Member_Id\")\n);",
+"CREATE TABLE \"Book\" (\n    \"Book_Id\" INTEGER NOT NULL,\n    \"Type_Name\" TEXT,\n    \"Book_Title\" TEXT,\n    \"Author\" TEXT,\n    \"Publisher\" TEXT,\n    \"Publication_Date\" DATE,\n    \"ISBN\" TEXT,\n    \"Price\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Book_Id\")\n);",
+"CREATE TABLE \"Order\" (\n    \"Order_Id\" INTEGER NOT NULL,\n    \"Member_Id\" INTEGER,\n    \"Sales\" DECIMAL(10, 2),\n    \"Order_Date\" DATE,\n    \"Shipping_Date\" DATE,\n    PRIMARY KEY (\"Order_Id\")\n);",
+"CREATE TABLE \"Order_Detail\" (\n    \"Order_Detail_Id\" INTEGER NOT NULL,\n    \"Order_Id\" INTEGER,\n    \"Book_Id\" INTEGER,\n    \"Quantity\" INTEGER,\n    PRIMARY KEY (\"Order_Detail_Id\")\n);"
+],
+"refs": [
+[
+"Order",
+"Member_Id",
+"Member",
+"Member_Id"
+],
+[
+"Order_Detail",
+"Order_Id",
+"Order",
+"Order_Id"
+],
+[
+"Order_Detail",
+"Book_Id",
+"Book",
+"Book_Id"
+]
+]
+},
+"67552f0b13602ec03b41aab0": {
+"status": "exhausted",
+"attempts": 3,
+"schema": "Patient(<u>Medical_Record_Number</u>, Patient_Name, Gender, Address, Id_Card_Number, Phone_Number, Admission_Time)\nVital_Sign_Definition(<u>Vital_Sign_Type</u>, Upper_Limit, Lower_Limit)\nVital_Sign_Log(<u>Medical_Record_Number</u>, <u>Vital_Sign_Type</u>, <u>Log_Time</u>, Log_Value, Body_Temperature, Blood_Pressure_Systolic, Blood_Pressure_Diastolic, Heart_Rate)\nDiagnosis(<u>Medical_Record_Number</u>, <u>Diagnosis_Time</u>, Diagnosis_Content, Treatment_Recommendation)",
+"queries": [
+"CREATE TABLE \"Patient\" (\n    \"Medical_Record_Number\" INTEGER NOT NULL,\n    \"Patient_Name\" TEXT,\n    \"Gender\" TEXT,\n    \"Address\" TEXT,\n    \"Id_Card_Number\" TEXT,\n    \"Phone_Number\" TEXT,\n    \"Admission_Time\" DATETIME,\n    PRIMARY KEY (\"Medical_Record_Number\")\n);",
+"CREATE TABLE \"Vital_Sign_Definition\" (\n    \"Vital_Sign_Type\" TEXT NOT NULL,\n    \"Upper_Limit\" DECIMAL(5, 2),\n    \"Lower_Limit\" DECIMAL(5, 2),\n    PRIMARY KEY (\"Vital_Sign_Type\")\n);",
+"CREATE TABLE \"Vital_Sign_Log\" (\n    \"Medical_Record_Number\" INTEGER NOT NULL,\n    \"Vital_Sign_Type\" TEXT NOT NULL,\n    \"Log_Time\" DATETIME NOT NULL,\n    \"Log_Value\" DECIMAL(10, 2),\n    \"Body_Temperature\" DECIMAL(5, 2),\n    \"Blood_Pressure_Systolic\" INTEGER,\n    \"Blood_Pressure_Diastolic\" INTEGER,\n    \"Heart_Rate\" INTEGER,\n    PRIMARY KEY (\"Medical_Record_Number\", \"Vital_Sign_Type\", \"Log_Time\")\n);",
+"CREATE TABLE \"Diagnosis\" (\n    \"Medical_Record_Number\" INTEGER NOT NULL,\n    \"Diagnosis_Time\" DATETIME NOT NULL,\n    \"Diagnosis_Content\" TEXT,\n    \"Treatment_Recommendation\" TEXT,\n    PRIMARY KEY (\"Medical_Record_Number\", \"Diagnosis_Time\")\n);"
+],
+"refs": [
+[
+"Vital_Sign_Log",
+"Medical_Record_Number",
+"Patient",
+"Medical_Record_Number"
+],
+[
+"Vital_Sign_Log",
+"Vital_Sign_Type",
+"Vital_Sign_Definition",
+"Vital_Sign_Type"
+],
+[
+"Diagnosis",
+"Medical_Record_Number",
+"Patient",
+"Medical_Record_Number"
+]
+]
+},
+"67552f0b13602ec03b41aab6": {
+"status": "exhausted",
+"attempts": 3,
+"schema": "Member(<u>Member_Id</u>, Username, Password, Name, Address, Postal_Code, Phone_Number, Consumption_Amount, Points)\nBook(<u>Book_Id</u>, Category_Name, Book_Title, Author, Publisher, Publication_Date, ISBN, Price)\nOrder(<u>Order_Id</u>, Member_Id, Sales_Amount, Order_Date, Shipping_Date)\nOrder_Item(<u>Order_Id</u>, <u>Book_Id</u>, Purchase_Quantity)",
+"queries": [
+"CREATE TABLE \"Member\" (\n    \"Member_Id\" INTEGER NOT NULL,\n    \"Username\" TEXT,\n    \"Password\" TEXT,\n    \"Name\" TEXT,\n    \"Address\" TEXT,\n    \"Postal_Code\" TEXT,\n    \"Phone_Number\" TEXT,\n    \"Consumption_Amount\" DECIMAL(10, 2),\n    \"Points\" INTEGER,\n    PRIMARY KEY (\"Member_Id\")\n);",
+"CREATE TABLE \"Book\" (\n    \"Book_Id\" INTEGER NOT NULL,\n    \"Category_Name\" TEXT,\n    \"Book_Title\" TEXT,\n    \"Author\" TEXT,\n    \"Publisher\" TEXT,\n    \"Publication_Date\" DATE,\n    \"ISBN\" TEXT,\n    \"Price\" DECIMAL(10, 2),\n    PRIMARY KEY (\"Book_Id\")\n);",
+"CREATE TABLE \"Order\" (\n    \"Order_Id\" INTEGER NOT NULL,\n    \"Member_Id\" INTEGER,\n    \"Sales_Amount\" DECIMAL(10, 2),\n    \"Order_Date\" DATE,\n    \"Shipping_Date\" DATE,\n    PRIMARY KEY (\"Order_Id\")\n);",
+"CREATE TABLE \"Order_Item\" (\n    \"Order_Id\" INTEGER NOT NULL,\n    \"Book_Id\" INTEGER NOT NULL,\n    \"Purchase_Quantity\" INTEGER,\n    PRIMARY KEY (\"Order_Id\", \"Book_Id\")\n);"
+],
+"refs": [
+[
+"Order",
+"Member_Id",
+"Member",
+"Member_Id"
+],
+[
+"Order_Item",
+"Order_Id",
+"Order",
+"Order_Id"
+],
+[
+"Order_Item",
+"Book_Id",
+"Book",
+"Book_Id"
+]
+]
+},
+"67552f0b13602ec03b41aab9": {
+"status": "verified",
+"attempts": 1,
+"schema": "Parking_Space(<u>Parking_Space_Id</u>, Status, License_Plate_Number)\nOwner(<u>License_Plate_Number</u>, Owner_Name, Contact_Information)",
+"queries": [
+"CREATE TABLE \"Parking_Space\" (\n    \"Parking_Space_Id\" INTEGER NOT NULL,\n    \"Status\" TEXT,\n    \"License_Plate_Number\" TEXT,\n    PRIMARY KEY (\"Parking_Space_Id\")\n);",
+"CREATE TABLE \"Owner\" (\n    \"License_Plate_Number\" TEXT NOT NULL,\n    \"Owner_Name\" TEXT,\n    \"Contact_Information\" TEXT,\n    PRIMARY KEY (\"License_Plate_Number\")\n);"
+],
+"refs": [
+[
+"Parking_Space",
+"License_Plate_Number",
+"Owner",
+"License_Plate_Number"
+]
+]
+},
+"67552f0b13602ec03b41aaba": {
+"status": "verified",
+"attempts": 1,
+"schema": "Donor(<u>Donor_Id</u>, Donor_Name, Contact_Details, Address)\nFundraising_Event(<u>Event_Id</u>, Event_Name, Event_Type, Event_Time, Event_Location, Amount_Raised, Event_Status)\nDonation(<u>Donation_Id</u>, Donor_Id, Event_Id, Donation_Amount, Donation_Time, Donation_Method, Donation_Message)",
+"queries": [
+"CREATE TABLE \"Donor\" (\n    \"Donor_Id\" INTEGER NOT NULL,\n    \"Donor_Name\" TEXT,\n    \"Contact_Details\" TEXT,\n    \"Address\" TEXT,\n    PRIMARY KEY (\"Donor_Id\")\n);",
+"CREATE TABLE \"Fundraising_Event\" (\n    \"Event_Id\" INTEGER NOT NULL,\n    \"Event_Name\" TEXT,\n    \"Event_Type\" TEXT,\n    \"Event_Time\" DATETIME,\n    \"Event_Location\" TEXT,\n    \"Amount_Raised\" DECIMAL(15, 2),\n    \"Event_Status\" TEXT,\n    PRIMARY KEY (\"Event_Id\")\n);",
+"CREATE TABLE \"Donation\" (\n    \"Donation_Id\" INTEGER NOT NULL,\n    \"Donor_Id\" INTEGER,\n    \"Event_Id\" INTEGER,\n    \"Donation_Amount\" DECIMAL(15, 2),\n    \"Donation_Time\" DATETIME,\n    \"Donation_Method\" TEXT,\n    \"Donation_Message\" TEXT,\n    PRIMARY KEY (\"Donation_Id\")\n);"
+],
+"refs": [
+[
+"Donation",
+"Donor_Id",
+"Donor",
+"Donor_Id"
+],
+[
+"Donation",
+"Event_Id",
+"Fundraising_Event",
+"Event_Id"
+]
+]
+},
+"67552f0b13602ec03b41aaee": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Customer(<u>Customer_Id</u>, Customer_Name, Customer_Address, Contact_Number, Application_Status)\nCredit_Card(<u>Card_Number</u>, Card_Type, Validity_Period, Credit_Limit, Activation_Status, Customer_Id, Password)\nTransaction(<u>Transaction_Id</u>, Transaction_Date, Transaction_Description, Transaction_Amount, Transaction_Status, Customer_Id)",
+"queries": [
+"CREATE TABLE \"Customer\" (\n    \"Customer_Id\" INTEGER NOT NULL,\n    \"Customer_Name\" TEXT,\n    \"Customer_Address\" TEXT,\n    \"Contact_Number\" TEXT,\n    \"Application_Status\" TEXT,\n    PRIMARY KEY (\"Customer_Id\")\n);",
+"CREATE TABLE \"Credit_Card\" (\n    \"Card_Number\" TEXT NOT NULL,\n    \"Card_Type\" TEXT,\n    \"Validity_Period\" DATE,\n    \"Credit_Limit\" DECIMAL(15, 2),\n    \"Activation_Status\" BOOLEAN,\n    \"Customer_Id\" INTEGER,\n    \"Password\" TEXT,\n    PRIMARY KEY (\"Card_Number\")\n);",
+"CREATE TABLE \"Transaction\" (\n    \"Transaction_Id\" INTEGER NOT NULL,\n    \"Transaction_Date\" DATETIME,\n    \"Transaction_Description\" TEXT,\n    \"Transaction_Amount\" DECIMAL(15, 2),\n    \"Transaction_Status\" TEXT,\n    \"Customer_Id\" INTEGER,\n    PRIMARY KEY (\"Transaction_Id\")\n);"
+],
+"refs": [
+[
+"Credit_Card",
+"Customer_Id",
+"Customer",
+"Customer_Id"
+],
+[
+"Transaction",
+"Customer_Id",
+"Customer",
+"Customer_Id"
+]
+]
+},
+"67552f0b13602ec03b41aaf7": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Student(<u>Student_Id</u>, Student_Name, Student_Class, Student_Phone, Student_Email)\nInstructor(<u>Instructor_Id</u>, Instructor_Name, Instructor_Courses, Instructor_Phone, Instructor_Email)\nHomework(<u>Homework_Id</u>, Homework_Content, Submission_Time, Grading_Status, Score, Feedback, Grading_Time)",
+"queries": [
+"CREATE TABLE \"Student\" (\n    \"Student_Id\" INTEGER NOT NULL,\n    \"Student_Name\" TEXT,\n    \"Student_Class\" TEXT,\n    \"Student_Phone\" TEXT,\n    \"Student_Email\" TEXT,\n    PRIMARY KEY (\"Student_Id\")\n);",
+"CREATE TABLE \"Instructor\" (\n    \"Instructor_Id\" INTEGER NOT NULL,\n    \"Instructor_Name\" TEXT,\n    \"Instructor_Courses\" TEXT,\n    \"Instructor_Phone\" TEXT,\n    \"Instructor_Email\" TEXT,\n    PRIMARY KEY (\"Instructor_Id\")\n);",
+"CREATE TABLE \"Homework\" (\n    \"Homework_Id\" INTEGER NOT NULL,\n    \"Homework_Content\" TEXT,\n    \"Submission_Time\" DATETIME,\n    \"Grading_Status\" TEXT,\n    \"Score\" DECIMAL(5, 2),\n    \"Feedback\" TEXT,\n    \"Grading_Time\" DATETIME,\n    PRIMARY KEY (\"Homework_Id\")\n);"
+],
+"refs": []
+},
+"67552f0b13602ec03b41ab03": {
+"status": "verified",
+"attempts": 1,
+"schema": "Customer(<u>Customer_Id</u>, Customer_Name, Customer_Id_Number, Customer_Phone)\nAccount(<u>Account_Number</u>, Customer_Id, Account_Balance)\nTransaction(<u>Transaction_Id</u>, Account_Number, Transaction_Type, Transaction_Amount, Transaction_Time, Transaction_Status)",
+"queries": [
+"CREATE TABLE \"Customer\" (\n    \"Customer_Id\" INTEGER NOT NULL,\n    \"Customer_Name\" TEXT,\n    \"Customer_Id_Number\" TEXT,\n    \"Customer_Phone\" TEXT,\n    PRIMARY KEY (\"Customer_Id\")\n);",
+"CREATE TABLE \"Account\" (\n    \"Account_Number\" INTEGER NOT NULL,\n    \"Customer_Id\" INTEGER,\n    \"Account_Balance\" DECIMAL(18, 2),\n    PRIMARY KEY (\"Account_Number\")\n);",
+"CREATE TABLE \"Transaction\" (\n    \"Transaction_Id\" INTEGER NOT NULL,\n    \"Account_Number\" INTEGER,\n    \"Transaction_Type\" TEXT,\n    \"Transaction_Amount\" DECIMAL(18, 2),\n    \"Transaction_Time\" DATETIME,\n    \"Transaction_Status\" TEXT,\n    PRIMARY KEY (\"Transaction_Id\")\n);"
+],
+"refs": [
+[
+"Account",
+"Customer_Id",
+"Customer",
+"Customer_Id"
+],
+[
+"Transaction",
+"Account_Number",
+"Account",
+"Account_Number"
+]
+]
+},
+"67552f0b13602ec03b41ab04": {
+"status": "verified",
+"attempts": 1,
+"schema": "Student(<u>Student_Id</u>, Student_Name, Student_Class)\nInstructor(<u>Instructor_Id</u>, Instructor_Name, Course)\nAssignment(<u>Assignment_Id</u>, Student_Id, Instructor_Id, Submission_Date)\nGrading(<u>Assignment_Id</u>, <u>Question_Score</u>, Overall_Evaluation, Grading_Date)",
+"queries": [
+"CREATE TABLE \"Student\" (\n    \"Student_Id\" INTEGER NOT NULL,\n    \"Student_Name\" TEXT,\n    \"Student_Class\" TEXT,\n    PRIMARY KEY (\"Student_Id\")\n);",
+"CREATE TABLE \"Instructor\" (\n    \"Instructor_Id\" INTEGER NOT NULL,\n    \"Instructor_Name\" TEXT,\n    \"Course\" TEXT,\n    PRIMARY KEY (\"Instructor_Id\")\n);",
+"CREATE TABLE \"Assignment\" (\n    \"Assignment_Id\" INTEGER NOT NULL,\n    \"Student_Id\" INTEGER,\n    \"Instructor_Id\" INTEGER,\n    \"Submission_Date\" DATETIME,\n    PRIMARY KEY (\"Assignment_Id\")\n);",
+"CREATE TABLE \"Grading\" (\n    \"Assignment_Id\" INTEGER NOT NULL,\n    \"Question_Score\" DECIMAL(5, 2) NOT NULL,\n    \"Overall_Evaluation\" TEXT,\n    \"Grading_Date\" DATETIME,\n    PRIMARY KEY (\"Assignment_Id\", \"Question_Score\")\n);"
+],
+"refs": [
+[
+"Assignment",
+"Student_Id",
+"Student",
+"Student_Id"
+],
+[
+"Assignment",
+"Instructor_Id",
+"Instructor",
+"Instructor_Id"
+]
+]
+},
+"67552f0b13602ec03b41ab2f": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Supermarket(<u>Supermarket_Name</u>, Supermarket_Manager, Supermarket_Address, Supermarket_Phone)\nDepartment(<u>Department_Name</u>, Department_Manager, Supermarket_Name)\nEmployee(<u>Employee_Id</u>, Employee_Name, Employee_Position, Employee_Contact, Employee_Salary, Department_Name)\nProduct(<u>Product_Id</u>, Product_Name, Product_Model, Product_Unit_Price, Product_Quantity)\nAllocation(<u>Product_Id</u>, <u>Allocation_Time</u>, Allocation_Quantity)",
+"queries": [
+"CREATE TABLE \"Supermarket\" (\n    \"Supermarket_Name\" TEXT NOT NULL,\n    \"Supermarket_Manager\" TEXT,\n    \"Supermarket_Address\" TEXT,\n    \"Supermarket_Phone\" TEXT,\n    PRIMARY KEY (\"Supermarket_Name\")\n);",
+"CREATE TABLE \"Department\" (\n    \"Department_Name\" TEXT NOT NULL,\n    \"Department_Manager\" TEXT,\n    \"Supermarket_Name\" TEXT,\n    PRIMARY KEY (\"Department_Name\")\n);",
+"CREATE TABLE \"Employee\" (\n    \"Employee_Id\" INTEGER NOT NULL,\n    \"Employee_Name\" TEXT,\n    \"Employee_Position\" TEXT,\n    \"Employee_Contact\" TEXT,\n    \"Employee_Salary\" DECIMAL(10, 2),\n    \"Department_Name\" TEXT,\n    PRIMARY KEY (\"Employee_Id\")\n);",
+"CREATE TABLE \"Product\" (\n    \"Product_Id\" INTEGER NOT NULL,\n    \"Product_Name\" TEXT,\n    \"Product_Model\" TEXT,\n    \"Product_Unit_Price\" DECIMAL(10, 2),\n    \"Product_Quantity\" INTEGER,\n    PRIMARY KEY (\"Product_Id\")\n);",
+"CREATE TABLE \"Allocation\" (\n    \"Product_Id\" INTEGER NOT NULL,\n    \"Allocation_Time\" TIMESTAMP NOT NULL,\n    \"Allocation_Quantity\" INTEGER,\n    PRIMARY KEY (\"Product_Id\", \"Allocation_Time\")\n);"
+],
+"refs": [
+[
+"Department",
+"Supermarket_Name",
+"Supermarket",
+"Supermarket_Name"
+],
+[
+"Employee",
+"Department_Name",
+"Department",
+"Department_Name"
+]
+]
+},
+"67552f0b13602ec03b41ab37": {
+"status": "exhausted",
+"attempts": 3,
+"schema": "Property(<u>Property_Id</u>, Property_Certificate, Address, Construction_Year, Built_Area, Sale_Price, Property_Photos, Sales_Status, Agent_Id, Responsibility_Start_Time, Responsibility_End_Time)\nApartment(<u>Property_Id</u>, Apartment_Floor, Apartment_Unit_Number)\nAgent(<u>Agent_Id</u>, Agent_Name, Agent_Home_Address, Agent_Contact_Number)\nUser(<u>User_Id</u>, Username, Password, Role)",
+"queries": [
+"CREATE TABLE \"Property\" (\n    \"Property_Id\" INTEGER NOT NULL,\n    \"Property_Certificate\" TEXT,\n    \"Address\" TEXT,\n    \"Construction_Year\" INTEGER,\n    \"Built_Area\" DECIMAL(10, 2),\n    \"Sale_Price\" DECIMAL(12, 2),\n    \"Property_Photos\" TEXT,\n    \"Sales_Status\" TEXT,\n    \"Agent_Id\" INTEGER,\n    \"Responsibility_Start_Time\" TIMESTAMP,\n    \"Responsibility_End_Time\" TIMESTAMP,\n    PRIMARY KEY (\"Property_Id\")\n);",
+"CREATE TABLE \"Apartment\" (\n    \"Property_Id\" INTEGER NOT NULL,\n    \"Apartment_Floor\" INTEGER,\n    \"Apartment_Unit_Number\" TEXT,\n    PRIMARY KEY (\"Property_Id\")\n);",
+"CREATE TABLE \"Agent\" (\n    \"Agent_Id\" INTEGER NOT NULL,\n    \"Agent_Name\" TEXT,\n    \"Agent_Home_Address\" TEXT,\n    \"Agent_Contact_Number\" TEXT,\n    PRIMARY KEY (\"Agent_Id\")\n);",
+"CREATE TABLE \"User\" (\n    \"User_Id\" INTEGER NOT NULL,\n    \"Username\" TEXT,\n    \"Password\" TEXT,\n    \"Role\" TEXT,\n    PRIMARY KEY (\"User_Id\")\n);"
+],
+"refs": [
+[
+"Property",
+"Agent_Id",
+"Agent",
+"Agent_Id"
+],
+[
+"Apartment",
+"Property_Id",
+"Property",
+"Property_Id"
+]
+]
+},
+"67552f0b13602ec03b41ab4a": {
+"status": "early-stop",
+"attempts": 3,
+"schema": "Client(<u>Client_Number</u>, Client_Name, Client_Type, Discount_Rate, Contact_Person, Contact_Phone)\nDepartment(<u>Department_Number</u>, Department_Name, Department_Supervisor, Department_Phone)\nVehicle(<u>License_Plate_Number</u>, Model, Color, Vehicle_Category, Client_Number)\nEmployee(<u>Employee_Number</u>, Employee_Name, Position, Employee_Phone, Home_Address, Department_Number)\nMaintenance_Order(<u>Maintenance_Order_Number</u>, License_Plate_Number, Maintenance_Content, Man_Hours, Maintenance_Worker_Number)",
+"queries": [
+"CREATE TABLE \"Client\" (\n    \"Client_Number\" INTEGER NOT NULL,\n    \"Client_Name\" TEXT,\n    \"Client_Type\" TEXT,\n    \"Discount_Rate\" DECIMAL(5, 2),\n    \"Contact_Person\" TEXT,\n    \"Contact_Phone\" TEXT,\n    PRIMARY KEY (\"Client_Number\")\n);",
+"CREATE TABLE \"Department\" (\n    \"Department_Number\" INTEGER NOT NULL,\n    \"Department_Name\" TEXT,\n    \"Department_Supervisor\" TEXT,\n    \"Department_Phone\" TEXT,\n    PRIMARY KEY (\"Department_Number\")\n);",
+"CREATE TABLE \"Vehicle\" (\n    \"License_Plate_Number\" TEXT NOT NULL,\n    \"Model\" TEXT,\n    \"Color\" TEXT,\n    \"Vehicle_Category\" TEXT,\n    \"Client_Number\" INTEGER,\n    PRIMARY KEY (\"License_Plate_Number\")\n);",
+"CREATE TABLE \"Employee\" (\n    \"Employee_Number\" INTEGER NOT NULL,\n    \"Employee_Name\" TEXT,\n    \"Position\" TEXT,\n    \"Employee_Phone\" TEXT,\n    \"Home_Address\" TEXT,\n    \"Department_Number\" INTEGER,\n    PRIMARY KEY (\"Employee_Number\")\n);",
+"CREATE TABLE \"Maintenance_Order\" (\n    \"Maintenance_Order_Number\" INTEGER NOT NULL,\n    \"License_Plate_Number\" TEXT,\n    \"Maintenance_Content\" TEXT,\n    \"Man_Hours\" DECIMAL(10, 2),\n    \"Maintenance_Worker_Number\" INTEGER,\n    PRIMARY KEY (\"Maintenance_Order_Number\")\n);"
+],
+"refs": [
+[
+"Vehicle",
+"Client_Number",
+"Client",
+"Client_Number"
+],
+[
+"Employee",
+"Department_Number",
+"Department",
+"Department_Number"
+],
+[
+"Maintenance_Order",
+"License_Plate_Number",
+"Vehicle",
+"License_Plate_Number"
+],
+[
+"Maintenance_Order",
+"Maintenance_Worker_Number",
+"Employee",
+"Employee_Number"
+]
+]
+}
+},
+"verdicts": {
+"67552f0a13602ec03b41a791": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a798": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a79f": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7a2": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS T Proposal_Submission(Member_ID, Proposal_ID)"
+]
+},
+"67552f0a13602ec03b41a7ad": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7ba": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7bd": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7be": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7c8": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Employee.Department_ID"
+]
+},
+"67552f0a13602ec03b41a7d5": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7dc": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7e6": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS R gold rule not enforced: FK SalespersonProperty(Property_Id) -> Contract(Contract_Id)"
+]
+},
+"67552f0a13602ec03b41a7f7": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7f9": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS T Level(Level_ID, Points_Range, Shopping_Frequency_Range)"
+]
+},
+"67552f0a13602ec03b41a80b": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a80c": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a80d": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a814": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS C Flora_and_Fauna_Record.Region_ID"
+]
+},
+"67552f0a13602ec03b41a821": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a823": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a826": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a82b": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a82c": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a834": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a838": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a83e": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a85b": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a86f": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a877": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a878": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Company.Country_ID",
+"MISS C Company.Region_ID",
+"WRONG R gold rule not enforced: PK Supplier_Production(Material_Id,Supplier_Id,Production_Time)",
+"WRONG R rule gold forbids: PK Supplier_Production(Supplier_Id,Material_Id)"
+]
+},
+"67552f0a13602ec03b41a87a": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a87e": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a883": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a886": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a88e": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a898": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS T Employee(Department, Email, Employee_ID, Gender, Level, Name, Phone, Position)",
+"MISS T Sales_Opportunity(Actual_Transaction_Period, Creation_Time, Customer_ID, Employee_ID, Estimated_Amount, Estimated_Transaction_Date, Opportunity_Name, Opportunity_Stage, Status)",
+"MISS T Communication_Record(Communication_Content, Communication_Method, Communication_Result, Communication_Stage, Creation_Time, Customer_ID, Employee_ID)",
+"MISS T Service_Request(Creation_Time, Customer_ID, Employee_ID, Request_Description, Request_Type, Solution, Status)"
+]
+},
+"67552f0a13602ec03b41a8a6": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8aa": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8ad": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: FK Employee(Role_Name) -> Role(Department_Id)"
+]
+},
+"67552f0a13602ec03b41a8ba": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8c0": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8c8": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8d1": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK Event(Channel_Id,Event_Timestamp)"
+]
+},
+"67552f0a13602ec03b41a8eb": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK Comment(Commenter_User_Id,Commented_Post_Id)"
+]
+},
+"67552f0a13602ec03b41a8f5": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: PK Enrollment(Student_Id,Course_Id,Enrollment_Time)",
+"WRONG R rule gold forbids: PK Enrollment(Student_Id,Course_Id)"
+]
+},
+"67552f0a13602ec03b41a906": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a90d": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Address.Customer_ID",
+"WRONG R gold rule not enforced: FK Order_Product(Order_Product_Id) -> Product(Product_Id)"
+]
+},
+"67552f0a13602ec03b41a90e": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK Evaluation(Customer_Id,Route_Id)"
+]
+},
+"67552f0a13602ec03b41a91b": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Product.Platform",
+"MISS C User_Subscribed_Products.Subscription_Status",
+"MISS C User_Purchased_Products.Purchase_Platform",
+"WRONG R rule gold forbids: PK Subscription(User_Id,Product_Id)"
+]
+},
+"67552f0a13602ec03b41a91d": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS T Meeting_Speaker(Meeting_ID, Speaker_ID)",
+"MISS T Workshop_Speaker(Speaker_ID, Workshop_ID)"
+]
+},
+"67552f0a13602ec03b41a928": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Bettor_Betting_Race.Bettor_ID",
+"MISS C Bettor_Betting_Race.Horse_ID",
+"WRONG R gold rule not enforced: FK Race_Result(Horse_Number) -> Horse(Horse_Number)",
+"WRONG R rule gold forbids: PK Bet(Bet_Amount,Race_Id)"
+]
+},
+"67552f0a13602ec03b41a938": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS T Operation_Log(Execution_Content, Log_ID, Operation_Time, Operation_Type, User_ID)"
+]
+},
+"67552f0a13602ec03b41a939": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS C Dish.Restaurant_ID"
+]
+},
+"67552f0a13602ec03b41a93d": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Purchase_from_Supplier.Purchase_Product_Unit_Price",
+"MISS C Purchase_from_Supplier.Purchase_Quantity",
+"MISS C Purchase_from_Supplier.Purchase_Time",
+"MISS C Sales_Product.Unit_Price_of_Sales_Product"
+]
+},
+"67552f0a13602ec03b41a93e": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a940": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: FK LoginResponseRecord(User_Id) -> User(User_Id)"
+]
+},
+"67552f0a13602ec03b41a94a": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a951": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: FK Employee(Employee_Role) -> Role(Role_Id)"
+]
+},
+"67552f0a13602ec03b41a953": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a95e": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a965": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a96d": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK TaskRelatedOrganism(Organism_Id)",
+"WRONG R rule gold forbids: PK TaskExcludedOrganism(Organism_Id)"
+]
+},
+"67552f0a13602ec03b41a97f": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: FK Department(Department_Person_In_Charge_Id) -> Doctor(Doctor_Id)"
+]
+},
+"67552f0a13602ec03b41a983": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Orders.Order_Price"
+]
+},
+"67552f0a13602ec03b41a98a": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS T Cooperation(Administrator_ID, Company_Name)",
+"MISS R gold rule not enforced: PK Company(Company_Name)"
+]
+},
+"67552f0a13602ec03b41a99d": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9af": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: PK Service(Service_Employee_Id,Order_Id)",
+"WRONG R rule gold forbids: PK Service(Service_Employee_Id)"
+]
+},
+"67552f0a13602ec03b41a9b7": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Member.Class_ID",
+"MISS C Announcement.Class_ID"
+]
+},
+"67552f0a13602ec03b41a9bc": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9bf": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9d0": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9d4": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Order.Ordering_User"
+]
+},
+"67552f0a13602ec03b41a9d5": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9d6": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9e6": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Sales_Plan.Company_ID",
+"MISS C Sales_Plan.Sales_Point_ID"
+]
+},
+"67552f0a13602ec03b41a9fb": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS T User_Comments(Article_ID, Comment_Content, Comment_Time, User_ID)",
+"MISS T Book_Recommendation(Book_ID, Book_Review, Recommendation_Reason, Recommendation_Time, Recommender_ID)",
+"MISS T User_Activity_Participation(Activity_ID, Participation_Time, User_ID)",
+"MISS C Activity_Lottery.Activity_ID",
+"WRONG R gold rule not enforced: FK Lottery(Lottery_Winner_Id) -> User(User_Id)",
+"WRONG R rule gold forbids: PK Lottery(Lottery_Winner_Id)"
+]
+},
+"67552f0a13602ec03b41a9ff": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: FK Financial_Record(Record_Type) -> Type(Type_Id)"
+]
+},
+"67552f0a13602ec03b41aa04": {
+"judged": 0,
+"strict": 0,
+"no_nn": 0,
+"none": 0,
+"bad": [
+"no schema"
+]
+},
+"67552f0b13602ec03b41aa0c": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: FK Chapter(Next_Chapter_Id) -> Chapter(Chapter_Id)",
+"WRONG R gold rule not enforced: FK Chapter(Previous_Chapter_Id) -> Chapter(Chapter_Id)"
+]
+},
+"67552f0b13602ec03b41aa19": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa22": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Course_Schedule.Teacher_ID",
+"MISS R gold rule not enforced: FK Schedule(Schedule_Id) -> Course(Course_Id)"
+]
+},
+"67552f0b13602ec03b41aa2e": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C User.Creation_Time"
+]
+},
+"67552f0b13602ec03b41aa39": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa3d": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS T Probe_instrument_configuration(Instrument_ID, Probe_ID)",
+"MISS C Exploration_mission.Probe_ID",
+"WRONG R gold rule not enforced: FK Mission(Target_Celestial_Bodies) -> Celestial_Body(Celestial_Body_Id)"
+]
+},
+"67552f0b13602ec03b41aa4e": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: FK Transaction(Transaction_Operator) -> User(User_Id)"
+]
+},
+"67552f0b13602ec03b41aa52": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa55": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: PK Planting(Plot_Id,Variety_Id,Planting_Time)",
+"WRONG R rule gold forbids: PK Planting(Plot_Id,Variety_Id)"
+]
+},
+"67552f0b13602ec03b41aa5a": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Notification.User_ID",
+"MISS C Document_Management.Admin_ID"
+]
+},
+"67552f0b13602ec03b41aaa7": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aab0": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aab6": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aab9": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aaba": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aaee": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS R gold rule not enforced: FK Transaction(Customer_Id) -> Credit_Card(Card_Number)"
+]
+},
+"67552f0b13602ec03b41aaf7": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS C Homework.Submitting_student_ID"
+]
+},
+"67552f0b13602ec03b41ab03": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41ab04": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Assignment.Assignment_Content",
+"WRONG R gold rule not enforced: FK Grading(Assignment_Id) -> Assignment(Assignment_Id)",
+"WRONG R rule gold forbids: PK Grading(Assignment_Id,Question_Score)"
+]
+},
+"67552f0b13602ec03b41ab2f": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Allocation.Sales_employee_ID",
+"WRONG R gold rule not enforced: FK Supermarket(Supermarket_Manager) -> Employee(Employee_Id)",
+"WRONG R gold rule not enforced: FK Department(Department_Manager) -> Employee(Employee_Id)",
+"WRONG R gold rule not enforced: FK Allocation(Product_Id) -> Product(Product_Id)",
+"WRONG R rule gold forbids: PK Allocation(Product_Id,Allocation_Time)"
+]
+},
+"67552f0b13602ec03b41ab37": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41ab4a": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: FK Department(Department_Supervisor) -> Employee(Employee_Number)"
+]
+}
+}
+}

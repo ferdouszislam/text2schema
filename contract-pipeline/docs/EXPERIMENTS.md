@@ -89,3 +89,5 @@ One row for each script. "current" scripts are in `scripts/`; "archive" scripts 
 | `t102_calibrate.py` | current | T102: the headline metric: the share of correct schemas, from the judge and a person's labels. | 3 file(s): `t102_calibrate.md` ... |
 | `t104_latency.py` | current | T104: latency, tokens and quality of three pipelines on the cleaned dataset, one open model. | 2 file(s): `t104_latency.md` ... |
 | `t105_from_his.py` | current | T105: three ideas from the pipeline of Ferdous Islam, each tried on our contract; tuning. | 1 file(s): `t105_from_his.md` |
+| `t106_his_baselines.py` | current | T106: baselines from the saved run of Ferdous Islam's pipeline: one-shot and Bernstein. |  |
+| `t107_his_metrics.py` | current | T107: our pipelines and his baselines scored with the evaluation of Ferdous Islam. |  |

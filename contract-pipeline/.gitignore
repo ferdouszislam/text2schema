@@ -223,6 +223,7 @@ __marimo__/
 /data/
 /results/*
 !/results/summaries/
+!/results/his_eval/
 /cache/
 /logs/
 notes/scratch*
@@ -231,3 +232,6 @@ notes/scratch*
 lean/.lake/
 .idea/
 .claude/
+
+# T107: the similarity cache (a binary file; the decisions are in each run folder)
+results/his_eval/similarity.sqlite3*

@@ -49,11 +49,16 @@ def minimal_cover(fds: FDSet) -> FDSet:
 
 
 def candidate_key(universe: frozenset[str], fds: FDSet) -> frozenset[str]:
-    """Return one candidate key of the universal relation, the smallest in sorted order."""
-    for size in range(1, len(universe) + 1):
-        for combo in combinations(sorted(universe), size):
-            if closure(frozenset(combo), fds) == universe:
-                return frozenset(combo)
+    """Return one candidate key of the universal relation, the smallest in sorted order.
+
+    An attribute on no right side is in every key, so the search adds attributes to those.
+    """
+    core = universe - frozenset().union(*(rhs for _, rhs in fds))
+    rest = sorted(universe - core)
+    for size in range(len(rest) + 1):
+        for combo in combinations(rest, size):
+            if closure(core | frozenset(combo), fds) == universe:
+                return core | frozenset(combo)
     return universe
 
 

@@ -101,6 +101,28 @@ format cuts output tokens from about 1,060 to 165 but breaks keys (the model mar
 column and moves the full key to a KEY line), so it is not usable. The coverage check changes
 29 schemas, gains 1 item and lowers strict and no_nn.
 
+## The metrics of Ferdous Islam (T107)
+
+`scripts/t107_his_metrics.py` runs his evaluation (`pipeline-evaluation/evaluate.py`, read
+only, as it is) on five pipelines, all qwen3.8-27b-q8_0 with thinking off, on the 375 cleaned
+items. His similarity judge is his own (gpt-6-luna); its cache starts with the decisions of his
+run, and his full run gives his published numbers. Output: `results/his_eval/<UTC time>/`
+(his JSON, charts and tables); inputs: `results/his_eval/runs/`.
+
+| pipeline | verified (his 4 checks) | table match exact / similar | column match exact / similar | tokens per item | s per item |
+|---|---|---|---|---|---|
+| his full loop (up to 10 proposals) | 119 | 53.7 / 73.2 | 33.5 / 67.9 | 26,705 | 75.7 |
+| his one-shot | 85 | 54.8 / 73.5 | 34.1 / 68.5 | 2,206 | 33.1 |
+| his extraction + Bernstein | 370 | 51.0 / 70.5 | 31.7 / 65.4 | 1,179 | 22.9 |
+| ours (one contract call) | 153 | 54.8 / 77.5 | 43.5 / 69.4 | 1,620 | 53.3 |
+| ours + normal-form loop | 161 | 54.8 / 77.5 | 43.6 / 69.5 | 5,463 | 110.5 |
+
+Seconds: his rows are his run (his hardware); ours are T104 on one Vulcan L40S. Bernstein
+passes his checks by construction (that is the theorem), so "verified" does not measure
+quality there; its names and keys come from FDs, not from the text, and it matches gold less.
+Of the items that his checks fail, most fail lossless join on the whole schema: 232 for his
+full loop, 185 for ours + nf.
+
 ## Labels made by a person so far
 
 | File | What | Who |

@@ -109,7 +109,8 @@ column and moves the full key to a KEY line), so it is not usable. The coverage 
 only, as it is) on five pipelines, all qwen3.8-27b-q8_0 with thinking off, on the 375 cleaned
 items. His similarity judge is his own (gpt-6-luna); its cache starts with the decisions of his
 run, and his full run gives his published numbers. Output: `results/his_eval/<UTC time>/`
-(his JSON, charts and tables); inputs: `results/his_eval/runs/`.
+(his JSON, charts and tables); inputs: `results/his_eval/runs/`. The latest run, `2026-11-27_17-00-12-954570Z`, has all seven
+pipelines in one set of charts: his five run folders (with gpt-4o-mini and the thinking run) and ours.
 
 | pipeline | verified (his 4 checks) | table match exact / similar | column match exact / similar | tokens per item | s per item |
 |---|---|---|---|---|---|

@@ -28,8 +28,9 @@ makes no extraction call; its FDs are those of the ours-nf-27b call, for this ch
 A revision that the loop refuses (guard, same) is still a proposal row, with the contract that
 the loop keeps.
 His full run is his folder pipeline/results/qwen3.8-27b-q8_0 as it is.
-"eval" runs his evaluate() on the five folders and writes results/his_eval/<UTC time>/ (his
-JSON, charts and tables), with his similarity judge as it is (gpt-6-luna through OpenAI).
+"eval" runs his evaluate() on every run folder of his repo (his default) and ours, and writes
+results/his_eval/<UTC time>/ (his JSON, charts and tables), with his similarity judge as it is
+(gpt-6-luna through OpenAI).
 """
 
 import csv
@@ -317,8 +318,8 @@ def evaluate() -> Path:
     import evaluate as his  # type: ignore[import-not-found]
     from schema_matches import score_schema_pairs  # type: ignore[import-not-found]
 
-    folders = [HIS_RUN, *(RUNS / n for n in ("his-oneshot", "his-bernstein", "ours-27b",
-                                             "ours-nf-27b"))]  # fmt: skip
+    his_runs = sorted(d for d in HIS_RUN.parent.iterdir() if d.is_dir() and d.name != "debug")
+    folders = [*his_runs, RUNS / "ours-27b", RUNS / "ours-nf-27b"]
     j = judge()
     targets = his.read_targets(CLEAN)
     cases = [(r["generated_schema"], r["target_schema"] or {})

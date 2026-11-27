@@ -7,12 +7,16 @@
 #SBATCH --mem=48G
 #SBATCH --time=0-08:00:00
 #SBATCH --output=%x-%j.log
-# T104 on one Fir GPU node: a local Ollama server and scripts/t104_latency.py on the same node.
+# T104 on one cluster GPU node (Fir by default; Vulcan with the flags below): a local Ollama server and scripts/t104_latency.py on the same node.
 # The Ollama settings are those of Ferdous Islam's jobs (fir_slurm_shared.sh in his repository).
 # Submit from the repository root on Fir, with his repository beside it:
 #   sbatch --account=YOUR_GPU_ACCOUNT scripts/fir_latency.slurm
 # Optional: --export=ALL,T104_LIMIT=5 runs the first 5 items.
-# Needs: .venv-fir (see docs/CLUSTER.md), ollama on PATH or OLLAMA_BIN.
+# On Vulcan (L40S GPUs, no SCRATCH variable):
+#   sbatch --account=ACCOUNT --gpus=l40s:1 \
+#     --export=ALL,T104_VENV=.venv-vulcan,T104_TAG=_vulcan,SCRATCH=/scratch/$USER scripts/fir_latency.slurm
+# Needs: a virtual environment with the pinned packages (T104_VENV, default .venv-fir) and
+# ollama in ~/.local/ollama or OLLAMA_BIN.
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit with sbatch from the repository root.}"
 module load StdEnv/2023 python/3.12
@@ -46,4 +50,4 @@ export ALEPH_BASE_URL="http://$OLLAMA_HOST/v1"
 export ALEPH_API_KEY="local-ollama-no-key"  # pragma: allowlist secret (a placeholder, not a key)
 export T104_MODEL="$model" T104_TAG="${T104_TAG:-_fir}"
 export PYTHONPATH=scripts:src PYTHONDONTWRITEBYTECODE=1
-.venv-fir/bin/python -u scripts/t104_latency.py run ${T104_LIMIT:-}
+"${T104_VENV:-.venv-fir}/bin/python" -u scripts/t104_latency.py run ${T104_LIMIT:-}

@@ -17,7 +17,9 @@ For each model call the record has the wall time (with waits and retries), the t
 call that gave the answer, the tokens in and out, and the retries. Local steps (compile, Z3,
 his verifier) have their wall time. Records go to results/summaries/t104_latency.jsonl, one
 line per item and pipeline; a run that stops continues from that file. N limits the run to
-the first N items.
+the first N items. T104_SHARE=n and T104_PART=k make one of n parallel jobs take every n-th
+item from item k (of all items, so the split does not depend on when a job starts), skips the
+items that any file has, and writes its own file (..._partK.jsonl); the report reads them all.
 Another setup: the environment variables T104_MODEL and T104_TAG name the model and a suffix
 for the files. scripts/fir_latency.slurm runs the same code on one Fir GPU node against a local
 Ollama server (T104_TAG=_fir, model qwen3.8:27b-q8_0, the build of his runs); the endpoint
@@ -59,7 +61,8 @@ REPO = Path("../teammate-text2schema").resolve()  # read only
 CLEAN = REPO / "dataset/RSchema/preprocessing/results/cleaned.jsonl"
 Stage = dict[str, Any]
 SETUPS = {"": "client on a PC, model on the Aleph gateway",
-          "_fir": "client and model on one Fir node (Ollama, one H100)"}  # fmt: skip
+          "_fir": "client and model on one Fir node (Ollama, one H100)",
+          "_vulcan": "client and model on one Vulcan node (Ollama, one L40S)"}  # fmt: skip
 
 
 class Timed:
@@ -169,9 +172,20 @@ def record(iid: str, pipeline: str, stages: list[Stage], status: str, ddl: str) 
             "ddl": ddl}  # fmt: skip
 
 
+def files() -> list[Path]:
+    """Return the records file and the files of parallel parts that exist."""
+    return [f for f in [OUT, *sorted(OUT.parent.glob(f"{OUT.stem}_part*.jsonl"))] if f.exists()]
+
+
 def run(limit: int | None) -> None:
     ids = [json.loads(x)["id"] for x in CLEAN.read_text(encoding="utf-8").splitlines() if x]
-    done = {json.loads(x)["unit"] for x in OUT.read_text().splitlines()} if OUT.exists() else set()
+    done = {json.loads(x)["unit"] for f in files() for x in f.read_text().splitlines()}
+    out = OUT
+    share = int(os.environ.get("T104_SHARE", "0"))  # parallel jobs: job k of n takes ids[k::n]
+    if share:
+        k = int(os.environ["T104_PART"])
+        ids = ids[:limit][k::share]  # a fixed split: a part that starts late takes the same items
+        limit, out = None, OUT.with_name(f"{OUT.stem}_part{k}.jsonl")
     CLIENT.complete("Answer with the word ready.", f"t104-warm-{time.time()}", "teammate")
     for iid in tqdm([i for i in ids[:limit] if f"{i}#item" not in done], desc="items"):
         text, rows = ITEMS[iid].description, []
@@ -186,7 +200,7 @@ def run(limit: int | None) -> None:
             rows.append(record(iid, "ours+nf", a, "no schema", ""))
         h, queries, status = his(text)
         rows.append(record(iid, "his", h, status, ";\n\n".join(queries)))
-        with OUT.open("a") as f:
+        with out.open("a") as f:
             f.writelines(json.dumps(r) + "\n" for r in rows)
 
 
@@ -207,7 +221,7 @@ def quality(rows: list[Stage]) -> list[float]:
 
 
 def report() -> list[str]:
-    rows = [json.loads(x) for x in OUT.read_text().splitlines()]
+    rows = [json.loads(x) for f in files() for x in f.read_text().splitlines()]
     where = SETUPS.get(TAG, TAG)
     lines = [f"# T104 latency, tokens and quality: {MODEL}, {where}, cleaned dataset",
              "", "Items run one at a time; every model call is a real call (no cache). Times "

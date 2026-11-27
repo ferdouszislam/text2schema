@@ -59,7 +59,7 @@ One row for each script. "current" scripts are in `scripts/`; "archive" scripts 
 | `t68_diverse.py` | current | T68: designs that differ on purpose, and the best-of-set ceiling; tuning split only. | 1 file(s): `t68_diverse_final-c5-gepa.md` |
 | `t69_requirements.py` | current | T69: validate the requirement check (t2s.eval.requirements) against the audit verdicts. | 2 file(s): `t69_requirements_dev_gpt-oss-120b_medium.md` ... |
 | `t70_judge_pack.py` | current | T70: a pack to audit the requirement-check judge (T69) by hand, and the audit summary. | 2 file(s): `t70_judge_pack.md` ... |
-| `t72_loop.py` | current | T72: keep-or-discard loop on schema quality; tuning split only. | 15 file(s): `t72_loop_base.md` ... |
+| `t72_loop.py` | current | T72: keep-or-discard loop on schema quality; tuning split only. | 17 file(s): `t72_loop_base.md` ... |
 | `t73_mutation.py` | current | T73: what does the Z3 two-sided check detect? | 1 file(s): `t73_mutation.md` |
 | `t74_disputes.py` | current | T74: Z3 instances that tell two designs apart, and a judge that decides each one; tuning. | 2 file(s): `t74_disputes_disputes.md` ... |
 | `t75_normal.py` | current | T75: Boyce-Codd normal form check from extracted dependencies; the algorithm decides; tuning. | 2 file(s): `t75_normal_normal.md` ... |
@@ -87,4 +87,5 @@ One row for each script. "current" scripts are in `scripts/`; "archive" scripts 
 | `t100_combined_v2.py` | current | T100: version 2 of T97 (our contract, the teammate's verifier, a revision loop). | 1 file(s): `t100_combined_v2.md` |
 | `t101_judge_recheck.py` | current | T101: a second look at the frozen rubric judge (T55) before the final evaluations. | 3 file(s): `t101_judge_check.md` ... |
 | `t102_calibrate.py` | current | T102: the headline metric: the share of correct schemas, from the judge and a person's labels. | 3 file(s): `t102_calibrate.md` ... |
-| `t104_latency.py` | current | T104: latency, tokens and quality of three pipelines on the cleaned dataset, one open model. | 1 file(s): `t104_latency.md` |
+| `t104_latency.py` | current | T104: latency, tokens and quality of three pipelines on the cleaned dataset, one open model. | 2 file(s): `t104_latency.md` ... |
+| `t105_from_his.py` | current | T105: three ideas from the pipeline of Ferdous Islam, each tried on our contract; tuning. |  |

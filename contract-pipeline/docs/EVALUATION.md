@@ -61,6 +61,30 @@ To make the number:
 The correction is measured on the stored C5-GEPA designs. To use it for another pipeline, one
 must assume that the judge errs at the same rates on that pipeline's schemas.
 
+## Latency (T104)
+
+`scripts/t104_latency.py` runs three pipelines on the 375 cleaned items with one open model,
+one item at a time, with no cache: ours (one contract call), ours+nf (with the normal-form
+loop of `t2s.nf_loop`) and his (the pipeline of Ferdous Islam). It records the wall-clock time,
+the time in model calls, and the tokens of each stage.
+
+The numbers to report come from `scripts/fir_latency.slurm` on Vulcan: the client and Ollama
+(`qwen3.8:27b-q8_0`) on one node with one L40S, so no network time is in the numbers. Five
+jobs each ran one fifth of the items (`T104_SHARE=5`, `T104_PART=k`) on their own GPU; each
+item still ran alone on its GPU. Report: `results/summaries/t104_latency_vulcan.md`
+(`T104_TAG=_vulcan T104_MODEL=qwen3.8:27b-q8_0 ... t104_latency.py report`).
+
+| pipeline | model calls per item | median s per item | 90th pct s |
+|---|---|---|---|
+| ours | 1.00 | 49.6 | 80.2 |
+| ours+nf | 2.62 | 98.0 | 190.3 |
+| his | 3.41 | 37.5 | 64.0 |
+
+About 98% of the time is in model calls; Z3 and the verifiers take about 1 s per item. The
+cost of ours is its output (about 990 tokens per item against 590 for his); his cost is input
+(6,800 tokens against 630). `results/summaries/t104_latency.md` is the same run with the client
+on a PC and the Aleph gateway; its times include the network and the shared server.
+
 ## Labels made by a person so far
 
 | File | What | Who |

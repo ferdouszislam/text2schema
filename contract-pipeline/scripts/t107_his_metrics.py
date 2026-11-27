@@ -59,12 +59,15 @@ XFIELDS = ["spec_id", "input_line", "status", "input_tokens", "output_tokens", "
 Row = dict[str, Any]
 
 
-def write(name: str, rows: list[Row], xrows: list[Row]) -> None:
+def write(name: str, rows: list[Row], xrows: list[Row], full: bool = False) -> None:
+    """Write one run folder; full=True uses all the columns of his run's CSV files."""
     d = RUNS / name
     d.mkdir(parents=True, exist_ok=True)
+    cols = {f: next(csv.reader((HIS_RUN / f).open(encoding="utf-8"))) for f in
+            ("results.csv", "extraction_results.csv")} if full else {}  # fmt: skip
     for f, fields, rs in (
-        ("results.csv", FIELDS, rows),
-        ("extraction_results.csv", XFIELDS, xrows),
+        ("results.csv", cols.get("results.csv", FIELDS), rows),
+        ("extraction_results.csv", cols.get("extraction_results.csv", XFIELDS), xrows),
     ):
         with (d / f).open("w", newline="", encoding="utf-8") as out:
             w = csv.DictWriter(out, fields, extrasaction="ignore")
@@ -133,6 +136,8 @@ def bernstein(by: dict[str, list[Row]]) -> list[Row]:
             rep = None
         t2 = time.perf_counter()
         rows += [ext, row | {"status": "verified" if passed(rep) else "early-stop",
+                             "relational_schema": text,
+                             "feedback": "Verified." if passed(rep) else "",
                              "create_queries": json.dumps(ddl), "elapsed_seconds": t2 - t0,
                              "llm_seconds": 0.0,
                              "verification": json.dumps(rep) if rep else "",
@@ -268,8 +273,10 @@ def tok(st: Row, extra: float = 0.0) -> Row:
 def build() -> None:
     by = his_rows()
     xs = his_extraction()
-    write("his-oneshot", oneshot(by), xs)
-    write("his-bernstein", bernstein(by), xs)
+    write("his-oneshot", oneshot(by), xs, full=True)
+    write("his-bernstein", bernstein(by), xs, full=True)
+    if sys.argv[2:] == ["his"]:  # his baselines only: no replay of ours
+        return
     one, nf, oxs, bad = ours(recorded())
     write("ours-27b", one, [])
     write("ours-nf-27b", nf, oxs)

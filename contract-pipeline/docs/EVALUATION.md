@@ -125,6 +125,24 @@ quality there; its names and keys come from FDs, not from the text, and it match
 Of the items that his checks fail, most fail lossless join on the whole schema: 232 for his
 full loop, 185 for ours + nf.
 
+## Names from the words of the text (T108, tuning)
+
+`scripts/t108_names.py` adds a naming rule to the type-list prompt
+(`prompts/contract_gepa_names.txt`: name tables and columns with the words of the requirements,
+in their order, not shortened). One contract call, qwen38-27b, 100 tuning items; his metrics with
+his judge, and ours (report: `results/summaries/t108_names.md`).
+
+| variant | table exact | column exact | judged pass | lost / gained | strict |
+|---|---|---|---|---|---|
+| base (GEPA) | 50.2 | 41.0 | 0.820 | | 0.170 |
+| types | 40.6 | 33.8 | 0.790 | 6 / 3 | 0.160 |
+| names | 61.5 | 48.3 | 0.640 | 19 / 1 (p = 4e-5) | 0.150 |
+
+The rule raises his exact match by 7 to 11 points but loses 19 items on our judge, so it is
+not used. Most lost items miss an ID or foreign-key column that the text does not name (for
+example, `Consultation_Record` loses `Doctor_ID` and `Patient_ID` and takes the time as its
+key): the rule makes the model keep only the words of the text.
+
 ## Labels made by a person so far
 
 | File | What | Who |

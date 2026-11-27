@@ -96,7 +96,9 @@ on a PC and the Aleph gateway; its times include the network and the shared serv
 | compact: one line per table, KEY/REF/FD lines | 0.380 | 40 / 3 | 0.826 |
 | his_cover: his attribute list as a coverage check | 0.760 | 0 / 1 | 0.723 |
 
-His type list raises data-type accuracy by 12 points with no loss in judged pass. The compact
+His type list raises data-type accuracy by 12 points with no loss in judged pass. On held-out
+(281 items, `results/summaries/t105_from_his_test.md`) the gain holds: data-type accuracy
+0.696 to 0.818; judged pass 0.758 to 0.747 (lost 17, gained 14, p = 0.72). The compact
 format cuts output tokens from about 1,060 to 165 but breaks keys (the model marks one key
 column and moves the full key to a KEY line), so it is not usable. The coverage check changes
 29 schemas, gains 1 item and lowers strict and no_nn.

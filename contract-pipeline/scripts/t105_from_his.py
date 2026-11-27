@@ -2,6 +2,7 @@
 
 Run: source scripts/env.sh && PYTHONPATH=scripts uv run python scripts/t105_from_his.py VARIANT
      ... t105_from_his.py report
+     Add "test" after VARIANT or "report" for the held-out split (files end in _test).
 Each variant makes a new contract for each tuning item (model and settings of final-c5-gepa).
   types     his column types: prompts/contract_gepa_types.txt is the GEPA prompt with the dtype
             rule replaced by his list of SQLite type names (VARCHAR(100), DECIMAL(10, 2), ...).
@@ -190,13 +191,17 @@ def base_tokens(iid: str) -> int:
 
 
 def report() -> str:
-    lines = ["# T105 three ideas from the pipeline of Ferdous Islam, on our contract (tuning)", "",
+    split = "held-out" if loop.HELD_OUT else "tuning"
+    lines = [f"# T105 ideas from the pipeline of Ferdous Islam, on our contract ({split})", "",
              "| variant | judged pass | strict | no_nn | lost / gained vs base | data-type "
              "accuracy | output tokens per item |", "|---|---|---|---|---|---|---|"]  # fmt: skip
-    base = json.loads(Path("results/summaries/t72_loop_base.json").read_text())
+    base = json.loads(Path(f"results/summaries/t72_loop_base{loop.TAG}.json").read_text())
     for name in ("base", "types", "compact", "his_cover"):
+        out = Path(f"results/summaries/t72_loop_{name}{loop.TAG}.json")
+        if not out.exists():
+            continue
         made = loop.make(name)
-        res = json.loads(Path(f"results/summaries/t72_loop_{name}.json").read_text())
+        res = json.loads(out.read_text())
         dt = [rschema_scores(s, ITEMS[i].gold_schema, NONE)["dt_acc"] for i, s in made.items() if s]
         toks = TOKENS.get(name) or {i: base_tokens(i) for i in made}
         lost = sum(base[i]["judged"] > v["judged"] for i, v in res.items())
@@ -223,11 +228,12 @@ def report() -> str:
 if __name__ == "__main__":
     if sys.argv[1] == "report":
         text = report()
-        Path("results/summaries/t105_from_his.md").write_text(text)
+        Path(f"results/summaries/t105_from_his{loop.TAG}.md").write_text(text)
         print(text)
     else:
         name = sys.argv[1]
-        text = "\n".join([f"# T105 variant {name}: {loop.RUN}, tuning split", "",
+        split = "held-out" if loop.HELD_OUT else "tuning"
+        text = "\n".join([f"# T105 variant {name}: {loop.RUN}, {split} split", "",
                           *loop.main(name, None)])  # fmt: skip
-        Path(f"results/summaries/t72_loop_{name}.md").write_text(text + "\n")
+        Path(f"results/summaries/t72_loop_{name}{loop.TAG}.md").write_text(text + "\n")
         print(text)

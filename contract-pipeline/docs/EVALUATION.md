@@ -85,6 +85,22 @@ cost of ours is its output (about 990 tokens per item against 590 for his); his 
 (6,800 tokens against 630). `results/summaries/t104_latency.md` is the same run with the client
 on a PC and the Aleph gateway; its times include the network and the shared server.
 
+## Three ideas from his pipeline (T105, tuning)
+
+`scripts/t105_from_his.py` tries three parts of the pipeline of Ferdous Islam on our contract
+(report: `results/summaries/t105_from_his.md`). Judged pass of base: 0.750.
+
+| variant | judged pass | lost / gained | data-type accuracy |
+|---|---|---|---|
+| types: his SQLite type list in the GEPA prompt | 0.770 | 3 / 5 | 0.843 (base 0.725) |
+| compact: one line per table, KEY/REF/FD lines | 0.380 | 40 / 3 | 0.826 |
+| his_cover: his attribute list as a coverage check | 0.760 | 0 / 1 | 0.723 |
+
+His type list raises data-type accuracy by 12 points with no loss in judged pass. The compact
+format cuts output tokens from about 1,060 to 165 but breaks keys (the model marks one key
+column and moves the full key to a KEY line), so it is not usable. The coverage check changes
+29 schemas, gains 1 item and lowers strict and no_nn.
+
 ## Labels made by a person so far
 
 | File | What | Who |

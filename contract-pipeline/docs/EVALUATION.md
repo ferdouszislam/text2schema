@@ -138,11 +138,19 @@ his judge, and ours (report: `results/summaries/t108_names.md`).
 | base (GEPA) | 50.2 | 41.0 | 0.820 | | 0.170 |
 | types | 40.6 | 33.8 | 0.790 | 6 / 3 | 0.160 |
 | names | 61.5 | 48.3 | 0.640 | 19 / 1 (p = 4e-5) | 0.150 |
+| tnames: base, table names only from the text, ID and key columns kept | 62.9 | 51.4 | 0.760 | 7 / 1 (p = 0.07) | 0.160 |
+| types_tnames: types with the tnames rule | 62.7 | 51.6 | 0.810 | 4 / 3 (p = 1) | 0.180 |
 
 The rule raises his exact match by 7 to 11 points but loses 19 items on our judge, so it is
 not used. Most lost items miss an ID or foreign-key column that the text does not name (for
 example, `Consultation_Record` loses `Doctor_ID` and `Patient_ID` and takes the time as its
 key): the rule makes the model keep only the words of the text.
+
+The narrower rule (tnames) asks for the words of the text only in table names and keeps every
+ID and key column. On the type-list prompt (types_tnames) it raises exact table match by 12.5
+points and exact column match by 10.6 (25 / 2 and 44 / 6 items better / worse than base); judged
+pass is 0.810 against 0.820 (lost 4, gained 3, p = 1) and strict rises to 0.180. On base GEPA the
+same rule loses 7 items (p = 0.07), so only types_tnames is a candidate for held-out.
 
 ## Labels made by a person so far
 

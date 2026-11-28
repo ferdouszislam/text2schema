@@ -10,6 +10,9 @@ cache/t108):
   types  prompts/contract_gepa_types.txt (his SQLite type list, T105)
   names  prompts/contract_gepa_names.txt: types, and guideline 5 asks for the words of the
          requirements as names, in their order, with no shortening.
+  tnames base, and guideline 5 asks for the words of the requirements as table names only;
+         attributes as before, with every ID and key column kept.
+  types_tnames  types, with the guideline 5 of tnames.
 SQLite types are mapped to our five types (t105._sql_type). Scores per variant:
   his metrics: table and column match, exact and with similarity (his schema_matches.py and
   his gpt-6-luna judge, as in T107), with a paired sign test against base;
@@ -45,7 +48,13 @@ from t2s.model import Schema
 MODEL = "qwen38-27b"
 CLIENT = LLMClient(load_settings(model=MODEL, cache_dir=Path("cache/t108")))
 OUT = Path("results/summaries/t108_names")
-PROMPTS = {"base": "contract_gepa", "types": "contract_gepa_types", "names": "contract_gepa_names"}
+PROMPTS = {
+    "base": "contract_gepa",
+    "types": "contract_gepa_types",
+    "names": "contract_gepa_names",
+    "tnames": "contract_gepa_tnames",
+    "types_tnames": "contract_gepa_types_tnames",
+}
 
 
 def make(iid: str, variant: str) -> tuple[Schema | None, int]:

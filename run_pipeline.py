@@ -1,4 +1,4 @@
-"""Run the JSONL-to-CSV pipeline. Omitted model options use values from .env."""
+"""Run a JSONL-to-CSV schema pipeline. Omitted model options use values from .env."""
 
 import argparse
 from contextlib import suppress
@@ -11,8 +11,8 @@ from time import monotonic
 
 from dotenv import dotenv_values
 
-from pipeline.batch import count_input_records, default_extraction_csv, run_batch, validate_record_range
 from pipeline.llm import DEFAULT_BATCH_TIMEOUT_SECONDS, DEFAULT_HOSTED_503_RETRIES, LLMClient
+from util.jsonl_records import count_input_records, validate_record_range
 
 
 _ROOT = Path(__file__).resolve().parent
@@ -70,8 +70,9 @@ def _read_prompt(path: Path) -> str:
 
 def _create_run_directory(
     model: str, *, debug: bool, record_range: tuple[int, int] | None = None,
+    pipeline_name: str = "verifier",
 ) -> Path:
-    results_root = _ROOT / "verifier-pipeline" / "results"
+    results_root = _ROOT / f"{pipeline_name}-pipeline" / "results"
     if debug:
         results_root /= "debug"
     results_root.mkdir(parents=True, exist_ok=True)
@@ -93,6 +94,7 @@ def _create_run_directory(
 def main(
     config_path: str | Path | None = None,
     *,
+    pipeline_name: str,
     model_overrides: dict[str, str] | None = None,
     start_index: int | None = None,
     end_index: int | None = None,
@@ -101,6 +103,8 @@ def main(
     api_key = None
     run_directory = None
     try:
+        if pipeline_name not in ("verifier", "base"):
+            raise ValueError("Choose the verifier or base pipeline.")
         record_range = validate_record_range(start_index, end_index)
         settings = _read_settings(config_path)
         if model_overrides is not None:
@@ -118,17 +122,10 @@ def main(
         ollama_think = _qwen_thinking(settings, backend, model)
         api_base = settings.get("PIPELINE_API_BASE") or None
         timeout_text = _required(settings, "PIPELINE_TIMEOUT_SECONDS")
-        iterations_text = _required(settings, "PIPELINE_MAX_ITERATIONS")
         try:
             timeout = float(timeout_text)
         except ValueError:
             raise ValueError("PIPELINE_TIMEOUT_SECONDS must be a positive number.") from None
-        try:
-            max_iterations = int(iterations_text)
-        except ValueError:
-            raise ValueError("PIPELINE_MAX_ITERATIONS must be a positive integer.") from None
-        if max_iterations < 1:
-            raise ValueError("PIPELINE_MAX_ITERATIONS must be a positive integer.")
         try:
             request_delay = float(settings.get("PIPELINE_REQUEST_DELAY_SECONDS", "3") or "")
             if not isfinite(request_delay) or request_delay < 0:
@@ -148,24 +145,48 @@ def main(
         except ValueError:
             raise ValueError("PIPELINE_BATCH_TIMEOUT_SECONDS must be a positive number.") from None
 
-        extraction_path = _ROOT / _required(settings, "PIPELINE_EXTRACTION_PROMPT")
-        schema_path = _ROOT / _required(settings, "PIPELINE_SCHEMA_PROMPT")
-        extraction_prompt = _read_prompt(extraction_path)
-        schema_prompt = _read_prompt(schema_path)
+        if pipeline_name == "base":
+            from base_pipeline.batch import run_batch
+
+            configured_prompt = (settings.get("PIPELINE_BASE_PROMPT") or "").strip()
+            batch_options = {"prompt": _read_prompt(_ROOT / configured_prompt) if configured_prompt else None}
+        else:
+            from pipeline.batch import default_extraction_csv, run_batch
+
+            iterations_text = _required(settings, "PIPELINE_MAX_ITERATIONS")
+            try:
+                max_iterations = int(iterations_text)
+            except ValueError:
+                raise ValueError("PIPELINE_MAX_ITERATIONS must be a positive integer.") from None
+            if max_iterations < 1:
+                raise ValueError("PIPELINE_MAX_ITERATIONS must be a positive integer.")
+            batch_options = {
+                "max_iterations": max_iterations,
+                "extraction_prompt": _read_prompt(_ROOT / _required(settings, "PIPELINE_EXTRACTION_PROMPT")),
+                "schema_prompt": _read_prompt(_ROOT / _required(settings, "PIPELINE_SCHEMA_PROMPT")),
+            }
+
         llm = LLMClient(
             model, backend=backend, api_key=api_key, api_base=api_base, timeout=timeout,
             request_delay_seconds=request_delay, hosted_503_retries=hosted_503_retries,
             batch_timeout_seconds=batch_timeout, ollama_think=ollama_think,
         )
         result_model = f"{model}-te" if ollama_think else model
-        run_directory = _create_run_directory(result_model, debug=debug, record_range=record_range)
+        run_directory = _create_run_directory(
+            result_model, debug=debug, record_range=record_range, pipeline_name=pipeline_name,
+        )
         output_csv = run_directory / "results.csv"
-        extraction_csv = default_extraction_csv(output_csv)
+        report_paths = [output_csv]
+        if pipeline_name == "verifier":
+            extraction_csv = default_extraction_csv(output_csv)
+            report_paths.append(extraction_csv)
+            batch_options["extraction_csv"] = extraction_csv
+            _LOGGER.info("Maximum schema attempts per specification: %d", max_iterations)
         _LOGGER.info(
-            "Starting %s batch for %r (backend=%s, request timeout=%gs, request delay=%gs, "
-            "hosted 503 retries=%d, max schema attempts=%d, input=%s)",
-            "debug" if debug else "full", model, backend, timeout, request_delay,
-            hosted_503_retries if backend == "hosted" else 0, max_iterations, input_jsonl,
+            "Starting %s %s batch for %r (backend=%s, request timeout=%gs, request delay=%gs, "
+            "hosted 503 retries=%d, input=%s)",
+            "debug" if debug else "full", pipeline_name, model, backend, timeout, request_delay,
+            hosted_503_retries if backend == "hosted" else 0, input_jsonl,
         )
         if ollama_think is not None:
             _LOGGER.info("Qwen thinking mode is %s", "on" if ollama_think else "off")
@@ -174,15 +195,12 @@ def main(
             input_jsonl,
             output_csv,
             llm,
-            extraction_csv=extraction_csv,
             debug_sample=debug,
             start_index=start_index,
             end_index=end_index,
-            max_iterations=max_iterations,
             specification_field=specification_field,
             id_field=id_field,
-            extraction_prompt=extraction_prompt,
-            schema_prompt=schema_prompt,
+            **batch_options,
         )
     except (OSError, RuntimeError, ValueError) as error:
         if run_directory is not None:
@@ -195,19 +213,27 @@ def main(
         return 2
 
     _LOGGER.info("Batch finished in %.1fs", monotonic() - started_at)
-    print(
-        f"Processed {results['records']} records with {results['verified']} verified, "
-        f"{results['exhausted']} exhausted, {results['early-stop']} early-stop, and {results['errors']} errors."
-    )
-    report_title = "Debug reports" if debug else "Reports"
-    print(f"{report_title}\n  {output_csv}\n  {extraction_csv}")
-    return 0 if results["records"] == results["verified"] else 1
+    if pipeline_name == "base":
+        succeeded = results["generated"]
+        print(f"Processed {results['records']} records with {succeeded} generated and {results['errors']} errors.")
+    else:
+        succeeded = results["verified"]
+        print(
+            f"Processed {results['records']} records with {succeeded} verified, "
+            f"{results['exhausted']} exhausted, {results['early-stop']} early-stop, and {results['errors']} errors."
+        )
+    print("Debug reports" if debug else "Reports")
+    for report in report_paths:
+        print(f"  {report}")
+    return 0 if results["records"] == succeeded else 1
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description=__doc__, argument_default=argparse.SUPPRESS, allow_abbrev=False,
     )
+    parser.add_argument("--pipeline", choices=("verifier", "base"), required=True,
+                        help="Select the schema pipeline.")
     parser.add_argument("--backend", dest="PIPELINE_BACKEND", metavar="NAME",
                         help="Model backend (ollama or hosted).")
     parser.add_argument("--model", dest="PIPELINE_MODEL", metavar="NAME", help="Model name.")
@@ -222,12 +248,13 @@ if __name__ == "__main__":
     parser.add_argument("--batch-timeout-seconds", dest="PIPELINE_BATCH_TIMEOUT_SECONDS", metavar="SECONDS",
                         help="Maximum wait per provider batch job. Defaults to 176400 seconds (49 hours).")
     parser.add_argument("--max-iterations", dest="PIPELINE_MAX_ITERATIONS", metavar="COUNT",
-                        help="Maximum schema proposals per specification.")
+                        help="Maximum schema proposals per specification for the verifier pipeline.")
     parser.add_argument("--start-index", type=int, metavar="INDEX",
                         help="First nonblank record (1-based, inclusive). Requires --end-index.")
     parser.add_argument("--end-index", type=int, metavar="INDEX",
                         help="Last nonblank record (1-based, inclusive). Requires --start-index.")
     model_overrides = vars(parser.parse_args())
+    pipeline_name = model_overrides.pop("pipeline")
     start_index = model_overrides.pop("start_index", None)
     end_index = model_overrides.pop("end_index", None)
     progress_handler = logging.StreamHandler()
@@ -236,7 +263,10 @@ if __name__ == "__main__":
     _LOGGER.setLevel(logging.INFO)
     _LOGGER.addHandler(progress_handler)
     try:
-        raise SystemExit(main(model_overrides=model_overrides, start_index=start_index, end_index=end_index))
+        raise SystemExit(main(
+            pipeline_name=pipeline_name, model_overrides=model_overrides,
+            start_index=start_index, end_index=end_index,
+        ))
     finally:
         _LOGGER.removeHandler(progress_handler)
         _LOGGER.setLevel(previous_level)

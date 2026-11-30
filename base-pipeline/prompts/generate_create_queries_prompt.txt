@@ -1,0 +1,8 @@
+Design a SQLite database schema for the database specification at the end of this message.
+Return a complete set of SQLite CREATE TABLE statements. Include the entities, attributes,
+and relationships described by the specification. Choose appropriate SQLite column types
+and declare primary keys, foreign keys, and any other constraints required by the
+specification. Use clear table and column names and refer to them consistently.
+
+Return only SQL. End each CREATE TABLE statement with a semicolon. Omit Markdown fences,
+headings, comments, explanations, and other SQL statements.

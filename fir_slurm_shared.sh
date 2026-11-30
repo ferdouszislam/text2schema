@@ -99,7 +99,7 @@ fcntl.flock(9, fcntl.LOCK_EX)' || exit 2
     fi
 fi
 
-if .venv/bin/python -u run_pipeline.py --backend ollama --model "$model" \
+if .venv/bin/python -u run_pipeline.py --pipeline verifier --backend ollama --model "$model" \
     --api-base "$api_base" --api-key "" --start-index "$start_index" --end-index "$end_index"; then
     echo "Finished $model. All records verified."
 else

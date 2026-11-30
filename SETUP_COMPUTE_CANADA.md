@@ -31,7 +31,7 @@ fir_login=YOUR_FIR_USERNAME@fir.alliancecan.ca
 fir_project="${fir_login}:scratch/text2schema"
 scp run_fir_qwen_27b.slurm run_fir_qwen_35b.slurm run_fir_qwen_9b.slurm \
     fir_slurm_shared.sh run_pipeline.py pipeline.py .env.example "$fir_project/"
-tar -cf - verifier-pipeline/*.py verifier-pipeline/prompts |
+tar -cf - verifier-pipeline/*.py verifier-pipeline/prompts util/jsonl_records.py |
     ssh "$fir_login" 'tar -xf - -C "$SCRATCH/text2schema"'
 ```
 
@@ -44,7 +44,7 @@ cd "$SCRATCH/text2schema"
 module load StdEnv/2023 python/3.12
 virtualenv --no-download .venv
 .venv/bin/python -m pip install 'python-dotenv==1.2.4' 'z3-solver==4.15.4.0'
-.venv/bin/python -c 'import run_pipeline'
+.venv/bin/python -c 'import run_pipeline; from pipeline.batch import run_batch'
 ```
 
 The import check should finish silently. Use `.venv/bin/python -m pip install -r requirements.txt` if you also need the hosted backend and plotting tools on Fir.
@@ -58,7 +58,7 @@ nano .env
 
 Set `debug=false` in `.env` before submitting the arrays. The example configuration points to the 375-record cleaned RSchema dataset and the two prompt files in `verifier-pipeline/prompts/`. If you reuse an existing `.env`, update `PIPELINE_EXTRACTION_PROMPT` and `PIPELINE_SCHEMA_PROMPT` to point to the current prompt paths. The example allows up to three schema proposals per record and sets a 300-second timeout per model request. [Example configuration](.env.example) · [Pipeline documentation](verifier-pipeline/README.md)
 
-The scripts supply the Ollama backend, model tag, and loopback endpoint. Each task reads the rest of the configuration from `.env` when it starts. Keep the checkout, input dataset, `.env`, and prompts fixed while tasks are queued or running so every task uses the same inputs and range boundaries.
+The scripts select `--pipeline verifier` and supply the Ollama backend, model tag, and loopback endpoint. Each task reads the rest of the configuration from `.env` when it starts. Keep the checkout, input dataset, `.env`, and prompts fixed while tasks are queued or running so every task uses the same inputs and range boundaries.
 
 All three Fir Qwen models run with thinking disabled by default (`PIPELINE_QWEN_THINKING=false`). Set `PIPELINE_QWEN_THINKING=true` in the project's `.env` on Fir to enable thinking for extraction and every schema proposal. For example, a 27B task with thinking enabled covering records 1–94 writes to `verifier-pipeline/results/qwen3.8-27b-q8_0-te-1_94/`.
 

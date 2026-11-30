@@ -7,7 +7,7 @@ The pipeline reads database specifications from JSONL, extracts facts, and revis
 From the project root, activate `.venv`, install the project requirements, and edit the root `.env`. Copy `.env.example` to `.env` if you need a starting file. The default input is the cleaned RSchema JSONL. The `.env` file is ignored by Git. [Project setup](../README.md) · [Example configuration](../.env.example)
 
 ```bash
-python run_pipeline.py
+python run_pipeline.py --pipeline verifier
 ```
 
 The script prints the batch counts. Exit status `0` means every record verified, `1` means at least one record ended with `exhausted`, `early-stop`, or an error, and `2` means setup or the batch itself failed.
@@ -19,7 +19,7 @@ Hosted OpenAI and Gemini use their Batch APIs on their native endpoints. [Provid
 Each flag overrides its matching `.env` setting for that run. Omitted flags use the values from `.env`.
 
 ```bash
-python run_pipeline.py --backend ollama --model qwen3:8b --timeout-seconds 60 --max-iterations 2
+python run_pipeline.py --pipeline verifier --backend ollama --model qwen3:8b --timeout-seconds 60 --max-iterations 2
 ```
 
 Pass `--api-key ""` or `--api-base ""` to clear a configured key or endpoint. Run `python run_pipeline.py --help` to list the available flags.
@@ -29,7 +29,7 @@ Pass `--api-key ""` or `--api-base ""` to clear a configured key or endpoint. Ru
 Set `debug=false` and pass both bounds from the terminal.
 
 ```bash
-python run_pipeline.py --start-index 1 --end-index 94
+python run_pipeline.py --pipeline verifier --start-index 1 --end-index 94
 ```
 
 Indices start at 1 and count nonblank JSONL records in input order. The first and last records are included, and both reports retain the source `spec_id` and `input_line`. Both bounds must be within the dataset, and the start must be at or before the end. Omit both flags to run the configured full batch or debug sample.
@@ -39,7 +39,7 @@ Indices start at 1 and count nonblank JSONL records in input order. The first an
 Set `debug=true` in the root `.env` and omit the range flags.
 
 ```bash
-python run_pipeline.py
+python run_pipeline.py --pipeline verifier
 ```
 
 Debug mode runs the longest, shortest, and middle valid specifications by word count, in that order, using the configured model and schema proposal limit. If only one or two valid specifications are available, it runs each once. It saves both CSVs under `verifier-pipeline/results/debug/<model-name>/`. [Debug mode details](PIPELINE-EXPLAINED.md#debug-mode)
@@ -97,9 +97,11 @@ Use `spec_id` and `input_line` to match rows across the reports. Both files reco
 
 ### Baseline and contract folders
 
-Two folders hold baselines made from the saved `qwen3.8-27b-q8_0` run, with no new LLM call. They use the same CSV columns.
+Two folders hold baselines made from saved verifier results. They use the same CSV columns.
 
-- The one-shot baseline keeps the extraction and the first schema proposal of each specification. A proposal that passes the verifier is `verified`; any other is `early-stop`. [One-shot results](../base-pipeline/results/qwen3.8-27b-q8_0/)
+- The first-proposal baseline keeps iteration `1` from each saved verifier run. [Baseline from verifier results](../base-from-verifier-pipeline/README.md)
 - The Bernstein baseline keeps the extraction, then builds the schema with Bernstein's 3NF synthesis from the extracted attributes, types, and FDs (minimal cover, one relation per left side, a key relation if no relation holds a key). The verifier checks it with the same FDs. Its LLM time is the extraction call only. [Bernstein results](../bernstein-pipeline/results/qwen3.8-27b-q8_0/)
+
+The direct baseline asks the model for SQLite `CREATE TABLE` statements in one request per specification. [Base pipeline](../base-pipeline/README.md)
 
 The contract pipeline uses the same model with thinking off. The contract run makes one LLM call for attributes, keys, foreign keys, and rules, then a compiler writes the SQL. The normal-form variant follows compilation with this repository's extraction prompt and verifier, with at most three proposals. Columns the contract runs do not produce are empty. [Contract results](../contract-pipeline/results/) · [thromel/text2schema](https://github.com/thromel/text2schema)

@@ -91,6 +91,24 @@ class LauncherTests(unittest.TestCase):
         with patch.object(launcher, "_ROOT", self.directory):
             self.assertEqual(launcher._read_prompt(previous_path), prompt.read_text(encoding="utf-8"))
 
+    def test_cli_requires_a_supported_pipeline_before_setup(self):
+        script = self.copy_launcher()
+        cases = (
+            ([], "the following arguments are required: --pipeline"),
+            (["--pipeline", "bernstein"], "invalid choice: 'bernstein'"),
+        )
+        for arguments, message in cases:
+            error = StringIO()
+            with (self.subTest(arguments=arguments), patch("pipeline.llm.LLMClient") as model,
+                  patch.object(sys, "argv", [str(script), *arguments]), redirect_stderr(error)):
+                with self.assertRaises(SystemExit) as exited:
+                    runpy.run_path(str(script), run_name="__main__")
+
+                self.assertEqual(exited.exception.code, 2)
+                self.assertIn(message, error.getvalue())
+                model.assert_not_called()
+                self.assertFalse(self.report_root.exists())
+
     def test_debug_cli_samples_longest_shortest_and_middle_in_separate_reports(self):
         self.configure(debug="TrUe")
         longest_specification = "A   determines\tB and B determines C."
@@ -121,7 +139,7 @@ class LauncherTests(unittest.TestCase):
         ])
         stdout = StringIO()
         with (patch("pipeline.llm.LLMClient", return_value=llm),
-              patch.object(sys, "argv", [str(script)]), redirect_stdout(stdout)):
+              patch.object(sys, "argv", [str(script), "--pipeline", "verifier"]), redirect_stdout(stdout)):
             with self.assertRaises(SystemExit) as exited:
                 runpy.run_path(str(script), run_name="__main__")
 
@@ -160,7 +178,7 @@ class LauncherTests(unittest.TestCase):
         llm = Mock(side_effect=[EXTRACTION, FAILING_SCHEMA, EXTRACTION, FAILING_SCHEMA])
         with (patch.object(launcher, "_ROOT", self.directory),
               patch.object(launcher, "LLMClient", return_value=llm), redirect_stdout(StringIO())):
-            exit_code = launcher.main()
+            exit_code = launcher.main(pipeline_name="verifier")
 
         self.assertEqual(exit_code, 1)
         self.assertEqual(llm.call_count, 4)
@@ -179,7 +197,7 @@ class LauncherTests(unittest.TestCase):
         stdout = StringIO()
         with (patch.object(launcher, "_ROOT", self.directory),
               patch.object(launcher, "LLMClient", return_value=llm), redirect_stdout(stdout)):
-            exit_code = launcher.main()
+            exit_code = launcher.main(pipeline_name="verifier")
 
         self.assertEqual(exit_code, 1)
         self.assertIn("1 early-stop", stdout.getvalue())
@@ -193,7 +211,7 @@ class LauncherTests(unittest.TestCase):
                 with (patch.object(launcher, "_ROOT", self.directory),
                       patch.object(launcher, "LLMClient", return_value=llm),
                       redirect_stdout(StringIO())):
-                    exit_code = launcher.main()
+                    exit_code = launcher.main(pipeline_name="verifier")
 
                 self.assertEqual(exit_code, 0)
                 self.assertEqual(llm.call_count, 4)
@@ -213,7 +231,7 @@ class LauncherTests(unittest.TestCase):
             {"case": "after", "requirements": specification},
         )
         script = self.copy_launcher()
-        args = [str(script), "--start-index", "2", "--end-index", "4"]
+        args = [str(script), "--pipeline", "verifier", "--start-index", "2", "--end-index", "4"]
         expected_results = [
             ("first", "4", "extraction"), ("first", "4", "schema"),
             ("line-6", "6", "input"),
@@ -253,7 +271,7 @@ class LauncherTests(unittest.TestCase):
             self.configure(debug=debug)
             with (self.subTest(flags=flags, debug=debug),
                   patch("pipeline.llm.LLMClient") as model,
-                  patch.object(sys, "argv", [str(script), *flags]), redirect_stderr(error)):
+                  patch.object(sys, "argv", [str(script), "--pipeline", "verifier", *flags]), redirect_stderr(error)):
                 with self.assertRaises(SystemExit) as exited:
                     runpy.run_path(str(script), run_name="__main__")
 
@@ -295,7 +313,7 @@ class LauncherTests(unittest.TestCase):
         with (patch.object(launcher, "_ROOT", self.directory),
               patch.object(launcher, "LLMClient", return_value=llm),
               redirect_stdout(StringIO())):
-            exit_code = launcher.main()
+            exit_code = launcher.main(pipeline_name="verifier")
 
         self.assertEqual(exit_code, 0)
         self.assertTrue((self.debug_report_dir / self.results.name).is_file())
@@ -308,7 +326,7 @@ class LauncherTests(unittest.TestCase):
         self.write_records("", "{invalid", {"case": "missing"}, {"requirements": "\t "})
         with (patch.object(launcher, "_ROOT", self.directory),
               patch.object(launcher, "LLMClient") as model, redirect_stderr(StringIO())):
-            exit_code = launcher.main()
+            exit_code = launcher.main(pipeline_name="verifier")
 
         self.assertEqual(exit_code, 2)
         model.return_value.assert_not_called()
@@ -319,7 +337,7 @@ class LauncherTests(unittest.TestCase):
         error = StringIO()
         with (patch.object(launcher, "_ROOT", self.directory),
               patch.object(launcher, "LLMClient") as model, redirect_stderr(error)):
-            exit_code = launcher.main()
+            exit_code = launcher.main(pipeline_name="verifier")
 
         self.assertEqual(exit_code, 2)
         model.assert_not_called()
@@ -352,7 +370,7 @@ class LauncherTests(unittest.TestCase):
             model, backend, api_key, api_base, timeout, max_iterations, hosted_503_retries, batch_timeout = expected
             with (self.subTest(args=args), patch("pipeline.llm.LLMClient") as client,
                   patch("pipeline.batch.run_batch", return_value=batch_results) as batch,
-                  patch.object(sys, "argv", [str(script), *args]), redirect_stdout(StringIO())):
+                  patch.object(sys, "argv", [str(script), "--pipeline", "verifier", *args]), redirect_stdout(StringIO())):
                 with self.assertRaises(SystemExit) as exited:
                     runpy.run_path(str(script), run_name="__main__")
 
@@ -383,7 +401,7 @@ class LauncherTests(unittest.TestCase):
               patch.dict(sys.modules, {"litellm": SimpleNamespace(completion=completion)}),
               patch("pipeline.llm.sleep") as sleep, redirect_stdout(StringIO()),
               self.assertLogs("pipeline.llm", level="INFO") as progress):
-            self.assertEqual(launcher.main(model_overrides=overrides), 0)
+            self.assertEqual(launcher.main(pipeline_name="verifier", model_overrides=overrides), 0)
 
         self.assertEqual(sleep.call_count, 2)
         self.assertEqual(len(progress.records), 2)
@@ -407,7 +425,7 @@ class LauncherTests(unittest.TestCase):
               patch.object(launcher.LLMClient, "_ollama", events.request),
               patch("pipeline.llm.monotonic", return_value=0),
               patch("pipeline.llm.sleep", events.sleep), redirect_stdout(StringIO())):
-            exit_code = launcher.main()
+            exit_code = launcher.main(pipeline_name="verifier")
 
         self.assertEqual(exit_code, 0)
         self.assertEqual(events.mock_calls, [
@@ -432,7 +450,7 @@ class LauncherTests(unittest.TestCase):
                 with (patch.object(launcher, "_ROOT", self.directory),
                       patch("pipeline.llm.urlopen", side_effect=responses) as send,
                       redirect_stdout(StringIO())):
-                    self.assertEqual(launcher.main(), 0)
+                    self.assertEqual(launcher.main(pipeline_name="verifier"), 0)
 
                 self.assertTrue((self.report_root / folder / "results.csv").is_file())
                 self.assertEqual(send.call_count, 3)
@@ -449,7 +467,7 @@ class LauncherTests(unittest.TestCase):
         error = StringIO()
         with (patch.object(launcher, "_ROOT", self.directory),
               patch.object(launcher, "LLMClient") as model, redirect_stderr(error)):
-            self.assertEqual(launcher.main(), 2)
+            self.assertEqual(launcher.main(pipeline_name="verifier"), 2)
 
         model.assert_not_called()
         self.assertIn("PIPELINE_QWEN_THINKING", error.getvalue())
@@ -462,7 +480,7 @@ class LauncherTests(unittest.TestCase):
                 error = StringIO()
                 with (patch.object(launcher, "_ROOT", self.directory),
                       patch.object(launcher, "LLMClient") as model, redirect_stderr(error)):
-                    exit_code = launcher.main()
+                    exit_code = launcher.main(pipeline_name="verifier")
 
                 self.assertEqual(exit_code, 2)
                 model.assert_not_called()
@@ -472,7 +490,7 @@ class LauncherTests(unittest.TestCase):
         self.configure(debug="true")
         script = self.copy_launcher()
         with (patch("pipeline.llm.LLMClient") as model,
-              patch.object(sys, "argv", [str(script), "--dry-run"]), redirect_stderr(StringIO())):
+              patch.object(sys, "argv", [str(script), "--pipeline", "verifier", "--dry-run"]), redirect_stderr(StringIO())):
             with self.assertRaises(SystemExit) as exited:
                 runpy.run_path(str(script), run_name="__main__")
 

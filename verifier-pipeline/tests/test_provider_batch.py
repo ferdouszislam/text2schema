@@ -89,7 +89,7 @@ class ProviderBatchTests(unittest.TestCase):
                     redirect_stderr(StringIO()),
                 ):
                     batch_client.return_value.complete_batch.side_effect = complete_batch
-                    self.assertEqual(launcher.main(), 1)
+                    self.assertEqual(launcher.main(pipeline_name="verifier"), 1)
 
                 self.assertEqual(batch_client.call_args.args, ("test-model",))
                 self.assertEqual(batch_client.call_args.kwargs["api_key"], "test-key")

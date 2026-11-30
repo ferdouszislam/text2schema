@@ -11,9 +11,14 @@ python -m pip install -r requirements.txt
 
 The environment is ignored by Git; `requirements.txt` records the project dependencies.
 
-Run `python run_pipeline.py` to process the database specifications in the JSONL file
-set in `.env`. The [verifier pipeline guide](verifier-pipeline/README.md) covers model
-settings, prompt files, and the CSV results.
+The launcher requires `--pipeline` with either `verifier` or `base`.
+
+Run `python run_pipeline.py --pipeline verifier` to process the database specifications
+in the JSONL file set in `.env`. The verifier pipeline guide covers model settings,
+prompt files, and CSV results. [Verifier pipeline guide](verifier-pipeline/README.md)
+
+Run `python run_pipeline.py --pipeline base` to generate SQLite `CREATE TABLE`
+statements directly from each specification with one model prompt. [Base pipeline guide](base-pipeline/README.md)
 
 The [verifier pipeline evaluation guide](verifier-pipeline-evaluation/README.md) shows how to turn
 saved runs into verification charts and schema matching, token, and timing tables.
@@ -53,6 +58,6 @@ python3 dataset/RSchema/preprocessing/scripts/plot_preprocessed_counts.py
 
 ## Acknowledgments
 
-The results in `bernstein-pipeline/`, `base-pipeline/`, and `contract-pipeline/`
+The results in `bernstein-pipeline/` and `contract-pipeline/`
 come from `thromel/text2schema`. Thanks to its contributors for sharing their work.
 [Source repository](https://github.com/thromel/text2schema)

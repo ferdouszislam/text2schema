@@ -118,7 +118,9 @@ def measure_resources(rows, extraction):
         tokens[kind] = sum(values) if values or not requests else None
         reporting[kind] = len(values)
 
-    total = read_number(rows[-1]["pipeline_total_seconds"], float)
+    # A schema-only CSV can keep totals that include an omitted extraction stage.
+    schema_only = all(event["stage"] == "schema" for event in events)
+    total = None if schema_only else read_number(rows[-1]["pipeline_total_seconds"], float)
     source = "pipeline_total_seconds" if total is not None else None
     if total is None:
         total = known_sum([event["elapsed_seconds"] for event in events])

@@ -20,6 +20,8 @@ saved runs into verification charts and schema matching, token, and timing table
 
 The [cross-pipeline evaluation guide](cross-pipeline-evaluation/README.md) shows how to compare
 schema matching, tokens, and timing across selected pipeline and model runs.
+The [baseline from verifier results](base-from-verifier-pipeline/README.md) uses
+each saved verifier run's iteration `1` proposals for comparison.
 
 The [Z3 verifier guide](verifier/README.md) shows how to verify a proposed relational
 schema and use the feedback to refine it.

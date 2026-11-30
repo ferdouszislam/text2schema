@@ -8,7 +8,7 @@ Set `debug=true` in `.env` to process up to three valid specifications. The defa
 
 The launcher scans the input and counts whitespace-separated words in each valid specification using `len(specification.split())`. It uses the field named by `PIPELINE_SPEC_FIELD` and skips malformed records and rows without a nonblank specification string. It selects the longest specification first and then the shortest from the remaining records, using the earliest input line for ties. It sorts the remaining records by word count and input line number and takes the middle record. If two records fall in the middle, it chooses the second in that order. With just one or two valid specifications, it processes each once. If the input has no valid specifications, the launcher reports an error.
 
-Each selected record uses the configured model and schema proposal limit. The launcher saves both CSVs in `pipeline/results/debug/<model-name>/`, adding `-1`, `-2`, and later suffixes to the model folder name as needed for repeat debug runs.
+Each selected record uses the configured model and schema proposal limit. The launcher saves both CSVs in `verifier-pipeline/results/debug/<model-name>/`, adding `-1`, `-2`, and later suffixes to the model folder name as needed for repeat debug runs.
 
 ## From specification to SQL
 
@@ -43,7 +43,7 @@ Each standard request retry sends the same prompt for the same stage and iterati
 
 ## CSV reports
 
-The launcher writes `results.csv` and `extraction_results.csv` into a new directory based on the selected model. For example, full runs with `openai/gpt-4o-mini` use `pipeline/results/openai-gpt-4o-mini/`, followed by directories with `-1`, `-2`, and later suffixes as needed. [Results locations](README.md#read-the-results)
+The launcher writes `results.csv` and `extraction_results.csv` into a new directory based on the selected model. For example, full runs with `openai/gpt-4o-mini` use `verifier-pipeline/results/openai-gpt-4o-mini/`, followed by directories with `-1`, `-2`, and later suffixes as needed. [Results locations](README.md#read-the-results)
 
 Both reports list full runs in input order and debug runs in longest, shortest, and middle selection order. Use `spec_id` and `input_line` together to identify the source record, including when IDs repeat. Unavailable values leave empty cells. Times are wall-clock seconds. A step that starts and fails still has a duration. Skipped steps and malformed input rows have blank timing cells.
 

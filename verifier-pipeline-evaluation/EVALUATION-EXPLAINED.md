@@ -1,4 +1,4 @@
-# Pipeline evaluation scripts
+# Verifier pipeline evaluation scripts
 
 | Script | Role |
 | --- | --- |

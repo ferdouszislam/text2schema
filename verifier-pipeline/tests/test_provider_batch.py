@@ -98,7 +98,7 @@ class ProviderBatchTests(unittest.TestCase):
                     [self.revise, self.verify],
                     [self.revise],
                 ])
-                report_dir = self.root / "pipeline" / "results" / f"{provider}-test-model"
+                report_dir = self.root / "verifier-pipeline" / "results" / f"{provider}-test-model"
                 rows = self.read_rows(report_dir / "results.csv")
                 self.assertEqual([(row["input_line"], row["stage"], row["status"]) for row in rows], [
                     ("1", "extraction", "extracted"),

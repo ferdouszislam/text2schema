@@ -59,6 +59,9 @@ def configured_input_record_count(config_path: str | Path | None = None) -> int:
 
 
 def _read_prompt(path: Path) -> str:
+    previous_prompt_directory = _ROOT / "pipeline" / "prompts"
+    if path.is_relative_to(previous_prompt_directory) and not path.exists():
+        path = _ROOT / "verifier-pipeline" / "prompts" / path.relative_to(previous_prompt_directory)
     prompt = path.read_text(encoding="utf-8")
     if not prompt.strip():
         raise ValueError(f"The prompt file {path} is empty.")
@@ -68,7 +71,7 @@ def _read_prompt(path: Path) -> str:
 def _create_run_directory(
     model: str, *, debug: bool, record_range: tuple[int, int] | None = None,
 ) -> Path:
-    results_root = _ROOT / "pipeline" / "results"
+    results_root = _ROOT / "verifier-pipeline" / "results"
     if debug:
         results_root /= "debug"
     results_root.mkdir(parents=True, exist_ok=True)

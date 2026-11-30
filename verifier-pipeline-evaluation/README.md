@@ -1,13 +1,13 @@
-# Pipeline evaluation
+# Verifier pipeline evaluation
 
-Evaluate saved runs in `pipeline/results/` against the cleaned RSchema DDL.
+Evaluate saved runs in `verifier-pipeline/results/` against the cleaned RSchema DDL.
 
 ## Run
 
 From the repository root, use the [project's Python environment](../README.md).
 
 ```bash
-.venv/bin/python pipeline-evaluation/evaluate.py
+.venv/bin/python verifier-pipeline-evaluation/evaluate.py
 ```
 
 The default run evaluates every model folder except `debug`. To select specific
@@ -25,7 +25,7 @@ EVALUATION_OPENAI_API_KEY=
 ```
 
 With similarity enabled, supply an OpenAI API key. The judge first checks
-`pipeline-evaluation/.cache/similarity.sqlite3` and sends only uncached pairs to
+`verifier-pipeline-evaluation/.cache/similarity.sqlite3` and sends only uncached pairs to
 OpenAI in batches. It saves both similar and dissimilar decisions so later
 runs can reuse them. Shell environment values override `.env` values.
 
@@ -48,7 +48,7 @@ To regenerate the charts and tables from a saved run, replace `TIMESTAMP` with i
 directory name.
 
 ```bash
-.venv/bin/python pipeline-evaluation/render_reports.py pipeline-evaluation/results/TIMESTAMP
+.venv/bin/python verifier-pipeline-evaluation/render_reports.py verifier-pipeline-evaluation/results/TIMESTAMP
 ```
 
 See the [script and metric definitions](EVALUATION-EXPLAINED.md).

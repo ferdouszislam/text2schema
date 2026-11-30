@@ -1,4 +1,4 @@
-# Text-to-schema pipeline
+# Text-to-schema verifier pipeline
 
 The pipeline reads database specifications from JSONL, extracts facts, and revises proposed schemas using verification feedback. It generates SQLite `CREATE TABLE` statements for each proposal it can translate and records model prompts, responses, token usage, and elapsed times in two CSVs. [Pipeline explained](PIPELINE-EXPLAINED.md)
 
@@ -42,7 +42,7 @@ Set `debug=true` in the root `.env` and omit the range flags.
 python run_pipeline.py
 ```
 
-Debug mode runs the longest, shortest, and middle valid specifications by word count, in that order, using the configured model and schema proposal limit. If only one or two valid specifications are available, it runs each once. It saves both CSVs under `pipeline/results/debug/<model-name>/`. [Debug mode details](PIPELINE-EXPLAINED.md#debug-mode)
+Debug mode runs the longest, shortest, and middle valid specifications by word count, in that order, using the configured model and schema proposal limit. If only one or two valid specifications are available, it runs each once. It saves both CSVs under `verifier-pipeline/results/debug/<model-name>/`. [Debug mode details](PIPELINE-EXPLAINED.md#debug-mode)
 
 The input is UTF-8 JSONL with one JSON object per line. The default fields match the cleaned RSchema records. `question` holds the specification and `id` identifies the record in the results.
 
@@ -80,13 +80,13 @@ Edit the selected prompt files to change the model instructions. The pipeline fi
 
 ## Read the results
 
-Full runs save both CSVs under `pipeline/results/<model-name>/`, replacing characters such as `/` and `:` in the selected model name with hyphens. For example, `qwen3:8b` first uses `pipeline/results/qwen3-8b/`. If that folder exists, the launcher tries `pipeline/results/qwen3-8b-1/`, `pipeline/results/qwen3-8b-2/`, and so on until it finds an unused name. Debug runs use their own numbered folders under `pipeline/results/debug/`.
+Full runs save both CSVs under `verifier-pipeline/results/<model-name>/`, replacing characters such as `/` and `:` in the selected model name with hyphens. For example, `qwen3:8b` first uses `verifier-pipeline/results/qwen3-8b/`. If that folder exists, the launcher tries `verifier-pipeline/results/qwen3-8b-1/`, `verifier-pipeline/results/qwen3-8b-2/`, and so on until it finds an unused name. Debug runs use their own numbered folders under `verifier-pipeline/results/debug/`.
 
-A Qwen run with `PIPELINE_QWEN_THINKING=true` adds `-te` to its model folder name before any run counter or range suffix. This applies to full, ranged, and debug runs. For example, a full run for `qwen3.5:9b-q4_K_M` saves to `pipeline/results/qwen3.5-9b-q4_K_M-te/`.
+A Qwen run with `PIPELINE_QWEN_THINKING=true` adds `-te` to its model folder name before any run counter or range suffix. This applies to full, ranged, and debug runs. For example, a full run for `qwen3.5:9b-q4_K_M` saves to `verifier-pipeline/results/qwen3.5-9b-q4_K_M-te/`.
 
-For a model named `debug` in any capitalization, full runs start at suffix `-1` because `pipeline/results/debug/` holds debug runs.
+For a model named `debug` in any capitalization, full runs start at suffix `-1` because `verifier-pipeline/results/debug/` holds debug runs.
 
-Range runs end their folder name with the inclusive bounds, such as `pipeline/results/qwen3-8b-1_94/`. If the folder already exists, the launcher puts the run counter before the bounds, as in `pipeline/results/qwen3-8b-1-1_94/`.
+Range runs end their folder name with the inclusive bounds, such as `verifier-pipeline/results/qwen3-8b-1_94/`. If the folder already exists, the launcher puts the run counter before the bounds, as in `verifier-pipeline/results/qwen3-8b-1-1_94/`.
 
 - `results.csv` records extraction at iteration `0`, schema proposals from iteration `1` onward, and any record-level errors. Schema rows include reported token counts, feedback, and any generated SQL in `create_queries`. Three consecutive rejected proposals trigger `early-stop` when their relation names, attributes per relation, and declared primary keys match, regardless of relation or attribute order.
 - `extraction_results.csv` records extraction attempts, including the attribute names, SQLite types, FDs, and reported extraction token counts.
@@ -99,7 +99,7 @@ Use `spec_id` and `input_line` to match rows across the reports. Both files reco
 
 Two folders hold baselines made from the saved `qwen3.8-27b-q8_0` run, with no new LLM call. They use the same CSV columns.
 
-- `qwen3.8-27b-q8_0-oneshot` keeps the extraction and the first schema proposal of each specification. A proposal that passes the verifier is `verified`; any other is `early-stop`.
-- `qwen3.8-27b-q8_0-bernstein` keeps the extraction, then builds the schema with Bernstein's 3NF synthesis from the extracted attributes, types, and FDs (minimal cover, one relation per left side, a key relation if no relation holds a key). The verifier checks it with the same FDs. Its LLM time is the extraction call only.
+- The one-shot baseline keeps the extraction and the first schema proposal of each specification. A proposal that passes the verifier is `verified`; any other is `early-stop`. [One-shot results](../base-pipeline/results/qwen3.8-27b-q8_0/)
+- The Bernstein baseline keeps the extraction, then builds the schema with Bernstein's 3NF synthesis from the extracted attributes, types, and FDs (minimal cover, one relation per left side, a key relation if no relation holds a key). The verifier checks it with the same FDs. Its LLM time is the extraction call only. [Bernstein results](../bernstein-pipeline/results/qwen3.8-27b-q8_0/)
 
-Two more folders hold the contract pipeline from [thromel/text2schema](https://github.com/thromel/text2schema), run with the same model and thinking off: `qwen3.8-27b-q8_0-contract` (one LLM call returns the attributes, keys, foreign keys, and rules, and a compiler writes the SQL) and `qwen3.8-27b-q8_0-contract-nf` (the same, then a normal-form loop with this repository's extraction prompt and verifier, at most 3 proposals). Columns they do not produce are empty. See the [rubric evaluation guide](../rubric-evaluation/README.md).
+The contract pipeline uses the same model with thinking off. The contract run makes one LLM call for attributes, keys, foreign keys, and rules, then a compiler writes the SQL. The normal-form variant follows compilation with this repository's extraction prompt and verifier, with at most three proposals. Columns the contract runs do not produce are empty. [Contract results](../contract-pipeline/results/) · [thromel/text2schema](https://github.com/thromel/text2schema)

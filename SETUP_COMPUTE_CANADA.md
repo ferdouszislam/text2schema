@@ -24,13 +24,15 @@ git clone https://github.com/ferdouszislam/text2schema.git
 cd text2schema
 ```
 
-Use an up-to-date checkout on Fir. If the array changes are still local, run this from the project root on your computer to transfer the updated launchers and Python files to an existing Fir checkout.
+Use an up-to-date checkout on Fir. If the pipeline changes are still local, run this from the project root on your computer to transfer the launchers, Python files, and prompts to an existing Fir checkout.
 
 ```bash
-fir_project=YOUR_FIR_USERNAME@fir.alliancecan.ca:scratch/text2schema
+fir_login=YOUR_FIR_USERNAME@fir.alliancecan.ca
+fir_project="${fir_login}:scratch/text2schema"
 scp run_fir_qwen_27b.slurm run_fir_qwen_35b.slurm run_fir_qwen_9b.slurm \
-    fir_slurm_shared.sh run_pipeline.py "$fir_project/"
-scp pipeline/batch.py "$fir_project/pipeline/"
+    fir_slurm_shared.sh run_pipeline.py pipeline.py .env.example "$fir_project/"
+tar -cf - verifier-pipeline/*.py verifier-pipeline/prompts |
+    ssh "$fir_login" 'tar -xf - -C "$SCRATCH/text2schema"'
 ```
 
 ## 2. Create the Python environment on Fir
@@ -54,11 +56,11 @@ test -f .env || cp .env.example .env
 nano .env
 ```
 
-Set `debug=false` in `.env` before submitting the arrays. The example configuration points to the 375-record cleaned RSchema dataset and the two prompt files included in the clone. It allows up to three schema proposals per record and sets a 300-second timeout per model request. [Example configuration](.env.example) · [Pipeline documentation](pipeline/README.md)
+Set `debug=false` in `.env` before submitting the arrays. The example configuration points to the 375-record cleaned RSchema dataset and the two prompt files in `verifier-pipeline/prompts/`. If you reuse an existing `.env`, update `PIPELINE_EXTRACTION_PROMPT` and `PIPELINE_SCHEMA_PROMPT` to point to the current prompt paths. The example allows up to three schema proposals per record and sets a 300-second timeout per model request. [Example configuration](.env.example) · [Pipeline documentation](verifier-pipeline/README.md)
 
 The scripts supply the Ollama backend, model tag, and loopback endpoint. Each task reads the rest of the configuration from `.env` when it starts. Keep the checkout, input dataset, `.env`, and prompts fixed while tasks are queued or running so every task uses the same inputs and range boundaries.
 
-All three Fir Qwen models run with thinking disabled by default (`PIPELINE_QWEN_THINKING=false`). Set `PIPELINE_QWEN_THINKING=true` in the project's `.env` on Fir to enable thinking for extraction and every schema proposal. For example, a 27B task with thinking enabled covering records 1–94 writes to `pipeline/results/qwen3.8-27b-q8_0-te-1_94/`.
+All three Fir Qwen models run with thinking disabled by default (`PIPELINE_QWEN_THINKING=false`). Set `PIPELINE_QWEN_THINKING=true` in the project's `.env` on Fir to enable thinking for extraction and every schema proposal. For example, a 27B task with thinking enabled covering records 1–94 writes to `verifier-pipeline/results/qwen3.8-27b-q8_0-te-1_94/`.
 
 ## 4. Find or install Ollama on Fir
 
@@ -147,16 +149,16 @@ Each task logs its model, record range, and separate Ollama log at startup. Pres
 sacct -j "$array_job_id" --format=JobID,State,ExitCode,Elapsed
 ```
 
-Each completed task publishes `results.csv` and `extraction_results.csv` in its own directory, such as `pipeline/results/qwen3.8-27b-q8_0-1_94/`. The reports retain the original input IDs and line numbers. A repeated range gets a run counter before the range suffix. A task can finish with unverified records or per-record errors, so check both CSVs. A model download failure or a fatal pipeline error fails that task. [Pipeline results guide](pipeline/README.md#read-the-results)
+Each completed task publishes `results.csv` and `extraction_results.csv` in its own directory, such as `verifier-pipeline/results/qwen3.8-27b-q8_0-1_94/`. The reports retain the original input IDs and line numbers. A repeated range gets a run counter before the range suffix. A task can finish with unverified records or per-record errors, so check both CSVs. A model download failure or a fatal pipeline error fails that task. [Pipeline results guide](verifier-pipeline/README.md#read-the-results)
 
 ## 7. Download the results to your computer
 
-After the arrays you submitted finish, run these commands on Fir to create a ZIP of the entire `pipeline/results/` folder. The command prints the archive filename when it finishes.
+After the arrays you submitted finish, run these commands on Fir to create a ZIP of the entire `verifier-pipeline/results/` folder. The command prints the archive filename when it finishes.
 
 ```bash
 cd "$SCRATCH/text2schema"
 archive="text2schema-results-$(date +%Y%m%d-%H%M%S).zip"
-zip -r "$archive" pipeline/results && printf '%s\n' "$archive"
+zip -r "$archive" verifier-pipeline/results && printf '%s\n' "$archive"
 ```
 
 In a terminal on your computer, go to the directory where you want to save the results. Replace `ARCHIVE_NAME.zip` with the filename printed on Fir and `YOUR_FIR_USERNAME` with your Alliance login.
@@ -166,7 +168,7 @@ archive=ARCHIVE_NAME.zip
 scp "YOUR_FIR_USERNAME@fir.alliancecan.ca:scratch/text2schema/$archive" .
 ```
 
-To extract the ZIP into a local folder named after the archive, run the following in the same terminal. The extracted folder contains `pipeline/results/`.
+To extract the ZIP into a local folder named after the archive, run the following in the same terminal. The extracted folder contains `verifier-pipeline/results/`.
 
 ```bash
 unzip "$archive" -d "${archive%.zip}"

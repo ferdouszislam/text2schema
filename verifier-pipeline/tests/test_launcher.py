@@ -27,7 +27,7 @@ class LauncherTests(unittest.TestCase):
         self.directory = Path(self.enterContext(TemporaryDirectory())).resolve()
         self.config = self.directory / ".env"
         self.input = self.directory / "specs.jsonl"
-        self.report_root = self.directory / "pipeline" / "results"
+        self.report_root = self.directory / "verifier-pipeline" / "results"
         self.report_dir = self.report_root / "test-model"
         self.debug_report_root = self.report_root / "debug"
         self.debug_report_dir = self.debug_report_root / "test-model"
@@ -81,6 +81,15 @@ class LauncherTests(unittest.TestCase):
         script = self.directory / "run_pipeline.py"
         script.write_bytes(Path(launcher.__file__).read_bytes())
         return script
+
+    def test_legacy_prompt_paths_resolve_in_the_renamed_folder(self):
+        prompt_directory = self.directory / "verifier-pipeline" / "prompts"
+        prompt_directory.mkdir(parents=True)
+        prompt = self.extraction_prompt.rename(prompt_directory / self.extraction_prompt.name)
+        previous_path = self.directory / "pipeline" / "prompts" / prompt.name
+
+        with patch.object(launcher, "_ROOT", self.directory):
+            self.assertEqual(launcher._read_prompt(previous_path), prompt.read_text(encoding="utf-8"))
 
     def test_debug_cli_samples_longest_shortest_and_middle_in_separate_reports(self):
         self.configure(debug="TrUe")

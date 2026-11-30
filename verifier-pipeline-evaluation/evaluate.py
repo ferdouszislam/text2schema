@@ -22,7 +22,7 @@ from schema_matches import extract_schema, score_schema_pairs
 from similarity import SimilarityJudge
 
 
-PIPELINE_RESULTS = ROOT / "pipeline/results"
+PIPELINE_RESULTS = ROOT / "verifier-pipeline" / "results"
 TARGET_DATASET = ROOT / "dataset/RSchema/preprocessing/results/cleaned.jsonl"
 RESULTS = MODULE_DIR / "results"
 MAX_SCHEMA_ATTEMPTS = 10

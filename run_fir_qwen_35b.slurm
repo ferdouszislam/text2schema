@@ -5,7 +5,7 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --gpus=h100:1
 #SBATCH --mem=48G
-#SBATCH --time=1-00:00:00
+#SBATCH --time=08:00:00
 #SBATCH --array=0-3%4
 #SBATCH --output=%x-%A_%a.log
 

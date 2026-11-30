@@ -12,8 +12,8 @@ from textwrap import wrap
 
 
 MATCH_REPORTS = (
-    ("table_matching.png", "Mean table match by model", "mean_table_match_pct"),
-    ("column_matching.png", "Mean column match by model", "mean_column_match_pct"),
+    ("table_matching.png", "Mean table match", "mean_table_match_pct"),
+    ("column_matching.png", "Mean column match", "mean_column_match_pct"),
 )
 MATCH_METHODS = {"exact": "Exact match", "similarity": "With similarity check"}
 TABLE_REPORTS = (
@@ -33,21 +33,33 @@ TABLE_REPORTS = (
 )
 
 
-def write_table(path, title, key, columns, summary):
-    headers = ["Model", *(label for _, label in columns)]
+def _code_cell(value):
+    name = html.escape(value).replace("|", "&#124;")
+    name = name.replace("\n", " ").replace("\r", " ")
+    return f"<code>{name}</code>"
+
+
+def write_table(path, title, key, columns, runs, *, labels=(("model", "Model"),), show_count=False):
+    count_header = ["Specifications"] if show_count else []
+    headers = [*(label for _, label in labels), *count_header, *(label for _, label in columns)]
+    alignment = ["---"] * len(labels) + ["---:"] * (len(count_header) + len(columns))
     rows = [
         f"# {title}",
         "",
         "| " + " | ".join(headers) + " |",
-        "| " + " | ".join(["---", *(["---:"] * len(columns))]) + " |",
+        "| " + " | ".join(alignment) + " |",
     ]
-    for model in summary["models"]:
-        name = html.escape(model["model"]).replace("|", "&#124;")
-        name = name.replace("\n", " ").replace("\r", " ")
-        values = [model[key][field] for field, _ in columns]
-        cells = [f"<code>{name}</code>", *("—" if value is None else f"{value:,.2f}" for value in values)]
+    has_missing_values = False
+    for run in runs:
+        cells = [_code_cell(run[field]) for field, _ in labels]
+        if show_count:
+            cells.append(f"{run['record_count']:,}")
+        for field, _ in columns:
+            value = run[key][field]
+            has_missing_values |= value is None
+            cells.append("—" if value is None else f"{value:,.2f}")
         rows.append("| " + " | ".join(cells) + " |")
-    if any(model[key][field] is None for model in summary["models"] for field, _ in columns):
+    if has_missing_values:
         rows.extend(("", "— indicates that no measurement was available."))
     path.write_text("\n".join(rows) + "\n", encoding="utf-8")
 
@@ -131,6 +143,18 @@ def plot_grouped_bars(path, categories, model_values, *, xlabel, title, percenta
                 del os.environ[name]
 
 
+def plot_matching_reports(results_dir, runs, *, legend_key, category):
+    for filename, title, key in MATCH_REPORTS:
+        plot_grouped_bars(
+            results_dir / filename,
+            list(MATCH_METHODS.values()),
+            [(run[legend_key], [run[key][method] for method in MATCH_METHODS]) for run in runs],
+            xlabel="Matching method",
+            title=f"{title} by {category}",
+            percentages=True,
+        )
+
+
 def render_reports(results_dir):
     summary = json.loads((results_dir / "evaluation_metrics.json").read_text(encoding="utf-8"))
     models = summary["models"]
@@ -138,17 +162,8 @@ def render_reports(results_dir):
         raise ValueError("No model summaries to render")
 
     for filename, title, key, columns in TABLE_REPORTS:
-        write_table(results_dir / filename, title, key, columns, summary)
-
-    for filename, title, key in MATCH_REPORTS:
-        plot_grouped_bars(
-            results_dir / filename,
-            list(MATCH_METHODS.values()),
-            [(model["model"], [model[key][method] for method in MATCH_METHODS]) for model in models],
-            xlabel="Matching method",
-            title=title,
-            percentages=True,
-        )
+        write_table(results_dir / filename, title, key, columns, models)
+    plot_matching_reports(results_dir, models, legend_key="model", category="model")
 
     bins = summary["required_iteration_bins"]
     plot_grouped_bars(

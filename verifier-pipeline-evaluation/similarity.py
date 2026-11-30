@@ -4,6 +4,7 @@ from collections.abc import Iterator, Sequence
 import hashlib
 import json
 import logging
+import os
 from pathlib import Path
 
 from pipeline.llm import LLMClient, LLMError
@@ -182,3 +183,20 @@ class SimilarityJudge:
             {"kind": kind, "generated": generated, "target": target, "match": decision}
             for (kind, generated, target), decision in self._decisions.items()
         ]
+
+
+def similarity_judge_from_env(*, enabled: bool | None = None) -> tuple[SimilarityJudge | None, str | None]:
+    """Build the configured judge after the caller loads its environment."""
+    if enabled is None:
+        setting = os.getenv("EVALUATION_ENABLE_SIMILARITY", "").strip().lower()
+        if setting not in {"", "false", "true"}:
+            raise ValueError("EVALUATION_ENABLE_SIMILARITY must be true or false.")
+        enabled = setting == "true"
+    if not enabled:
+        return None, None
+
+    model = os.getenv("EVALUATION_SIMILARITY_MODEL", "").strip()
+    api_key = os.getenv("EVALUATION_OPENAI_API_KEY", "").strip()
+    if not model or not api_key:
+        raise ValueError("Set EVALUATION_SIMILARITY_MODEL and EVALUATION_OPENAI_API_KEY in .env.")
+    return SimilarityJudge(model, api_key), model

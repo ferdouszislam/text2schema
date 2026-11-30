@@ -1,0 +1,44 @@
+# Cross-pipeline evaluation
+
+Compare saved pipeline runs against the [cleaned RSchema dataset](../dataset/RSchema/preprocessing/results/cleaned.jsonl).
+From the repository root, use the [project's Python environment](../README.md).
+
+```bash
+.venv/bin/python cross-pipeline-evaluation/evaluate.py \
+  --run base-pipeline/results/qwen3.8-27b-q8_0 'Qwen Base' 'Base' \
+  --run bernstein-pipeline/results/qwen3.8-27b-q8_0 'Qwen Bernstein' 'Bernstein' \
+  --run contract-pipeline/results/qwen3.8-27b-q8_0-contract 'Qwen Contract' 'Contract' \
+  --run verifier-pipeline/results/qwen3.8-27b-q8_0 'Qwen Verifier' 'Verifier' \
+  --run verifier-pipeline/results/openai-gpt-4o-mini 'GPT-4o mini Verifier' 'Verifier'
+```
+
+Repeat `--run FOLDER ALIAS PIPELINE` for each model result folder. `FOLDER`
+can be an absolute path or a path relative to your working directory. Its last
+component is the model name in the reports. Use a distinct `ALIAS` for each
+run so the bars are identifiable in the chart legends. Reuse a `PIPELINE`
+name for runs from the same pipeline. The reports follow the command-line order.
+
+Each folder must contain a `results.csv` with the
+[verifier pipeline event format](../verifier-pipeline/README.md).
+If `extraction_results.csv` is also present, the evaluator uses its extraction
+token counts where the main CSV has blanks. Each run is averaged over the
+specifications in its own CSV. The Markdown reports show the sample size.
+
+By default, similarity matching follows `EVALUATION_ENABLE_SIMILARITY` in the
+project environment. Pass `--similarity` to enable it or `--no-similarity` for
+an exact-only run. Similarity uses `EVALUATION_SIMILARITY_MODEL` and
+`EVALUATION_OPENAI_API_KEY`, and shares the verifier evaluation's cache.
+With similarity disabled, the comparison bars for that metric show `N/A`.
+
+Each evaluation writes a UTC timestamp directory under `cross-pipeline-evaluation/results/`.
+Use `--output-root DIRECTORY` to change its parent.
+
+| File | Contents |
+| --- | --- |
+| `table_matching.png` | Mean percentage of target tables matched per specification |
+| `column_matching.png` | Mean percentage of all target columns matched per specification, with comparisons scoped to paired tables |
+| `timings.md` | Mean total, local processing, and LLM response seconds per specification |
+| `token_consumption.md` | Mean input, output, and total tokens per specification |
+
+See [how the cross-pipeline metrics are calculated](EVALUATION-EXPLAINED.md)
+for the matching formulas, resource measurements, and treatment of missing data.

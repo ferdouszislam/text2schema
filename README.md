@@ -18,6 +18,9 @@ settings, prompt files, and the CSV results.
 The [verifier pipeline evaluation guide](verifier-pipeline-evaluation/README.md) shows how to turn
 saved runs into verification charts and schema matching, token, and timing tables.
 
+The [cross-pipeline evaluation guide](cross-pipeline-evaluation/README.md) shows how to compare
+schema matching, tokens, and timing across selected pipeline and model runs.
+
 The [Z3 verifier guide](verifier/README.md) shows how to verify a proposed relational
 schema and use the feedback to refine it.
 

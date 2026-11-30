@@ -2,13 +2,19 @@
 
 Compare saved pipeline runs against the [cleaned RSchema dataset](../dataset/RSchema/preprocessing/results/cleaned.jsonl).
 From the repository root, use the [project's Python environment](../README.md).
+Build the [baseline from saved verifier results](../base-from-verifier-pipeline/README.md)
+before running this comparison.
 
 ```bash
+python3 base-from-verifier-pipeline/run.py
 .venv/bin/python cross-pipeline-evaluation/evaluate.py \
-  --run base-pipeline/results/qwen3.8-27b-q8_0 'Qwen Base' 'Base' \
+  --run base-from-verifier-pipeline/results/qwen3.8-27b-q8_0 'Qwen First Proposal' 'Base from Verifier' \
   --run bernstein-pipeline/results/qwen3.8-27b-q8_0 'Qwen Bernstein' 'Bernstein' \
   --run contract-pipeline/results/qwen3.8-27b-q8_0-contract 'Qwen Contract' 'Contract' \
   --run verifier-pipeline/results/qwen3.8-27b-q8_0 'Qwen Verifier' 'Verifier' \
+  --run base-from-verifier-pipeline/results/qwen3.8-27b-q8_0-te 'Qwen Thinking First Proposal' 'Base from Verifier' \
+  --run verifier-pipeline/results/qwen3.8-27b-q8_0-te 'Qwen Thinking Verifier' 'Verifier' \
+  --run base-from-verifier-pipeline/results/openai-gpt-4o-mini 'GPT-4o mini First Proposal' 'Base from Verifier' \
   --run verifier-pipeline/results/openai-gpt-4o-mini 'GPT-4o mini Verifier' 'Verifier'
 ```
 

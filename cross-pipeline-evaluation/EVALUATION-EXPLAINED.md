@@ -13,6 +13,10 @@ specifications present in that run's CSV. The `Specifications` column reports
 that count, including errors. Runs covering different input ranges can therefore
 summarize different sets of specifications.
 
+The verifier-derived baseline averages over specifications that reached
+iteration `1`. It scores their first proposal's SQL whether verification accepted
+or rejected it. Timing and token measurements also cover the first proposal.
+
 ## Table and column matching
 
 The evaluator reads the generated table and column names from the final
@@ -58,7 +62,7 @@ recorded consumption.
 
 | Column | Per-specification measurement |
 | --- | --- |
-| Total (s) | `pipeline_total_seconds` from the final event, or the sum of every event's `elapsed_seconds` when the final total is blank and all event durations are available |
+| Total (s) | `pipeline_total_seconds` from the final event when present, or the sum of event `elapsed_seconds` when every duration is available. Specifications with only schema events use the sum of those events because the cumulative total can include extraction. |
 | LLM response (s) | Sum of `llm_seconds` across extraction and schema events when every such event supplies a value. The recorded times can include request delays, retries, and batch waits. |
 | Local processing (s) | Total time minus LLM response time when both are available. This includes work such as parsing, SQL generation, verification, and bookkeeping. |
 

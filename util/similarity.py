@@ -8,10 +8,9 @@ import os
 from pathlib import Path
 
 from pipeline.llm import LLMClient, LLMError
-from similarity_cache import PairKey, SimilarityCache
+from util.similarity_cache import DEFAULT_CACHE_PATH, PairKey, SimilarityCache
 
 
-DEFAULT_CACHE_PATH = Path(__file__).resolve().parent / ".cache" / "similarity.sqlite3"
 _LOGGER = logging.getLogger(__name__)
 _JUDGING_RULES = (
     "Judge whether each generated and target database identifier names the same concept or role. "

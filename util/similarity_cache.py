@@ -1,4 +1,4 @@
-"""Persist valid similarity decisions between evaluation runs."""
+"""Persist LLM similarity decisions for both evaluation pipelines."""
 
 from collections.abc import Iterable, Iterator, Sequence
 from contextlib import closing, contextmanager
@@ -6,6 +6,10 @@ from pathlib import Path
 import sqlite3
 
 
+# Keep the original database path so both evaluators reuse existing decisions.
+DEFAULT_CACHE_PATH = (
+    Path(__file__).resolve().parents[1] / "verifier-pipeline-evaluation" / ".cache" / "similarity.sqlite3"
+)
 PairKey = tuple[str, str, str]
 
 _CREATE_TABLE = """

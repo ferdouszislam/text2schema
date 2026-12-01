@@ -24,10 +24,11 @@ EVALUATION_SIMILARITY_MODEL=gpt-6-luna
 EVALUATION_OPENAI_API_KEY=
 ```
 
-With similarity enabled, supply an OpenAI API key. The judge first checks
-`verifier-pipeline-evaluation/.cache/similarity.sqlite3` and sends only uncached pairs to
-OpenAI in batches. It saves both similar and dissimilar decisions so later
-runs can reuse them. Shell environment values override `.env` values.
+With similarity enabled, supply an OpenAI API key. Both evaluation scripts use
+the same judge and SQLite database at `verifier-pipeline-evaluation/.cache/similarity.sqlite3`.
+The judge sends only uncached pairs to OpenAI in batches and saves both similar
+and dissimilar decisions for either evaluator to reuse. Shell environment values
+override `.env` values.
 
 ## Results
 

@@ -1,15 +1,13 @@
 import json
 from pathlib import Path
 import re
-import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import similarity
 from pipeline.llm import LLMError, LLMResponse
-from similarity_cache import SimilarityCache
+from util import similarity
+from util.similarity_cache import SimilarityCache
 
 
 def decision_response(*matches):
@@ -124,7 +122,7 @@ class SimilarityCacheTests(unittest.TestCase):
         pairs = [("Film", "Movie"), ("Ticket", "Genre")]
         duplicate_ids = LLMResponse(text='{"decisions":[{"id":1,"match":1},{"id":1,"match":0}]}')
         self.client.side_effect = [duplicate_ids, decision_response(1), LLMResponse(text="")]
-        with self.assertLogs("similarity", "WARNING"), self.assertRaises(LLMError):
+        with self.assertLogs(similarity.__name__, "WARNING"), self.assertRaises(LLMError):
             self.judge()("table", pairs)
         self.assertEqual([batch["pairs"] for batch in self.sent_batches()], [
             [
@@ -145,7 +143,7 @@ class SimilarityCacheTests(unittest.TestCase):
     def test_blank_batch_recovers_when_both_smaller_requests_are_valid(self):
         pairs = [("Film", "Movie"), ("Ticket", "Genre")]
         self.client.side_effect = [LLMResponse(text=""), decision_response(1), decision_response(0)]
-        with self.assertLogs("similarity", "WARNING"):
+        with self.assertLogs(similarity.__name__, "WARNING"):
             self.assertEqual(self.judge()("table", pairs), [1, 0])
         self.assertEqual([len(batch["pairs"]) for batch in self.sent_batches()], [2, 1, 1])
 

@@ -33,7 +33,8 @@ specifications in its own CSV. The Markdown reports show the sample size.
 By default, similarity matching follows `EVALUATION_ENABLE_SIMILARITY` in the
 project environment. Pass `--similarity` to enable it or `--no-similarity` for
 an exact-only run. Similarity uses `EVALUATION_SIMILARITY_MODEL` and
-`EVALUATION_OPENAI_API_KEY`, and shares the verifier evaluation's cache.
+`EVALUATION_OPENAI_API_KEY`. Both evaluation scripts read and write the SQLite
+cache at `verifier-pipeline-evaluation/.cache/similarity.sqlite3`.
 With similarity disabled, the comparison bars for that metric show `N/A`.
 
 Each evaluation writes a UTC timestamp directory under `cross-pipeline-evaluation/results/`.

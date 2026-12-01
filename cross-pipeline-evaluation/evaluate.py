@@ -19,7 +19,7 @@ sys.path[:0] = (str(ROOT), str(ROOT / "verifier-pipeline-evaluation"))
 from render_comparison import render_comparison
 from saved_runs import TARGET_DATASET, read_run, read_targets, summarize_run
 from schema_matches import score_schema_pairs
-from similarity import similarity_judge_from_env
+from util.similarity import similarity_judge_from_env
 
 
 @dataclass(frozen=True)

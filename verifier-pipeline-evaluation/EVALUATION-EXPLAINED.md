@@ -4,8 +4,8 @@
 | --- | --- |
 | `evaluate.py` | Selects model folders, loads the dataset and pipeline reports, computes per-specification and per-model metrics, and saves JSON before rendering |
 | `schema_matches.py` | Extracts table and column names from SQL and pairs exact and similar names |
-| `similarity.py` | Checks the cache first, sends batches of up to 64 uncached same-kind pairs to OpenAI, and validates the binary replies |
-| `similarity_cache.py` | Stores validated decisions across evaluation runs |
+| [`util/similarity.py`](../util/similarity.py) | Checks the cache first, sends batches of up to 64 uncached same-kind pairs to OpenAI, and validates the binary replies |
+| [`util/similarity_cache.py`](../util/similarity_cache.py) | Stores validated decisions for both evaluation pipelines |
 | `render_reports.py` | Reads the saved aggregate JSON and writes four charts and two Markdown tables |
 
 ## Required iterations

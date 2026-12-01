@@ -2,6 +2,7 @@
 
 import csv
 import json
+import logging
 from math import fsum, isfinite, isclose
 from pathlib import Path
 from statistics import fmean
@@ -9,6 +10,7 @@ from statistics import fmean
 from schema_matches import extract_schema
 
 
+logger = logging.getLogger(__name__)
 TARGET_DATASET = Path(__file__).resolve().parent.parent / "dataset/RSchema/preprocessing/results/cleaned.jsonl"
 TOKEN_KINDS = ("input", "output", "total")
 TIME_KINDS = ("total", "python", "llm")
@@ -164,12 +166,23 @@ def read_run(folder, targets, *, terminal_fields=(), terminal_metrics=None):
             ddl = json.loads(terminal["create_queries"]) if status != "error" and terminal["create_queries"] else None
             if ddl is not None and (not isinstance(ddl, list) or not all(isinstance(query, str) for query in ddl)):
                 raise ValueError("Expected create_queries to be a JSON array of SQL statements.")
+            generated_schema = {}
+            if ddl:
+                try:
+                    generated_schema = extract_schema(ddl)
+                except ValueError as error:
+                    if status != "generated":
+                        raise
+                    logger.warning(
+                        "%s, input line %s, ID %r: %s. Scoring this generated schema as zero matches.",
+                        folder, input_line, spec_id, error,
+                    )
             records.append({
                 "spec_id": spec_id,
                 "input_line": input_line,
                 "status": status,
                 **(terminal_metrics(terminal) if terminal_metrics is not None else {}),
-                "generated_schema": extract_schema(ddl) if ddl else {},
+                "generated_schema": generated_schema,
                 "target_schema": targets.get(spec_id),
                 **measure_resources(rows, extractions.get((spec_id, input_line))),
             })

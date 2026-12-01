@@ -143,12 +143,18 @@ def plot_grouped_bars(path, categories, model_values, *, xlabel, title, percenta
                 del os.environ[name]
 
 
-def plot_matching_reports(results_dir, runs, *, legend_key, category):
+def plot_matching_reports(results_dir, runs, *, legend_key, category, similarity_enabled=None):
+    if similarity_enabled is None:
+        # Infer the setting for older summaries that only recorded the scores.
+        similarity_enabled = any(
+            run[key].get("similarity") is not None for run in runs for _, _, key in MATCH_REPORTS
+        )
+    methods = tuple(MATCH_METHODS) if similarity_enabled else ("exact",)
     for filename, title, key in MATCH_REPORTS:
         plot_grouped_bars(
             results_dir / filename,
-            list(MATCH_METHODS.values()),
-            [(run[legend_key], [run[key][method] for method in MATCH_METHODS]) for run in runs],
+            [MATCH_METHODS[method] for method in methods],
+            [(run[legend_key], [run[key][method] for method in methods]) for run in runs],
             xlabel="Matching method",
             title=f"{title} by {category}",
             percentages=True,
@@ -163,7 +169,10 @@ def render_reports(results_dir):
 
     for filename, title, key, columns in TABLE_REPORTS:
         write_table(results_dir / filename, title, key, columns, models)
-    plot_matching_reports(results_dir, models, legend_key="model", category="model")
+    plot_matching_reports(
+        results_dir, models, legend_key="model", category="model",
+        similarity_enabled=summary.get("similarity_enabled"),
+    )
 
     bins = summary["required_iteration_bins"]
     plot_grouped_bars(

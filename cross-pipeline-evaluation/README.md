@@ -35,7 +35,7 @@ project environment. Pass `--similarity` to enable it or `--no-similarity` for
 an exact-only run. Similarity uses `EVALUATION_SIMILARITY_MODEL` and
 `EVALUATION_OPENAI_API_KEY`. Both evaluation scripts read and write the SQLite
 cache at `verifier-pipeline-evaluation/.cache/similarity.sqlite3`.
-With similarity disabled, the comparison bars for that metric show `N/A`.
+With similarity disabled, the matching charts show only `Exact match`.
 
 Each evaluation writes a UTC timestamp directory under `cross-pipeline-evaluation/results/`.
 Use `--output-root DIRECTORY` to change its parent.

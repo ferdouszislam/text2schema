@@ -87,8 +87,8 @@ exact matches. Missing target IDs are reported as errors for non-error
 pipeline outcomes. An input error with an unknown target ID contributes
 0% matching.
 
-The two matching charts group models under `Exact match` and
-`With similarity check`. An unavailable score is marked `N/A`.
+The two matching charts group models under `Exact match`. Similarity-enabled
+runs also show `With similarity check`. An unavailable score is marked `N/A`.
 
 ## Tokens and timing
 

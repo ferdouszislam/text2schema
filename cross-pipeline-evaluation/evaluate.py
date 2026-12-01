@@ -56,7 +56,7 @@ def evaluate(runs, output_root, *, judge=None):
     destination = output_root / started.strftime("%Y-%m-%d_%H-%M-%S-%fZ")
     with TemporaryDirectory(prefix=".evaluation-", dir=output_root) as staged:
         stage = Path(staged)
-        render_comparison(stage, summaries)
+        render_comparison(stage, summaries, similarity_enabled=judge is not None)
         stage.rename(destination)
     return destination
 

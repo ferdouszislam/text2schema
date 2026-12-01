@@ -42,7 +42,7 @@ Each completed run writes a UTC timestamp directory under
 | `similarity_decisions.json` | Unique comparisons used by the run, including decisions retrieved from the cache |
 | `required_iterations.png` | Grouped bar chart of LLM revision counts and unverified outcomes for all evaluated runs |
 | `verification_criteria_failures.png` | Grouped bar chart of formal criterion failures and pre-verifier rejections on final proposals from exhausted and early-stop records |
-| `table_matching.png` and `column_matching.png` | Grouped charts of exact and similarity match percentages for all evaluated models |
+| `table_matching.png` and `column_matching.png` | Exact match percentages for all evaluated models, with a second group when similarity judging is enabled |
 | `token_consumption.md` and `timings.md` | Mean tokens and time per specification |
 
 To regenerate the charts and tables from a saved run, replace `TIMESTAMP` with its

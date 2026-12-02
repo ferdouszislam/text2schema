@@ -106,6 +106,10 @@ def layout(
     """Return the relations, their table names, and per relation the column name of each qname."""
     rels = relations(universe, fds)
     tnames = [_table_name(i, key, names) for i, (_, key) in enumerate(rels)]
+    # A model can give two keys one name (T109, 9b: four tables named Answer_Map); number repeats.
+    # ponytail: Answer_Map_2 could still clash with a given name Answer_Map_2; none seen.
+    tnames = [n if tnames[:i].count(n) == 0 else f"{n}_{tnames[:i].count(n) + 1}"
+              for i, n in enumerate(tnames)]  # fmt: skip
     cols = [_column_names(sorted(attrs, key=lambda q: (q not in key, q))) for attrs, key in rels]
     return rels, tnames, cols
 

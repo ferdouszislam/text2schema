@@ -42,6 +42,15 @@ def test_synthesize_schema_with_foreign_keys() -> None:
     sch.as_contract()
 
 
+def test_repeated_given_names_are_numbered() -> None:
+    attrs = [Attribute(table="r", name=n, dtype="int") for n in ("a", "b", "c", "d")]
+    fds = [(fs("r.a"), fs("r.b")), (fs("r.c"), fs("r.d"))]
+    sch = synthesize(attrs, fds, {fs("r.a"): "Map", fs("r.c"): "Map"})
+    names = [t.name for t in sch.tables]
+    assert len(set(names)) == len(names) and {"Map", "Map_2"} <= set(names)
+    sch.as_contract()
+
+
 def test_no_fds_gives_one_all_key_relation() -> None:
     attrs = [Attribute(table="r", name=n, dtype="text") for n in ("x", "y")]
     sch = synthesize(attrs, [])

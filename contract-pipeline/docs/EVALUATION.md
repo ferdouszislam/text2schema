@@ -152,6 +152,31 @@ points and exact column match by 10.6 (25 / 2 and 44 / 6 items better / worse th
 pass is 0.810 against 0.820 (lost 4, gained 3, p = 1) and strict rises to 0.180. On base GEPA the
 same rule loses 7 items (p = 0.07), so only types_tnames is a candidate for held-out.
 
+## Z3 key witnesses (T110, tuning)
+
+`scripts/t110_key_witness.py` asks whether an event table should be keyed by its references and
+time instead of an ID. T46 (held-out) found that 22% of key errors are a gold key that we dropped.
+Candidate: a table with a foreign key whose primary key is one column the text does not name; the
+candidate key is its foreign-key, date and time columns. Z3 (the two-sided check, k=3) builds rows
+that the contract accepts and the candidate key rejects; the contract model (qwen35-122b) reads
+the text and the rows and answers YES (they can occur) or NO (adopt the candidate). Frozen
+C5-GEPA contracts, 100 tuning items (report: `results/summaries/t110_key_witness.md`).
+
+| variant | strict | no_nn | PK acc | FK acc | strict lost / gained |
+|---|---|---|---|---|---|
+| base | 0.170 | 0.480 | 0.070 | 0.060 | |
+| always (every candidate) | 0.130 | 0.410 | 0.070 | 0.060 | 4 / 0 (p = 0.13) |
+| judged | 0.150 | 0.450 | 0.070 | 0.060 | 2 / 0 (p = 0.50) |
+
+Negative: not used. 24 candidates in 19 items; the judge said NO for 15. The premise fails on
+these tables: the gold keeps an ID in nearly all of them (`Rental_record` by `Record_ID`,
+`Credit_change_record` by `Record_ID`, `Orders` by `Order_ID`), and only `purchase_records`
+(gold key `Supplier_ID, Product_ID, Purchase_Time`) matches the candidate. The judge also leans to
+NO: asked if two rows with the same customer and time can exist, it answers that each combination
+is unique, which is true but does not make it the key the gold uses. So the dropped gold keys of
+T46 are not mainly event tables that we keyed by an ID; the cause must be found first (next: list
+the T46 "gold key dropped" tables with their gold and generated keys).
+
 ## Labels made by a person so far
 
 | File | What | Who |

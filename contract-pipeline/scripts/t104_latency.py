@@ -56,6 +56,7 @@ from t2s.verify.check import check
 MODEL = os.environ.get("T104_MODEL", "qwen38-27b")
 TAG = os.environ.get("T104_TAG", "")  # "" is the run from a PC through the Aleph gateway
 OUT = Path(f"results/summaries/t104_latency{TAG}.jsonl")
+PIPES = os.environ.get("T104_PIPES", "ours,his").split(",")  # T109: "ours" skips his pipeline
 CLIENT = LLMClient(load_settings(model=MODEL, cache_dir=Path(f"cache/t104{TAG}")))
 REPO = Path("../teammate-text2schema").resolve()  # read only
 CLEAN = REPO / "dataset/RSchema/preprocessing/results/cleaned.jsonl"
@@ -109,8 +110,14 @@ def ours(text: str) -> tuple[list[Stage], Contract | None]:
 
 
 def ours_nf(text: str, base: list[Stage], c: Contract) -> tuple[list[Stage], Contract, str]:
-    """Add the FD extraction and the normal-form loop to the stages of ours."""
+    """Add the FD extraction and the normal-form loop to the stages of ours.
+
+    The last stage, "proposals" (kind "data"), keeps each contract that the loop saw (None for
+    a revision with no contract) and the extracted FDs, so that T109 can write his CSV format
+    without a replay.
+    """
     stages = [dict(x) for x in base]
+    props: list[Contract | None] = [c]
     version, body = load_prompt(Path("prompts/fd_extract_teammate.txt"))
     spec = json.dumps({"database_specification": text}, ensure_ascii=False)
     try:
@@ -125,8 +132,11 @@ def ours_nf(text: str, base: list[Stage], c: Contract) -> tuple[list[Stage], Con
         try:
             new = contract_call(text, view, S.prompts_dir, "contract_gepa").value
         except LLMError:
+            props.append(None)
             return None
-        return new if new and new.attributes else None
+        got = new if new and new.attributes else None
+        props.append(got)
+        return got
 
     t0, before = time.perf_counter(), sum(x["wall_s"] for x in stages)
     final, _, stop = normalize(c, extracted, revise)
@@ -136,6 +146,9 @@ def ours_nf(text: str, base: list[Stage], c: Contract) -> tuple[list[Stage], Con
     if final != c:
         s = local(stages, "compile", lambda: compile_contract(final))
         local(stages, "z3 check", lambda: check(s, final, S.bound_k, S.solver_timeout_s))
+    dumped = [p.model_dump(mode="json") if p else None for p in props]
+    stages.append({"stage": "proposals", "kind": "data", "wall_s": 0.0, "extracted": extracted,
+                   "contracts": dumped})  # fmt: skip
     return stages, final, stop
 
 
@@ -198,8 +211,9 @@ def run(limit: int | None) -> None:
                                to_ddl(compile_contract(final), native=True)))  # fmt: skip
         else:
             rows.append(record(iid, "ours+nf", a, "no schema", ""))
-        h, queries, status = his(text)
-        rows.append(record(iid, "his", h, status, ";\n\n".join(queries)))
+        if "his" in PIPES:
+            h, queries, status = his(text)
+            rows.append(record(iid, "his", h, status, ";\n\n".join(queries)))
         with out.open("a") as f:
             f.writelines(json.dumps(r) + "\n" for r in rows)
 

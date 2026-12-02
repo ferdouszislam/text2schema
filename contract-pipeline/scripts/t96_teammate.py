@@ -1,7 +1,7 @@
 """T96: the teammate's pipeline (github.com/ferdouszislam/text2schema) scored with our judge.
 
 Run: source scripts/env.sh && PYTHONPATH=scripts uv run python scripts/t96_teammate.py [N]
-The teammate's repo must be at ../teammate-text2schema (commit in the report). Their pipeline:
+The teammate's code is the repository root, .. (run from contract-pipeline/). Their pipeline:
 one call extracts attributes, SQLite types and FDs; one call proposes relations with primary
 keys; Python writes CREATE TABLE; their Z3 verifier checks 2NF, 3NF, lossless join and
 dependency preservation; rejected proposals go back to the model with the feedback, at most
@@ -35,7 +35,7 @@ from t2s.ddl import parse_ddl
 from t2s.errors import T2SError
 from t2s.model import Inclusion, Schema
 
-REPO = Path("../teammate-text2schema").resolve()  # read only: nothing is written there
+REPO = Path("..").resolve()  # the repository root (his code); read only: nothing is written there
 sys.dont_write_bytecode = True  # no __pycache__ in the teammate's repo
 OUT = Path("results/summaries/t96_teammate")
 

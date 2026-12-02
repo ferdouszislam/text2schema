@@ -1,7 +1,7 @@
 """T106: baselines from the saved run of Ferdous Islam's pipeline: one-shot and Bernstein.
 
 Run: source scripts/env.sh && PYTHONPATH=scripts uv run python scripts/t106_his_baselines.py
-The run is his own (../teammate-text2schema/pipeline/results/qwen3.8-27b-q8_0, read only):
+The run is his own (../pipeline/results/qwen3.8-27b-q8_0 when it ran, read only):
 qwen3.8-27b-q8_0 on Ollama, thinking off, all 375 items of the cleaned gold, at most 10
 schema proposals. This script makes no pipeline call; it reads his CSV. Each item gives:
   oneshot     his first schema proposal (iteration 1): his extraction call, one schema call,

@@ -2,7 +2,7 @@
 
 Run: source scripts/env.sh && PYTHONPATH=scripts uv run python scripts/t104_latency.py run [N]
      ... t104_latency.py report
-Dataset: the 375 cleaned items of Ferdous Islam (../teammate-text2schema, read only).
+Dataset: the 375 cleaned items of Ferdous Islam (the repository root, .., read only).
 Model: qwen38-27b on the Aleph gateway (the open model of his runs; he served it with Ollama
 on Fir, so his times are not comparable with these). Temperature 0, no reasoning.
 Every call is a real call: the run has its own cache folder (cache/t104), which is empty at
@@ -58,7 +58,7 @@ TAG = os.environ.get("T104_TAG", "")  # "" is the run from a PC through the Alep
 OUT = Path(f"results/summaries/t104_latency{TAG}.jsonl")
 PIPES = os.environ.get("T104_PIPES", "ours,his").split(",")  # T109: "ours" skips his pipeline
 CLIENT = LLMClient(load_settings(model=MODEL, cache_dir=Path(f"cache/t104{TAG}")))
-REPO = Path("../teammate-text2schema").resolve()  # read only
+REPO = Path("..").resolve()  # the repository root (his code); read only
 CLEAN = REPO / "dataset/RSchema/preprocessing/results/cleaned.jsonl"
 Stage = dict[str, Any]
 SETUPS = {"": "client on a PC, model on the Aleph gateway",

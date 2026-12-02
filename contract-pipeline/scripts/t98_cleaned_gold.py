@@ -1,7 +1,7 @@
 """T98: our main results on the teammate's cleaned RSchema gold (375 items).
 
 Run: source scripts/env.sh && PYTHONPATH=scripts uv run python scripts/t98_cleaned_gold.py
-The gold is ../teammate-text2schema/dataset/RSchema/preprocessing/results/cleaned.jsonl (read
+The gold is ../dataset/RSchema/preprocessing/results/cleaned.jsonl (read
 only): their preprocessing keeps 375 of the 381 DDL-backed items and repairs identifiers in
 the SQL of 60. Each record is parsed with our parser (t2s.data.rschema.parse_item), and its
 gold schema is compared with ours. The tuning split stays as it is (the 100 items of
@@ -22,7 +22,7 @@ from tqdm import tqdm  # type: ignore[import-untyped]
 
 from t2s.data.rschema import Item, parse_item
 
-CLEAN = Path("../teammate-text2schema/dataset/RSchema/preprocessing/results/cleaned.jsonl")
+CLEAN = Path("../dataset/RSchema/preprocessing/results/cleaned.jsonl")
 OUT = Path("results/summaries/t98_cleaned_gold.md")
 
 

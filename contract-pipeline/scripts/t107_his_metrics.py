@@ -5,7 +5,7 @@ Run: source scripts/env.sh
        uv run --with z3-solver==4.15.4 python scripts/t107_his_metrics.py build
      PYTHONPATH=scripts:src uv run --with matplotlib --with python-dotenv \\
        python scripts/t107_his_metrics.py eval
-His evaluation (../teammate-text2schema/pipeline-evaluation, read only, imported and run as it
+His evaluation (../pipeline-evaluation when it ran, read only, imported and run as it
 is) reads one folder per pipeline with results.csv and extraction_results.csv in the format of
 his pipeline. "build" writes such folders under results/his_eval/runs/ (no model call):
   his-oneshot     his saved run (qwen3.8-27b-q8_0, thinking off), cut after his first schema

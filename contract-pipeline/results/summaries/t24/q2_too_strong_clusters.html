@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-d19c4a25c538d7559f851db067c97cc3"}, "mark": {"type": "bar"}, "encoding": {"color": {"field": "kind", "type": "nominal"}, "x": {"field": "n", "type": "quantitative"}, "y": {"field": "pattern", "sort": "-x", "type": "nominal"}}, "title": "q2_too_strong_clusters", "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-d19c4a25c538d7559f851db067c97cc3": [{"kind": "NotNull", "pattern": "other", "n": 297, "pct": 27.9}, {"kind": "UNIQUE", "pattern": "name/title", "n": 239, "pct": 22.4}, {"kind": "NotNull", "pattern": "date/time", "n": 119, "pct": 11.2}, {"kind": "UNIQUE", "pattern": "email", "n": 94, "pct": 8.8}, {"kind": "NotNull", "pattern": "phone/number", "n": 55, "pct": 5.2}, {"kind": "UNIQUE", "pattern": "phone/number", "n": 43, "pct": 4.0}, {"kind": "NotNull", "pattern": "status/type", "n": 42, "pct": 3.9}, {"kind": "UNIQUE", "pattern": "other", "n": 32, "pct": 3.0}, {"kind": "UNIQUE", "pattern": "id", "n": 29, "pct": 2.7}, {"kind": "NotNull", "pattern": "name/title", "n": 25, "pct": 2.3}, {"kind": "NotNull", "pattern": "id", "n": 19, "pct": 1.8}, {"kind": "NotNull", "pattern": "amount", "n": 18, "pct": 1.7}, {"kind": "Inclusion", "pattern": "id", "n": 16, "pct": 1.5}, {"kind": "NotNull", "pattern": "email", "n": 16, "pct": 1.5}, {"kind": "PRIMARY KEY", "pattern": "id", "n": 15, "pct": 1.4}, {"kind": "PRIMARY KEY", "pattern": "date/time", "n": 2, "pct": 0.2}, {"kind": "PRIMARY KEY", "pattern": "phone/number", "n": 2, "pct": 0.2}, {"kind": "Inclusion", "pattern": "phone/number", "n": 1, "pct": 0.1}, {"kind": "PRIMARY KEY", "pattern": "other", "n": 1, "pct": 0.1}, {"kind": "UNIQUE", "pattern": "status/type", "n": 1, "pct": 0.1}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

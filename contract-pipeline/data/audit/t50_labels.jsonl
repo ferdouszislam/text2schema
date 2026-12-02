@@ -1,0 +1,141 @@
+{"unit": "67552f0a13602ec03b41aa04#0", "error": "C User.Account_Creation_Time", "label": "SCORER", "note": "created_at/updated_at exist in users; matcher misses Account_ creation and update names"}
+{"unit": "67552f0a13602ec03b41aa04#1", "error": "C User.Account_Update_Time", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#2", "error": "C Property.Property_Creation_Time", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#3", "error": "C Property.Property_Update_Time", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#4", "error": "C Rental_Transaction_Record.Transaction_Creation_Time", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41aa04#5", "error": "C Rental_Transaction_Record.Transaction_Update_Time", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a8eb#0", "error": "C Comment.Comment_ID", "label": "CONV", "note": "text names no comment ID"}
+{"unit": "67552f0a13602ec03b41a8eb#1", "error": "R rule gold forbids: PK comments(commenter_user_id,commented_post_id)", "label": "WRONG", "note": "key allows one comment per user per post; the text does not state that limit"}
+{"unit": "67552f0a13602ec03b41a953#0", "error": "T Role(Operation_permissions, Role_ID, Role_name)", "label": "MISS", "note": "text: roles have different operation permissions; generated keeps role as text and loses permissions"}
+{"unit": "67552f0a13602ec03b41a953#1", "error": "C Supervisory_department.Department_ID", "label": "CONV", "note": "text: departments have a unique name; generated keys on name"}
+{"unit": "67552f0a13602ec03b41a953#2", "error": "C Approval_document.Document_ID", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#3", "error": "C Work_unit.Work_unit_ID", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#4", "error": "C Operation.Operation_content", "label": "SCORER", "note": "operation_details exists; matcher paired it with Operation_ID"}
+{"unit": "67552f0a13602ec03b41a953#5", "error": "C Resource_transaction_record.Record_ID", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#6", "error": "R gold rule not enforced: PK operations_log(operation_details)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#7", "error": "R rule gold forbids: PK supervisory_departments(name)", "label": "SCORER", "note": "gold key Department_ID unmatched, so it is dropped; name key is supported by the text"}
+{"unit": "67552f0a13602ec03b41a953#8", "error": "R rule gold forbids: PK work_units(name)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#9", "error": "R rule gold forbids: PK operations_log(operator_user_id,operation_time)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#10", "error": "R rule gold forbids: PK approval_documents(document_name)", "label": "CONV", "note": "name key on an entity (R1); changed from WRONG after the T52 adjudication"}
+{"unit": "67552f0a13602ec03b41a953#11", "error": "R rule gold forbids: FK work_units(supervisory_department_name) -> supervisory_departments(name)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a953#12", "error": "R rule gold forbids: FK transactions(work_unit_name) -> work_units(name)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a8c0#0", "error": "R rule gold forbids: PK campaign_messages(campaign_id,subscriber_id)", "label": "CONV", "note": "text: status for each subscriber in each campaign; generated key follows the text, gold adds time"}
+{"unit": "67552f0a13602ec03b41a9d6#0", "error": "C Class.Class_ID", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a9d6#1", "error": "C Sports_team.Team_ID", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a9d6#2", "error": "C Student.Building_number", "label": "CONV", "note": "generated models student-dormitory and student-class as link tables; text gives no cardinality"}
+{"unit": "67552f0a13602ec03b41a9d6#3", "error": "C Student.Class_ID", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a9d6#4", "error": "C Student.Dormitory_number", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a9d6#5", "error": "R gold rule not enforced: PK Dormitory(dormitory_number,building_number)", "label": "CONV", "note": "dormitory number alone vs with building; text does not say"}
+{"unit": "67552f0a13602ec03b41a9d6#6", "error": "R rule gold forbids: PK Class(class_name)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a9d6#7", "error": "R rule gold forbids: PK SportsTeam(team_name)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a9d6#8", "error": "R rule gold forbids: PK Dormitory(dormitory_number)", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a9d6#9", "error": "R rule gold forbids: FK StudentTeam(team_name) -> SportsTeam(team_name)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a938#0", "error": "C Log.Log_Last_Modified_Time", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a7f7#0", "error": "T Customer_Credit_Rating(Credit_Rating, Customer_ID)", "label": "CONV", "note": "credit rating as a column of customer vs a 1:1 table"}
+{"unit": "67552f0a13602ec03b41a7f7#1", "error": "T Order_Detail(Order_Detail_ID, Order_ID, Product_ID, Quantity)", "label": "CONV", "note": "text gives one product number and quantity per order; gold normalizes to order lines"}
+{"unit": "67552f0b13602ec03b41aa3d#0", "error": "C Celestial_body.Celestial_ID", "label": "SCORER", "note": ""}
+{"unit": "67552f0b13602ec03b41aa3d#1", "error": "C Observation_record.Celestial_ID", "label": "SCORER", "note": ""}
+{"unit": "67552f0b13602ec03b41aa3d#2", "error": "C Exploration_mission.Celestial_ID", "label": "SCORER", "note": ""}
+{"unit": "67552f0b13602ec03b41aa3d#3", "error": "R gold rule not enforced: PK observation(body_id)", "label": "SCORER", "note": ""}
+{"unit": "67552f0b13602ec03b41aa3d#4", "error": "R rule gold forbids: PK observation(body_id,observation_time)", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a91d#0", "error": "C Meeting.Meeting_ID", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a91d#1", "error": "C Workshop.Workshop_ID", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a91d#2", "error": "C Speaker.Bio", "label": "SCORER", "note": "text says Description; gold calls it Bio"}
+{"unit": "67552f0a13602ec03b41a91d#3", "error": "C Speaker.Speaker_ID", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a91d#4", "error": "C Participant.Discount_Code_ID", "label": "CONV", "note": "text describes participant ticket records; generated keeps them, gold folds them into participant"}
+{"unit": "67552f0a13602ec03b41a91d#5", "error": "C Participant.Ticket_ID", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a91d#6", "error": "R rule gold forbids: PK Meeting(name,date,start_time)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a91d#7", "error": "R rule gold forbids: PK Workshop(name,date,start_time)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a91d#8", "error": "R rule gold forbids: PK Speaker(name,company)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a8aa#0", "error": "T User(Email, Gender, Name, Phone, User_ID)", "label": "GOLD", "note": "text names no user details"}
+{"unit": "67552f0a13602ec03b41a8aa#1", "error": "T Employee(Contact_number, Email, Employee_ID, Gender, Name)", "label": "GOLD", "note": "text names no employees"}
+{"unit": "67552f0a13602ec03b41a8aa#2", "error": "T Technical_solution_feedback(Feedback_content, Feedback_date, Satisfaction, Technical_solution_ID, User_ID, User_suggestion)", "label": "CONV", "note": "text: user feedback is an evaluation dimension; generated keeps it as a column"}
+{"unit": "67552f0a13602ec03b41a8aa#3", "error": "C Technical_solution.Status", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a8aa#4", "error": "C Technical_solution_evaluation.Employee_ID", "label": "GOLD", "note": ""}
+{"unit": "67552f0a13602ec03b41a8aa#5", "error": "C Technical_solution_evaluation.Evaluation_content", "label": "GOLD", "note": "evaluation content is not named"}
+{"unit": "67552f0a13602ec03b41a8aa#6", "error": "C Technical_solution_evaluation.Evaluation_indicators", "label": "GOLD", "note": "evaluation indicators are not named"}
+{"unit": "67552f0a13602ec03b41a8aa#7", "error": "R rule gold forbids: PK evaluation_record(solution_id,evaluation_date)", "label": "GOLD", "note": "gold key includes Employee_ID, which the text does not support"}
+{"unit": "67552f0b13602ec03b41aab6#0", "error": "C Purchase.ISBN", "label": "CONV", "note": "text: unique book ID; gold keys books on ISBN"}
+{"unit": "67552f0b13602ec03b41aab6#1", "error": "R gold rule not enforced: PK Book(isbn)", "label": "CONV", "note": ""}
+{"unit": "67552f0b13602ec03b41aab6#2", "error": "R gold rule not enforced: FK Order(member_username) -> Member(member_id)", "label": "WRONG", "note": "order holds member username with no foreign key to member"}
+{"unit": "67552f0a13602ec03b41a83e#0", "error": "C Working_Employees.Email", "label": "SCORER", "note": "text says contact information; gold invents Email"}
+{"unit": "67552f0a13602ec03b41a83e#1", "error": "C Output_Ore.Output_Time", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a93d#0", "error": "C Customer.Gender", "label": "GOLD", "note": "gender is not in the text"}
+{"unit": "67552f0a13602ec03b41a93d#1", "error": "C Staff.Phone", "label": "GOLD", "note": "staff phone is not in the text"}
+{"unit": "67552f0a13602ec03b41a93d#2", "error": "C Staff.Position", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a93d#3", "error": "C Sales_Product.Operator_ID", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a93d#4", "error": "C Sales_Product.Sales_Time", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a93d#5", "error": "R gold rule not enforced: PK purchase_records(supplier_id,product_id,purchase_date)", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a93d#6", "error": "R gold rule not enforced: FK purchase_records(record_id) -> staff(staff_id)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a93d#7", "error": "R gold rule not enforced: FK order_items(order_id) -> customers(customer_id)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a93d#8", "error": "R rule gold forbids: PK order_items(order_id,product_id)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a93d#9", "error": "R rule gold forbids: PK purchase_records(record_id)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a80b#0", "error": "T Book_editor(Editor_ID, ISBN)", "label": "CONV", "note": "text: record authors and editors per book with ISBN, author ID, editor ID; generated follows it literally"}
+{"unit": "67552f0a13602ec03b41a80b#1", "error": "R gold rule not enforced: PK Book_Author_Editor(isbn,author_id)", "label": "CONV", "note": ""}
+{"unit": "67552f0b13602ec03b41aab0#0", "error": "C Vital_signs.Feature_name", "label": "SCORER", "note": ""}
+{"unit": "67552f0b13602ec03b41aab0#1", "error": "C Monitoring.Feature_name", "label": "SCORER", "note": ""}
+{"unit": "67552f0b13602ec03b41aaa7#0", "error": "T Address(Address, Address_ID, Postal_Code)", "label": "CONV", "note": "gold normalizes address and postal code into a table"}
+{"unit": "67552f0b13602ec03b41aaa7#1", "error": "C Order.Member_ID", "label": "MISS", "note": "order holds username with no link to member"}
+{"unit": "67552f0b13602ec03b41aaa7#2", "error": "R gold rule not enforced: PK OrderDetail(order_id,book_id)", "label": "CONV", "note": "text names Order Detail ID; generated keys on it"}
+{"unit": "67552f0b13602ec03b41aaa7#3", "error": "R rule gold forbids: UQ Book(isbn)", "label": "CONV", "note": ""}
+{"unit": "67552f0b13602ec03b41aa5a#0", "error": "C Notification.Notification_Title", "label": "GOLD", "note": "notification title is not in the text"}
+{"unit": "67552f0b13602ec03b41aa5a#1", "error": "C System_Configuration.Admin_ID", "label": "CONV", "note": ""}
+{"unit": "67552f0b13602ec03b41aa5a#2", "error": "C Document_Management.Admin_ID", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a87e#0", "error": "C Consultation_Record.Doctor_ID", "label": "MISS", "note": "consultation records in a medical system clearly involve a doctor; generated has no doctor link"}
+{"unit": "67552f0a13602ec03b41a87e#1", "error": "R rule gold forbids: PK Consultation_Record(patient_id,consultation_time)", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a7ba#0", "error": "C Dish.Dish_ID", "label": "CONV", "note": "text gives dish name and price only"}
+{"unit": "67552f0a13602ec03b41a7ba#1", "error": "C Order_Details.Dish_ID", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a7ba#2", "error": "R rule gold forbids: PK dish(dish_name)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a9bc#0", "error": "T Prescription(Medicine_Information, Prescription_ID)", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a9bc#1", "error": "C Medicine.Medicine_ID", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a9bc#2", "error": "C Treatment.Patient_ID", "label": "MISS", "note": "treatment record has no patient link; clearly implied"}
+{"unit": "67552f0a13602ec03b41a9bc#3", "error": "C Prescription_Medicine.Prescription_ID", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a9bc#4", "error": "R rule gold forbids: PK Drug(barcode)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a877#0", "error": "T Seat_Template_Layout(occasion, seat_ID, template_ID, time_period)", "label": "CONV", "note": "generated: seat belongs to one template; gold M:N with occasion and time period"}
+{"unit": "67552f0a13602ec03b41a877#1", "error": "C Seat.flag", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a877#2", "error": "C Seat.reservedPurchasedUserID", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a90e#0", "error": "C Customers_Table.Phone", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a90e#1", "error": "C CustomerReviews_Table.ReviewGrade", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a90e#2", "error": "C CustomerReviews_Table.ReviewID", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a90e#3", "error": "R rule gold forbids: PK Evaluation(customer_id,route_id)", "label": "WRONG", "note": "key allows one evaluation per customer per route; text does not state it"}
+{"unit": "67552f0a13602ec03b41a90e#4", "error": "R rule gold forbids: UQ BankAccount(account_number)", "label": "GOLD", "note": "text requires unique account numbers; gold has no such key"}
+{"unit": "67552f0a13602ec03b41a90e#5", "error": "R rule gold forbids: FK Evaluation(customer_id) -> Customer(user_id)", "label": "GOLD", "note": "text states the association; gold has no foreign keys"}
+{"unit": "67552f0a13602ec03b41a90e#6", "error": "R rule gold forbids: FK Evaluation(route_id) -> FlightRoute(route_id)", "label": "GOLD", "note": ""}
+{"unit": "67552f0a13602ec03b41a90e#7", "error": "R rule gold forbids: FK BankAccount(customer_id) -> Customer(user_id)", "label": "GOLD", "note": ""}
+{"unit": "67552f0a13602ec03b41a9d0#0", "error": "C Savings_Institution.Savings_Institution_ID", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a9d0#1", "error": "C Transaction_Record.Maturity_Date", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a9d0#2", "error": "C Transaction_Record.Savings_Institution_ID", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a9d0#3", "error": "R gold rule not enforced: PK Customer(id_number)", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a9d0#4", "error": "R gold rule not enforced: FK Transaction(bank_id) -> Customer(id_number)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a9d5#0", "error": "C Book.Book_Stock", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a8a6#0", "error": "C Company.Creation_Time", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a8a6#1", "error": "C Company.Modification_Time", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a8a6#2", "error": "C User.Company_ID", "label": "CONV", "note": "text gives no user-company link"}
+{"unit": "67552f0a13602ec03b41a8a6#3", "error": "C User.Creation_Time", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a8a6#4", "error": "C User.Modification_Time", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a8a6#5", "error": "C User_Feedback.Creation_Time", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a8a6#6", "error": "R gold rule not enforced: PK feedback(request_id)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a8a6#7", "error": "R rule gold forbids: FK feedback(request_id) -> request_log(request_id)", "label": "SCORER", "note": ""}
+{"unit": "67552f0b13602ec03b41aa22#0", "error": "C Course_Schedule.Class_Location", "label": "GOLD", "note": "course schedule details are not named"}
+{"unit": "67552f0b13602ec03b41aa22#1", "error": "C Course_Schedule.Class_Time", "label": "MISS", "note": "a course schedule without a time is not a schedule; generated stores enrollment only"}
+{"unit": "67552f0b13602ec03b41aa22#2", "error": "R gold rule not enforced: FK course_schedule(student_number) -> teacher(teacher_number)", "label": "SCORER", "note": ""}
+{"unit": "67552f0b13602ec03b41aa22#3", "error": "R rule gold forbids: FK course_schedule(student_number) -> student(student_number)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a7bd#0", "error": "T Customer(Customer_ID, Name, Phone_Number)", "label": "CONV", "note": "text: customer information is a field of feedback"}
+{"unit": "67552f0a13602ec03b41a9fb#0", "error": "C User_Comments.Article_ID", "label": "CONV", "note": "generated uses content_id plus content_type for books and articles"}
+{"unit": "67552f0a13602ec03b41a9fb#1", "error": "C Book_Recommendation.Book_Review", "label": "GOLD", "note": "book review is not in the text"}
+{"unit": "67552f0a13602ec03b41a9fb#2", "error": "C Book_Recommendation.Recommendation_Reason", "label": "GOLD", "note": "recommendation reason is not in the text"}
+{"unit": "67552f0a13602ec03b41a9fb#3", "error": "C Book_Recommendation.Recommender_ID", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a9fb#4", "error": "C Activity_Lottery.Prize_Name", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a9fb#5", "error": "C User_Activity_Participation.Participation_Time", "label": "GOLD", "note": "participation time is not in the text"}
+{"unit": "67552f0a13602ec03b41a9fb#6", "error": "R gold rule not enforced: FK User_Recommendation(content_id) -> Book(book_id)", "label": "CONV", "note": ""}
+{"unit": "67552f0b13602ec03b41aa2e#0", "error": "R gold rule not enforced: PK reservations(user_id,venue_id,reservation_success_time)", "label": "CONV", "note": "key on success time vs start time; text does not say"}
+{"unit": "67552f0b13602ec03b41aa2e#1", "error": "R rule gold forbids: PK reservations(user_id,venue_id,start_time)", "label": "CONV", "note": ""}
+{"unit": "67552f0a13602ec03b41a9d4#0", "error": "T Order_Details(Order_Number, Product_ID, Quantity)", "label": "SCORER", "note": "order_items exists; matcher paired it with Cart_Details"}
+{"unit": "67552f0a13602ec03b41a9d4#1", "error": "C Product.Stock", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a9d4#2", "error": "C Cart.Creation_Time", "label": "GOLD", "note": "cart creation time is not in the text"}
+{"unit": "67552f0a13602ec03b41a9d4#3", "error": "C Order.Order_Time", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a9d4#4", "error": "C Order.Ordering_User", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a9d4#5", "error": "R gold rule not enforced: PK shopping_cart(product_id)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a9d4#6", "error": "R gold rule not enforced: FK order_items(order_id) -> shopping_cart(product_id)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a9d4#7", "error": "R rule gold forbids: FK shopping_cart(product_id) -> products(product_id)", "label": "SCORER", "note": ""}
+{"unit": "67552f0a13602ec03b41a9d4#8", "error": "R rule gold forbids: FK order_items(order_id) -> orders(order_id)", "label": "SCORER", "note": ""}

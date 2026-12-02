@@ -1,0 +1,9 @@
+name = "t2s"
+defaultTargets = ["t2s-compile"]
+
+[[lean_lib]]
+name = "T2S"
+
+[[lean_exe]]
+name = "t2s-compile"
+root = "Main"

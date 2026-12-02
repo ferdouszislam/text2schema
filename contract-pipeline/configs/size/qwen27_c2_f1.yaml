@@ -1,0 +1,4 @@
+name: c2-f1-qwen27
+configuration: C2
+feedback_level: F1
+model: qwen38-27b

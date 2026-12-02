@@ -1,0 +1,20 @@
+revise-v1
+You are a database designer. You wrote the schema below for the requirements below. A verifier checked the schema against the requirements.
+
+Requirements:
+{description}
+
+Your schema:
+```sql
+{ddl}
+```
+
+Verifier result:
+{feedback}
+
+Revise the schema so that it satisfies the requirements. Follow the same rules as before:
+- Write SQLite DDL: one CREATE TABLE statement per table.
+- Use only these column types: INTEGER, TEXT, REAL, DATE, BOOLEAN.
+- State every constraint that the requirements imply: PRIMARY KEY, UNIQUE, FOREIGN KEY ... REFERENCES, NOT NULL.
+- Use letters, digits, and underscores in names. Do not quote names.
+- Put the complete revised DDL in one ```sql code block. Write nothing after the code block.

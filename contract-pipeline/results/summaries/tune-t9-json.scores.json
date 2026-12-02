@@ -1,0 +1,7678 @@
+{
+ "run_id": "tune-t9-json",
+ "configuration": "C2",
+ "feedback_level": "F2",
+ "model": "qwen35-122b",
+ "git_hash": "d672e243822da1cb7d47166d22a3f63fcedaca10",
+ "tag": "m4",
+ "summary": {
+  "items": 100,
+  "scored": 100,
+  "match": {
+   "table_f1": 0.8877036250643062,
+   "table_acc": 0.49,
+   "attr_f1": 0.8064259239477239,
+   "attr_acc": 0.4980270562770563,
+   "pk_acc": 0.7232056277056277,
+   "fk_acc": 0.7007117604617604,
+   "type_acc": 0.7673415290499508,
+   "coverage": 0.8385805336778959
+  },
+  "contract": {
+   "gold_pass_rate": 0.01,
+   "too_weak_rate": 0.07141621287209522,
+   "too_strong_rate": 0.5202726312110969,
+   "gold_pass_rate_no_nn": 0.35,
+   "gold_pass_rate_full": 0.13,
+   "ddl_invalid": 1,
+   "too_weak_rate_no_nn": 0.09283023920523921,
+   "too_strong_rate_no_nn": 0.132076791565922,
+   "too_weak_by_type": {
+    "Key": 0.09498680738786279,
+    "Inclusion": 0.10074626865671642,
+    "NotNull": 0.03180212014134275
+   },
+   "too_strong_by_type": {
+    "Key": 0.17042606516290726,
+    "Inclusion": 0.11721611721611722,
+    "NotNull": 0.7387152777777778
+   },
+   "gold_dropped_mean": 2.53
+  },
+  "sqlite": {
+   "accepted_invalid": 72,
+   "rejected_valid": 951
+  },
+  "extraction": {
+   "precision": 0.3086749171698858,
+   "recall": 0.6710491044880064,
+   "f1": 0.41276039233038836,
+   "llm_fds": 1.5612244897959184
+  },
+  "cost": {
+   "rounds": 2.88,
+   "tokens_in": 2416.53,
+   "tokens_out": 1908.61,
+   "time_s": 74.03209260375064
+  },
+  "status": {
+   "fail": 21,
+   "pass": 77,
+   "error": 2
+  }
+ },
+ "items": [
+  {
+   "item_id": "67552f0a13602ec03b41a7ad",
+   "status": "pass",
+   "cost": {
+    "rounds": 1,
+    "tokens_in": 628,
+    "tokens_out": 953,
+    "time_s": 23.499959000007948
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 1.0,
+    "attr_acc": 1.0,
+    "pk_acc": 1.0,
+    "fk_acc": 1.0,
+    "type_acc": 0.8571428571428571,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": true,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.5,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 8
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 11
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 0,
+    "accepted_invalid": 0,
+    "rejected_valid": 8,
+    "gold_solver_time_s": 0.011170250014401972
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 13
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.15384615384615385,
+     "recall": 1.0,
+     "f1": 0.2666666666666667
+    },
+    "precision": 0.3888888888888889,
+    "recall": 1.0,
+    "f1": 0.56
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a7ba",
+   "status": "pass",
+   "cost": {
+    "rounds": 1,
+    "tokens_in": 562,
+    "tokens_out": 749,
+    "time_s": 35.9008334169921
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.9642857142857143,
+    "attr_acc": 0.75,
+    "pk_acc": 1.0,
+    "fk_acc": 1.0,
+    "type_acc": 0.9285714285714286,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.2222222222222222,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.47368421052631576,
+    "too_weak": {},
+    "too_strong": {
+     "Key": 2,
+     "NotNull": 7
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 3
+    },
+    "n_schema_checked": {
+     "Key": 6,
+     "Inclusion": 3,
+     "NotNull": 10
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 1,
+    "accepted_invalid": 0,
+    "rejected_valid": 9,
+    "gold_solver_time_s": 0.010549083002842963
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 10
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.3333333333333333,
+     "recall": 0.25,
+     "f1": 0.28571428571428575
+    },
+    "Inclusion": {
+     "precision": 0.5,
+     "recall": 0.3333333333333333,
+     "f1": 0.4
+    },
+    "NotNull": {
+     "precision": 0.2,
+     "recall": 0.6666666666666666,
+     "f1": 0.30769230769230765
+    },
+    "precision": 0.26666666666666666,
+    "recall": 0.4,
+    "f1": 0.32
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a7e6",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 2290,
+    "tokens_out": 1726,
+    "time_s": 37.78552754200064
+   },
+   "match": {
+    "table_f1": 0.8000000000000002,
+    "table_acc": 0.0,
+    "attr_f1": 0.76,
+    "attr_acc": 0.6,
+    "pk_acc": 0.8,
+    "fk_acc": 0.8,
+    "type_acc": 0.782608695652174,
+    "coverage": 0.8695652173913043
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.6363636363636364,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 14
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 4,
+     "Inclusion": 2,
+     "NotNull": 16
+    },
+    "gold_dropped": 5,
+    "schema_dropped": 6,
+    "accepted_invalid": 0,
+    "rejected_valid": 14,
+    "gold_solver_time_s": 0.012221582990605384
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "Inclusion": 4,
+     "NotNull": 24
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.8,
+     "recall": 0.8,
+     "f1": 0.8000000000000002
+    },
+    "Inclusion": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "NotNull": {
+     "precision": 0.08333333333333333,
+     "recall": 0.5,
+     "f1": 0.14285714285714285
+    },
+    "precision": 0.24242424242424243,
+    "recall": 0.6153846153846154,
+    "f1": 0.34782608695652173
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a821",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1022,
+    "tokens_out": 941,
+    "time_s": 39.40763008297654
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.9629629629629629,
+    "attr_acc": 0.6666666666666666,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 1.0,
+    "type_acc": 0.9166666666666666,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": true,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.4666666666666667,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 7
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 10
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 1,
+    "accepted_invalid": 0,
+    "rejected_valid": 7,
+    "gold_solver_time_s": 0.008163291990058497
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 12
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.16666666666666666,
+     "recall": 1.0,
+     "f1": 0.2857142857142857
+    },
+    "precision": 0.4117647058823529,
+    "recall": 1.0,
+    "f1": 0.5833333333333334
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a7dc",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1926,
+    "tokens_out": 1168,
+    "time_s": 41.278446416021325
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.9696969696969697,
+    "attr_acc": 0.6666666666666666,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 1.0,
+    "type_acc": 1.0,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.2,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.14285714285714285,
+    "too_strong_rate": 0.5625,
+    "too_weak": {
+     "Key": 1
+    },
+    "too_strong": {
+     "NotNull": 9
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 2,
+     "Inclusion": 2,
+     "NotNull": 12
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 1,
+    "accepted_invalid": 1,
+    "rejected_valid": 9,
+    "gold_solver_time_s": 0.009149249992333353
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 15
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.6666666666666666,
+     "recall": 0.6666666666666666,
+     "f1": 0.6666666666666666
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.13333333333333333,
+     "recall": 1.0,
+     "f1": 0.23529411764705882
+    },
+    "precision": 0.3,
+    "recall": 0.8571428571428571,
+    "f1": 0.4444444444444444
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a823",
+   "status": "pass",
+   "cost": {
+    "rounds": 1,
+    "tokens_in": 552,
+    "tokens_out": 784,
+    "time_s": 19.71545824999339
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.9629629629629629,
+    "attr_acc": 0.6666666666666666,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 1.0,
+    "type_acc": 0.9166666666666666,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.2,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.14285714285714285,
+    "too_strong_rate": 0.5,
+    "too_weak": {
+     "Key": 1
+    },
+    "too_strong": {
+     "NotNull": 7
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 2,
+     "Inclusion": 2,
+     "NotNull": 10
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 1,
+    "accepted_invalid": 1,
+    "rejected_valid": 7,
+    "gold_solver_time_s": 0.007243959000334144
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 13
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.6666666666666666,
+     "recall": 0.6666666666666666,
+     "f1": 0.6666666666666666
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.15384615384615385,
+     "recall": 1.0,
+     "f1": 0.2666666666666667
+    },
+    "precision": 0.3333333333333333,
+    "recall": 0.8571428571428571,
+    "f1": 0.48
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a79f",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 1822,
+    "tokens_out": 1183,
+    "time_s": 48.98140216700267
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.9629629629629629,
+    "attr_acc": 0.6666666666666666,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 1.0,
+    "type_acc": 1.0,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.2,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.14285714285714285,
+    "too_strong_rate": 0.5333333333333333,
+    "too_weak": {
+     "Key": 1
+    },
+    "too_strong": {
+     "NotNull": 8
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 10
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 1,
+    "accepted_invalid": 1,
+    "rejected_valid": 8,
+    "gold_solver_time_s": 0.009923250006977469
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 12
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.6666666666666666,
+     "recall": 0.6666666666666666,
+     "f1": 0.6666666666666666
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.16666666666666666,
+     "recall": 1.0,
+     "f1": 0.2857142857142857
+    },
+    "precision": 0.35294117647058826,
+    "recall": 0.8571428571428571,
+    "f1": 0.5
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a7c8",
+   "status": "pass",
+   "cost": {
+    "rounds": 4,
+    "tokens_in": 3687,
+    "tokens_out": 3403,
+    "time_s": 54.93864312497317
+   },
+   "match": {
+    "table_f1": 0.8333333333333333,
+    "table_acc": 0.0,
+    "attr_f1": 0.9414141414141414,
+    "attr_acc": 0.4,
+    "pk_acc": 0.6,
+    "fk_acc": 0.6,
+    "type_acc": 0.96,
+    "coverage": 0.96
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.2,
+    "too_strong_rate_no_nn": 0.25,
+    "too_weak_rate": 0.2,
+    "too_strong_rate": 0.5238095238095238,
+    "too_weak": {
+     "Inclusion": 2,
+     "NotNull": 1
+    },
+    "too_strong": {
+     "Key": 2,
+     "NotNull": 9
+    },
+    "n_gold_checked": {
+     "Key": 5,
+     "Inclusion": 5,
+     "NotNull": 5
+    },
+    "n_schema_checked": {
+     "Key": 5,
+     "Inclusion": 3,
+     "NotNull": 13
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 14,
+    "accepted_invalid": 3,
+    "rejected_valid": 11,
+    "gold_solver_time_s": 0.016567875019973144
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 7,
+     "FD": 7,
+     "Inclusion": 7,
+     "NotNull": 27
+    },
+    "llm_fds": 7,
+    "Key": {
+     "precision": 0.42857142857142855,
+     "recall": 0.6,
+     "f1": 0.5
+    },
+    "Inclusion": {
+     "precision": 0.42857142857142855,
+     "recall": 0.6,
+     "f1": 0.5
+    },
+    "NotNull": {
+     "precision": 0.14814814814814814,
+     "recall": 0.8,
+     "f1": 0.25
+    },
+    "precision": 0.24390243902439024,
+    "recall": 0.6666666666666666,
+    "f1": 0.35714285714285715
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a826",
+   "status": "pass",
+   "cost": {
+    "rounds": 1,
+    "tokens_in": 570,
+    "tokens_out": 810,
+    "time_s": 21.449697459000163
+   },
+   "match": {
+    "table_f1": 0.8,
+    "table_acc": 0.0,
+    "attr_f1": 1.0,
+    "attr_acc": 1.0,
+    "pk_acc": 1.0,
+    "fk_acc": 0.5,
+    "type_acc": 1.0,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": true,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.6,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 6
+    },
+    "n_gold_checked": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 1
+    },
+    "n_schema_checked": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 7
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 5,
+    "accepted_invalid": 0,
+    "rejected_valid": 6,
+    "gold_solver_time_s": 0.005388624995248392
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 13
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.6666666666666666,
+     "recall": 1.0,
+     "f1": 0.8
+    },
+    "Inclusion": {
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6666666666666666
+    },
+    "NotNull": {
+     "precision": 0.07692307692307693,
+     "recall": 1.0,
+     "f1": 0.14285714285714288
+    },
+    "precision": 0.2222222222222222,
+    "recall": 1.0,
+    "f1": 0.3636363636363636
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a82b",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 1681,
+    "tokens_out": 1188,
+    "time_s": 21.409104749996914
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.9166666666666666,
+    "attr_acc": 0.6666666666666666,
+    "pk_acc": 1.0,
+    "fk_acc": 1.0,
+    "type_acc": 0.9230769230769231,
+    "coverage": 0.9230769230769231
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.5333333333333333,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 8
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 10
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 1,
+    "accepted_invalid": 0,
+    "rejected_valid": 8,
+    "gold_solver_time_s": 0.007586541993077844
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 13
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.3333333333333333,
+     "recall": 0.3333333333333333,
+     "f1": 0.3333333333333333
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.07692307692307693,
+     "recall": 0.5,
+     "f1": 0.13333333333333336
+    },
+    "precision": 0.1111111111111111,
+    "recall": 0.2857142857142857,
+    "f1": 0.16
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a798",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 1749,
+    "tokens_out": 1214,
+    "time_s": 60.5038667920162
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.8863636363636364,
+    "attr_acc": 0.3333333333333333,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 1.0,
+    "type_acc": 0.7142857142857143,
+    "coverage": 0.9285714285714286
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.2,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.14285714285714285,
+    "too_strong_rate": 0.46153846153846156,
+    "too_weak": {
+     "Key": 1
+    },
+    "too_strong": {
+     "NotNull": 6
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 2,
+     "Inclusion": 2,
+     "NotNull": 9
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 1,
+    "accepted_invalid": 1,
+    "rejected_valid": 6,
+    "gold_solver_time_s": 0.007553875009762123
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 12
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.6666666666666666,
+     "recall": 0.6666666666666666,
+     "f1": 0.6666666666666666
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.16666666666666666,
+     "recall": 1.0,
+     "f1": 0.2857142857142857
+    },
+    "precision": 0.35294117647058826,
+    "recall": 0.8571428571428571,
+    "f1": 0.5
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a834",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1119,
+    "tokens_out": 1116,
+    "time_s": 24.04352420801297
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 1.0,
+    "attr_acc": 1.0,
+    "pk_acc": 1.0,
+    "fk_acc": 1.0,
+    "type_acc": 0.9333333333333333,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": true,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.5882352941176471,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 10
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 12
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 0,
+    "accepted_invalid": 0,
+    "rejected_valid": 10,
+    "gold_solver_time_s": 0.008791458996711299
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 15
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.13333333333333333,
+     "recall": 1.0,
+     "f1": 0.23529411764705882
+    },
+    "precision": 0.35,
+    "recall": 1.0,
+    "f1": 0.5185185185185185
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a86f",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1330,
+    "tokens_out": 1166,
+    "time_s": 26.399999583984027
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 1.0,
+    "attr_acc": 1.0,
+    "pk_acc": 1.0,
+    "fk_acc": 1.0,
+    "type_acc": 1.0,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": true,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.5555555555555556,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 10
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 13
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 0,
+    "accepted_invalid": 0,
+    "rejected_valid": 10,
+    "gold_solver_time_s": 0.009524499997496605
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 15
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.13333333333333333,
+     "recall": 1.0,
+     "f1": 0.23529411764705882
+    },
+    "precision": 0.35,
+    "recall": 1.0,
+    "f1": 0.5185185185185185
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a85b",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 3657,
+    "tokens_out": 2430,
+    "time_s": 36.447185249999166
+   },
+   "match": {
+    "table_f1": 0.888888888888889,
+    "table_acc": 0.0,
+    "attr_f1": 0.76,
+    "attr_acc": 0.6,
+    "pk_acc": 0.6,
+    "fk_acc": 0.4,
+    "type_acc": 0.7307692307692307,
+    "coverage": 0.8846153846153846
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.3333333333333333,
+    "too_strong_rate_no_nn": 0.42857142857142855,
+    "too_weak_rate": 0.25,
+    "too_strong_rate": 0.6818181818181818,
+    "too_weak": {
+     "Inclusion": 2
+    },
+    "too_strong": {
+     "Key": 1,
+     "Inclusion": 2,
+     "NotNull": 12
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 5,
+     "Inclusion": 2,
+     "NotNull": 15
+    },
+    "gold_dropped": 5,
+    "schema_dropped": 3,
+    "accepted_invalid": 2,
+    "rejected_valid": 15,
+    "gold_solver_time_s": 0.014708041999256238
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 21
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.75,
+     "recall": 0.6,
+     "f1": 0.6666666666666665
+    },
+    "Inclusion": {
+     "precision": 0.3333333333333333,
+     "recall": 0.25,
+     "f1": 0.28571428571428575
+    },
+    "NotNull": {
+     "precision": 0.09523809523809523,
+     "recall": 0.5,
+     "f1": 0.16
+    },
+    "precision": 0.21428571428571427,
+    "recall": 0.46153846153846156,
+    "f1": 0.2926829268292683
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a8aa",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1688,
+    "tokens_out": 1249,
+    "time_s": 21.272861917008413
+   },
+   "match": {
+    "table_f1": 0.4000000000000001,
+    "table_acc": 0.0,
+    "attr_f1": 0.23736263736263735,
+    "attr_acc": 0.0,
+    "pk_acc": 0.2,
+    "fk_acc": 0.2,
+    "type_acc": 0.25,
+    "coverage": 0.2857142857142857
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.3333333333333333,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.625,
+    "too_weak": {},
+    "too_strong": {
+     "Key": 1,
+     "NotNull": 4
+    },
+    "n_gold_checked": {
+     "Key": 1,
+     "Inclusion": 1,
+     "NotNull": 1
+    },
+    "n_schema_checked": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 5
+    },
+    "gold_dropped": 10,
+    "schema_dropped": 18,
+    "accepted_invalid": 0,
+    "rejected_valid": 5,
+    "gold_solver_time_s": 0.00452566597959958
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 14
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.5,
+     "recall": 0.2,
+     "f1": 0.28571428571428575
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 0.25,
+     "f1": 0.4
+    },
+    "NotNull": {
+     "precision": 0.07142857142857142,
+     "recall": 0.25,
+     "f1": 0.11111111111111112
+    },
+    "precision": 0.17647058823529413,
+    "recall": 0.23076923076923078,
+    "f1": 0.20000000000000004
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a898",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 2380,
+    "tokens_out": 1723,
+    "time_s": 24.541187124996213
+   },
+   "match": {
+    "table_f1": 0.888888888888889,
+    "table_acc": 0.0,
+    "attr_f1": 0.51,
+    "attr_acc": 0.0,
+    "pk_acc": 0.2,
+    "fk_acc": 0.2,
+    "type_acc": 0.42105263157894735,
+    "coverage": 0.5
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.42857142857142855,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.5625,
+    "too_weak": {},
+    "too_strong": {
+     "Key": 3,
+     "NotNull": 6
+    },
+    "n_gold_checked": {
+     "Key": 1,
+     "Inclusion": 3,
+     "NotNull": 4
+    },
+    "n_schema_checked": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 9
+    },
+    "gold_dropped": 9,
+    "schema_dropped": 7,
+    "accepted_invalid": 0,
+    "rejected_valid": 9,
+    "gold_solver_time_s": 0.013054459006525576
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 12
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.25,
+     "recall": 0.2,
+     "f1": 0.22222222222222224
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.6666666666666666
+    },
+    "NotNull": {
+     "precision": 0.3333333333333333,
+     "recall": 0.6666666666666666,
+     "f1": 0.4444444444444444
+    },
+    "precision": 0.42105263157894735,
+    "recall": 0.47058823529411764,
+    "f1": 0.4444444444444444
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a83e",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 6251,
+    "tokens_out": 3207,
+    "time_s": 43.08941099999356
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.9385521885521886,
+    "attr_acc": 0.5,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 1.0,
+    "type_acc": 0.8846153846153846,
+    "coverage": 0.9615384615384616
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.08333333333333333,
+    "too_strong_rate_no_nn": 0.09090909090909091,
+    "too_weak_rate": 0.05555555555555555,
+    "too_strong_rate": 0.45161290322580644,
+    "too_weak": {
+     "Key": 1
+    },
+    "too_strong": {
+     "Key": 1,
+     "NotNull": 13
+    },
+    "n_gold_checked": {
+     "Key": 6,
+     "Inclusion": 6,
+     "NotNull": 6
+    },
+    "n_schema_checked": {
+     "Key": 5,
+     "Inclusion": 6,
+     "NotNull": 20
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 3,
+    "accepted_invalid": 1,
+    "rejected_valid": 14,
+    "gold_solver_time_s": 0.02113508401089348
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 6,
+     "Inclusion": 6,
+     "NotNull": 28
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "Inclusion": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "NotNull": {
+     "precision": 0.17857142857142858,
+     "recall": 0.8333333333333334,
+     "f1": 0.29411764705882354
+    },
+    "precision": 0.275,
+    "recall": 0.6111111111111112,
+    "f1": 0.3793103448275862
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a8ba",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1380,
+    "tokens_out": 764,
+    "time_s": 20.98398695900687
+   },
+   "match": {
+    "table_f1": 0.8,
+    "table_acc": 0.0,
+    "attr_f1": 0.5555555555555555,
+    "attr_acc": 0.3333333333333333,
+    "pk_acc": 0.3333333333333333,
+    "fk_acc": 0.0,
+    "type_acc": 0.6428571428571429,
+    "coverage": 0.6428571428571429
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.6666666666666666,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.8,
+    "too_weak": {},
+    "too_strong": {
+     "Key": 1,
+     "Inclusion": 1,
+     "NotNull": 6
+    },
+    "n_gold_checked": {
+     "Key": 1,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 7
+    },
+    "gold_dropped": 4,
+    "schema_dropped": 2,
+    "accepted_invalid": 0,
+    "rejected_valid": 8,
+    "gold_solver_time_s": 0.00487600002088584
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 11
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 0.6666666666666666,
+     "f1": 0.8
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.6666666666666666
+    },
+    "NotNull": {
+     "precision": 0.18181818181818182,
+     "recall": 1.0,
+     "f1": 0.3076923076923077
+    },
+    "precision": 0.35714285714285715,
+    "recall": 0.7142857142857143,
+    "f1": 0.4761904761904762
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a87a",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 3934,
+    "tokens_out": 2498,
+    "time_s": 32.96819908299949
+   },
+   "match": {
+    "table_f1": 0.888888888888889,
+    "table_acc": 0.0,
+    "attr_f1": 0.7232323232323232,
+    "attr_acc": 0.4,
+    "pk_acc": 0.6,
+    "fk_acc": 0.4,
+    "type_acc": 0.8333333333333334,
+    "coverage": 0.8333333333333334
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.14285714285714285,
+    "too_strong_rate_no_nn": 0.16666666666666666,
+    "too_weak_rate": 0.1,
+    "too_strong_rate": 0.6818181818181818,
+    "too_weak": {
+     "Inclusion": 1
+    },
+    "too_strong": {
+     "Key": 1,
+     "NotNull": 14
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 3
+    },
+    "n_schema_checked": {
+     "Key": 4,
+     "Inclusion": 2,
+     "NotNull": 16
+    },
+    "gold_dropped": 3,
+    "schema_dropped": 6,
+    "accepted_invalid": 1,
+    "rejected_valid": 15,
+    "gold_solver_time_s": 0.014201542013324797
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 4,
+     "Inclusion": 4,
+     "NotNull": 23
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 0.8,
+     "f1": 0.888888888888889
+    },
+    "Inclusion": {
+     "precision": 0.75,
+     "recall": 0.75,
+     "f1": 0.75
+    },
+    "NotNull": {
+     "precision": 0.13043478260869565,
+     "recall": 0.75,
+     "f1": 0.22222222222222218
+    },
+    "precision": 0.3225806451612903,
+    "recall": 0.7692307692307693,
+    "f1": 0.45454545454545453
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a94a",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1447,
+    "tokens_out": 935,
+    "time_s": 12.449738708994118
+   },
+   "match": {
+    "table_f1": 0.8571428571428571,
+    "table_acc": 0.0,
+    "attr_f1": 0.4219576719576719,
+    "attr_acc": 0.0,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 1.0,
+    "type_acc": 0.38461538461538464,
+    "coverage": 0.38461538461538464
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.16666666666666666,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.2222222222222222,
+    "too_weak": {},
+    "too_strong": {
+     "Key": 1,
+     "NotNull": 1
+    },
+    "n_gold_checked": {
+     "Key": 2,
+     "Inclusion": 3,
+     "NotNull": 3
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 3,
+     "NotNull": 3
+    },
+    "gold_dropped": 1,
+    "schema_dropped": 12,
+    "accepted_invalid": 0,
+    "rejected_valid": 2,
+    "gold_solver_time_s": 0.00594237499171868
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 2,
+     "Inclusion": 2,
+     "NotNull": 7
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 0.6666666666666666,
+     "f1": 0.8
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 0.6666666666666666,
+     "f1": 0.8
+    },
+    "NotNull": {
+     "precision": 0.2857142857142857,
+     "recall": 0.6666666666666666,
+     "f1": 0.4
+    },
+    "precision": 0.5454545454545454,
+    "recall": 0.6666666666666666,
+    "f1": 0.6
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a95e",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 1473,
+    "tokens_out": 868,
+    "time_s": 20.2742012910021
+   },
+   "match": {
+    "table_f1": 0.8,
+    "table_acc": 0.0,
+    "attr_f1": 0.5833333333333334,
+    "attr_acc": 0.3333333333333333,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 0.3333333333333333,
+    "type_acc": 0.6923076923076923,
+    "coverage": 0.7692307692307693
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.7142857142857143,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 5
+    },
+    "n_gold_checked": {
+     "Key": 2
+    },
+    "n_schema_checked": {
+     "Key": 2,
+     "NotNull": 5
+    },
+    "gold_dropped": 5,
+    "schema_dropped": 3,
+    "accepted_invalid": 0,
+    "rejected_valid": 5,
+    "gold_solver_time_s": 0.005252959002973512
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 9
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 0.6666666666666666,
+     "f1": 0.8
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "precision": 0.16666666666666666,
+    "recall": 0.2857142857142857,
+    "f1": 0.2105263157894737
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a99d",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 1481,
+    "tokens_out": 913,
+    "time_s": 18.0950139160268
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.8782051282051282,
+    "attr_acc": 0.0,
+    "pk_acc": 0.5,
+    "fk_acc": 0.0,
+    "type_acc": 0.8333333333333334,
+    "coverage": 0.9166666666666666
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.75,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 9
+    },
+    "n_gold_checked": {
+     "Key": 2
+    },
+    "n_schema_checked": {
+     "Key": 2,
+     "NotNull": 10
+    },
+    "gold_dropped": 2,
+    "schema_dropped": 3,
+    "accepted_invalid": 0,
+    "rejected_valid": 9,
+    "gold_solver_time_s": 0.005264625011477619
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 12
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "precision": 0.13333333333333333,
+    "recall": 0.5,
+    "f1": 0.2105263157894737
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a93d",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 5515,
+    "tokens_out": 3679,
+    "time_s": 48.49821316701127
+   },
+   "match": {
+    "table_f1": 0.8571428571428571,
+    "table_acc": 0.0,
+    "attr_f1": 0.7461279461279462,
+    "attr_acc": 0.0,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 0.5,
+    "type_acc": 0.7586206896551724,
+    "coverage": 0.7586206896551724
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.3,
+    "too_strong_rate_no_nn": 0.2222222222222222,
+    "too_weak_rate": 0.25,
+    "too_strong_rate": 0.47368421052631576,
+    "too_weak": {
+     "Inclusion": 3,
+     "NotNull": 1
+    },
+    "too_strong": {
+     "Key": 2,
+     "NotNull": 7
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 6,
+     "NotNull": 6
+    },
+    "n_schema_checked": {
+     "Key": 6,
+     "Inclusion": 3,
+     "NotNull": 10
+    },
+    "gold_dropped": 2,
+    "schema_dropped": 21,
+    "accepted_invalid": 4,
+    "rejected_valid": 9,
+    "gold_solver_time_s": 0.015973292000126094
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 8,
+     "Inclusion": 9,
+     "NotNull": 23
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.5,
+     "recall": 0.6666666666666666,
+     "f1": 0.5714285714285715
+    },
+    "Inclusion": {
+     "precision": 0.3333333333333333,
+     "recall": 0.5,
+     "f1": 0.4
+    },
+    "NotNull": {
+     "precision": 0.17391304347826086,
+     "recall": 0.6666666666666666,
+     "f1": 0.27586206896551724
+    },
+    "precision": 0.275,
+    "recall": 0.6111111111111112,
+    "f1": 0.3793103448275862
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a9b7",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1928,
+    "tokens_out": 2682,
+    "time_s": 54.2041828330257
+   },
+   "match": {
+    "table_f1": 0.923076923076923,
+    "table_acc": 0.0,
+    "attr_f1": 0.9545454545454546,
+    "attr_acc": 0.8333333333333334,
+    "pk_acc": 0.8333333333333334,
+    "fk_acc": 1.0,
+    "type_acc": 0.967741935483871,
+    "coverage": 0.967741935483871
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.08333333333333333,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.05555555555555555,
+    "too_strong_rate": 0.5,
+    "too_weak": {
+     "Key": 1
+    },
+    "too_strong": {
+     "NotNull": 18
+    },
+    "n_gold_checked": {
+     "Key": 6,
+     "Inclusion": 6,
+     "NotNull": 6
+    },
+    "n_schema_checked": {
+     "Key": 5,
+     "Inclusion": 6,
+     "NotNull": 25
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 8,
+    "accepted_invalid": 1,
+    "rejected_valid": 18,
+    "gold_solver_time_s": 0.02409399999305606
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 7,
+     "Inclusion": 7,
+     "NotNull": 37
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.7142857142857143,
+     "recall": 0.8333333333333334,
+     "f1": 0.7692307692307692
+    },
+    "Inclusion": {
+     "precision": 0.8571428571428571,
+     "recall": 1.0,
+     "f1": 0.923076923076923
+    },
+    "NotNull": {
+     "precision": 0.16216216216216217,
+     "recall": 1.0,
+     "f1": 0.27906976744186046
+    },
+    "precision": 0.3333333333333333,
+    "recall": 0.9444444444444444,
+    "f1": 0.49275362318840576
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a8c0",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 2032,
+    "tokens_out": 2592,
+    "time_s": 96.56131545797689
+   },
+   "match": {
+    "table_f1": 0.7692307692307692,
+    "table_acc": 0.0,
+    "attr_f1": 0.7083333333333334,
+    "attr_acc": 0.6666666666666666,
+    "pk_acc": 0.5,
+    "fk_acc": 0.5,
+    "type_acc": 0.75,
+    "coverage": 0.75
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.3333333333333333,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.5217391304347826,
+    "too_weak": {},
+    "too_strong": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 9
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 5
+    },
+    "n_schema_checked": {
+     "Key": 5,
+     "Inclusion": 4,
+     "NotNull": 14
+    },
+    "gold_dropped": 6,
+    "schema_dropped": 16,
+    "accepted_invalid": 0,
+    "rejected_valid": 12,
+    "gold_solver_time_s": 0.012970500014489517
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 7,
+     "FD": 7,
+     "Inclusion": 9,
+     "NotNull": 27
+    },
+    "llm_fds": 7,
+    "Key": {
+     "precision": 0.42857142857142855,
+     "recall": 0.5,
+     "f1": 0.4615384615384615
+    },
+    "Inclusion": {
+     "precision": 0.3333333333333333,
+     "recall": 0.5,
+     "f1": 0.4
+    },
+    "NotNull": {
+     "precision": 0.18518518518518517,
+     "recall": 0.8333333333333334,
+     "f1": 0.303030303030303
+    },
+    "precision": 0.2558139534883721,
+    "recall": 0.6111111111111112,
+    "f1": 0.36065573770491804
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41aa22",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 7175,
+    "tokens_out": 4772,
+    "time_s": 55.01908329100115
+   },
+   "match": {
+    "table_f1": 0.7368421052631579,
+    "table_acc": 0.0,
+    "attr_f1": 0.7196428571428571,
+    "attr_acc": 0.5,
+    "pk_acc": 0.625,
+    "fk_acc": 0.5,
+    "type_acc": 0.6875,
+    "coverage": 0.75
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.2222222222222222,
+    "too_strong_rate_no_nn": 0.2222222222222222,
+    "too_weak_rate": 0.14285714285714285,
+    "too_strong_rate": 0.42857142857142855,
+    "too_weak": {
+     "Key": 1,
+     "Inclusion": 1
+    },
+    "too_strong": {
+     "Key": 1,
+     "Inclusion": 1,
+     "NotNull": 7
+    },
+    "n_gold_checked": {
+     "Key": 6,
+     "Inclusion": 3,
+     "NotNull": 5
+    },
+    "n_schema_checked": {
+     "Key": 6,
+     "Inclusion": 3,
+     "NotNull": 12
+    },
+    "gold_dropped": 4,
+    "schema_dropped": 20,
+    "accepted_invalid": 2,
+    "rejected_valid": 9,
+    "gold_solver_time_s": 0.01496479197521694
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 8,
+     "FD": 8,
+     "Inclusion": 5,
+     "NotNull": 25
+    },
+    "llm_fds": 8,
+    "Key": {
+     "precision": 0.75,
+     "recall": 0.75,
+     "f1": 0.75
+    },
+    "Inclusion": {
+     "precision": 0.4,
+     "recall": 0.4,
+     "f1": 0.4000000000000001
+    },
+    "NotNull": {
+     "precision": 0.12,
+     "recall": 0.6,
+     "f1": 0.19999999999999998
+    },
+    "precision": 0.2894736842105263,
+    "recall": 0.6111111111111112,
+    "f1": 0.3928571428571429
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a90e",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 3449,
+    "tokens_out": 1818,
+    "time_s": 114.00190854098764
+   },
+   "match": {
+    "table_f1": 0.75,
+    "table_acc": 0.0,
+    "attr_f1": 0.6041666666666666,
+    "attr_acc": 0.25,
+    "pk_acc": 0.75,
+    "fk_acc": 0.5,
+    "type_acc": 0.3125,
+    "coverage": 0.5625
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.4,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.7272727272727273,
+    "too_weak": {},
+    "too_strong": {
+     "Key": 1,
+     "Inclusion": 1,
+     "NotNull": 6
+    },
+    "n_gold_checked": {
+     "Key": 3
+    },
+    "n_schema_checked": {
+     "Key": 4,
+     "Inclusion": 1,
+     "NotNull": 6
+    },
+    "gold_dropped": 1,
+    "schema_dropped": 10,
+    "accepted_invalid": 0,
+    "rejected_valid": 8,
+    "gold_solver_time_s": 0.00559395898017101
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 4,
+     "FD": 1,
+     "Inclusion": 3,
+     "NotNull": 14
+    },
+    "llm_fds": 1,
+    "Key": {
+     "precision": 0.75,
+     "recall": 0.75,
+     "f1": 0.75
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "precision": 0.14285714285714285,
+    "recall": 0.75,
+    "f1": 0.24
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41aa55",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 4071,
+    "tokens_out": 2889,
+    "time_s": 51.45939925001585
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 1.0,
+    "attr_acc": 1.0,
+    "pk_acc": 0.8,
+    "fk_acc": 1.0,
+    "type_acc": 0.8333333333333334,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.09090909090909091,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.41935483870967744,
+    "too_weak": {},
+    "too_strong": {
+     "Key": 1,
+     "NotNull": 12
+    },
+    "n_gold_checked": {
+     "Key": 5,
+     "Inclusion": 6,
+     "NotNull": 6
+    },
+    "n_schema_checked": {
+     "Key": 5,
+     "Inclusion": 6,
+     "NotNull": 20
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 0,
+    "accepted_invalid": 0,
+    "rejected_valid": 13,
+    "gold_solver_time_s": 0.021909500006586313
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "FD": 5,
+     "Inclusion": 6,
+     "NotNull": 23
+    },
+    "llm_fds": 5,
+    "Key": {
+     "precision": 0.8,
+     "recall": 0.8,
+     "f1": 0.8000000000000002
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.2608695652173913,
+     "recall": 1.0,
+     "f1": 0.41379310344827586
+    },
+    "precision": 0.47058823529411764,
+    "recall": 0.9411764705882353,
+    "f1": 0.627450980392157
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a791",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1263,
+    "tokens_out": 1119,
+    "time_s": 20.095069917006185
+   },
+   "match": {
+    "table_f1": 0.7499999999999999,
+    "table_acc": 0.0,
+    "attr_f1": 0.9166666666666666,
+    "attr_acc": 0.6666666666666666,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 0.3333333333333333,
+    "type_acc": 0.6666666666666666,
+    "coverage": 0.8666666666666667
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.4,
+    "too_strong_rate_no_nn": 0.4,
+    "too_weak_rate": 0.2857142857142857,
+    "too_strong_rate": 0.6666666666666666,
+    "too_weak": {
+     "Key": 1,
+     "Inclusion": 1
+    },
+    "too_strong": {
+     "Key": 1,
+     "Inclusion": 1,
+     "NotNull": 8
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 10
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 6,
+    "accepted_invalid": 2,
+    "rejected_valid": 10,
+    "gold_solver_time_s": 0.009190750017296523
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 13
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "NotNull": {
+     "precision": 0.15384615384615385,
+     "recall": 1.0,
+     "f1": 0.2666666666666667
+    },
+    "precision": 0.3333333333333333,
+    "recall": 0.8571428571428571,
+    "f1": 0.48
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a983",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 2927,
+    "tokens_out": 2472,
+    "time_s": 132.93988162500318
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.6164596273291925,
+    "attr_acc": 0.0,
+    "pk_acc": 1.0,
+    "fk_acc": 0.75,
+    "type_acc": 0.7333333333333333,
+    "coverage": 0.7333333333333333
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.45454545454545453,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 10
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 4,
+     "NotNull": 4
+    },
+    "n_schema_checked": {
+     "Key": 4,
+     "Inclusion": 4,
+     "NotNull": 14
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 7,
+    "accepted_invalid": 0,
+    "rejected_valid": 10,
+    "gold_solver_time_s": 0.01277320901863277
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 4,
+     "Inclusion": 4,
+     "NotNull": 22
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.18181818181818182,
+     "recall": 1.0,
+     "f1": 0.3076923076923077
+    },
+    "precision": 0.4,
+    "recall": 1.0,
+    "f1": 0.5714285714285715
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a7a2",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1271,
+    "tokens_out": 1259,
+    "time_s": 24.824762042000657
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 1.0,
+    "attr_acc": 1.0,
+    "pk_acc": 0.75,
+    "fk_acc": 1.0,
+    "type_acc": 0.9375,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.125,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.4117647058823529,
+    "too_weak": {},
+    "too_strong": {
+     "Key": 1,
+     "NotNull": 6
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 4,
+     "NotNull": 4
+    },
+    "n_schema_checked": {
+     "Key": 4,
+     "Inclusion": 4,
+     "NotNull": 9
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 0,
+    "accepted_invalid": 0,
+    "rejected_valid": 7,
+    "gold_solver_time_s": 0.011443042021710426
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 4,
+     "Inclusion": 4,
+     "NotNull": 12
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.75,
+     "recall": 0.75,
+     "f1": 0.75
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.3333333333333333,
+     "recall": 1.0,
+     "f1": 0.5
+    },
+    "precision": 0.55,
+    "recall": 0.9166666666666666,
+    "f1": 0.6874999999999999
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a7f7",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1148,
+    "tokens_out": 719,
+    "time_s": 15.18544295799802
+   },
+   "match": {
+    "table_f1": 0.6666666666666666,
+    "table_acc": 0.0,
+    "attr_f1": 0.42727272727272725,
+    "attr_acc": 0.0,
+    "pk_acc": 0.5,
+    "fk_acc": 0.5,
+    "type_acc": 0.6,
+    "coverage": 0.6
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.42857142857142855,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 3
+    },
+    "n_gold_checked": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 1
+    },
+    "n_schema_checked": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 4
+    },
+    "gold_dropped": 6,
+    "schema_dropped": 2,
+    "accepted_invalid": 0,
+    "rejected_valid": 3,
+    "gold_solver_time_s": 0.004125167004531249
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 8
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.6666666666666666
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 0.3333333333333333,
+     "f1": 0.5
+    },
+    "NotNull": {
+     "precision": 0.125,
+     "recall": 0.3333333333333333,
+     "f1": 0.18181818181818182
+    },
+    "precision": 0.36363636363636365,
+    "recall": 0.4,
+    "f1": 0.380952380952381
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a7f9",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1230,
+    "tokens_out": 1214,
+    "time_s": 21.645227208005963
+   },
+   "match": {
+    "table_f1": 0.888888888888889,
+    "table_acc": 0.0,
+    "attr_f1": 0.8696581196581197,
+    "attr_acc": 0.25,
+    "pk_acc": 0.75,
+    "fk_acc": 0.5,
+    "type_acc": 0.875,
+    "coverage": 0.9375
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.16666666666666666,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.125,
+    "too_strong_rate": 0.5294117647058824,
+    "too_weak": {
+     "Key": 1
+    },
+    "too_strong": {
+     "NotNull": 9
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 12
+    },
+    "gold_dropped": 2,
+    "schema_dropped": 6,
+    "accepted_invalid": 1,
+    "rejected_valid": 9,
+    "gold_solver_time_s": 0.00980283398530446
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "FD": 3,
+     "Inclusion": 1,
+     "NotNull": 13
+    },
+    "llm_fds": 3,
+    "Key": {
+     "precision": 0.6666666666666666,
+     "recall": 0.5,
+     "f1": 0.5714285714285715
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 0.3333333333333333,
+     "f1": 0.5
+    },
+    "NotNull": {
+     "precision": 0.23076923076923078,
+     "recall": 1.0,
+     "f1": 0.375
+    },
+    "precision": 0.35294117647058826,
+    "recall": 0.6,
+    "f1": 0.4444444444444445
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a7d5",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1375,
+    "tokens_out": 1898,
+    "time_s": 37.59296316700056
+   },
+   "match": {
+    "table_f1": 0.7272727272727272,
+    "table_acc": 0.0,
+    "attr_f1": 0.6123249299719887,
+    "attr_acc": 0.2,
+    "pk_acc": 0.8,
+    "fk_acc": 0.4,
+    "type_acc": 0.44,
+    "coverage": 0.56
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.16666666666666666,
+    "too_strong_rate_no_nn": 0.16666666666666666,
+    "too_weak_rate": 0.125,
+    "too_strong_rate": 0.5625,
+    "too_weak": {
+     "Inclusion": 1
+    },
+    "too_strong": {
+     "Inclusion": 1,
+     "NotNull": 8
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 4,
+     "Inclusion": 2,
+     "NotNull": 10
+    },
+    "gold_dropped": 5,
+    "schema_dropped": 13,
+    "accepted_invalid": 1,
+    "rejected_valid": 9,
+    "gold_solver_time_s": 0.009056582988705486
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "FD": 5,
+     "Inclusion": 4,
+     "NotNull": 20
+    },
+    "llm_fds": 5,
+    "Key": {
+     "precision": 0.8,
+     "recall": 0.8,
+     "f1": 0.8000000000000002
+    },
+    "Inclusion": {
+     "precision": 0.25,
+     "recall": 0.25,
+     "f1": 0.25
+    },
+    "NotNull": {
+     "precision": 0.1,
+     "recall": 0.5,
+     "f1": 0.16666666666666669
+    },
+    "precision": 0.2413793103448276,
+    "recall": 0.5384615384615384,
+    "f1": 0.3333333333333333
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a814",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1232,
+    "tokens_out": 1074,
+    "time_s": 21.64068712500739
+   },
+   "match": {
+    "table_f1": 0.6666666666666666,
+    "table_acc": 0.0,
+    "attr_f1": 0.6666666666666666,
+    "attr_acc": 0.6666666666666666,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 0.6666666666666666,
+    "type_acc": 0.6470588235294118,
+    "coverage": 0.6470588235294118
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.5555555555555556,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 5
+    },
+    "n_gold_checked": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 1
+    },
+    "n_schema_checked": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 6
+    },
+    "gold_dropped": 3,
+    "schema_dropped": 7,
+    "accepted_invalid": 0,
+    "rejected_valid": 5,
+    "gold_solver_time_s": 0.0050782499893102795
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 1,
+     "NotNull": 13
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.6666666666666666,
+     "recall": 0.6666666666666666,
+     "f1": 0.6666666666666666
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "precision": 0.11764705882352941,
+    "recall": 0.2857142857142857,
+    "f1": 0.16666666666666666
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a88e",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1454,
+    "tokens_out": 1410,
+    "time_s": 30.886618416989222
+   },
+   "match": {
+    "table_f1": 0.888888888888889,
+    "table_acc": 0.0,
+    "attr_f1": 0.8565934065934065,
+    "attr_acc": 0.25,
+    "pk_acc": 1.0,
+    "fk_acc": 1.0,
+    "type_acc": 0.875,
+    "coverage": 0.875
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.2857142857142857,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 4
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 3
+    },
+    "n_schema_checked": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 7
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 6,
+    "accepted_invalid": 0,
+    "rejected_valid": 4,
+    "gold_solver_time_s": 0.008119416976114735
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "Inclusion": 4,
+     "NotNull": 14
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.8,
+     "recall": 1.0,
+     "f1": 0.888888888888889
+    },
+    "Inclusion": {
+     "precision": 0.75,
+     "recall": 1.0,
+     "f1": 0.8571428571428571
+    },
+    "NotNull": {
+     "precision": 0.21428571428571427,
+     "recall": 1.0,
+     "f1": 0.35294117647058826
+    },
+    "precision": 0.43478260869565216,
+    "recall": 1.0,
+    "f1": 0.6060606060606061
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a878",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 7165,
+    "tokens_out": 3956,
+    "time_s": 220.63520445799804
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.8862629434058006,
+    "attr_acc": 0.2857142857142857,
+    "pk_acc": 1.0,
+    "fk_acc": 0.42857142857142855,
+    "type_acc": 0.5869565217391305,
+    "coverage": 0.7391304347826086
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.07692307692307693,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.4375,
+    "too_weak": {},
+    "too_strong": {
+     "Key": 1,
+     "NotNull": 13
+    },
+    "n_gold_checked": {
+     "Key": 7,
+     "Inclusion": 5,
+     "NotNull": 5
+    },
+    "n_schema_checked": {
+     "Key": 8,
+     "Inclusion": 5,
+     "NotNull": 19
+    },
+    "gold_dropped": 4,
+    "schema_dropped": 4,
+    "accepted_invalid": 0,
+    "rejected_valid": 14,
+    "gold_solver_time_s": 0.021851416997378692
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 7,
+     "FD": 6,
+     "Inclusion": 7,
+     "NotNull": 26
+    },
+    "llm_fds": 6,
+    "Key": {
+     "precision": 0.8571428571428571,
+     "recall": 0.8571428571428571,
+     "f1": 0.8571428571428571
+    },
+    "Inclusion": {
+     "precision": 0.42857142857142855,
+     "recall": 0.42857142857142855,
+     "f1": 0.42857142857142855
+    },
+    "NotNull": {
+     "precision": 0.19230769230769232,
+     "recall": 0.7142857142857143,
+     "f1": 0.30303030303030304
+    },
+    "precision": 0.35,
+    "recall": 0.6666666666666666,
+    "f1": 0.4590163934426229
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a90d",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 4783,
+    "tokens_out": 3016,
+    "time_s": 40.077655041008256
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.7191304347826086,
+    "attr_acc": 0.0,
+    "pk_acc": 1.0,
+    "fk_acc": 1.0,
+    "type_acc": 0.7142857142857143,
+    "coverage": 0.7142857142857143
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.1,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.4583333333333333,
+    "too_weak": {},
+    "too_strong": {
+     "Key": 1,
+     "NotNull": 10
+    },
+    "n_gold_checked": {
+     "Key": 5,
+     "Inclusion": 4,
+     "NotNull": 4
+    },
+    "n_schema_checked": {
+     "Key": 6,
+     "Inclusion": 4,
+     "NotNull": 14
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 0,
+    "accepted_invalid": 0,
+    "rejected_valid": 11,
+    "gold_solver_time_s": 0.015327083005104214
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "FD": 1,
+     "Inclusion": 4,
+     "NotNull": 18
+    },
+    "llm_fds": 1,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.2222222222222222,
+     "recall": 1.0,
+     "f1": 0.3636363636363636
+    },
+    "precision": 0.48148148148148145,
+    "recall": 1.0,
+    "f1": 0.65
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41aaba",
+   "status": "pass",
+   "cost": {
+    "rounds": 1,
+    "tokens_in": 876,
+    "tokens_out": 1024,
+    "time_s": 25.338247332983883
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.7203907203907204,
+    "attr_acc": 0.0,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 1.0,
+    "type_acc": 0.6363636363636364,
+    "coverage": 0.6818181818181818
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.2,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.6,
+    "too_weak": {},
+    "too_strong": {
+     "Key": 1,
+     "NotNull": 8
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 10
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 6,
+    "accepted_invalid": 0,
+    "rejected_valid": 9,
+    "gold_solver_time_s": 0.008828707999782637
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 16
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.6666666666666666,
+     "recall": 0.6666666666666666,
+     "f1": 0.6666666666666666
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.125,
+     "recall": 1.0,
+     "f1": 0.2222222222222222
+    },
+    "precision": 0.2857142857142857,
+    "recall": 0.8571428571428571,
+    "f1": 0.42857142857142855
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a7bd",
+   "status": "pass",
+   "cost": {
+    "rounds": 1,
+    "tokens_in": 532,
+    "tokens_out": 305,
+    "time_s": 10.15826691701659
+   },
+   "match": {
+    "table_f1": 0.6666666666666666,
+    "table_acc": 0.0,
+    "attr_f1": 0.45454545454545453,
+    "attr_acc": 0.0,
+    "pk_acc": 0.5,
+    "fk_acc": 0.0,
+    "type_acc": 0.5,
+    "coverage": 0.625
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.6,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 3
+    },
+    "n_gold_checked": {
+     "Key": 1,
+     "NotNull": 1
+    },
+    "n_schema_checked": {
+     "Key": 1,
+     "NotNull": 4
+    },
+    "gold_dropped": 2,
+    "schema_dropped": 1,
+    "accepted_invalid": 0,
+    "rejected_valid": 3,
+    "gold_solver_time_s": 0.0027090829971712083
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 1,
+     "NotNull": 5
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.6666666666666666
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.2,
+     "recall": 1.0,
+     "f1": 0.33333333333333337
+    },
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "f1": 0.4
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a9fb",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1897,
+    "tokens_out": 2360,
+    "time_s": 42.388357541000005
+   },
+   "match": {
+    "table_f1": 0.8888888888888888,
+    "table_acc": 0.0,
+    "attr_f1": 0.7873015873015873,
+    "attr_acc": 0.6666666666666666,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 0.7777777777777778,
+    "type_acc": 0.7894736842105263,
+    "coverage": 0.7894736842105263
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.08333333333333333,
+    "too_strong_rate_no_nn": 0.08333333333333333,
+    "too_weak_rate": 0.058823529411764705,
+    "too_strong_rate": 0.5294117647058824,
+    "too_weak": {
+     "Key": 1
+    },
+    "too_strong": {
+     "Key": 1,
+     "NotNull": 17
+    },
+    "n_gold_checked": {
+     "Key": 7,
+     "Inclusion": 5,
+     "NotNull": 5
+    },
+    "n_schema_checked": {
+     "Key": 7,
+     "Inclusion": 5,
+     "NotNull": 22
+    },
+    "gold_dropped": 8,
+    "schema_dropped": 9,
+    "accepted_invalid": 1,
+    "rejected_valid": 18,
+    "gold_solver_time_s": 0.024536667013308033
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 7,
+     "Inclusion": 4,
+     "NotNull": 25
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.8571428571428571,
+     "recall": 0.6666666666666666,
+     "f1": 0.75
+    },
+    "Inclusion": {
+     "precision": 0.5,
+     "recall": 0.25,
+     "f1": 0.3333333333333333
+    },
+    "NotNull": {
+     "precision": 0.08,
+     "recall": 0.25,
+     "f1": 0.12121212121212122
+    },
+    "precision": 0.2777777777777778,
+    "recall": 0.4,
+    "f1": 0.3278688524590164
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a8a6",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1495,
+    "tokens_out": 1615,
+    "time_s": 84.39596795800026
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.7931372549019609,
+    "attr_acc": 0.25,
+    "pk_acc": 1.0,
+    "fk_acc": 0.75,
+    "type_acc": 0.6923076923076923,
+    "coverage": 0.8076923076923077
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.14285714285714285,
+    "too_strong_rate_no_nn": 0.14285714285714285,
+    "too_weak_rate": 0.1,
+    "too_strong_rate": 0.5714285714285714,
+    "too_weak": {
+     "Inclusion": 1
+    },
+    "too_strong": {
+     "Inclusion": 1,
+     "NotNull": 11
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 3
+    },
+    "n_schema_checked": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 14
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 4,
+    "accepted_invalid": 1,
+    "rejected_valid": 12,
+    "gold_solver_time_s": 0.013194167026085779
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 4,
+     "Inclusion": 2,
+     "NotNull": 21
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 0.5,
+     "recall": 0.3333333333333333,
+     "f1": 0.4
+    },
+    "NotNull": {
+     "precision": 0.09523809523809523,
+     "recall": 0.6666666666666666,
+     "f1": 0.16666666666666666
+    },
+    "precision": 0.25925925925925924,
+    "recall": 0.7,
+    "f1": 0.37837837837837834
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a9d0",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 2765,
+    "tokens_out": 1987,
+    "time_s": 221.06223145898548
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.7815904139433552,
+    "attr_acc": 0.0,
+    "pk_acc": 0.0,
+    "fk_acc": 0.6666666666666666,
+    "type_acc": 0.625,
+    "coverage": 0.8125
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 1.0,
+    "too_strong_rate_no_nn": 1.0,
+    "too_weak_rate": 0.6666666666666666,
+    "too_strong_rate": 0.75,
+    "too_weak": {
+     "Key": 1,
+     "Inclusion": 1
+    },
+    "too_strong": {
+     "Key": 1,
+     "NotNull": 5
+    },
+    "n_gold_checked": {
+     "Key": 1,
+     "Inclusion": 1,
+     "NotNull": 1
+    },
+    "n_schema_checked": {
+     "Key": 1,
+     "NotNull": 7
+    },
+    "gold_dropped": 4,
+    "schema_dropped": 6,
+    "accepted_invalid": 2,
+    "rejected_valid": 6,
+    "gold_solver_time_s": 0.005687041004421189
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 4,
+     "FD": 4,
+     "Inclusion": 3,
+     "NotNull": 17
+    },
+    "llm_fds": 4,
+    "Key": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.058823529411764705,
+     "recall": 0.5,
+     "f1": 0.10526315789473684
+    },
+    "precision": 0.041666666666666664,
+    "recall": 0.14285714285714285,
+    "f1": 0.06451612903225806
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41aab0",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 2734,
+    "tokens_out": 2547,
+    "time_s": 160.5737547079916
+   },
+   "match": {
+    "table_f1": 0.4444444444444444,
+    "table_acc": 0.0,
+    "attr_f1": 0.5,
+    "attr_acc": 0.3333333333333333,
+    "pk_acc": 0.3333333333333333,
+    "fk_acc": 0.3333333333333333,
+    "type_acc": 0.6428571428571429,
+    "coverage": 0.6428571428571429
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.8,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 4
+    },
+    "n_gold_checked": {
+     "Key": 1
+    },
+    "n_schema_checked": {
+     "Key": 1,
+     "NotNull": 4
+    },
+    "gold_dropped": 6,
+    "schema_dropped": 23,
+    "accepted_invalid": 0,
+    "rejected_valid": 4,
+    "gold_solver_time_s": 0.0031063339847605675
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "FD": 5,
+     "Inclusion": 5,
+     "NotNull": 15
+    },
+    "llm_fds": 5,
+    "Key": {
+     "precision": 0.2,
+     "recall": 0.3333333333333333,
+     "f1": 0.25
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "precision": 0.04,
+    "recall": 0.14285714285714285,
+    "f1": 0.0625
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a80b",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1351,
+    "tokens_out": 1205,
+    "time_s": 25.21317704199464
+   },
+   "match": {
+    "table_f1": 0.888888888888889,
+    "table_acc": 0.0,
+    "attr_f1": 0.76,
+    "attr_acc": 0.6,
+    "pk_acc": 0.6,
+    "fk_acc": 0.6,
+    "type_acc": 0.875,
+    "coverage": 0.875
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.16666666666666666,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.125,
+    "too_strong_rate": 0.5625,
+    "too_weak": {
+     "Key": 1
+    },
+    "too_strong": {
+     "NotNull": 9
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 11
+    },
+    "gold_dropped": 5,
+    "schema_dropped": 3,
+    "accepted_invalid": 1,
+    "rejected_valid": 9,
+    "gold_solver_time_s": 0.008789999992586672
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 15
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.75,
+     "recall": 0.6,
+     "f1": 0.6666666666666665
+    },
+    "Inclusion": {
+     "precision": 0.6666666666666666,
+     "recall": 0.5,
+     "f1": 0.5714285714285715
+    },
+    "NotNull": {
+     "precision": 0.13333333333333333,
+     "recall": 0.5,
+     "f1": 0.2105263157894737
+    },
+    "precision": 0.3181818181818182,
+    "recall": 0.5384615384615384,
+    "f1": 0.39999999999999997
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a82c",
+   "status": "pass",
+   "cost": {
+    "rounds": 1,
+    "tokens_in": 842,
+    "tokens_out": 542,
+    "time_s": 14.077582291996805
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 1.0,
+    "attr_acc": 1.0,
+    "pk_acc": 1.0,
+    "fk_acc": 1.0,
+    "type_acc": 0.8888888888888888,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": true,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.5555555555555556,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 5
+    },
+    "n_gold_checked": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 1
+    },
+    "n_schema_checked": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 6
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 0,
+    "accepted_invalid": 0,
+    "rejected_valid": 5,
+    "gold_solver_time_s": 0.004659708007238805
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 8
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.125,
+     "recall": 1.0,
+     "f1": 0.2222222222222222
+    },
+    "precision": 0.36363636363636365,
+    "recall": 1.0,
+    "f1": 0.5333333333333333
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a7be",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 1988,
+    "tokens_out": 1693,
+    "time_s": 31.93682225001976
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.9494949494949495,
+    "attr_acc": 0.5,
+    "pk_acc": 0.75,
+    "fk_acc": 1.0,
+    "type_acc": 0.9411764705882353,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.14285714285714285,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.1,
+    "too_strong_rate": 0.55,
+    "too_weak": {
+     "Key": 1
+    },
+    "too_strong": {
+     "NotNull": 11
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 3
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 3,
+     "NotNull": 14
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 2,
+    "accepted_invalid": 1,
+    "rejected_valid": 11,
+    "gold_solver_time_s": 0.011498750012833625
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 19
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.75,
+     "recall": 0.75,
+     "f1": 0.75
+    },
+    "Inclusion": {
+     "precision": 0.3333333333333333,
+     "recall": 0.3333333333333333,
+     "f1": 0.3333333333333333
+    },
+    "NotNull": {
+     "precision": 0.05263157894736842,
+     "recall": 0.3333333333333333,
+     "f1": 0.09090909090909091
+    },
+    "precision": 0.19230769230769232,
+    "recall": 0.5,
+    "f1": 0.2777777777777778
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a80c",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1424,
+    "tokens_out": 1234,
+    "time_s": 28.877968333021272
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 1.0,
+    "attr_acc": 1.0,
+    "pk_acc": 1.0,
+    "fk_acc": 0.6666666666666666,
+    "type_acc": 1.0,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.4,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.8235294117647058,
+    "too_weak": {},
+    "too_strong": {
+     "Inclusion": 2,
+     "NotNull": 12
+    },
+    "n_gold_checked": {
+     "Key": 3
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 12
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 0,
+    "accepted_invalid": 0,
+    "rejected_valid": 14,
+    "gold_solver_time_s": 0.008742875012103468
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "Inclusion": 4,
+     "NotNull": 17
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.6,
+     "recall": 1.0,
+     "f1": 0.7499999999999999
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "precision": 0.11538461538461539,
+    "recall": 1.0,
+    "f1": 0.20689655172413793
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a80d",
+   "status": "pass",
+   "cost": {
+    "rounds": 1,
+    "tokens_in": 534,
+    "tokens_out": 976,
+    "time_s": 27.096900250006
+   },
+   "match": {
+    "table_f1": 0.5,
+    "table_acc": 0.0,
+    "attr_f1": 0.35,
+    "attr_acc": 0.25,
+    "pk_acc": 0.25,
+    "fk_acc": 0.5,
+    "type_acc": 0.4,
+    "coverage": 0.4
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.4,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 2
+    },
+    "n_gold_checked": {
+     "Key": 1,
+     "Inclusion": 1,
+     "NotNull": 1
+    },
+    "n_schema_checked": {
+     "Key": 1,
+     "Inclusion": 1,
+     "NotNull": 3
+    },
+    "gold_dropped": 7,
+    "schema_dropped": 10,
+    "accepted_invalid": 0,
+    "rejected_valid": 2,
+    "gold_solver_time_s": 0.0030763340182602406
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "Inclusion": 4,
+     "NotNull": 14
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.2,
+     "recall": 0.25,
+     "f1": 0.22222222222222224
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "precision": 0.043478260869565216,
+    "recall": 0.1,
+    "f1": 0.06060606060606061
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a838",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1031,
+    "tokens_out": 948,
+    "time_s": 19.7133590420126
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.9696969696969697,
+    "attr_acc": 0.6666666666666666,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 1.0,
+    "type_acc": 1.0,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.2,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.14285714285714285,
+    "too_strong_rate": 0.46153846153846156,
+    "too_weak": {
+     "Key": 1
+    },
+    "too_strong": {
+     "NotNull": 6
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 2,
+     "Inclusion": 2,
+     "NotNull": 9
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 1,
+    "accepted_invalid": 1,
+    "rejected_valid": 6,
+    "gold_solver_time_s": 0.00753845798317343
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 12
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.6666666666666666,
+     "recall": 0.6666666666666666,
+     "f1": 0.6666666666666666
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.16666666666666666,
+     "recall": 1.0,
+     "f1": 0.2857142857142857
+    },
+    "precision": 0.35294117647058826,
+    "recall": 0.8571428571428571,
+    "f1": 0.5
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a883",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 1896,
+    "tokens_out": 1323,
+    "time_s": 27.76910770800896
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 1.0,
+    "attr_acc": 1.0,
+    "pk_acc": 1.0,
+    "fk_acc": 1.0,
+    "type_acc": 1.0,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": true,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.2222222222222222,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 2
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 4
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 0,
+    "accepted_invalid": 0,
+    "rejected_valid": 2,
+    "gold_solver_time_s": 0.006231125007616356
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 6
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.3333333333333333,
+     "recall": 1.0,
+     "f1": 0.5
+    },
+    "precision": 0.6363636363636364,
+    "recall": 1.0,
+    "f1": 0.7777777777777778
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a9bf",
+   "status": "pass",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 4150,
+    "tokens_out": 2740,
+    "time_s": 283.3777027920005
+   },
+   "match": {
+    "table_f1": 0.9090909090909091,
+    "table_acc": 0.0,
+    "attr_f1": 0.8333333333333334,
+    "attr_acc": 0.8333333333333334,
+    "pk_acc": 0.8333333333333334,
+    "fk_acc": 0.8333333333333334,
+    "type_acc": 0.8076923076923077,
+    "coverage": 0.8461538461538461
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.2857142857142857,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 6
+    },
+    "n_gold_checked": {
+     "Key": 5,
+     "Inclusion": 5,
+     "NotNull": 5
+    },
+    "n_schema_checked": {
+     "Key": 5,
+     "Inclusion": 5,
+     "NotNull": 11
+    },
+    "gold_dropped": 5,
+    "schema_dropped": 0,
+    "accepted_invalid": 0,
+    "rejected_valid": 6,
+    "gold_solver_time_s": 0.012076416984200478
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "FD": 7,
+     "Inclusion": 6,
+     "NotNull": 17
+    },
+    "llm_fds": 7,
+    "Key": {
+     "precision": 1.0,
+     "recall": 0.8333333333333334,
+     "f1": 0.9090909090909091
+    },
+    "Inclusion": {
+     "precision": 0.8333333333333334,
+     "recall": 0.7142857142857143,
+     "f1": 0.7692307692307692
+    },
+    "NotNull": {
+     "precision": 0.29411764705882354,
+     "recall": 0.7142857142857143,
+     "f1": 0.4166666666666667
+    },
+    "precision": 0.5357142857142857,
+    "recall": 0.75,
+    "f1": 0.6250000000000001
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a8c8",
+   "status": "pass",
+   "cost": {
+    "rounds": 1,
+    "tokens_in": 718,
+    "tokens_out": 521,
+    "time_s": 16.159952707996126
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.8333333333333333,
+    "attr_acc": 0.5,
+    "pk_acc": 1.0,
+    "fk_acc": 1.0,
+    "type_acc": 0.7142857142857143,
+    "coverage": 0.8571428571428571
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.3333333333333333,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 2
+    },
+    "n_gold_checked": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 1
+    },
+    "n_schema_checked": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 3
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 0,
+    "accepted_invalid": 0,
+    "rejected_valid": 2,
+    "gold_solver_time_s": 0.003509833011776209
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 4
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.25,
+     "recall": 1.0,
+     "f1": 0.4
+    },
+    "precision": 0.5714285714285714,
+    "recall": 1.0,
+    "f1": 0.7272727272727273
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a8ad",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1415,
+    "tokens_out": 1393,
+    "time_s": 34.555681750003714
+   },
+   "match": {
+    "table_f1": 0.888888888888889,
+    "table_acc": 0.0,
+    "attr_f1": 0.8531746031746031,
+    "attr_acc": 0.25,
+    "pk_acc": 1.0,
+    "fk_acc": 0.75,
+    "type_acc": 0.75,
+    "coverage": 0.75
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.25,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 4
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 4,
+     "NotNull": 4
+    },
+    "n_schema_checked": {
+     "Key": 4,
+     "Inclusion": 4,
+     "NotNull": 8
+    },
+    "gold_dropped": 2,
+    "schema_dropped": 6,
+    "accepted_invalid": 0,
+    "rejected_valid": 4,
+    "gold_solver_time_s": 0.008983958017779514
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 4,
+     "FD": 4,
+     "Inclusion": 4,
+     "NotNull": 13
+    },
+    "llm_fds": 4,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 0.8,
+     "f1": 0.888888888888889
+    },
+    "NotNull": {
+     "precision": 0.3076923076923077,
+     "recall": 0.8,
+     "f1": 0.4444444444444444
+    },
+    "precision": 0.5714285714285714,
+    "recall": 0.8571428571428571,
+    "f1": 0.6857142857142857
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a8eb",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 2869,
+    "tokens_out": 1680,
+    "time_s": 23.42909133300418
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 1.0,
+    "attr_acc": 1.0,
+    "pk_acc": 1.0,
+    "fk_acc": 1.0,
+    "type_acc": 1.0,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": true,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.47058823529411764,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 8
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 3,
+     "NotNull": 3
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 3,
+     "NotNull": 11
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 0,
+    "accepted_invalid": 0,
+    "rejected_valid": 8,
+    "gold_solver_time_s": 0.009674833010649309
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 3,
+     "NotNull": 13
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.6666666666666666,
+     "recall": 0.6666666666666666,
+     "f1": 0.6666666666666666
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.23076923076923078,
+     "recall": 1.0,
+     "f1": 0.375
+    },
+    "precision": 0.42105263157894735,
+    "recall": 0.8888888888888888,
+    "f1": 0.5714285714285714
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a886",
+   "status": "error",
+   "cost": {
+    "rounds": 1,
+    "tokens_in": 1448,
+    "tokens_out": 2696,
+    "time_s": 61.82524279199424
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.8764568764568764,
+    "attr_acc": 0.8181818181818182,
+    "pk_acc": 0.8181818181818182,
+    "fk_acc": 0.36363636363636365,
+    "type_acc": 0.8070175438596491,
+    "coverage": 0.8596491228070176
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.1875,
+    "too_strong_rate_no_nn": 0.43478260869565216,
+    "too_weak_rate": 0.13636363636363635,
+    "too_strong_rate": 0.5957446808510638,
+    "too_weak": {
+     "Key": 1,
+     "Inclusion": 2
+    },
+    "too_strong": {
+     "Key": 4,
+     "Inclusion": 6,
+     "NotNull": 18
+    },
+    "n_gold_checked": {
+     "Key": 10,
+     "Inclusion": 6,
+     "NotNull": 6
+    },
+    "n_schema_checked": {
+     "Key": 13,
+     "Inclusion": 10,
+     "NotNull": 24
+    },
+    "gold_dropped": 3,
+    "schema_dropped": 4,
+    "accepted_invalid": 3,
+    "rejected_valid": 28,
+    "gold_solver_time_s": 0.049705499986885116
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a9d5",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 2480,
+    "tokens_out": 1700,
+    "time_s": 171.3674956249888
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.9107142857142857,
+    "attr_acc": 0.3333333333333333,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 1.0,
+    "type_acc": 0.95,
+    "coverage": 0.95
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.2,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.14285714285714285,
+    "too_strong_rate": 0.5,
+    "too_weak": {
+     "Key": 1
+    },
+    "too_strong": {
+     "NotNull": 7
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 2,
+     "Inclusion": 2,
+     "NotNull": 10
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 3,
+    "accepted_invalid": 1,
+    "rejected_valid": 7,
+    "gold_solver_time_s": 0.009003875020425767
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "FD": 3,
+     "Inclusion": 2,
+     "NotNull": 15
+    },
+    "llm_fds": 3,
+    "Key": {
+     "precision": 0.6666666666666666,
+     "recall": 0.6666666666666666,
+     "f1": 0.6666666666666666
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.13333333333333333,
+     "recall": 1.0,
+     "f1": 0.23529411764705882
+    },
+    "precision": 0.3,
+    "recall": 0.8571428571428571,
+    "f1": 0.4444444444444444
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a928",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 2292,
+    "tokens_out": 1855,
+    "time_s": 31.481262249988504
+   },
+   "match": {
+    "table_f1": 0.7272727272727272,
+    "table_acc": 0.0,
+    "attr_f1": 0.7028571428571428,
+    "attr_acc": 0.4,
+    "pk_acc": 0.6,
+    "fk_acc": 0.8,
+    "type_acc": 0.5454545454545454,
+    "coverage": 0.6363636363636364
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.4,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 6
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 3,
+     "NotNull": 3
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 3,
+     "NotNull": 9
+    },
+    "gold_dropped": 6,
+    "schema_dropped": 11,
+    "accepted_invalid": 0,
+    "rejected_valid": 6,
+    "gold_solver_time_s": 0.008367207978153601
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "Inclusion": 5,
+     "NotNull": 16
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.6,
+     "recall": 0.6,
+     "f1": 0.6
+    },
+    "Inclusion": {
+     "precision": 0.6,
+     "recall": 0.6,
+     "f1": 0.6
+    },
+    "NotNull": {
+     "precision": 0.1875,
+     "recall": 0.6,
+     "f1": 0.2857142857142857
+    },
+    "precision": 0.34615384615384615,
+    "recall": 0.6,
+    "f1": 0.43902439024390244
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a91d",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 5769,
+    "tokens_out": 4371,
+    "time_s": 53.36609737499384
+   },
+   "match": {
+    "table_f1": 0.9411764705882353,
+    "table_acc": 0.0,
+    "attr_f1": 0.94375,
+    "attr_acc": 0.75,
+    "pk_acc": 1.0,
+    "fk_acc": 0.875,
+    "type_acc": 0.7692307692307693,
+    "coverage": 0.9230769230769231
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.2,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.5897435897435898,
+    "too_weak": {},
+    "too_strong": {
+     "Key": 3,
+     "NotNull": 20
+    },
+    "n_gold_checked": {
+     "Key": 8,
+     "Inclusion": 4,
+     "NotNull": 4
+    },
+    "n_schema_checked": {
+     "Key": 11,
+     "Inclusion": 4,
+     "NotNull": 24
+    },
+    "gold_dropped": 4,
+    "schema_dropped": 7,
+    "accepted_invalid": 0,
+    "rejected_valid": 23,
+    "gold_solver_time_s": 0.030019375000847504
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 9,
+     "Inclusion": 7,
+     "NotNull": 30
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.5555555555555556,
+     "recall": 0.625,
+     "f1": 0.5882352941176471
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.13333333333333333,
+     "recall": 0.6666666666666666,
+     "f1": 0.2222222222222222
+    },
+    "precision": 0.1956521739130435,
+    "recall": 0.45,
+    "f1": 0.2727272727272727
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a87e",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1651,
+    "tokens_out": 2488,
+    "time_s": 112.60782858400489
+   },
+   "match": {
+    "table_f1": 0.9090909090909091,
+    "table_acc": 0.0,
+    "attr_f1": 0.9664335664335664,
+    "attr_acc": 0.6,
+    "pk_acc": 0.6,
+    "fk_acc": 0.8,
+    "type_acc": 0.9375,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.2222222222222222,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.15384615384615385,
+    "too_strong_rate": 0.5357142857142857,
+    "too_weak": {
+     "Key": 2
+    },
+    "too_strong": {
+     "NotNull": 15
+    },
+    "n_gold_checked": {
+     "Key": 5,
+     "Inclusion": 4,
+     "NotNull": 4
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 4,
+     "NotNull": 21
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 6,
+    "accepted_invalid": 2,
+    "rejected_valid": 15,
+    "gold_solver_time_s": 0.02076991699868813
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "FD": 5,
+     "Inclusion": 4,
+     "NotNull": 26
+    },
+    "llm_fds": 5,
+    "Key": {
+     "precision": 0.6,
+     "recall": 0.6,
+     "f1": 0.6
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.15384615384615385,
+     "recall": 1.0,
+     "f1": 0.2666666666666667
+    },
+    "precision": 0.3142857142857143,
+    "recall": 0.8461538461538461,
+    "f1": 0.45833333333333337
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a939",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 2952,
+    "tokens_out": 3167,
+    "time_s": 53.83188870799495
+   },
+   "match": {
+    "table_f1": 0.6666666666666666,
+    "table_acc": 0.0,
+    "attr_f1": 0.6391402714932126,
+    "attr_acc": 0.0,
+    "pk_acc": 0.75,
+    "fk_acc": 0.75,
+    "type_acc": 0.7083333333333334,
+    "coverage": 0.7916666666666666
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.3333333333333333,
+    "too_strong_rate_no_nn": 0.3333333333333333,
+    "too_weak_rate": 0.25,
+    "too_strong_rate": 0.5384615384615384,
+    "too_weak": {
+     "Key": 1,
+     "Inclusion": 1
+    },
+    "too_strong": {
+     "Key": 1,
+     "Inclusion": 1,
+     "NotNull": 5
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 4,
+     "Inclusion": 2,
+     "NotNull": 7
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 24,
+    "accepted_invalid": 2,
+    "rejected_valid": 7,
+    "gold_solver_time_s": 0.009491875011008233
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 8,
+     "FD": 4,
+     "Inclusion": 7,
+     "NotNull": 26
+    },
+    "llm_fds": 4,
+    "Key": {
+     "precision": 0.375,
+     "recall": 0.75,
+     "f1": 0.5
+    },
+    "Inclusion": {
+     "precision": 0.2857142857142857,
+     "recall": 1.0,
+     "f1": 0.4444444444444445
+    },
+    "NotNull": {
+     "precision": 0.07692307692307693,
+     "recall": 1.0,
+     "f1": 0.14285714285714288
+    },
+    "precision": 0.17073170731707318,
+    "recall": 0.875,
+    "f1": 0.28571428571428575
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a93e",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1577,
+    "tokens_out": 2306,
+    "time_s": 49.24230566699407
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 1.0,
+    "attr_acc": 1.0,
+    "pk_acc": 1.0,
+    "fk_acc": 1.0,
+    "type_acc": 0.9375,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.1111111111111111,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.631578947368421,
+    "too_weak": {},
+    "too_strong": {
+     "Key": 1,
+     "NotNull": 23
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 4,
+     "NotNull": 4
+    },
+    "n_schema_checked": {
+     "Key": 5,
+     "Inclusion": 4,
+     "NotNull": 29
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 0,
+    "accepted_invalid": 0,
+    "rejected_valid": 24,
+    "gold_solver_time_s": 0.027172625006642193
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 4,
+     "FD": 3,
+     "Inclusion": 4,
+     "NotNull": 31
+    },
+    "llm_fds": 3,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.12903225806451613,
+     "recall": 1.0,
+     "f1": 0.2285714285714286
+    },
+    "precision": 0.3076923076923077,
+    "recall": 1.0,
+    "f1": 0.47058823529411764
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a965",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 3138,
+    "tokens_out": 1731,
+    "time_s": 24.303020749997813
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.8993265993265993,
+    "attr_acc": 0.0,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 1.0,
+    "type_acc": 0.9444444444444444,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.2857142857142857,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.42857142857142855,
+    "too_weak": {},
+    "too_strong": {
+     "Key": 2,
+     "NotNull": 4
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 3,
+     "NotNull": 3
+    },
+    "n_schema_checked": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 7
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 3,
+    "accepted_invalid": 0,
+    "rejected_valid": 6,
+    "gold_solver_time_s": 0.009203499997965991
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 3,
+     "NotNull": 12
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.6666666666666666,
+     "recall": 0.6666666666666666,
+     "f1": 0.6666666666666666
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.25,
+     "recall": 1.0,
+     "f1": 0.4
+    },
+    "precision": 0.4444444444444444,
+    "recall": 0.8888888888888888,
+    "f1": 0.5925925925925926
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a877",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 2372,
+    "tokens_out": 1991,
+    "time_s": 160.2671912079968
+   },
+   "match": {
+    "table_f1": 0.75,
+    "table_acc": 0.0,
+    "attr_f1": 0.6818181818181819,
+    "attr_acc": 0.5,
+    "pk_acc": 0.75,
+    "fk_acc": 0.5,
+    "type_acc": 0.6818181818181818,
+    "coverage": 0.6818181818181818
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.7692307692307693,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 10
+    },
+    "n_gold_checked": {
+     "Key": 3
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "NotNull": 10
+    },
+    "gold_dropped": 7,
+    "schema_dropped": 12,
+    "accepted_invalid": 0,
+    "rejected_valid": 10,
+    "gold_solver_time_s": 0.006562458991538733
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 4,
+     "FD": 5,
+     "Inclusion": 3,
+     "NotNull": 21
+    },
+    "llm_fds": 5,
+    "Key": {
+     "precision": 0.75,
+     "recall": 0.75,
+     "f1": 0.75
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.047619047619047616,
+     "recall": 0.3333333333333333,
+     "f1": 0.08333333333333333
+    },
+    "precision": 0.14285714285714285,
+    "recall": 0.4,
+    "f1": 0.21052631578947364
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a953",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1890,
+    "tokens_out": 2290,
+    "time_s": 48.774919791991124
+   },
+   "match": {
+    "table_f1": 0.9333333333333333,
+    "table_acc": 0.0,
+    "attr_f1": 0.7895292207792207,
+    "attr_acc": 0.375,
+    "pk_acc": 0.625,
+    "fk_acc": 0.5,
+    "type_acc": 0.7741935483870968,
+    "coverage": 0.8387096774193549
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.18181818181818182,
+    "too_strong_rate_no_nn": 0.1,
+    "too_weak_rate": 0.125,
+    "too_strong_rate": 0.4838709677419355,
+    "too_weak": {
+     "Key": 2
+    },
+    "too_strong": {
+     "Inclusion": 1,
+     "NotNull": 14
+    },
+    "n_gold_checked": {
+     "Key": 7,
+     "Inclusion": 4,
+     "NotNull": 5
+    },
+    "n_schema_checked": {
+     "Key": 5,
+     "Inclusion": 5,
+     "NotNull": 21
+    },
+    "gold_dropped": 4,
+    "schema_dropped": 6,
+    "accepted_invalid": 2,
+    "rejected_valid": 15,
+    "gold_solver_time_s": 0.019080250000115484
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 6,
+     "FD": 3,
+     "Inclusion": 6,
+     "NotNull": 27
+    },
+    "llm_fds": 3,
+    "Key": {
+     "precision": 0.8333333333333334,
+     "recall": 0.625,
+     "f1": 0.7142857142857143
+    },
+    "Inclusion": {
+     "precision": 0.6666666666666666,
+     "recall": 0.6666666666666666,
+     "f1": 0.6666666666666666
+    },
+    "NotNull": {
+     "precision": 0.18518518518518517,
+     "recall": 0.8333333333333334,
+     "f1": 0.303030303030303
+    },
+    "precision": 0.358974358974359,
+    "recall": 0.7,
+    "f1": 0.4745762711864407
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a96d",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1577,
+    "tokens_out": 1651,
+    "time_s": 36.63421283397474
+   },
+   "match": {
+    "table_f1": 0.8,
+    "table_acc": 0.0,
+    "attr_f1": 0.5317460317460317,
+    "attr_acc": 0.16666666666666666,
+    "pk_acc": 0.16666666666666666,
+    "fk_acc": 0.16666666666666666,
+    "type_acc": 0.76,
+    "coverage": 0.76
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.42857142857142855,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.4117647058823529,
+    "too_weak": {},
+    "too_strong": {
+     "Key": 3,
+     "NotNull": 4
+    },
+    "n_gold_checked": {
+     "Key": 2,
+     "Inclusion": 3,
+     "NotNull": 6
+    },
+    "n_schema_checked": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 10
+    },
+    "gold_dropped": 7,
+    "schema_dropped": 3,
+    "accepted_invalid": 0,
+    "rejected_valid": 7,
+    "gold_solver_time_s": 0.010159792000195011
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 4,
+     "FD": 3,
+     "Inclusion": 3,
+     "NotNull": 15
+    },
+    "llm_fds": 3,
+    "Key": {
+     "precision": 0.25,
+     "recall": 0.16666666666666666,
+     "f1": 0.2
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.6666666666666666
+    },
+    "NotNull": {
+     "precision": 0.4,
+     "recall": 1.0,
+     "f1": 0.5714285714285715
+    },
+    "precision": 0.45454545454545453,
+    "recall": 0.5555555555555556,
+    "f1": 0.5
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a9af",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1407,
+    "tokens_out": 1546,
+    "time_s": 31.122779041004833
+   },
+   "match": {
+    "table_f1": 0.7692307692307692,
+    "table_acc": 0.0,
+    "attr_f1": 0.7142857142857143,
+    "attr_acc": 0.7142857142857143,
+    "pk_acc": 0.7142857142857143,
+    "fk_acc": 0.5714285714285714,
+    "type_acc": 0.75,
+    "coverage": 0.75
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.16666666666666666,
+    "too_strong_rate_no_nn": 0.16666666666666666,
+    "too_weak_rate": 0.14285714285714285,
+    "too_strong_rate": 0.6842105263157895,
+    "too_weak": {
+     "Inclusion": 1
+    },
+    "too_strong": {
+     "Inclusion": 1,
+     "NotNull": 12
+    },
+    "n_gold_checked": {
+     "Key": 5,
+     "Inclusion": 1,
+     "NotNull": 1
+    },
+    "n_schema_checked": {
+     "Key": 5,
+     "Inclusion": 1,
+     "NotNull": 13
+    },
+    "gold_dropped": 12,
+    "schema_dropped": 5,
+    "accepted_invalid": 1,
+    "rejected_valid": 13,
+    "gold_solver_time_s": 0.010904124996159226
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 6,
+     "Inclusion": 3,
+     "NotNull": 20
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.8333333333333334,
+     "recall": 0.7142857142857143,
+     "f1": 0.7692307692307692
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.05,
+     "recall": 0.16666666666666666,
+     "f1": 0.07692307692307691
+    },
+    "precision": 0.20689655172413793,
+    "recall": 0.3157894736842105,
+    "f1": 0.25
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a8f5",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 2920,
+    "tokens_out": 2214,
+    "time_s": 144.52619750000304
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 1.0,
+    "attr_acc": 1.0,
+    "pk_acc": 0.8,
+    "fk_acc": 1.0,
+    "type_acc": 0.8709677419354839,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.1,
+    "too_strong_rate_no_nn": 0.1,
+    "too_weak_rate": 0.06666666666666667,
+    "too_strong_rate": 0.2631578947368421,
+    "too_weak": {
+     "Key": 1
+    },
+    "too_strong": {
+     "Key": 1,
+     "NotNull": 4
+    },
+    "n_gold_checked": {
+     "Key": 5,
+     "Inclusion": 5,
+     "NotNull": 5
+    },
+    "n_schema_checked": {
+     "Key": 5,
+     "Inclusion": 5,
+     "NotNull": 9
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 0,
+    "accepted_invalid": 1,
+    "rejected_valid": 5,
+    "gold_solver_time_s": 0.013915416988311335
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "FD": 2,
+     "Inclusion": 5,
+     "NotNull": 13
+    },
+    "llm_fds": 2,
+    "Key": {
+     "precision": 0.8,
+     "recall": 0.8,
+     "f1": 0.8000000000000002
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.38461538461538464,
+     "recall": 1.0,
+     "f1": 0.5555555555555556
+    },
+    "precision": 0.6086956521739131,
+    "recall": 0.9333333333333333,
+    "f1": 0.7368421052631579
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a9d4",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1601,
+    "tokens_out": 1583,
+    "time_s": 32.2956039160199
+   },
+   "match": {
+    "table_f1": 0.9090909090909091,
+    "table_acc": 0.0,
+    "attr_f1": 0.6373015873015874,
+    "attr_acc": 0.16666666666666666,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 0.5,
+    "type_acc": 0.5909090909090909,
+    "coverage": 0.6818181818181818
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.125,
+    "too_strong_rate_no_nn": 0.1111111111111111,
+    "too_weak_rate": 0.09090909090909091,
+    "too_strong_rate": 0.4,
+    "too_weak": {
+     "Key": 1
+    },
+    "too_strong": {
+     "Inclusion": 1,
+     "NotNull": 7
+    },
+    "n_gold_checked": {
+     "Key": 5,
+     "Inclusion": 3,
+     "NotNull": 3
+    },
+    "n_schema_checked": {
+     "Key": 5,
+     "Inclusion": 4,
+     "NotNull": 11
+    },
+    "gold_dropped": 7,
+    "schema_dropped": 6,
+    "accepted_invalid": 1,
+    "rejected_valid": 8,
+    "gold_solver_time_s": 0.010811584012117237
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "Inclusion": 5,
+     "NotNull": 19
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.8,
+     "recall": 0.6666666666666666,
+     "f1": 0.7272727272727272
+    },
+    "Inclusion": {
+     "precision": 0.6,
+     "recall": 0.5,
+     "f1": 0.5454545454545454
+    },
+    "NotNull": {
+     "precision": 0.15789473684210525,
+     "recall": 0.5,
+     "f1": 0.23999999999999996
+    },
+    "precision": 0.3448275862068966,
+    "recall": 0.5555555555555556,
+    "f1": 0.4255319148936171
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a91b",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 5679,
+    "tokens_out": 4264,
+    "time_s": 323.8858682079881
+   },
+   "match": {
+    "table_f1": 0.923076923076923,
+    "table_acc": 0.0,
+    "attr_f1": 0.7869706317074737,
+    "attr_acc": 0.0,
+    "pk_acc": 0.5,
+    "fk_acc": 0.5,
+    "type_acc": 0.6170212765957447,
+    "coverage": 0.7446808510638298
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.1111111111111111,
+    "too_strong_rate_no_nn": 0.36363636363636365,
+    "too_weak_rate": 0.07142857142857142,
+    "too_strong_rate": 0.6,
+    "too_weak": {
+     "Inclusion": 1
+    },
+    "too_strong": {
+     "Key": 3,
+     "Inclusion": 1,
+     "NotNull": 14
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 5,
+     "NotNull": 5
+    },
+    "n_schema_checked": {
+     "Key": 6,
+     "Inclusion": 5,
+     "NotNull": 19
+    },
+    "gold_dropped": 6,
+    "schema_dropped": 10,
+    "accepted_invalid": 1,
+    "rejected_valid": 18,
+    "gold_solver_time_s": 0.02364274999126792
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 6,
+     "FD": 6,
+     "Inclusion": 5,
+     "NotNull": 27
+    },
+    "llm_fds": 6,
+    "Key": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.07407407407407407,
+     "recall": 0.2857142857142857,
+     "f1": 0.11764705882352941
+    },
+    "precision": 0.13157894736842105,
+    "recall": 0.25,
+    "f1": 0.1724137931034483
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a9e6",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 2829,
+    "tokens_out": 2140,
+    "time_s": 36.41460241601453
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.9722222222222222,
+    "attr_acc": 0.8333333333333334,
+    "pk_acc": 1.0,
+    "fk_acc": 0.8333333333333334,
+    "type_acc": 0.9230769230769231,
+    "coverage": 0.9230769230769231
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.48148148148148145,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 13
+    },
+    "n_gold_checked": {
+     "Key": 6,
+     "Inclusion": 4,
+     "NotNull": 4
+    },
+    "n_schema_checked": {
+     "Key": 6,
+     "Inclusion": 4,
+     "NotNull": 17
+    },
+    "gold_dropped": 4,
+    "schema_dropped": 0,
+    "accepted_invalid": 0,
+    "rejected_valid": 13,
+    "gold_solver_time_s": 0.015398083021864295
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 6,
+     "Inclusion": 4,
+     "NotNull": 23
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 0.6666666666666666,
+     "f1": 0.8
+    },
+    "NotNull": {
+     "precision": 0.17391304347826086,
+     "recall": 0.6666666666666666,
+     "f1": 0.27586206896551724
+    },
+    "precision": 0.42424242424242425,
+    "recall": 0.7777777777777778,
+    "f1": 0.5490196078431373
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a9ff",
+   "status": "pass",
+   "cost": {
+    "rounds": 4,
+    "tokens_in": 3106,
+    "tokens_out": 2045,
+    "time_s": 34.17058629100211
+   },
+   "match": {
+    "table_f1": 0.75,
+    "table_acc": 0.0,
+    "attr_f1": 0.75,
+    "attr_acc": 0.75,
+    "pk_acc": 0.75,
+    "fk_acc": 0.75,
+    "type_acc": 0.6206896551724138,
+    "coverage": 0.7241379310344828
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.7,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 7
+    },
+    "n_gold_checked": {
+     "Key": 3
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "NotNull": 7
+    },
+    "gold_dropped": 5,
+    "schema_dropped": 9,
+    "accepted_invalid": 0,
+    "rejected_valid": 7,
+    "gold_solver_time_s": 0.006468792009400204
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 4,
+     "Inclusion": 2,
+     "NotNull": 16
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.75,
+     "recall": 0.75,
+     "f1": 0.75
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "precision": 0.13636363636363635,
+    "recall": 0.375,
+    "f1": 0.19999999999999998
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41aa04",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 2279,
+    "tokens_out": 1899,
+    "time_s": 35.14046170798247
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.7694592988710637,
+    "attr_acc": 0.0,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 1.0,
+    "type_acc": 0.7307692307692307,
+    "coverage": 0.8076923076923077
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.16666666666666666,
+    "too_strong_rate_no_nn": 0.16666666666666666,
+    "too_weak_rate": 0.1111111111111111,
+    "too_strong_rate": 0.5714285714285714,
+    "too_weak": {
+     "Key": 1
+    },
+    "too_strong": {
+     "Key": 1,
+     "NotNull": 11
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 3,
+     "NotNull": 3
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 3,
+     "NotNull": 15
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 4,
+    "accepted_invalid": 1,
+    "rejected_valid": 12,
+    "gold_solver_time_s": 0.01275112500297837
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 3,
+     "NotNull": 22
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.6666666666666666,
+     "recall": 0.6666666666666666,
+     "f1": 0.6666666666666666
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.13636363636363635,
+     "recall": 1.0,
+     "f1": 0.24000000000000002
+    },
+    "precision": 0.2857142857142857,
+    "recall": 0.8888888888888888,
+    "f1": 0.43243243243243246
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a940",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 1830,
+    "tokens_out": 1325,
+    "time_s": 151.93914674999542
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.9722222222222222,
+    "attr_acc": 0.75,
+    "pk_acc": 0.75,
+    "fk_acc": 1.0,
+    "type_acc": 1.0,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.14285714285714285,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.1,
+    "too_strong_rate": 0.375,
+    "too_weak": {
+     "Key": 1
+    },
+    "too_strong": {
+     "NotNull": 6
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 3
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 3,
+     "NotNull": 10
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 1,
+    "accepted_invalid": 1,
+    "rejected_valid": 6,
+    "gold_solver_time_s": 0.008883875008905306
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 14
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.75,
+     "recall": 0.75,
+     "f1": 0.75
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.21428571428571427,
+     "recall": 1.0,
+     "f1": 0.35294117647058826
+    },
+    "precision": 0.42857142857142855,
+    "recall": 0.9,
+    "f1": 0.5806451612903225
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41aa39",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 3802,
+    "tokens_out": 2466,
+    "time_s": 31.340059000009205
+   },
+   "match": {
+    "table_f1": 0.888888888888889,
+    "table_acc": 0.0,
+    "attr_f1": 0.9,
+    "attr_acc": 0.5,
+    "pk_acc": 1.0,
+    "fk_acc": 0.75,
+    "type_acc": 0.875,
+    "coverage": 0.875
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.5,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 10
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 3
+    },
+    "n_schema_checked": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 13
+    },
+    "gold_dropped": 2,
+    "schema_dropped": 5,
+    "accepted_invalid": 0,
+    "rejected_valid": 10,
+    "gold_solver_time_s": 0.011231125012272969
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 3,
+     "NotNull": 15
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 0.75,
+     "f1": 0.8571428571428571
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 0.75,
+     "f1": 0.8571428571428571
+    },
+    "NotNull": {
+     "precision": 0.26666666666666666,
+     "recall": 1.0,
+     "f1": 0.4210526315789474
+    },
+    "precision": 0.47619047619047616,
+    "recall": 0.8333333333333334,
+    "f1": 0.6060606060606061
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41aa4e",
+   "status": "pass",
+   "cost": {
+    "rounds": 1,
+    "tokens_in": 752,
+    "tokens_out": 791,
+    "time_s": 21.673334916995373
+   },
+   "match": {
+    "table_f1": 0.6666666666666666,
+    "table_acc": 0.0,
+    "attr_f1": 0.5555555555555555,
+    "attr_acc": 0.3333333333333333,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 0.6666666666666666,
+    "type_acc": 0.46153846153846156,
+    "coverage": 0.46153846153846156
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.6666666666666666,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 4
+    },
+    "n_gold_checked": {
+     "Key": 2
+    },
+    "n_schema_checked": {
+     "Key": 2,
+     "NotNull": 4
+    },
+    "gold_dropped": 5,
+    "schema_dropped": 9,
+    "accepted_invalid": 0,
+    "rejected_valid": 4,
+    "gold_solver_time_s": 0.0030594579875469208
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 13
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.6666666666666666,
+     "recall": 0.6666666666666666,
+     "f1": 0.6666666666666666
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "precision": 0.1111111111111111,
+    "recall": 0.2857142857142857,
+    "f1": 0.16
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41aa0c",
+   "status": "error",
+   "cost": {
+    "rounds": 1,
+    "tokens_in": 962,
+    "tokens_out": 2683,
+    "time_s": 63.05483733298024
+   },
+   "match": {
+    "table_f1": 0.9333333333333333,
+    "table_acc": 0.0,
+    "attr_f1": 0.810663021189337,
+    "attr_acc": 0.2857142857142857,
+    "pk_acc": 0.5714285714285714,
+    "fk_acc": 0.5714285714285714,
+    "type_acc": 0.782608695652174,
+    "coverage": 0.8913043478260869
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.23076923076923078,
+    "too_strong_rate_no_nn": 0.23076923076923078,
+    "too_weak_rate": 0.25,
+    "too_strong_rate": 0.36363636363636365,
+    "too_weak": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 2
+    },
+    "too_strong": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 5
+    },
+    "n_gold_checked": {
+     "Key": 6,
+     "Inclusion": 7,
+     "NotNull": 7
+    },
+    "n_schema_checked": {
+     "Key": 6,
+     "Inclusion": 7,
+     "NotNull": 9
+    },
+    "gold_dropped": 3,
+    "schema_dropped": 14,
+    "accepted_invalid": 5,
+    "rejected_valid": 8,
+    "gold_solver_time_s": 0.023123166989535093
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a938",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 3634,
+    "tokens_out": 2050,
+    "time_s": 217.30566441701376
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.7657754010695187,
+    "attr_acc": 0.0,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 0.3333333333333333,
+    "type_acc": 0.875,
+    "coverage": 0.875
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.2,
+    "too_strong_rate_no_nn": 0.5,
+    "too_weak_rate": 0.14285714285714285,
+    "too_strong_rate": 0.6428571428571429,
+    "too_weak": {
+     "Inclusion": 1
+    },
+    "too_strong": {
+     "Key": 3,
+     "NotNull": 6
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 5,
+     "Inclusion": 1,
+     "NotNull": 8
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 8,
+    "accepted_invalid": 1,
+    "rejected_valid": 9,
+    "gold_solver_time_s": 0.008796541980700567
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "FD": 2,
+     "Inclusion": 2,
+     "NotNull": 14
+    },
+    "llm_fds": 2,
+    "Key": {
+     "precision": 0.6666666666666666,
+     "recall": 0.6666666666666666,
+     "f1": 0.6666666666666666
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.14285714285714285,
+     "recall": 1.0,
+     "f1": 0.25
+    },
+    "precision": 0.3157894736842105,
+    "recall": 0.8571428571428571,
+    "f1": 0.46153846153846156
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41aa3d",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 5218,
+    "tokens_out": 3595,
+    "time_s": 48.07524495900725
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.9611111111111111,
+    "attr_acc": 0.6666666666666666,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 0.8333333333333334,
+    "type_acc": 0.8571428571428571,
+    "coverage": 0.9714285714285714
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.2,
+    "too_strong_rate_no_nn": 0.1111111111111111,
+    "too_weak_rate": 0.14285714285714285,
+    "too_strong_rate": 0.38095238095238093,
+    "too_weak": {
+     "Key": 2
+    },
+    "too_strong": {
+     "Inclusion": 1,
+     "NotNull": 7
+    },
+    "n_gold_checked": {
+     "Key": 6,
+     "Inclusion": 4,
+     "NotNull": 4
+    },
+    "n_schema_checked": {
+     "Key": 4,
+     "Inclusion": 5,
+     "NotNull": 12
+    },
+    "gold_dropped": 2,
+    "schema_dropped": 2,
+    "accepted_invalid": 2,
+    "rejected_valid": 8,
+    "gold_solver_time_s": 0.016820999997435138
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 6,
+     "FD": 5,
+     "Inclusion": 5,
+     "NotNull": 16
+    },
+    "llm_fds": 5,
+    "Key": {
+     "precision": 0.16666666666666666,
+     "recall": 0.16666666666666666,
+     "f1": 0.16666666666666666
+    },
+    "Inclusion": {
+     "precision": 0.2,
+     "recall": 0.2,
+     "f1": 0.20000000000000004
+    },
+    "NotNull": {
+     "precision": 0.125,
+     "recall": 0.4,
+     "f1": 0.19047619047619047
+    },
+    "precision": 0.14814814814814814,
+    "recall": 0.25,
+    "f1": 0.18604651162790697
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41aaee",
+   "status": "pass",
+   "cost": {
+    "rounds": 1,
+    "tokens_in": 870,
+    "tokens_out": 1155,
+    "time_s": 26.331204417016124
+   },
+   "match": {
+    "table_f1": 0.6666666666666666,
+    "table_acc": 0.0,
+    "attr_f1": 1.0,
+    "attr_acc": 1.0,
+    "pk_acc": 1.0,
+    "fk_acc": 0.6666666666666666,
+    "type_acc": 0.7058823529411765,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": true,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.631578947368421,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 12
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 14
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 15,
+    "accepted_invalid": 0,
+    "rejected_valid": 12,
+    "gold_solver_time_s": 0.009941083990270272
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 17
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.11764705882352941,
+     "recall": 1.0,
+     "f1": 0.21052631578947367
+    },
+    "precision": 0.3181818181818182,
+    "recall": 1.0,
+    "f1": 0.4827586206896552
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41aa52",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1898,
+    "tokens_out": 2058,
+    "time_s": 88.80877937501646
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 1.0,
+    "attr_acc": 1.0,
+    "pk_acc": 1.0,
+    "fk_acc": 1.0,
+    "type_acc": 0.8214285714285714,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": true,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.2916666666666667,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 7
+    },
+    "n_gold_checked": {
+     "Key": 5,
+     "Inclusion": 5,
+     "NotNull": 5
+    },
+    "n_schema_checked": {
+     "Key": 5,
+     "Inclusion": 5,
+     "NotNull": 14
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 0,
+    "accepted_invalid": 0,
+    "rejected_valid": 7,
+    "gold_solver_time_s": 0.014834625006187707
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "FD": 5,
+     "Inclusion": 5,
+     "NotNull": 17
+    },
+    "llm_fds": 5,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.29411764705882354,
+     "recall": 1.0,
+     "f1": 0.45454545454545453
+    },
+    "precision": 0.5555555555555556,
+    "recall": 1.0,
+    "f1": 0.7142857142857143
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a9bc",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 3690,
+    "tokens_out": 2913,
+    "time_s": 196.49274233399774
+   },
+   "match": {
+    "table_f1": 0.823529411764706,
+    "table_acc": 0.0,
+    "attr_f1": 0.7351851851851852,
+    "attr_acc": 0.4444444444444444,
+    "pk_acc": 0.7777777777777778,
+    "fk_acc": 0.4444444444444444,
+    "type_acc": 0.7837837837837838,
+    "coverage": 0.8648648648648649
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.1111111111111111,
+    "too_strong_rate": 0.42857142857142855,
+    "too_weak": {
+     "NotNull": 1
+    },
+    "too_strong": {
+     "NotNull": 6
+    },
+    "n_gold_checked": {
+     "Key": 7,
+     "Inclusion": 1,
+     "NotNull": 1
+    },
+    "n_schema_checked": {
+     "Key": 7,
+     "Inclusion": 1,
+     "NotNull": 6
+    },
+    "gold_dropped": 6,
+    "schema_dropped": 8,
+    "accepted_invalid": 1,
+    "rejected_valid": 6,
+    "gold_solver_time_s": 0.010589666984742507
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 8,
+     "FD": 8,
+     "Inclusion": 1,
+     "NotNull": 15
+    },
+    "llm_fds": 8,
+    "Key": {
+     "precision": 0.875,
+     "recall": 0.7777777777777778,
+     "f1": 0.823529411764706
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "precision": 0.2916666666666667,
+    "recall": 0.4666666666666667,
+    "f1": 0.35897435897435903
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41aa5a",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1643,
+    "tokens_out": 2120,
+    "time_s": 89.9888519590022
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.9595959595959596,
+    "attr_acc": 0.6,
+    "pk_acc": 0.8,
+    "fk_acc": 1.0,
+    "type_acc": 0.9090909090909091,
+    "coverage": 0.9696969696969697
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.1111111111111111,
+    "too_strong_rate_no_nn": 0.2,
+    "too_weak_rate": 0.07692307692307693,
+    "too_strong_rate": 0.6666666666666666,
+    "too_weak": {
+     "Key": 1
+    },
+    "too_strong": {
+     "Key": 2,
+     "NotNull": 22
+    },
+    "n_gold_checked": {
+     "Key": 5,
+     "Inclusion": 4,
+     "NotNull": 4
+    },
+    "n_schema_checked": {
+     "Key": 6,
+     "Inclusion": 4,
+     "NotNull": 26
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 1,
+    "accepted_invalid": 1,
+    "rejected_valid": 24,
+    "gold_solver_time_s": 0.027024041017284617
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "FD": 2,
+     "Inclusion": 1,
+     "NotNull": 28
+    },
+    "llm_fds": 2,
+    "Key": {
+     "precision": 0.6,
+     "recall": 0.6,
+     "f1": 0.6
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.07142857142857142,
+     "recall": 0.5,
+     "f1": 0.125
+    },
+    "precision": 0.14705882352941177,
+    "recall": 0.38461538461538464,
+    "f1": 0.21276595744680854
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41aa19",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 3618,
+    "tokens_out": 2741,
+    "time_s": 168.94177758300793
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.9629629629629629,
+    "attr_acc": 0.6666666666666666,
+    "pk_acc": 0.6666666666666666,
+    "fk_acc": 0.6666666666666666,
+    "type_acc": 0.6,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.14285714285714285,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.30434782608695654,
+    "too_weak": {},
+    "too_strong": {
+     "Inclusion": 2,
+     "NotNull": 5
+    },
+    "n_gold_checked": {
+     "Key": 6,
+     "Inclusion": 6,
+     "NotNull": 6
+    },
+    "n_schema_checked": {
+     "Key": 6,
+     "Inclusion": 8,
+     "NotNull": 9
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 2,
+    "accepted_invalid": 0,
+    "rejected_valid": 7,
+    "gold_solver_time_s": 0.017728000006172806
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 6,
+     "FD": 6,
+     "Inclusion": 8,
+     "NotNull": 14
+    },
+    "llm_fds": 6,
+    "Key": {
+     "precision": 0.8333333333333334,
+     "recall": 0.8333333333333334,
+     "f1": 0.8333333333333334
+    },
+    "Inclusion": {
+     "precision": 0.5,
+     "recall": 0.6666666666666666,
+     "f1": 0.5714285714285715
+    },
+    "NotNull": {
+     "precision": 0.2857142857142857,
+     "recall": 0.6666666666666666,
+     "f1": 0.4
+    },
+    "precision": 0.4642857142857143,
+    "recall": 0.7222222222222222,
+    "f1": 0.5652173913043479
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a98a",
+   "status": "pass",
+   "cost": {
+    "rounds": 4,
+    "tokens_in": 2928,
+    "tokens_out": 2097,
+    "time_s": 242.66138562501874
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.8914285714285715,
+    "attr_acc": 0.4,
+    "pk_acc": 0.6,
+    "fk_acc": 0.6,
+    "type_acc": 0.875,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.2857142857142857,
+    "too_strong_rate_no_nn": 0.16666666666666666,
+    "too_weak_rate": 0.2222222222222222,
+    "too_strong_rate": 0.5789473684210527,
+    "too_weak": {
+     "Key": 1,
+     "Inclusion": 1
+    },
+    "too_strong": {
+     "Inclusion": 1,
+     "NotNull": 10
+    },
+    "n_gold_checked": {
+     "Key": 5,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 4,
+     "Inclusion": 2,
+     "NotNull": 13
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 7,
+    "accepted_invalid": 2,
+    "rejected_valid": 11,
+    "gold_solver_time_s": 0.011061417026212439
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "Inclusion": 4,
+     "NotNull": 19
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.8,
+     "recall": 0.8,
+     "f1": 0.8000000000000002
+    },
+    "Inclusion": {
+     "precision": 0.25,
+     "recall": 0.5,
+     "f1": 0.3333333333333333
+    },
+    "NotNull": {
+     "precision": 0.10526315789473684,
+     "recall": 1.0,
+     "f1": 0.1904761904761905
+    },
+    "precision": 0.25,
+    "recall": 0.7777777777777778,
+    "f1": 0.3783783783783784
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41aaa7",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 2417,
+    "tokens_out": 1728,
+    "time_s": 137.97190233398578
+   },
+   "match": {
+    "table_f1": 0.888888888888889,
+    "table_acc": 0.0,
+    "attr_f1": 0.6929971988795518,
+    "attr_acc": 0.2,
+    "pk_acc": 0.6,
+    "fk_acc": 0.4,
+    "type_acc": 0.7692307692307693,
+    "coverage": 0.8461538461538461
+   },
+   "contract": {
+    "ddl_error": "foreign key mismatch - \"Order\" referencing \"Member\"",
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.16666666666666666,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.2222222222222222,
+    "too_strong_rate": 0.5333333333333333,
+    "too_weak": {
+     "Key": 1,
+     "NotNull": 1
+    },
+    "too_strong": {
+     "NotNull": 8
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 2,
+     "NotNull": 3
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 10
+    },
+    "gold_dropped": 4,
+    "schema_dropped": 3,
+    "accepted_invalid": 2,
+    "rejected_valid": 8,
+    "gold_solver_time_s": 0.010107417008839548
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 15
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.75,
+     "recall": 0.6,
+     "f1": 0.6666666666666665
+    },
+    "Inclusion": {
+     "precision": 0.6666666666666666,
+     "recall": 0.5,
+     "f1": 0.5714285714285715
+    },
+    "NotNull": {
+     "precision": 0.13333333333333333,
+     "recall": 0.5,
+     "f1": 0.2105263157894737
+    },
+    "precision": 0.3181818181818182,
+    "recall": 0.5384615384615384,
+    "f1": 0.39999999999999997
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41ab04",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1398,
+    "tokens_out": 1198,
+    "time_s": 82.99567112498335
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.9375,
+    "attr_acc": 0.75,
+    "pk_acc": 0.75,
+    "fk_acc": 0.75,
+    "type_acc": 1.0,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.14285714285714285,
+    "too_strong_rate_no_nn": 0.16666666666666666,
+    "too_weak_rate": 0.1,
+    "too_strong_rate": 0.5,
+    "too_weak": {
+     "Inclusion": 1
+    },
+    "too_strong": {
+     "Key": 1,
+     "NotNull": 7
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 3
+    },
+    "n_schema_checked": {
+     "Key": 4,
+     "Inclusion": 2,
+     "NotNull": 10
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 3,
+    "accepted_invalid": 1,
+    "rejected_valid": 8,
+    "gold_solver_time_s": 0.009079207986360416
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "FD": 4,
+     "Inclusion": 2,
+     "NotNull": 11
+    },
+    "llm_fds": 4,
+    "Key": {
+     "precision": 1.0,
+     "recall": 0.75,
+     "f1": 0.8571428571428571
+    },
+    "Inclusion": {
+     "precision": 0.5,
+     "recall": 0.3333333333333333,
+     "f1": 0.4
+    },
+    "NotNull": {
+     "precision": 0.09090909090909091,
+     "recall": 0.3333333333333333,
+     "f1": 0.14285714285714288
+    },
+    "precision": 0.3125,
+    "recall": 0.5,
+    "f1": 0.38461538461538464
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41aab6",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 3830,
+    "tokens_out": 2461,
+    "time_s": 162.77661741600605
+   },
+   "match": {
+    "table_f1": 0.75,
+    "table_acc": 0.0,
+    "attr_f1": 0.7333333333333334,
+    "attr_acc": 0.5,
+    "pk_acc": 0.5,
+    "fk_acc": 0.5,
+    "type_acc": 0.7083333333333334,
+    "coverage": 0.875
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.25,
+    "too_strong_rate_no_nn": 0.4,
+    "too_weak_rate": 0.2,
+    "too_strong_rate": 0.75,
+    "too_weak": {
+     "Inclusion": 1
+    },
+    "too_strong": {
+     "Key": 1,
+     "Inclusion": 1,
+     "NotNull": 13
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 1,
+     "NotNull": 1
+    },
+    "n_schema_checked": {
+     "Key": 4,
+     "Inclusion": 1,
+     "NotNull": 15
+    },
+    "gold_dropped": 5,
+    "schema_dropped": 7,
+    "accepted_invalid": 1,
+    "rejected_valid": 15,
+    "gold_solver_time_s": 0.011510374984936789
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 4,
+     "Inclusion": 3,
+     "NotNull": 21
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.047619047619047616,
+     "recall": 0.3333333333333333,
+     "f1": 0.08333333333333333
+    },
+    "precision": 0.10714285714285714,
+    "recall": 0.3,
+    "f1": 0.15789473684210525
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41aaf7",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 2295,
+    "tokens_out": 1424,
+    "time_s": 164.80300245800754
+   },
+   "match": {
+    "table_f1": 0.8571428571428571,
+    "table_acc": 0.0,
+    "attr_f1": 0.9696969696969697,
+    "attr_acc": 0.6666666666666666,
+    "pk_acc": 1.0,
+    "fk_acc": 0.6666666666666666,
+    "type_acc": 1.0,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": true,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.6875,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 11
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 1,
+     "NotNull": 1
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 1,
+     "NotNull": 12
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 3,
+    "accepted_invalid": 0,
+    "rejected_valid": 11,
+    "gold_solver_time_s": 0.00782237498788163
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 15
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6666666666666666
+    },
+    "NotNull": {
+     "precision": 0.06666666666666667,
+     "recall": 1.0,
+     "f1": 0.125
+    },
+    "precision": 0.25,
+    "recall": 1.0,
+    "f1": 0.4
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a906",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1778,
+    "tokens_out": 1510,
+    "time_s": 99.32471637500566
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.6590909090909091,
+    "attr_acc": 0.0,
+    "pk_acc": 0.6,
+    "fk_acc": 0.8,
+    "type_acc": 0.6842105263157895,
+    "coverage": 0.6842105263157895
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.6153846153846154,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.6666666666666666,
+    "too_weak": {},
+    "too_strong": {
+     "Key": 6,
+     "Inclusion": 2,
+     "NotNull": 6
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 9,
+     "Inclusion": 4,
+     "NotNull": 8
+    },
+    "gold_dropped": 2,
+    "schema_dropped": 6,
+    "accepted_invalid": 0,
+    "rejected_valid": 14,
+    "gold_solver_time_s": 0.05068370798835531
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "FD": 4,
+     "Inclusion": 4,
+     "NotNull": 13
+    },
+    "llm_fds": 4,
+    "Key": {
+     "precision": 0.6,
+     "recall": 0.6,
+     "f1": 0.6
+    },
+    "Inclusion": {
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6666666666666666
+    },
+    "NotNull": {
+     "precision": 0.15384615384615385,
+     "recall": 1.0,
+     "f1": 0.2666666666666667
+    },
+    "precision": 0.3181818181818182,
+    "recall": 0.7777777777777778,
+    "f1": 0.45161290322580644
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41aab9",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 1560,
+    "tokens_out": 765,
+    "time_s": 12.717172959004529
+   },
+   "match": {
+    "table_f1": 0.4,
+    "table_acc": 0.0,
+    "attr_f1": 0.2,
+    "attr_acc": 0.0,
+    "pk_acc": 0.5,
+    "fk_acc": 0.0,
+    "type_acc": 0.16666666666666666,
+    "coverage": 0.16666666666666666
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": true,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.0,
+    "too_weak": {},
+    "too_strong": {},
+    "n_gold_checked": {
+     "Key": 1
+    },
+    "n_schema_checked": {
+     "Key": 1
+    },
+    "gold_dropped": 3,
+    "schema_dropped": 10,
+    "accepted_invalid": 0,
+    "rejected_valid": 0,
+    "gold_solver_time_s": 0.0015387500170618296
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 2,
+     "Inclusion": 1,
+     "NotNull": 6
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "precision": 0.1111111111111111,
+    "recall": 0.25,
+    "f1": 0.15384615384615383
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41ab03",
+   "status": "pass",
+   "cost": {
+    "rounds": 2,
+    "tokens_in": 1225,
+    "tokens_out": 974,
+    "time_s": 19.81929279200267
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 1.0,
+    "attr_acc": 1.0,
+    "pk_acc": 1.0,
+    "fk_acc": 1.0,
+    "type_acc": 0.6923076923076923,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": true,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.5333333333333333,
+    "too_weak": {},
+    "too_strong": {
+     "NotNull": 8
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 10
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 0,
+    "accepted_invalid": 0,
+    "rejected_valid": 8,
+    "gold_solver_time_s": 0.007386582990875468
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 13
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.15384615384615385,
+     "recall": 1.0,
+     "f1": 0.2666666666666667
+    },
+    "precision": 0.3888888888888889,
+    "recall": 1.0,
+    "f1": 0.56
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41aa2e",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 3122,
+    "tokens_out": 2578,
+    "time_s": 41.455919707979774
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 1.0,
+    "attr_acc": 1.0,
+    "pk_acc": 0.8,
+    "fk_acc": 1.0,
+    "type_acc": 0.9354838709677419,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.1,
+    "too_strong_rate_no_nn": 0.1,
+    "too_weak_rate": 0.06666666666666667,
+    "too_strong_rate": 0.5588235294117647,
+    "too_weak": {
+     "Key": 1
+    },
+    "too_strong": {
+     "Key": 1,
+     "NotNull": 18
+    },
+    "n_gold_checked": {
+     "Key": 5,
+     "Inclusion": 5,
+     "NotNull": 5
+    },
+    "n_schema_checked": {
+     "Key": 5,
+     "Inclusion": 5,
+     "NotNull": 24
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 0,
+    "accepted_invalid": 1,
+    "rejected_valid": 19,
+    "gold_solver_time_s": 0.0235523339943029
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "Inclusion": 5,
+     "NotNull": 27
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.8,
+     "recall": 0.8,
+     "f1": 0.8000000000000002
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.18518518518518517,
+     "recall": 1.0,
+     "f1": 0.3125
+    },
+    "precision": 0.3783783783783784,
+    "recall": 0.9333333333333333,
+    "f1": 0.5384615384615385
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a951",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 2233,
+    "tokens_out": 2281,
+    "time_s": 141.87155366700608
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.9490696438064858,
+    "attr_acc": 0.4,
+    "pk_acc": 0.6,
+    "fk_acc": 1.0,
+    "type_acc": 0.84,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.2222222222222222,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.15384615384615385,
+    "too_strong_rate": 0.5517241379310345,
+    "too_weak": {
+     "Key": 2
+    },
+    "too_strong": {
+     "NotNull": 16
+    },
+    "n_gold_checked": {
+     "Key": 5,
+     "Inclusion": 4,
+     "NotNull": 4
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "Inclusion": 4,
+     "NotNull": 22
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 3,
+    "accepted_invalid": 2,
+    "rejected_valid": 16,
+    "gold_solver_time_s": 0.01790808400255628
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "Inclusion": 4,
+     "NotNull": 27
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.4,
+     "recall": 0.4,
+     "f1": 0.4000000000000001
+    },
+    "Inclusion": {
+     "precision": 0.75,
+     "recall": 0.75,
+     "f1": 0.75
+    },
+    "NotNull": {
+     "precision": 0.14814814814814814,
+     "recall": 1.0,
+     "f1": 0.25806451612903225
+    },
+    "precision": 0.25,
+    "recall": 0.6923076923076923,
+    "f1": 0.3673469387755102
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41ab2f",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 3654,
+    "tokens_out": 2413,
+    "time_s": 33.84113241697196
+   },
+   "match": {
+    "table_f1": 0.7142857142857143,
+    "table_acc": 0.0,
+    "attr_f1": 0.4864197530864198,
+    "attr_acc": 0.2222222222222222,
+    "pk_acc": 0.2222222222222222,
+    "fk_acc": 0.2222222222222222,
+    "type_acc": 0.4857142857142857,
+    "coverage": 0.6285714285714286
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.2857142857142857,
+    "too_strong_rate_no_nn": 0.5555555555555556,
+    "too_weak_rate": 0.15384615384615385,
+    "too_strong_rate": 0.6153846153846154,
+    "too_weak": {
+     "Inclusion": 2
+    },
+    "too_strong": {
+     "Key": 3,
+     "Inclusion": 2,
+     "NotNull": 11
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 4,
+     "NotNull": 6
+    },
+    "n_schema_checked": {
+     "Key": 5,
+     "Inclusion": 4,
+     "NotNull": 17
+    },
+    "gold_dropped": 24,
+    "schema_dropped": 1,
+    "accepted_invalid": 2,
+    "rejected_valid": 16,
+    "gold_solver_time_s": 0.016558583010919392
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "Inclusion": 3,
+     "NotNull": 22
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 0.6,
+     "recall": 0.3333333333333333,
+     "f1": 0.42857142857142855
+    },
+    "Inclusion": {
+     "precision": 0.3333333333333333,
+     "recall": 0.07142857142857142,
+     "f1": 0.11764705882352941
+    },
+    "NotNull": {
+     "precision": 0.2727272727272727,
+     "recall": 0.42857142857142855,
+     "f1": 0.33333333333333326
+    },
+    "precision": 0.3333333333333333,
+    "recall": 0.2702702702702703,
+    "f1": 0.29850746268656714
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41ab4a",
+   "status": "pass",
+   "cost": {
+    "rounds": 4,
+    "tokens_in": 3551,
+    "tokens_out": 2233,
+    "time_s": 206.16932241700124
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 1.0,
+    "attr_acc": 1.0,
+    "pk_acc": 1.0,
+    "fk_acc": 0.8,
+    "type_acc": 0.7307692307692307,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.1,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.13333333333333333,
+    "too_strong_rate": 0.1875,
+    "too_weak": {
+     "Inclusion": 1,
+     "NotNull": 1
+    },
+    "too_strong": {
+     "NotNull": 3
+    },
+    "n_gold_checked": {
+     "Key": 5,
+     "Inclusion": 5,
+     "NotNull": 5
+    },
+    "n_schema_checked": {
+     "Key": 5,
+     "Inclusion": 4,
+     "NotNull": 7
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 0,
+    "accepted_invalid": 2,
+    "rejected_valid": 3,
+    "gold_solver_time_s": 0.010883249982725829
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "Inclusion": 4,
+     "NotNull": 12
+    },
+    "llm_fds": 0,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 0.8,
+     "f1": 0.888888888888889
+    },
+    "NotNull": {
+     "precision": 0.3333333333333333,
+     "recall": 0.8,
+     "f1": 0.47058823529411764
+    },
+    "precision": 0.6190476190476191,
+    "recall": 0.8666666666666667,
+    "f1": 0.7222222222222222
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a97f",
+   "status": "pass",
+   "cost": {
+    "rounds": 3,
+    "tokens_in": 4035,
+    "tokens_out": 3361,
+    "time_s": 153.2727802080044
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.9795918367346939,
+    "attr_acc": 0.8571428571428571,
+    "pk_acc": 1.0,
+    "fk_acc": 1.0,
+    "type_acc": 0.9736842105263158,
+    "coverage": 1.0
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": true,
+    "gold_pass_full": true,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.09523809523809523,
+    "too_strong_rate": 0.27586206896551724,
+    "too_weak": {
+     "NotNull": 2
+    },
+    "too_strong": {
+     "NotNull": 8
+    },
+    "n_gold_checked": {
+     "Key": 7,
+     "Inclusion": 7,
+     "NotNull": 7
+    },
+    "n_schema_checked": {
+     "Key": 7,
+     "Inclusion": 7,
+     "NotNull": 15
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 0,
+    "accepted_invalid": 2,
+    "rejected_valid": 8,
+    "gold_solver_time_s": 0.02132224998786114
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 7,
+     "FD": 7,
+     "Inclusion": 7,
+     "NotNull": 20
+    },
+    "llm_fds": 7,
+    "Key": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "Inclusion": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "NotNull": {
+     "precision": 0.25,
+     "recall": 0.7142857142857143,
+     "f1": 0.37037037037037035
+    },
+    "precision": 0.5588235294117647,
+    "recall": 0.9047619047619048,
+    "f1": 0.6909090909090908
+   }
+  },
+  {
+   "item_id": "67552f0b13602ec03b41ab37",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 4494,
+    "tokens_out": 2822,
+    "time_s": 240.44811300002038
+   },
+   "match": {
+    "table_f1": 1.0,
+    "table_acc": 1.0,
+    "attr_f1": 0.884920634920635,
+    "attr_acc": 0.25,
+    "pk_acc": 0.75,
+    "fk_acc": 0.75,
+    "type_acc": 0.8571428571428571,
+    "coverage": 0.9523809523809523
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.16666666666666666,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.125,
+    "too_strong_rate": 0.6,
+    "too_weak": {
+     "Key": 1
+    },
+    "too_strong": {
+     "NotNull": 12
+    },
+    "n_gold_checked": {
+     "Key": 4,
+     "Inclusion": 2,
+     "NotNull": 2
+    },
+    "n_schema_checked": {
+     "Key": 4,
+     "Inclusion": 2,
+     "NotNull": 14
+    },
+    "gold_dropped": 0,
+    "schema_dropped": 5,
+    "accepted_invalid": 1,
+    "rejected_valid": 12,
+    "gold_solver_time_s": 0.011701083014486358
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "FD": 6,
+     "Inclusion": 4,
+     "NotNull": 20
+    },
+    "llm_fds": 6,
+    "Key": {
+     "precision": 0.6,
+     "recall": 0.75,
+     "f1": 0.6666666666666665
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "precision": 0.10344827586206896,
+    "recall": 0.375,
+    "f1": 0.16216216216216217
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a8d1",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 4307,
+    "tokens_out": 2306,
+    "time_s": 208.90302050000173
+   },
+   "match": {
+    "table_f1": 0.6666666666666665,
+    "table_acc": 0.0,
+    "attr_f1": 0.5714285714285714,
+    "attr_acc": 0.5,
+    "pk_acc": 0.75,
+    "fk_acc": 0.25,
+    "type_acc": 0.6,
+    "coverage": 0.6
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.25,
+    "too_strong_rate_no_nn": 0.0,
+    "too_weak_rate": 0.2,
+    "too_strong_rate": 0.5,
+    "too_weak": {
+     "Inclusion": 1
+    },
+    "too_strong": {
+     "NotNull": 4
+    },
+    "n_gold_checked": {
+     "Key": 3,
+     "Inclusion": 1,
+     "NotNull": 1
+    },
+    "n_schema_checked": {
+     "Key": 3,
+     "NotNull": 5
+    },
+    "gold_dropped": 5,
+    "schema_dropped": 8,
+    "accepted_invalid": 1,
+    "rejected_valid": 4,
+    "gold_solver_time_s": 0.004517416993621737
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 5,
+     "FD": 4,
+     "Inclusion": 5,
+     "NotNull": 16
+    },
+    "llm_fds": 4,
+    "Key": {
+     "precision": 0.6,
+     "recall": 0.75,
+     "f1": 0.6666666666666665
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.0625,
+     "recall": 0.3333333333333333,
+     "f1": 0.10526315789473684
+    },
+    "precision": 0.15384615384615385,
+    "recall": 0.4,
+    "f1": 0.2222222222222222
+   }
+  },
+  {
+   "item_id": "67552f0a13602ec03b41a9d6",
+   "status": "fail",
+   "cost": {
+    "rounds": 5,
+    "tokens_in": 4778,
+    "tokens_out": 3226,
+    "time_s": 162.14078570800484
+   },
+   "match": {
+    "table_f1": 0.6666666666666666,
+    "table_acc": 0.0,
+    "attr_f1": 0.6666666666666666,
+    "attr_acc": 0.4,
+    "pk_acc": 0.6,
+    "fk_acc": 0.6,
+    "type_acc": 0.5714285714285714,
+    "coverage": 0.7142857142857143
+   },
+   "contract": {
+    "ddl_error": null,
+    "gold_pass": false,
+    "gold_pass_no_nn": false,
+    "gold_pass_full": false,
+    "too_weak_rate_no_nn": 0.0,
+    "too_strong_rate_no_nn": 0.5,
+    "too_weak_rate": 0.0,
+    "too_strong_rate": 0.6,
+    "too_weak": {},
+    "too_strong": {
+     "Key": 3,
+     "NotNull": 3
+    },
+    "n_gold_checked": {
+     "Key": 4
+    },
+    "n_schema_checked": {
+     "Key": 6,
+     "NotNull": 4
+    },
+    "gold_dropped": 11,
+    "schema_dropped": 16,
+    "accepted_invalid": 0,
+    "rejected_valid": 6,
+    "gold_solver_time_s": 0.005894542002351955
+   },
+   "extraction": {
+    "n_llm": {
+     "Key": 7,
+     "FD": 3,
+     "Inclusion": 6,
+     "NotNull": 13
+    },
+    "llm_fds": 3,
+    "Key": {
+     "precision": 0.2857142857142857,
+     "recall": 0.4,
+     "f1": 0.3333333333333333
+    },
+    "Inclusion": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NotNull": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "precision": 0.07692307692307693,
+    "recall": 0.13333333333333333,
+    "f1": 0.0975609756097561
+   }
+  }
+ ]
+}

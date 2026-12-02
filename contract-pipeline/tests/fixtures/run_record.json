@@ -1,0 +1,375 @@
+{
+ "run_id": "r1",
+ "config": {
+  "name": "c2"
+ },
+ "git_hash": "abc",
+ "tag": null,
+ "items": [
+  {
+   "item_id": "x1",
+   "rounds": [
+    {
+     "index": 0,
+     "prompt": "p",
+     "prompt_version": "schema-v1",
+     "request": {
+      "model": "m",
+      "temperature": 0
+     },
+     "response": "CREATE TABLE ...",
+     "schema_out": {
+      "tables": [
+       {
+        "name": "dept",
+        "attributes": [
+         {
+          "table": "dept",
+          "name": "id",
+          "dtype": "int"
+         },
+         {
+          "table": "dept",
+          "name": "name",
+          "dtype": "text"
+         }
+        ],
+        "keys": [
+         {
+          "table": "dept",
+          "attrs": [
+           "id"
+          ],
+          "primary": true
+         },
+         {
+          "table": "dept",
+          "attrs": [
+           "name"
+          ],
+          "primary": false
+         }
+        ],
+        "inclusions": [],
+        "not_nulls": [
+         {
+          "table": "dept",
+          "attr": "name"
+         }
+        ]
+       },
+       {
+        "name": "emp",
+        "attributes": [
+         {
+          "table": "emp",
+          "name": "id",
+          "dtype": "int"
+         },
+         {
+          "table": "emp",
+          "name": "dept_id",
+          "dtype": "int"
+         },
+         {
+          "table": "emp",
+          "name": "zip",
+          "dtype": "text"
+         },
+         {
+          "table": "emp",
+          "name": "city",
+          "dtype": "text"
+         }
+        ],
+        "keys": [
+         {
+          "table": "emp",
+          "attrs": [
+           "id"
+          ],
+          "primary": true
+         }
+        ],
+        "inclusions": [
+         {
+          "from_table": "emp",
+          "from_attrs": [
+           "dept_id"
+          ],
+          "to_table": "dept",
+          "to_attrs": [
+           "id"
+          ]
+         }
+        ],
+        "not_nulls": []
+       }
+      ]
+     },
+     "check": {
+      "violations": [
+       {
+        "direction": "too_weak",
+        "constraint": {
+         "table": "emp",
+         "lhs": [
+          "zip"
+         ],
+         "rhs": [
+          "city"
+         ]
+        },
+        "instance": {
+         "rows": {
+          "emp": [
+           {
+            "id": 1,
+            "dept_id": -1,
+            "zip": 3,
+            "city": 4
+           },
+           {
+            "id": 2,
+            "dept_id": -1,
+            "zip": 3,
+            "city": 5
+           }
+          ],
+          "dept": []
+         }
+        }
+       }
+      ],
+      "solver_time_s": 0.01,
+      "bound_k": 3,
+      "timeouts": 0
+     },
+     "feedback": null,
+     "error": null,
+     "tokens_in": 10,
+     "tokens_out": 20
+    }
+   ],
+   "contract": {
+    "attributes": [
+     {
+      "table": "dept",
+      "name": "id",
+      "dtype": "int"
+     },
+     {
+      "table": "dept",
+      "name": "name",
+      "dtype": "text"
+     },
+     {
+      "table": "emp",
+      "name": "id",
+      "dtype": "int"
+     },
+     {
+      "table": "emp",
+      "name": "dept_id",
+      "dtype": "int"
+     },
+     {
+      "table": "emp",
+      "name": "zip",
+      "dtype": "text"
+     },
+     {
+      "table": "emp",
+      "name": "city",
+      "dtype": "text"
+     }
+    ],
+    "keys": [
+     {
+      "table": "dept",
+      "attrs": [
+       "id"
+      ],
+      "primary": true
+     },
+     {
+      "table": "dept",
+      "attrs": [
+       "name"
+      ],
+      "primary": false
+     },
+     {
+      "table": "emp",
+      "attrs": [
+       "id"
+      ],
+      "primary": true
+     }
+    ],
+    "fds": [
+     {
+      "table": "emp",
+      "lhs": [
+       "zip"
+      ],
+      "rhs": [
+       "city"
+      ]
+     }
+    ],
+    "inclusions": [
+     {
+      "from_table": "emp",
+      "from_attrs": [
+       "dept_id"
+      ],
+      "to_table": "dept",
+      "to_attrs": [
+       "id"
+      ]
+     }
+    ],
+    "not_nulls": [
+     {
+      "table": "dept",
+      "attr": "name"
+     }
+    ],
+    "source": "gold"
+   },
+   "final_schema": {
+    "tables": [
+     {
+      "name": "dept",
+      "attributes": [
+       {
+        "table": "dept",
+        "name": "id",
+        "dtype": "int"
+       },
+       {
+        "table": "dept",
+        "name": "name",
+        "dtype": "text"
+       }
+      ],
+      "keys": [
+       {
+        "table": "dept",
+        "attrs": [
+         "id"
+        ],
+        "primary": true
+       },
+       {
+        "table": "dept",
+        "attrs": [
+         "name"
+        ],
+        "primary": false
+       }
+      ],
+      "inclusions": [],
+      "not_nulls": [
+       {
+        "table": "dept",
+        "attr": "name"
+       }
+      ]
+     },
+     {
+      "name": "emp",
+      "attributes": [
+       {
+        "table": "emp",
+        "name": "id",
+        "dtype": "int"
+       },
+       {
+        "table": "emp",
+        "name": "dept_id",
+        "dtype": "int"
+       },
+       {
+        "table": "emp",
+        "name": "zip",
+        "dtype": "text"
+       },
+       {
+        "table": "emp",
+        "name": "city",
+        "dtype": "text"
+       }
+      ],
+      "keys": [
+       {
+        "table": "emp",
+        "attrs": [
+         "id"
+        ],
+        "primary": true
+       }
+      ],
+      "inclusions": [
+       {
+        "from_table": "emp",
+        "from_attrs": [
+         "dept_id"
+        ],
+        "to_table": "dept",
+        "to_attrs": [
+         "id"
+        ]
+       }
+      ],
+      "not_nulls": []
+     }
+    ]
+   },
+   "final_check": {
+    "violations": [
+     {
+      "direction": "too_weak",
+      "constraint": {
+       "table": "emp",
+       "lhs": [
+        "zip"
+       ],
+       "rhs": [
+        "city"
+       ]
+      },
+      "instance": {
+       "rows": {
+        "emp": [
+         {
+          "id": 1,
+          "dept_id": -1,
+          "zip": 3,
+          "city": 4
+         },
+         {
+          "id": 2,
+          "dept_id": -1,
+          "zip": 3,
+          "city": 5
+         }
+        ],
+        "dept": []
+       }
+      }
+     }
+    ],
+    "solver_time_s": 0.01,
+    "bound_k": 3,
+    "timeouts": 0
+   },
+   "status": "fail",
+   "error": null
+  }
+ ],
+ "metrics": {
+  "pass_rate": 0.0
+ }
+}

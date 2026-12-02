@@ -1,0 +1,4 @@
+name: ar-noise
+configuration: C5
+split: tune
+contract_prompt: contract_ar_noise

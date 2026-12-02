@@ -1,0 +1,12 @@
+judge-v1
+You check example data against database requirements. Read the requirements and the data below. NULL means that the value is missing.
+
+Requirements:
+{description}
+
+Data:
+{data}
+
+Could a database that follows these requirements contain exactly this data? Judge only what the requirements state or clearly imply. Do not judge by good design practice. If the requirements do not rule the data out, the data is allowed.
+
+Explain in at most three sentences. Then write ALLOWED or FORBIDDEN on the last line.

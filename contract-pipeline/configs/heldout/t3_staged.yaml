@@ -1,0 +1,5 @@
+name: heldout-t3-staged
+configuration: C2
+feedback_level: F2
+split: heldout
+extraction: staged

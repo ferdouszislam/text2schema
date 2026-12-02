@@ -1,0 +1,19 @@
+{
+ "items": 381,
+ "k2": {
+  "gold_mean_s": 0.005006493766424845,
+  "gold_max_s": 0.01435716700507328,
+  "mutated_mean_s": 0.005597462138882777,
+  "mutated_max_s": 0.016901625000173226,
+  "mutated_mean_violations": 1.8083989501312336,
+  "timeouts": 0
+ },
+ "k3": {
+  "gold_mean_s": 0.007869392813331865,
+  "gold_max_s": 0.03123783299815841,
+  "mutated_mean_s": 0.008741956146961332,
+  "mutated_max_s": 0.03646124999795575,
+  "mutated_mean_violations": 1.8162729658792651,
+  "timeouts": 0
+ }
+}

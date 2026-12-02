@@ -1,0 +1,4 @@
+name: c5-stack
+configuration: C5
+contract_prompt: contract_ar_f23
+contract_retries: 1

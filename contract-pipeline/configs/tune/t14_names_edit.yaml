@@ -1,0 +1,7 @@
+name: tune-t14-names-edit
+configuration: C2
+feedback_level: F2
+split: tune
+engine: graph
+revision: edit
+schema_names_from_contract: true

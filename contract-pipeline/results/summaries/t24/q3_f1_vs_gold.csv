@@ -1,0 +1,27 @@
+grp,item_id,attr_f1,n_gold_no_nn,gold_viol
+high_f1_fails_gold,67552f0a13602ec03b41a7a2,1.0,1,"{""too_strong:Key"": 1}"
+high_f1_fails_gold,67552f0a13602ec03b41a7a3,1.0,4,"{""too_strong:Key"": 2, ""too_strong:Inclusion"": 2}"
+high_f1_fails_gold,67552f0a13602ec03b41a7bb,1.0,2,"{""too_weak:Key"": 1, ""too_strong:Key"": 1}"
+high_f1_fails_gold,67552f0a13602ec03b41a80c,1.0,2,"{""too_strong:Inclusion"": 2}"
+high_f1_fails_gold,67552f0a13602ec03b41a849,1.0,4,"{""too_weak:Inclusion"": 2, ""too_strong:Key"": 2}"
+high_f1_fails_gold,67552f0a13602ec03b41a873,1.0,1,"{""too_weak:Key"": 1}"
+high_f1_fails_gold,67552f0a13602ec03b41a895,1.0,1,"{""too_strong:Inclusion"": 1}"
+high_f1_fails_gold,67552f0a13602ec03b41a8c9,1.0,1,"{""too_strong:Inclusion"": 1}"
+high_f1_fails_gold,67552f0a13602ec03b41a8d7,1.0,3,"{""too_strong:Key"": 3}"
+high_f1_fails_gold,67552f0a13602ec03b41a8f5,1.0,2,"{""too_weak:Key"": 1, ""too_strong:Key"": 1}"
+low_f1_passes_gold,67552f0b13602ec03b41aab9,0.2,0,{}
+low_f1_passes_gold,67552f0b13602ec03b41aa45,0.226,0,{}
+low_f1_passes_gold,67552f0a13602ec03b41a950,0.266,0,{}
+low_f1_passes_gold,67552f0a13602ec03b41a874,0.272,0,{}
+low_f1_passes_gold,67552f0b13602ec03b41aa68,0.299,0,{}
+low_f1_passes_gold,67552f0a13602ec03b41a80d,0.35,0,{}
+low_f1_passes_gold,67552f0a13602ec03b41a911,0.357,0,{}
+low_f1_passes_gold,67552f0a13602ec03b41a7ce,0.371,0,{}
+low_f1_passes_gold,67552f0b13602ec03b41ab0a,0.4,0,{}
+low_f1_passes_gold,67552f0a13602ec03b41a7b5,0.42,0,{}
+count_high_f1_fail,,,106,
+count_high_f1_pass,,,72,
+count_low_f1_fail,,,61,
+count_low_f1_pass,,,48,
+count_mid_f1_fail,,,63,
+count_mid_f1_pass,,,31,

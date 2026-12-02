@@ -1,0 +1,19 @@
+contract-rules-v1
+You are a database analyst. The requirements and the tables below describe one database. List the integrity constraints that the requirements state or clearly imply. Do not design for performance.
+
+Requirements:
+{description}
+
+Tables and attributes:
+{attributes}
+
+Relationships:
+{relationships}
+
+Return one JSON object with exactly these fields:
+- "keys": list of {{"table": str, "attrs": [str], "primary": bool, "quote": str}}. A key is a set of attributes that identifies one row. Mark one key per table as primary. Add a key that is not primary only when the requirements say that a value is unique.
+- "fds": list of {{"table": str, "lhs": [str], "rhs": [str], "quote": str}}. Functional dependencies that are not implied by a key. Add one only when the requirements state it.
+- "inclusions": list of {{"from_table": str, "from_attrs": [str], "to_table": str, "to_attrs": [str], "quote": str}}. Each value of from_attrs must appear in to_attrs (a foreign key). to_attrs must be a key of to_table.
+- "not_nulls": list of {{"table": str, "attr": str, "quote": str}}. Attributes that must always have a value.
+
+For "quote", give the words of the requirements that support the rule, or "" when the rule follows from the table design, for example an identifier column. Use only the attributes listed above. Put the JSON in one ```json code block. Write nothing after the code block.

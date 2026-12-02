@@ -1,0 +1,5 @@
+name: ar-f235
+configuration: C5
+split: tune
+contract_prompt: contract_ar_f23
+contract_retries: 1

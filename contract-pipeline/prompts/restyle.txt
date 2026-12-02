@@ -1,0 +1,30 @@
+restyle-v1
+You are a database analyst. A design for the requirements below is given as a contract. Rewrite the contract so that it follows the modelling style of the examples. Do not change what data the design stores.
+
+Examples of the style (requirements, then contract):
+
+{examples}
+
+Now the task.
+
+Requirements:
+{description}
+
+Current contract:
+```json
+{contract}
+```
+
+Rules:
+1. Keep every data field of the current contract, with the same name. Do not remove a data field. Do not add a data field that the current contract does not store.
+2. You can change these things, to follow the examples: which records are separate tables (for example a relationship table or a foreign-key column in a table), the primary key of each table (for example an own ID column or a composite key), ID columns, foreign keys, and table names.
+3. When the current contract already follows the style of the examples, return it with no change.
+
+Return one JSON object with exactly these fields:
+- "attributes": list of {{"table": str, "name": str, "dtype": one of "int", "text", "real", "date", "bool"}}
+- "keys": list of {{"table": str, "attrs": [str], "primary": bool}}. Mark one key per table as primary.
+- "fds": list of {{"table": str, "lhs": [str], "rhs": [str]}}
+- "inclusions": list of {{"from_table": str, "from_attrs": [str], "to_table": str, "to_attrs": [str]}}
+- "not_nulls": list of {{"table": str, "attr": str}}
+
+Every constraint must name attributes from "attributes". Put the JSON in one ```json code block. Write nothing after the code block.

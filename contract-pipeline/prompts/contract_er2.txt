@@ -1,0 +1,19 @@
+contract-er2
+You are a database analyst. Read the requirements below and write their conceptual model: the entities, their attributes, and the relationships between them. Do not design tables; a program turns your model into tables.
+
+Requirements:
+{description}
+
+Return one JSON object with exactly these fields:
+- "entities": list of {{"name": str, "key": [str], "attributes": [{{"name": str, "dtype": one of "int", "text", "real", "date", "bool", "required": bool}}], "unique": [[str]]}}
+  - "key" names the attributes that identify one entity. Use the identifier that the requirements name. If they name none, add an attribute <entity>_id and use it.
+  - "attributes" lists every attribute that the requirements name for this entity, the key included. Do not add attributes that only refer to another entity: the relationships hold those.
+  - "required" is true when the attribute must always have a value.
+  - "unique" lists other attribute sets that the requirements say are unique. It is usually empty.
+- "relationships": list of {{"name": str, "from": str, "to": str, "cardinality": "N:1" or "1:1" or "M:N", "role": str or null, "attributes": [{{"name": str, "dtype": str}}], "record": bool}}
+  - "N:1" means that many "from" entities refer to one "to" entity, for example many orders to one customer.
+  - "role" names the part that the "to" entity plays when the name of the entity is not enough, for example "creator" or "modifier" for a user. Otherwise null.
+  - "attributes" lists the attributes of the relationship itself, for example the quantity of a product in an order.
+  - "record" is true when the requirements describe the relationship as something that is recorded or managed on its own: it has its own attributes or time, or it is an action such as creates, writes, borrows, or reviews.
+
+Use letters, digits, and underscores in names. Put the JSON in one ```json code block. Write nothing after the code block.

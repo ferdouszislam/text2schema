@@ -1,0 +1,12 @@
+schema-v1
+You are a database designer. Design a relational schema for the requirements below.
+
+Requirements:
+{description}
+
+Rules:
+- Write SQLite DDL: one CREATE TABLE statement per table.
+- Use only these column types: INTEGER, TEXT, REAL, DATE, BOOLEAN.
+- State every constraint that the requirements imply: PRIMARY KEY, UNIQUE, FOREIGN KEY ... REFERENCES, NOT NULL.
+- Use letters, digits, and underscores in names. Do not quote names.
+- Put the DDL in one ```sql code block. Write nothing after the code block.

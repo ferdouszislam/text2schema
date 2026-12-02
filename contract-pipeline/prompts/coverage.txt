@@ -1,0 +1,17 @@
+coverage-v1
+You check a database design against its requirements. Find each data field that the requirements name for a record, but that the design does not store.
+
+Requirements:
+{description}
+
+Design (table: columns):
+{tables}
+
+Rules:
+1. Report only a field that the requirements name in words (for example "quantity", "author", "credit rating"). Do not report a field only because databases often have it (for example an ID, a creation time, or a status that the text does not name).
+2. Do not report a field that the design already stores under another name or in another table.
+3. Put each field in the existing table for the record that the text says has the field.
+4. When the field refers to a record of another table (for example "the author of a book"), give that table in "references".
+5. When nothing is missing, return an empty list. An empty list is a good answer.
+
+Return one JSON object: {{"missing": [{{"table": str, "name": str, "dtype": one of "int", "text", "real", "date", "bool", "references": str or null, "quote": the words of the requirements that name the field}}]}}. Put the JSON in one ```json code block. Write nothing after the code block.

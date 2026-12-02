@@ -1,0 +1,4 @@
+name: ar-tune
+configuration: C5
+split: tune
+contract_prompt: contract_ar

@@ -1,0 +1,151 @@
+{
+ "1 gold vs gold contract": {
+  "pass": true,
+  "items": 381,
+  "with_violations": []
+ },
+ "2 C1 rates nonzero": {
+  "pass": true,
+  "too_weak_rate": 0.07131884718363914,
+  "too_strong_rate": 0.5655259373752236,
+  "too_weak_rate_no_nn": 0.08963941759994391,
+  "too_strong_rate_no_nn": 0.21615309846447953
+ },
+ "3 SQLite agrees with Z3": {
+  "pass": false,
+  "agree": {
+   "C1": 4581,
+   "C2-F1": 4598,
+   "C2-F2": 3910,
+   "C2-F3": 3897,
+   "C3": 994,
+   "C4": 1079
+  },
+  "disagree": {
+   "C2-F2": 1,
+   "C2-F3": 7,
+   "C3": 10
+  },
+  "causes": {
+   "C2-F2: too_weak Key: foreign key mismatch": 1,
+   "C2-F3: too_weak Key: foreign key mismatch": 4,
+   "C2-F3: too_weak Inclusion: foreign key mismatch": 3,
+   "C3: too_weak Key: foreign key mismatch": 7,
+   "C3: too_weak NotNull: foreign key mismatch": 2,
+   "C3: too_weak Inclusion: foreign key mismatch": 1
+  },
+  "examples": [
+   {
+    "run": "C2-F2",
+    "item": "67552f0b13602ec03b41aacf",
+    "cause": "foreign key mismatch",
+    "direction": "too_weak",
+    "constraint": {
+     "table": "charge",
+     "attrs": [
+      "room_number",
+      "owner_number",
+      "charge_date"
+     ],
+     "primary": true
+    }
+   },
+   {
+    "run": "C2-F3",
+    "item": "67552f0a13602ec03b41a85b",
+    "cause": "foreign key mismatch",
+    "direction": "too_weak",
+    "constraint": {
+     "table": "users",
+     "attrs": [
+      "id"
+     ],
+     "primary": true
+    }
+   },
+   {
+    "run": "C2-F3",
+    "item": "67552f0a13602ec03b41a85b",
+    "cause": "foreign key mismatch",
+    "direction": "too_weak",
+    "constraint": {
+     "from_table": "orders",
+     "from_attrs": [
+      "product_id"
+     ],
+     "to_table": "users",
+     "to_attrs": [
+      "id"
+     ]
+    }
+   },
+   {
+    "run": "C2-F3",
+    "item": "67552f0a13602ec03b41a966",
+    "cause": "foreign key mismatch",
+    "direction": "too_weak",
+    "constraint": {
+     "table": "Course",
+     "attrs": [
+      "Course_ID"
+     ],
+     "primary": true
+    }
+   },
+   {
+    "run": "C2-F3",
+    "item": "67552f0b13602ec03b41aab6",
+    "cause": "foreign key mismatch",
+    "direction": "too_weak",
+    "constraint": {
+     "table": "books",
+     "attrs": [
+      "isbn"
+     ],
+     "primary": true
+    }
+   }
+  ]
+ },
+ "4 alignment coverage": {
+  "C1": 0.8295078088026503,
+  "C2-F1": 0.8337671557027923,
+  "C2-F2": 0.8337671557027923,
+  "C2-F3": 0.8336488405111216,
+  "C3": 0.985092285849503,
+  "C4": 0.7406530998580217
+ },
+ "5 C2-F3 rerun matches crashed run": {
+  "pass": false,
+  "round0_items": 359,
+  "same_violated_constraints": 357,
+  "same_counterexample_data": 54
+ },
+ "6 truncated contracts are failures": {
+  "C2-F1": {
+   "errors": 7,
+   "status_shown": 7,
+   "same_ids": true,
+   "error_items_with_gold_pass_in_item_rows": 0
+  },
+  "C2-F2": {
+   "errors": 7,
+   "status_shown": 7,
+   "same_ids": true,
+   "error_items_with_gold_pass_in_item_rows": 0
+  },
+  "C2-F3": {
+   "errors": 7,
+   "status_shown": 7,
+   "same_ids": true,
+   "error_items_with_gold_pass_in_item_rows": 0
+  },
+  "C4": {
+   "errors": 7,
+   "status_shown": 7,
+   "same_ids": true,
+   "error_items_with_gold_pass_in_item_rows": 0
+  },
+  "pass": true
+ }
+}

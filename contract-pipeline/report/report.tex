@@ -1,0 +1,317 @@
+% CMPUT 664 final project report.
+% At most four pages of content; references and the division of labor note
+% are excluded.
+% Keep the class options, font sizes, margins, and spacing unchanged.
+\documentclass[acmsmall,screen,nonacm]{acmart}
+
+% Retain PACMPL's single-column layout without ACM publication metadata.
+\settopmatter{printacmref=false,printccs=false,printfolios=true}
+\citestyle{acmauthoryear}
+
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta}
+
+\title{Translation Validation for LLM-Generated Database Schemas}
+\subtitle{CMPUT 664: Final Project Report}
+
+\author{Ferdous Zeaul Islam}
+\affiliation{%
+  \institution{University of Alberta}
+  \city{Edmonton}
+  \country{Canada}}
+\author{Tanzim Hossain Romel}
+\affiliation{%
+  \institution{University of Alberta}
+  \city{Edmonton}
+  \country{Canada}}
+\renewcommand{\shortauthors}{Islam and Romel}
+\authorsaddresses{}
+
+\newcommand{\sql}[1]{\texttt{#1}}
+\newcommand{\live}{\mathit{live}}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+LLMs can turn a requirements text into SQL \sql{CREATE TABLE} statements, but
+nothing checks that the keys and foreign keys say what the text asks for. Our
+proposal asked whether Z3-based, counterexample-guided refinement improves
+LLM-generated schemas. We built and compared two ways to put a verifier in the loop.
+The \emph{iterative} pipeline (first author) checks normal forms of the proposed
+tables under functional dependencies (FDs) the LLM extracted and feeds violations
+back, for up to 10 proposals. The \emph{contract} pipeline (second author's main work) moves all design
+decisions into one LLM call that writes a \emph{contract}, compiles it to SQL
+deterministically, and checks each compilation with Z3 in both directions:
+translation validation~\citep{pnueli1998}.
+
+Our contributions: a contract language with a formal semantics and a compiler; a
+two-sided bounded Z3 check of every compilation that returns counterexample
+databases; an exact decision procedure~\citep{ckv1990} that confirms it on 4,894
+rules; a Lean~4 soundness proof of the compiler, whose first attempt exposed a real
+bug; and an evaluation of seven pipelines on 375 RSchema specifications. The
+guarantee covers contract to SQL, not text to contract: no formal object states
+the intended design.
+
+\section{The Contract Pipeline, Step by Step}
+\label{sec:pipeline}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\small, node distance=3mm and 5mm,
+  box/.style={draw, rounded corners=2pt, minimum height=6.5mm, align=center},
+  hot/.style={box, very thick, fill=blue!8},
+  arr/.style={-{Stealth[length=2mm]}}]
+\node[box] (tx) {Requirements\\text};
+\node[box, right=of tx] (co) {\S2.1 Contract\\(1 LLM call)};
+\node[box, right=of co] (cp) {\S2.2 Compile\\(no LLM)};
+\node[box, right=of cp] (z3) {\S2.3 Z3 two-sided\\check};
+\node[hot, right=of z3] (sb) {SQL with\\foreign keys};
+\draw[arr] (tx) -- (co); \draw[arr] (co) -- (cp); \draw[arr] (cp) -- (z3); \draw[arr] (z3) -- (sb);
+\end{tikzpicture}
+\caption{The contract pipeline; \S2.5 adds an optional normal-form revision loop on the contract.}
+\label{fig:pipelines}
+\end{figure}
+
+We follow one RSchema specification through the pipeline (Figure~\ref{fig:pipelines}). Its text reads, in
+part: ``a fishing company manages various fishing tools, each with a unique tool
+ID, name, and model. The company needs to record each tool's usage, including
+usage time, user, and location. The system also needs to record maintenance
+details\ldots''. Figure~\ref{fig:example} shows the artifacts.
+
+\begin{figure}[t]
+\footnotesize
+\begin{minipage}[t]{0.40\linewidth}
+\textbf{(a) Contract, as rules}\\[2pt]
+\texttt{Tool(tool\_id, name, model,}\\
+\texttt{\ \ usage\_frequency, maintenance\_count)}\\
+\texttt{UsageRecord(tool\_id, usage\_time,}\\
+\texttt{\ \ user, location)}\\
+\texttt{MaintenanceRecord(...4 columns)}\\[2pt]
+\texttt{key*\ Tool(tool\_id)}\\
+\texttt{key*\ UsageRecord(tool\_id,}\\ \texttt{\ \ \ \ \ usage\_time,user)}\\
+\texttt{key*\ MaintenanceRecord(tool\_id,}\\
+\texttt{\ \ \ \ \ maintenance\_time,technician)}\\
+\texttt{incl\ UsageRecord[tool\_id] <= Tool[tool\_id]}\\
+\texttt{incl\ MaintenanceRecord[tool\_id]}\\
+\texttt{\ \ \ \ \ <= Tool[tool\_id]}\\
+\texttt{nn\ \ \ 11 columns}\qquad\texttt{fd\ \ \ none}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\linewidth}
+\textbf{(b) Compiled SQL (one of three tables)}\\[2pt]
+\texttt{CREATE TABLE "UsageRecord" (}\\
+\texttt{\ \ "tool\_id"\ \ \ \ TEXT NOT NULL,}\\
+\texttt{\ \ "usage\_time" DATE NOT NULL,}\\
+\texttt{\ \ "user"\ \ \ \ \ \ \ TEXT NOT NULL,}\\
+\texttt{\ \ "location"\ \ \ TEXT NOT NULL,}\\
+\texttt{\ \ PRIMARY KEY ("tool\_id","usage\_time","user"),}\\
+\texttt{\ \ FOREIGN KEY ("tool\_id")}\\ \texttt{\ \ \ \ REFERENCES "Tool"("tool\_id"));}\\[4pt]
+\textbf{(c) Z3 counterexample when the FOREIGN KEY is deleted}\\[2pt]
+\texttt{Tool.tool\_id\ \ \ \ \ \ \ \ \ = \{3, 0, 1\}}\\
+\texttt{UsageRecord.tool\_id\ \ = \{1, 2, 3\}}\ \ $\leftarrow$ 2 has no tool\\[4pt]
+\textbf{(d) Counterexample for an added FD \texttt{model -> name}}\\[2pt]
+\texttt{Tool rows (tool\_id,name,model): (1,2,0), (2,1,0)}
+\end{minipage}
+\caption{The running example. (a) The contract the LLM wrote (key* = primary key,
+incl = inclusion, nn = NOT NULL). (b) The compiler's SQL. (c, d) Models returned by
+the two-sided check for two faulty variants; values are Z3 integers.}
+\label{fig:example}
+\end{figure}
+
+\subsection{Step 1: the contract call}
+One LLM call returns a JSON object with five lists: \emph{attributes}
+(table, name, type in \{int, text, real, date, bool\}), \emph{keys} (columns plus a
+primary flag), \emph{fds} not implied by a key, \emph{inclusions} (foreign keys,
+possibly multi-column) and \emph{not\_nulls}. The prompt asks for constraints the
+text states or clearly implies. Its guidelines, tuned with GEPA~\citep{gepa},
+include that event tables (usages, comments) are usually identified by a composite
+key such as tool, time and user, not a surrogate ID; hence the key of
+\sql{UsageRecord} in Figure~\ref{fig:example}a. Malformed rules are dropped; invalid JSON fails the specification.
+
+\paragraph{Semantics.} A database gives each table a finite list of rows, which
+may repeat; a cell is a value or NULL. A primary key forbids NULL in its columns
+and forbids two rows that agree on them; a unique key forbids only two NULL-free
+rows that agree (SQL semantics); an FD $l \to r$ says two rows that agree on $l$
+agree on $r$; an inclusion $s[\mathit{xs}] \subseteq d[\mathit{ys}]$ says each row
+of $s$ has a NULL in $\mathit{xs}$ or a matching row in $d$ (SQL \sql{MATCH
+SIMPLE}); NOT NULL forbids NULL in one column. Z3 and Lean use exactly these definitions.
+
+\subsection{Step 2: compilation}
+The compiler works per table. It collects the table's keys over declared columns
+and adds \sql{UNIQUE}$(l)$ for each FD $l \to r$ whose columns $l \cup r$ cover a
+primary key (then $l$ determines a whole row, and rows are distinct). It sorts
+primary keys first, drops keys with the same column set, and keeps only the first
+primary key primary. An inclusion becomes a \sql{FOREIGN KEY} only if its target
+columns equal a key of the target table, because SQL requires a key there. Each
+NOT NULL becomes a column clause. Every other FD has no SQL form; it is left out,
+and the next step reports it. On the example all 16 rules compile
+(Figure~\ref{fig:example}b).
+
+\subsection{Step 3: translation validation with Z3}
+The compiled schema is read back as a set of rules $S$ and compared with the
+contract's rules $C$ over shared cells. Each column of each table gets $k = 3$
+Z3~\citep{z3} integers, one per row, with $-1$ for NULL. Each rule becomes a
+quantifier-free formula in linear integer arithmetic:
+\[
+\begin{array}{ll}
+\text{primary key } t(\mathit{xs}): & \bigwedge_{i} \bigwedge_{x \in \mathit{xs}} t.x_i \neq -1 \;\wedge\; \bigwedge_{i<j} \neg \bigwedge_{x \in \mathit{xs}} t.x_i = t.x_j \\[2pt]
+\text{FD } t: l \to r: & \bigwedge_{i<j} \big( \bigwedge_{x \in l} t.x_i = t.x_j \Rightarrow \bigwedge_{y \in r} t.y_i = t.y_j \big) \\[2pt]
+\text{inclusion } s[\mathit{xs}] \subseteq d[\mathit{ys}]: & \bigwedge_{i} \big( \bigvee_{x \in \mathit{xs}} s.x_i = -1 \;\vee\; \bigvee_{j} \bigwedge_{m} s.\mathit{xs}_m{}_i = d.\mathit{ys}_m{}_j \big)
+\end{array}
+\]
+A unique key adds the guard that both rows are NULL-free; NOT NULL is
+$\bigwedge_i t.x_i \neq -1$. The check then asks one question per rule in each
+direction:
+\begin{itemize}
+\item \textbf{SQL too weak:} for each $c \in C$, is $\bigwedge S \wedge \neg c$
+  satisfiable? A model is a database the SQL accepts and the contract forbids.
+\item \textbf{SQL too strong:} for each $s \in S$, is $\bigwedge C \wedge \neg s$
+  satisfiable? A model is a database the contract allows and the SQL rejects.
+\end{itemize}
+If every query is unsat, $C$ and $S$ accept the same databases of 3 rows per
+table: a bounded proof of equivalence. On the example all 32 queries are unsat in
+0.02\,s. Deleting the \sql{FOREIGN KEY} of \sql{UsageRecord} makes Z3 return a
+usage row with \sql{tool\_id} 2 while the tools are 3, 0 and 1
+(Figure~\ref{fig:example}c); an added FD $\sql{model} \to \sql{name}$, which SQL
+cannot state, yields two tools with one model and two names (Figure~\ref{fig:example}d).
+
+The SQL text is printed from the checked schema by a small trusted printer.
+
+\subsection{Beyond three rows: an exact checker and a Lean proof}
+\paragraph{Exact checker.} For keys, FDs and one-column inclusions without NULLs,
+finite implication is decidable in polynomial time~\citep{ckv1990}. An inclusion
+$R[a] \subseteq S[b]$ gives $|R[a]| \le |S[b]|$ and an FD $a \to b$ gives
+$|R[b]| \le |R[a]|$. On a cycle of such inequalities all sizes are equal, so the
+rules on the cycle also hold in reverse. Our checker adds the reversed rules and closes FDs (Armstrong's rules) and
+inclusions (transitivity) to a fixed point; a rule is implied iff it is in the
+closure. Multi-column inclusions
+make implication undecidable~\citep{mitchell1983,chandra1985}, so such contracts
+are refused.
+
+\paragraph{Lean proof.} We modelled the rules, their semantics and the compiler in
+Lean~4~\citep{lean4} (392 lines, no \sql{sorry}) and proved
+\[
+\texttt{compile\_sound} : \forall\, c\, D,\;\; \mathit{Sat}(D, c.\mathit{rules}) \Rightarrow \mathit{Sat}(D, \mathit{compile}(c)),
+\]
+(the SQL is never too strong) and that it states every key and NOT NULL. The proof failed on the first compiler, which made
+\sql{UNIQUE}$(l)$ whenever $l \cup r$ covered \emph{any} key or the whole table.
+For $R(a, b)$ with $a \to b$ and no key it stated \sql{UNIQUE}$(a)$, but two equal
+rows satisfy the contract and violate \sql{UNIQUE}$(a)$; Lean proves this
+counterexample. Requiring a \emph{primary} key fixes it, since a primary key
+forbids repeated rows.
+
+\subsection{Optional step: normal-form verification on the contract}
+\label{sec:nf}
+The first author's verifier takes tables and FDs over one universal set of
+attributes. It encodes attribute closure as a Boolean recurrence in Z3, enumerates
+candidate keys as minimal superkeys, and searches for 2NF and 3NF violations, for
+a spurious tuple in the join of the tables (unsat proves losslessness for all
+instances), and for FDs not preserved. To run it on a contract we name each column
+\sql{Table.column}, except that a foreign-key column takes the name of the key it
+references, so the tables share attributes: \sql{UsageRecord(\underline{Tool.tool\_id},
+\underline{UsageRecord.usage\_time}, \ldots)}. FDs come from the contract and one extraction call;
+problems go back to the LLM for at most 3 checks, refusing revisions that drop a
+column or foreign key.
+
+On the example it reports a lossy join, yet the design is correct: usages and
+maintenance of a tool are independent, a multivalued dependency FDs cannot express.
+
+\section{Evaluation}
+\paragraph{Setup.} 375 cleaned RSchema specifications with reference
+DDL~\citep{text2schema}; Qwen~3.8 27B (Q8, thinking off) on Ollama; prompts tuned
+only on a fixed 100-specification split. \emph{Name overlap}
+(first author) is the share of reference tables or columns matched by name.
+\emph{Judged pass}: an LLM judge (\sql{gemma-4-31b}, 5 votes) labels none of the Z3
+differences from the reference as a missing element or a wrong rule. It agrees
+with an audit of 60 specifications on 0.87 (kappa 0.68), but Claude, not a person,
+wrote that audit. \emph{Strict}: Z3 finds no
+difference at all.
+
+\paragraph{Are the checkers right?}
+\label{sec:checkers}
+The exact checker and the bounded check agree on all 4,894 rules of the stored
+contracts at 3, 4 and 5 rows, so three rows lose
+nothing here (Z3: 0.6\,s per specification). The Lean and Python
+compilers give identical rules on all 11,915 stored contracts (the Lean bug was
+latent). Of 789 faults injected into compiled SQL, Z3 flags 654, all confirmed by
+SQLite, and SQLite finds no difference for 131 of the 135 it misses; 293
+meaning-preserving rewrites raise no false alarm.
+
+\paragraph{Does verifier feedback improve schemas?}
+\label{sec:feedback}
+Only when the verifier checks against the right design. The iterative loop raises
+verified schemas from 85 to 119 over its first proposals, while exact column match
+falls from 34.1\% to 33.5\% (judged pass 0.059 to 0.075). Bernstein
+synthesis~\citep{bernstein1976} passes the normal-form checks on 370 of 375
+specifications by construction yet has the lowest name overlap of the thinking-off
+runs. Most normal-form failures are lossless join (232 iterative, 194 contract), which
+a correct design can fail (Section~\ref{sec:nf}). On our contracts the normal-form
+loop raises judged pass only from 0.843 to 0.856, at twice the time. Z3 counterexamples fed back to an
+LLM rewriting its SQL (\sql{qwen35-122b}, held-out) raise strict from 0.046 to 0.149
+against its own contract but from 0.278 to 0.690 against the reference contract:
+the remaining error is in the contract.
+
+\par\smallskip\noindent{\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Run & Verified & Table exact \% & Col.\ exact \% & Judged & FKs & s/spec \\
+\midrule
+Contract + normal form & 161 & 54.8 & 43.6 & 0.856 & 1,387 & 110.5 \\
+Contract & 153 & 54.8 & 43.5 & 0.843 & 1,362 & 53.3 \\
+Bernstein synthesis & 370 & 51.0 & 31.7 & 0.379 & 1,464 & 22.9 \\
+Iterative & 119 & 53.7 & 33.5 & 0.075 & 0 & 75.7 \\
+One-shot & 85 & 54.8 & 34.1 & 0.059 & 0 & 33.1 \\
+\bottomrule
+\end{tabular}}\par\smallskip
+
+\noindent\emph{Seven pipelines.} Name overlap barely separates the runs; judged pass separates them tenfold,
+mostly through foreign keys (adding them by name matching lifts one-shot from 0.059
+to 0.301).
+
+\paragraph{Limitations.} Nothing shows that the contract means the text; the
+exact checker covers only NULL-free one-column inclusions; the Lean model and SQL
+printer are tied to the code by testing; judged pass awaits labels from a person.
+
+\section{Related Work}
+{\sloppy\textbf{LLM schema design.} Text2Schema defines the task and RSchema~\citep{text2schema};
+SchemaBridge finds foreign-key F1 of at most 0.27 from human requirements~\citep{schemabridge}.
+SQUiD asks for 3NF only in its prompt~\citep{squid}, and LLM normalizers check it with
+another LLM~\citep{miffie,dnbench}; none uses a solver.
+\textbf{Dependency theory.} FDs with inclusion dependencies have no finite
+axiomatization~\citep{casanova1984,mitchell1983,chandra1985}; with one-column inclusions,
+finite implication takes cubic time~\citep{ckv1990}, the fragment our exact checker
+covers. 3NF synthesis~\citep{bernstein1976} is our baseline; FD
+discovery~\citep{tane,hyfd} needs data, while ours reads text.
+\textbf{Checking SQL and compilers.} Cosette and VeriEQL check SQL queries over bounded
+symbolic tables with keys in an SMT solver~\citep{cosette,veriql}; we compare DDL with a
+contract instead, relying on the small-scope hypothesis~\citep{alloy}. Translation
+validation checks each run~\citep{pnueli1998,necula2000}, verified compilers are proved
+once~\citep{compcert,cakeml}; Lean covers our compiler, and our Z3 validator is bounded and
+unverified, the weaker kind~\citep{compcert}.
+\textbf{LLMs with verifiers.} Clover, Lemur, Baldur and AlphaVerus pair an untrusted LLM
+with a trusted checker~\citep{clover,lemur,baldur,alphaverus}; in SATLM and nl2postcond
+the LLM writes the specification~\citep{satlm,nl2postcond}, as ours does; passing the
+checker does not show it means the intent~\citep{alphaverus,nl2postcond}, our main limit too.\par}
+
+% All report content above this point must fit within four pages, including
+% the title, figures, tables, and any appendices. References and the division
+% of labor note below are excluded.
+% Keep this page break so it is easy to check the content-page count.
+\clearpage
+\section*{Division of Labor}
+\textbf{Ferdous Zeaul Islam:} the iterative pipeline and its prompts; the Z3
+normal-form verifier (closure, 2NF, 3NF, lossless join, dependency
+preservation); the SQLite DDL generator; cleaning of RSchema; the name-overlap
+evaluation; the \sql{gpt-4o-mini} and thinking runs.
+\textbf{Tanzim Hossain Romel:} the contract language and compiler; Z3
+translation validation; the exact checker; the Lean model and proofs; the joined
+pipeline; the rubric judge and constraint metrics; the one-shot and Bernstein
+baselines; the ablations.
+\textbf{Shared:} the project proposal, the research question, and this report.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-165af5da4c9ca3da0034acbd4153cfa2"}, "mark": {"type": "bar"}, "encoding": {"color": {"field": "run_id", "type": "nominal"}, "tooltip": [{"field": "items", "type": "quantitative"}], "x": {"field": "fds", "type": "ordinal"}, "xOffset": {"field": "run_id", "type": "nominal"}, "y": {"field": "pass_rate", "type": "quantitative"}}, "title": "q6_c4_vs_c2_by_fds", "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-165af5da4c9ca3da0034acbd4153cfa2": [{"run_id": "final-c2_f2", "fds": "0", "items": 245, "pass_rate": 0.441}, {"run_id": "full-c4", "fds": "0", "items": 245, "pass_rate": 0.478}, {"run_id": "full-c4plus", "fds": "0", "items": 245, "pass_rate": 0.478}, {"run_id": "final-c2_f2", "fds": "1-2", "items": 28, "pass_rate": 0.357}, {"run_id": "full-c4", "fds": "1-2", "items": 29, "pass_rate": 0.552}, {"run_id": "full-c4plus", "fds": "1-2", "items": 28, "pass_rate": 0.536}, {"run_id": "final-c2_f2", "fds": "3-5", "items": 71, "pass_rate": 0.352}, {"run_id": "full-c4", "fds": "3-5", "items": 70, "pass_rate": 0.457}, {"run_id": "full-c4plus", "fds": "3-5", "items": 71, "pass_rate": 0.465}, {"run_id": "final-c2_f2", "fds": "6+", "items": 30, "pass_rate": 0.267}, {"run_id": "full-c4", "fds": "6+", "items": 30, "pass_rate": 0.333}, {"run_id": "full-c4plus", "fds": "6+", "items": 30, "pass_rate": 0.333}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

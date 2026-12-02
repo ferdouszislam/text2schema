@@ -1,0 +1,5 @@
+name: tune-t1-ddl
+configuration: C2
+feedback_level: F2
+split: tune
+check_ddl: true

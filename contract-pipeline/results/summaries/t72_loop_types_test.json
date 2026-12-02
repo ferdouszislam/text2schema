@@ -1,0 +1,2151 @@
+{
+"67552f0a13602ec03b41a789": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a78b": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a78c": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a795": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS T Restaurant_Dish(Dish_ID, Restaurant_ID)"
+]
+},
+"67552f0a13602ec03b41a796": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a799": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a79a": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a79b": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7a3": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7a8": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7a9": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7aa": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7ab": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7ac": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7af": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK Planting_Plan(farm_id,plot_id)"
+]
+},
+"67552f0a13602ec03b41a7b2": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7b5": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7b6": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7bb": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7bc": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7c2": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7c7": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK Production(textile_id,production_time)",
+"WRONG R rule gold forbids: PK Sales(textile_id,sales_time)"
+]
+},
+"67552f0a13602ec03b41a7ce": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7cf": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Repair_Technician.Workstation_ID"
+]
+},
+"67552f0a13602ec03b41a7d1": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7d2": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS T Service_team(Team_ID, Team_name)",
+"MISS C Housekeeper.Team_ID"
+]
+},
+"67552f0a13602ec03b41a7d3": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7d4": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7d7": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C project.Actual_Cost",
+"MISS C project.Project_Progress",
+"WRONG R gold rule not enforced: FK Department(department_head) -> Employee(employee_number)",
+"WRONG R gold rule not enforced: FK Project(project_manager) -> Employee(employee_number)"
+]
+},
+"67552f0a13602ec03b41a7d8": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7da": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7db": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7de": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS T Supplier_Credit_Assessment(Assessment_Content, Assessment_Date, Assessment_ID, Assessment_Score, Supplier_ID)",
+"WRONG R rule gold forbids: PK Procurement(Project_ID,Supplier_ID,Purchase_Date,Material_Name)"
+]
+},
+"67552f0a13602ec03b41a7df": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7e2": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7e5": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7e7": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7ee": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7f0": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK Cost_Record(Project_ID,Expense_Type,Record_Date,Recording_Staff_ID)"
+]
+},
+"67552f0a13602ec03b41a7f1": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS C Maintenance_task.Maintenance_time"
+]
+},
+"67552f0a13602ec03b41a7f3": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7f4": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS C Analysis_Report_Table.Property_ID"
+]
+},
+"67552f0a13602ec03b41a7fe": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a7ff": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a800": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK Manuscript_Reporter(Manuscript_ID,Reporter_ID)",
+"WRONG R rule gold forbids: PK Manuscript_Editor(Manuscript_ID,Editor_ID)",
+"WRONG R rule gold forbids: PK Manuscript_Publisher(Manuscript_ID,Publisher_ID)"
+]
+},
+"67552f0a13602ec03b41a801": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK ProgramHost(program_id,host_id)"
+]
+},
+"67552f0a13602ec03b41a803": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a805": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a80e": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a810": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a812": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS R gold rule not enforced: PK performance_actor(performance_name,actor_name)"
+]
+},
+"67552f0a13602ec03b41a813": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a816": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a817": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a81a": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Facility_Maintenance.User_ID"
+]
+},
+"67552f0a13602ec03b41a81e": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a81f": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a820": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a824": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a825": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a82a": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a82d": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a82e": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a82f": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a831": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a835": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK Payment(Contract_ID,Payment_Date)"
+]
+},
+"67552f0a13602ec03b41a837": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a83a": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK Assessment(employee_number,assessment_date)"
+]
+},
+"67552f0a13602ec03b41a83b": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a842": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK Maintenance_Record(pipeline_id,maintenance_date)"
+]
+},
+"67552f0a13602ec03b41a845": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a847": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a849": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Repayment.Card_Number"
+]
+},
+"67552f0a13602ec03b41a84a": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a84b": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Insurance_Policy.Agent_ID",
+"MISS C Insurance_Policy.Customer_ID",
+"MISS R gold rule not enforced: FK Medical_Record(Record_ID) -> Customer(Customer_ID)",
+"MISS R gold rule not enforced: FK Payment(Payment_ID) -> Policy(Policy_ID)"
+]
+},
+"67552f0a13602ec03b41a84c": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a84e": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a850": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a853": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a855": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a857": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a85a": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a85c": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a862": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a864": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a86e": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a870": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a873": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a874": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a875": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: FK TaxRate(postal_code) -> Address(postal_code)",
+"WRONG R rule gold forbids: PK ProductDescription(product_id,description_type)"
+]
+},
+"67552f0a13602ec03b41a879": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS T Playlist_Contains_Podcasts(Playlist_ID, Podcast_ID)"
+]
+},
+"67552f0a13602ec03b41a87f": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS C Message_Event.project_ID"
+]
+},
+"67552f0a13602ec03b41a881": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a882": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS C Conference.Creator"
+]
+},
+"67552f0a13602ec03b41a885": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a888": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS T Customer(Address, Customer_ID, Name, Phone)",
+"MISS T Supplier(Address, Responsible_Person_Name, Responsible_Person_Phone, Supplier_ID, Supplier_Name)",
+"MISS T Product(Product_ID, Product_Name, Stock, Supplier_ID, Unit_Price)",
+"MISS T Sales_Record(Customer_ID, Product_ID, Sale_Price, Sale_Quantity, Sale_Time, Total_Sale_Price)"
+]
+},
+"67552f0a13602ec03b41a88c": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a890": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a891": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a892": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a895": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a899": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK Appointment(customer_id,appointment_time)"
+]
+},
+"67552f0a13602ec03b41a89e": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8a4": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8a5": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8a9": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK Order(Customer_ID,Branch_ID,Book_ID,Order_Date)"
+]
+},
+"67552f0a13602ec03b41a8ac": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS T Mexican_Tortilla_Ingredient(Ingredient_ID, Mexican_Tortilla_ID)",
+"MISS T Order(Credit_Card_Expiry_Date, Credit_Card_Number, Credit_Card_Security_Code, Mexican_Tortilla_ID, Order_Creation_Time, Recipient, Recipient_City, Recipient_Postal_Code, Recipient_State_Province, Recipient_Street_Address)",
+"MISS T User_Permission(Grant_Time, Permission_Name, Username, Validity_Period)"
+]
+},
+"67552f0a13602ec03b41a8ae": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: PK Order_Line(order_id,product_name,shipment_date)",
+"WRONG R rule gold forbids: PK Order_Line(order_id,product_name)"
+]
+},
+"67552f0a13602ec03b41a8af": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Book_Borrowing.Expected_Return_Time"
+]
+},
+"67552f0a13602ec03b41a8b1": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8b2": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8b5": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8b7": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8bb": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8bc": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8be": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS R gold rule not enforced: FK teams(club_id) -> users(user_id)"
+]
+},
+"67552f0a13602ec03b41a8c3": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8c7": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Social_Activity.Comment"
+]
+},
+"67552f0a13602ec03b41a8c9": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: FK User(Avatar File ID) -> Task File(Task File ID)"
+]
+},
+"67552f0a13602ec03b41a8cc": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK Payment(order_number)"
+]
+},
+"67552f0a13602ec03b41a8ce": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8d7": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8d9": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8dc": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8df": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8e1": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8e5": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8e6": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8e7": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8e8": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS C Album.Artist_ID"
+]
+},
+"67552f0a13602ec03b41a8e9": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8ea": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK connection_requests(sender_id,receiver_id)",
+"WRONG R rule gold forbids: PK homepage_members(user_id,homepage_id)"
+]
+},
+"67552f0a13602ec03b41a8ee": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8f0": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8f1": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8f2": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8f3": {
+"judged": 0,
+"strict": 0,
+"no_nn": 0,
+"none": 0,
+"bad": [
+"no schema"
+]
+},
+"67552f0a13602ec03b41a8f6": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8f8": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Region.country_ID"
+]
+},
+"67552f0a13602ec03b41a8f9": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8fa": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8fb": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a8ff": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a900": {
+"judged": 0,
+"strict": 0,
+"no_nn": 0,
+"none": 0,
+"bad": [
+"no schema"
+]
+},
+"67552f0a13602ec03b41a902": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS T Student_Course_Enrollment(Course_Code, Course_Grade, Student_ID)"
+]
+},
+"67552f0a13602ec03b41a903": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a908": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a910": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a911": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a913": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a918": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a91c": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a923": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a92a": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a935": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a93a": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a941": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a948": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a949": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a94d": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a950": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a954": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a95a": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a961": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a962": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS C Invoice.Customer_ID",
+"MISS C Terms.Invoice_ID"
+]
+},
+"67552f0a13602ec03b41a963": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: FK Reservation(Flight_Number,Reservation_Time) -> Flight(Flight_Number,Departure_Time)"
+]
+},
+"67552f0a13602ec03b41a964": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK Subscription(User_Email,News_ID)"
+]
+},
+"67552f0a13602ec03b41a966": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK Registration(Course_ID,Student_ID)"
+]
+},
+"67552f0a13602ec03b41a967": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a971": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a973": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a976": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a979": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: FK Reservation(flight_number) -> Flight(flight_number)"
+]
+},
+"67552f0a13602ec03b41a97c": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a980": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a981": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a982": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK Enrollment(student_id,course_id)"
+]
+},
+"67552f0a13602ec03b41a987": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a98b": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a98d": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a98e": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a999": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a99a": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS C patient.registration_category_ID"
+]
+},
+"67552f0a13602ec03b41a99f": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9a2": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9a7": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9a8": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9aa": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9ac": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Teacher.School_ID",
+"WRONG R rule gold forbids: FK Teacher(teacher_id) -> School(school_id)"
+]
+},
+"67552f0a13602ec03b41a9ae": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9b3": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9b4": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9b5": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9b6": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9bb": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK Registration(Student_ID,Event_ID)"
+]
+},
+"67552f0a13602ec03b41a9bd": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9be": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9c0": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9c9": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9cf": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9d1": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9d8": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9dd": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9de": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9e2": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9f1": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9f3": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9f5": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9f6": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS T Resume_Submission(Job_Info_ID, Submission_Time, User_ID)",
+"MISS T Resume_Save(Job_Info_ID, Save_Time, User_ID)",
+"MISS C Conversation.Receiver_User_ID",
+"MISS C Conversation.Sender_User_ID",
+"MISS C Message_Board.User_ID",
+"MISS C Job_Info.Company_ID"
+]
+},
+"67552f0a13602ec03b41a9f9": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41a9fc": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41aa02": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41aa06": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0a13602ec03b41aa07": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa10": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa15": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa18": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa24": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS C Exam.Creator_ID"
+]
+},
+"67552f0b13602ec03b41aa25": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa28": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS T User_Shopping_Cart(Product_ID, Quantity, User_ID)"
+]
+},
+"67552f0b13602ec03b41aa2b": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa2d": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa30": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa32": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa35": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa38": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa3a": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa40": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS T Order_Details(Order_ID, Product_ID, Quantity, Unit_Price)"
+]
+},
+"67552f0b13602ec03b41aa43": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa44": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS T Add_to_Cart(Is_Selected, Product_ID, Quantity, User_ID)",
+"MISS T Order_and_Product(Order_ID, Order_Status, Order_Time, Product_ID, Quantity, Total_Price, User_ID)"
+]
+},
+"67552f0b13602ec03b41aa45": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa49": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa4b": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa53": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS T Base_station(Geographic_location, ID, Operating_status)",
+"MISS C Sensor.Base_station_ID"
+]
+},
+"67552f0b13602ec03b41aa56": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa5c": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C User_Purchase_Consumables.User_ID",
+"MISS C User_Purchase_Hazardous_Chemicals.Purchase_Time",
+"WRONG R rule gold forbids: PK consumable_purchases(consumable_id,purchase_time)"
+]
+},
+"67552f0b13602ec03b41aa5f": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK AuditRecord(ChangeID,OperatorID)"
+]
+},
+"67552f0b13602ec03b41aa60": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK dispatch_record(material_id,dispatch_time)"
+]
+},
+"67552f0b13602ec03b41aa62": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa64": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa68": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa79": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aa7f": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS T Plan_knowledge_base(Knowledge_ID, Plan_ID)",
+"MISS C Response_plan.Record_ID",
+"MISS C Alarm_information.Intrusion_detection_record_ID"
+]
+},
+"67552f0b13602ec03b41aa95": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: FK Order(member_username) -> Member(member_id)"
+]
+},
+"67552f0b13602ec03b41aa9c": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aaa2": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aaa4": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aaa6": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aaa8": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aaa9": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: FK CustomerOrder(flight_number) -> Flight(flight_number)"
+]
+},
+"67552f0b13602ec03b41aaab": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aaad": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS T Registration_Record(Consultation_Time, Diagnosis_Result, Doctor_ID, Patient_ID)"
+]
+},
+"67552f0b13602ec03b41aab2": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aab5": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aab7": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS C Department.Manager_Employee_ID"
+]
+},
+"67552f0b13602ec03b41aabb": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aabd": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aac3": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: FK emails(recipient) -> users(email_address)",
+"WRONG R gold rule not enforced: FK emails(sender) -> users(email_address)",
+"WRONG R rule gold forbids: PK emails(sender,send_time)"
+]
+},
+"67552f0b13602ec03b41aacb": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aacf": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aad3": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aad7": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: FK PickingList(order_id) -> Order(order_id)",
+"WRONG R gold rule not enforced: FK Invoice(order_id) -> Order(order_id)",
+"WRONG R gold rule not enforced: FK AccountsReceivableReport(order_id) -> Order(order_id)"
+]
+},
+"67552f0b13602ec03b41aada": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aadb": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Customer.Address"
+]
+},
+"67552f0b13602ec03b41aae8": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: FK Email(sender_address) -> EmailAccount(email_address)",
+"WRONG R gold rule not enforced: FK EmailRecipient(recipient_address) -> EmailAccount(email_address)"
+]
+},
+"67552f0b13602ec03b41aae9": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK Payment_Request(order_id,employee_id)"
+]
+},
+"67552f0b13602ec03b41aaec": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aaf9": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41aafc": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": [
+"MISS T Town(District_ID, Name, Region, Town_ID)",
+"MISS C Voter.Registration_district_ID"
+]
+},
+"67552f0b13602ec03b41ab0a": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41ab0f": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41ab15": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41ab17": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R rule gold forbids: PK PurchaseOrder(supplier_id,raw_material_id)",
+"WRONG R rule gold forbids: PK DeliveryRecord(order_id)",
+"WRONG R rule gold forbids: PK FinancialRecord(transaction_type,amount,date)"
+]
+},
+"67552f0b13602ec03b41ab25": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"MISS C Trip.Fee"
+]
+},
+"67552f0b13602ec03b41ab2b": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41ab2c": {
+"judged": 0.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": [
+"WRONG R gold rule not enforced: FK DeliveryContent(order_id) -> SalesOrder(order_id)"
+]
+},
+"67552f0b13602ec03b41ab36": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41ab46": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41ab4d": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41ab51": {
+"judged": 1.0,
+"strict": 1.0,
+"no_nn": 1.0,
+"none": 0,
+"bad": []
+},
+"67552f0b13602ec03b41ab53": {
+"judged": 1.0,
+"strict": 0.0,
+"no_nn": 0.0,
+"none": 0,
+"bad": []
+}
+}

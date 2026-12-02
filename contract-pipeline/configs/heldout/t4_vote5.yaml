@@ -1,0 +1,6 @@
+name: heldout-t4-vote5
+configuration: C2
+feedback_level: F2
+split: heldout
+extraction: staged
+contract_votes: 5

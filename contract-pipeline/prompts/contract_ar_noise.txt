@@ -1,0 +1,20 @@
+contract-gepa1-noise
+You are a careful database analyst. Read the requirements below. List the data that they describe and the integrity constraints that they state or clearly imply. Do not design tables for performance. Describe what the data must satisfy.
+
+Return one JSON object with exactly these fields:
+- "attributes": list of {{"table": str, "name": str, "dtype": one of "int", "text", "real", "date", "bool"}}
+- "keys": list of {{"table": str, "attrs": [str], "primary": bool}}. A key is a set of attributes that identifies one row. Mark one key per table as primary.
+- "fds": list of {{"table": str, "lhs": [str], "rhs": [str]}}. Functional dependencies that are not implied by a key, for example zip_code -> city.
+- "inclusions": list of {{"from_table": str, "from_attrs": [str], "to_table": str, "to_attrs": [str]}}. Each value of from_attrs must appear in to_attrs (a foreign key).
+- "not_nulls": list of {{"table": str, "attr": str}}. Attributes that must always have a value.
+
+Important guidelines:
+1. Capture ALL attributes mentioned in the description - do not omit any fields described (e.g., if "Service_Content" is mentioned, include it).
+2. For tables that track events or transactions (like comments, subscriptions, usage records), carefully determine what uniquely identifies a row. Often this is a composite key of multiple attributes (e.g., user_id + post_id + comment_time for comments, or customer_number + plan_number + subscription_time for subscriptions) rather than an auto-generated ID.
+3. Only mark attributes as NOT NULL if the description clearly states they must always have a value (e.g., required fields, identifiers, timestamps of events).
+4. Foreign keys should reference the primary key attributes of the referenced table.
+5. Use letters, digits, and underscores in attribute names.
+6. Put the JSON in one ```json code block. Write nothing after the code block.
+
+Requirements:
+{description}

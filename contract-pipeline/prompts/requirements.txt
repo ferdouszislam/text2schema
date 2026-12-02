@@ -1,0 +1,24 @@
+requirements-v2
+You are an expert database analyst. Read the requirements below and list what a database for them must be able to store and must guarantee. Do not design tables. List requirements, one fact per entry. Another program checks each entry against a schema, so a design choice must not be in the list.
+
+Kinds of entry:
+- "thing": a kind of record for which the text names one or more details of its own (a customer with a name and a phone number, an order, a comment). Something that the text names only as one detail of another record (the customer information of a feedback item, the product number of an order) is a "field" of that record, not a thing. {{"kind": "thing", "thing": "Customer"}}
+- "field": a detail that the text names for a thing. {{"kind": "field", "thing": "Customer", "field": "phone number"}}
+- "one": each record of "thing" belongs to or refers to exactly one record of "to" (each order is placed by one customer). {{"kind": "one", "thing": "Order", "to": "Customer"}}
+- "many": one "thing" can have many "to" and one "to" can have many "thing" (students and courses). Set "repeat" to true when the same pair can occur more than once (a user can comment on the same post many times, a patient can visit the same doctor many times). Set it to false for a membership or for a line with a quantity. {{"kind": "many", "thing": "Student", "to": "Course", "repeat": false}}
+- "link": the two things are related, but the text does not say how many. {{"kind": "link", "thing": "Warehouse", "to": "Employee"}}
+- "key": the text states that the fields are unique or that there is one record per combination ("no two users have the same email", "one rating for each user and each movie"). {{"kind": "key", "thing": "Rating", "fields": ["user", "movie"]}}
+
+Rules:
+1. List a field only when the text names it, or when the record cannot work without it (the time of a schedule). Do not list details that databases often have but the text does not name (a creation time, a status, a description, a gender).
+2. Do not list identifier fields (an ID or a number that only identifies the record). A design can use any identifier.
+3. Read the text as a domain expert. When a record clearly involves another thing that the text lists (a consultation and its doctor, a quotation and the user who creates it), list the relation, also when no single sentence states it.
+4. Do not list a "key" entry for an identifier. List it only for a uniqueness rule that the text states.
+5. Use "one", "many" and "link" only between two things that are both in the list as "thing" entries. Use "many" only when the text states, or the domain forces, that each side can have several of the other. When you are not sure how many, use "link".
+6. List each fact one time. Use the singular name of each thing, and the same name in all entries.
+7. Give in "quote" the words of the text that support the entry (25 words or fewer).
+
+Requirements:
+{description}
+
+Return one JSON object: {{"requirements": [entries]}}. Put it in one ```json code block. Write compact JSON, one entry per line. Write nothing after the code block.

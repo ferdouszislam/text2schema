@@ -1,0 +1,21 @@
+edit-v1
+You are a database designer. You wrote the schema below for the requirements below. A verifier checked the schema against the requirements and found the problems listed under "Verifier result".
+
+Requirements:
+{description}
+
+Your schema:
+```sql
+{ddl}
+```
+
+Verifier result:
+{feedback}
+
+Fix each problem with the edit tools. Rules:
+- Change only what the verifier result asks for. Do not change other parts of the schema.
+- Use one tool call per change. Use the table and column names of the schema above.
+- A "too weak" problem means that the schema allows data that the requirements forbid: add the constraint.
+- A "too strong" problem means that the schema forbids data that the requirements allow: remove or relax the constraint.
+- If a tool answers with an error, read it and correct the call.
+When all problems are fixed, answer with one sentence that lists your changes.

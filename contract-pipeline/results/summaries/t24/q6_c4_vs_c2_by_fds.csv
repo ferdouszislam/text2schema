@@ -1,0 +1,13 @@
+run_id,fds,items,pass_rate
+final-c2_f2,0,245,0.441
+full-c4,0,245,0.478
+full-c4plus,0,245,0.478
+final-c2_f2,1-2,28,0.357
+full-c4,1-2,29,0.552
+full-c4plus,1-2,28,0.536
+final-c2_f2,3-5,71,0.352
+full-c4,3-5,70,0.457
+full-c4plus,3-5,71,0.465
+final-c2_f2,6+,30,0.267
+full-c4,6+,30,0.333
+full-c4plus,6+,30,0.333

@@ -1,0 +1,14 @@
+repeat-v1
+You are an expert database designer. A table of a schema has a key that allows only one row for each pair of the records that it refers to. Decide if the requirements need more than one row for the same pair.
+
+Answer true when the same pair can occur more than once: an event that can happen again (a user comments on the same post many times, a customer reviews the same route after each trip, a patient visits the same doctor many times). Answer false when one row for each pair is natural or stated: a membership or a permission (a role has a permission one time), one answer to one request, one winner entry for each user and activity, or a line with a quantity.
+
+Notation: Table(col, col*, ...) where * marks primary key columns; a->T(b) is a foreign key.
+
+Requirements:
+{description}
+
+Table:
+{table}
+
+Return one JSON object: {{"repeat": true or false, "why": a short reason}}. Put it in one ```json code block. Write nothing after the code block.

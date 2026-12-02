@@ -1,0 +1,5 @@
+name: tune-t10-prompt2
+configuration: C2
+feedback_level: F2
+split: tune
+contract_prompt: contract_v2

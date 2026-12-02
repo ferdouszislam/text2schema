@@ -1,0 +1,5 @@
+name: tune-graph-eq
+configuration: C2
+feedback_level: F2
+split: tune
+engine: graph

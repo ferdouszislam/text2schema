@@ -1,0 +1,5 @@
+name: c2-f1-gptoss
+configuration: C2
+feedback_level: F1
+model: gpt-oss-120b
+reasoning_effort: low

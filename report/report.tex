@@ -12,7 +12,7 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning,shapes.geometric,arrows.meta}
 
-\title{Passing the Checker Is Not Being Right: Z3 in the Loop of LLM Schema Design}
+\title{Formal Verification Guided Schema Generation}
 \subtitle{CMPUT 664: Final Project Report}
 
 \author{Ferdous Zeaul Islam}
@@ -35,7 +35,24 @@
 \maketitle
 
 \section{Introduction}
-% To be written.
+Language models now write SQL schemas from requirements text~\citep{text2schema}, and some
+systems ask them for third normal form in the prompt~\citep{squid}. Normal forms have exact
+definitions, so a solver can test a generated schema and return rows that show each
+violation. We ask whether this feedback brings the model's schema closer to a reference
+design.
+
+We built a Z3~\citep{z3} verifier for 2NF, 3NF, lossless join and dependency preservation
+(\S\ref{sec:iter}). It tests the model's tables under the functional dependencies that the
+same model infers from the text. We also use Z3 to measure agreement. A schema agrees with
+its reference when, on the columns that the two share, Z3 finds no database of up to three
+rows per table that one accepts and the other rejects. This measure ignores NOT NULL. On
+375 RSchema specifications, agreement falls from 13.6\% for first proposals to 10.1\% after
+feedback. Of the 119 schemas that pass all four tests, 16 agree with their reference.
+
+The prompt of that pipeline allows no foreign keys. We repeat the experiment on a second
+generator, in which the model writes its keys and foreign keys as a \emph{contract} that a
+compiler turns into SQL. Feedback changes 22 of these 375 schemas and raises agreement from
+37.9\% to 38.1\% (\S\ref{sec:eval}).
 
 \section{Two Pipelines}
 \label{sec:pipeline}

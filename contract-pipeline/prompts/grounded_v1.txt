@@ -1,0 +1,13 @@
+grounded-v1
+You check whether a written requirement states a limit on the data. Read the requirements and the rule below.
+
+Requirements:
+{description}
+
+Rule:
+{rule}
+
+Do the requirements state this rule, in words that clearly say it? A rule that is only usual, likely, or sensible does not count. Only words in the requirements count.
+
+If they state it, copy the one sentence that states it, word for word, on the last line as: QUOTE: <the sentence>
+If they do not state it, write NO on the last line.

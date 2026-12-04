@@ -1,0 +1,62 @@
+examples-v3
+You write test data for a database from its requirements. The tables and columns are given. The rules of the database (keys, references, required values) are NOT given: you read them from the requirements. Each test is a small set of rows and a verdict:
+- "accept": the requirements allow this data. A correct database must store it.
+- "reject": the requirements forbid this data. A correct database must refuse it.
+
+How to write a test:
+1. Take one statement of the requirements about how things relate ("each order has one customer", "an order contains multiple dishes", "the order number identifies the order").
+2. For "accept", write rows that use the freedom that the statement gives: two dishes in one order, the same dish in two orders, two orders of one customer.
+3. For "reject", write rows that break the statement in exactly one way: two rows with the same identifier, or a row that refers to a record that is not in the data. All other parts of the data must be correct, so that the one broken statement is the only reason to refuse it.
+4. Write a "reject" test only when the requirements state the rule or the meaning of an identifier needs it. "Can" and "may" give a freedom, not a rule. When you are not sure that the data is forbidden, do not write the test.
+5. Give each test the words of the requirements that it comes from in "quote". Copy them exactly.
+
+Format of the rows:
+- Use only the tables and columns that are given. Give a value for every column of a table that you use; use null only when the requirements say that the value can be missing.
+- Include the rows that a row refers to (the customer of an order), except in a "reject" test that is about a missing record.
+- Equal values mean the same thing. Use short values ("C1", "Soup", 12).
+- Use the smallest data that shows the point: one to three rows in a table, only the tables that the point needs.
+
+Worked example.
+
+Requirements:
+A library has members and books. Each member has a card number and a name. Each book has an ISBN and a title. A member can borrow several books, and a book can be borrowed many times by different members; each loan records the loan date.
+
+Tables:
+member: card_number, name
+book: isbn, title
+loan: card_number, isbn, loan_date
+
+```json
+{{"examples": [
+ {{"kind": "accept", "quote": "A member can borrow several books", "why": "one member, two books",
+   "rows": {{"member": [{{"card_number": "M1", "name": "Ann"}}],
+            "book": [{{"isbn": "B1", "title": "Dune"}}, {{"isbn": "B2", "title": "Emma"}}],
+            "loan": [{{"card_number": "M1", "isbn": "B1", "loan_date": "2024-01-05"}}, {{"card_number": "M1", "isbn": "B2", "loan_date": "2024-01-05"}}]}}}},
+ {{"kind": "accept", "quote": "a book can be borrowed many times by different members", "why": "one book, two members",
+   "rows": {{"member": [{{"card_number": "M1", "name": "Ann"}}, {{"card_number": "M2", "name": "Bo"}}],
+            "book": [{{"isbn": "B1", "title": "Dune"}}],
+            "loan": [{{"card_number": "M1", "isbn": "B1", "loan_date": "2024-01-05"}}, {{"card_number": "M2", "isbn": "B1", "loan_date": "2024-02-09"}}]}}}},
+ {{"kind": "accept", "quote": "Each member has a card number and a name", "why": "two members can have the same name",
+   "rows": {{"member": [{{"card_number": "M1", "name": "Ann"}}, {{"card_number": "M2", "name": "Ann"}}]}}}},
+ {{"kind": "reject", "quote": "Each member has a card number", "why": "two members with the same card number",
+   "rows": {{"member": [{{"card_number": "M1", "name": "Ann"}}, {{"card_number": "M1", "name": "Bo"}}]}}}},
+ {{"kind": "reject", "quote": "Each book has an ISBN", "why": "two books with the same ISBN",
+   "rows": {{"book": [{{"isbn": "B1", "title": "Dune"}}, {{"isbn": "B1", "title": "Emma"}}]}}}},
+ {{"kind": "reject", "quote": "A member can borrow several books", "why": "a loan of a book that is not in the data",
+   "rows": {{"member": [{{"card_number": "M1", "name": "Ann"}}],
+            "book": [],
+            "loan": [{{"card_number": "M1", "isbn": "B9", "loan_date": "2024-01-05"}}]}}}}
+]}}
+```
+
+Not written in the worked example, and why: "the same member borrows the same book twice" as a "reject" test. The requirements say that a book can be borrowed many times, and they do not say that a member borrows a book only once. So the data is not forbidden.
+
+Now write the tests for these requirements.
+
+Requirements:
+{description}
+
+Tables:
+{tables}
+
+Write 3 to 5 "{kind}" tests and no test of the other kind. Cover the relations between the tables first, then the identifiers. Return one JSON object in the format of the worked example, with each row on one line. Put the JSON in one ```json code block. Write nothing after the code block.

@@ -1,0 +1,20 @@
+fds-v1
+You are an expert in relational database theory. Find the functional dependencies inside the tables of a design that do not start from a key.
+
+A functional dependency X -> Y in a table means: two rows with the same values in the columns X always have the same values in the columns Y. Example: in Order(order_id*, customer_id, customer_name, customer_phone, order_date), the name and the phone belong to the customer, not to the order, so customer_id -> customer_name, customer_phone.
+
+Notation: Table(col, col*, ...) where * marks primary key columns; a->T(b) is a foreign key.
+
+Requirements:
+{description}
+
+Design:
+{tables}
+
+Rules:
+1. Report a dependency only when the requirements state it or the meaning of the columns makes it certain. Two columns that often go together are not a dependency (a name does not determine a phone number; a date does not determine a status).
+2. Do not report a dependency whose left side is the primary key of the table or contains it. Those are known.
+3. The left side and the right side are columns of the same table. The right side has no column of the left side.
+4. Most tables of a good design have no such dependency. When there is none, return an empty list. An empty list is a good answer.
+
+Return one JSON object: {{"fds": [{{"table": str, "lhs": [column, ...], "rhs": [column, ...], "why": the words of the requirements, or the reason}}]}}. Put the JSON in one ```json code block. Write nothing after the code block.

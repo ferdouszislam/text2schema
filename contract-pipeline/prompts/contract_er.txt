@@ -1,0 +1,15 @@
+contract-er-v1
+You are a database analyst. Read the requirements below. First sketch the conceptual model, then list the relational tables and attributes.
+
+Requirements:
+{description}
+
+Step 1. List the entities, and the relationships between them with their cardinality: 1:1, 1:N, or M:N. For each one, quote the words of the requirements that state it.
+Step 2. Turn the sketch into tables: one table per entity, one table per M:N relationship, and a foreign-key column on the N side of each 1:N relationship. List every attribute that the requirements name, and the identifier columns that the tables need.
+
+Return one JSON object with exactly these fields:
+- "entities": list of {{"name": str, "quote": str}}
+- "relationships": list of {{"from": str, "to": str, "cardinality": "1:1" or "1:N" or "M:N", "quote": str}}
+- "attributes": list of {{"table": str, "name": str, "dtype": one of "int", "text", "real", "date", "bool"}}
+
+Use letters, digits, and underscores in names. Put the JSON in one ```json code block. Write nothing after the code block.

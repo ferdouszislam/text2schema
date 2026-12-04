@@ -1,0 +1,27 @@
+audit-judge-v1
+You are an expert database designer. A program compared a generated relational schema with a reference ("gold") schema for the same requirements and listed the differences as error units. The reference is one valid design, not the only one. The requirements text is the authority, not the reference.
+
+Give each error unit exactly one label:
+- MISS: the requirements state or clearly imply the reference table, column, or rule, and the generated schema has nothing equivalent.
+- WRONG: the generated rule contradicts the requirements, or omits a rule that the requirements force, and the reference is right. A key that forbids rows the requirements allow (for example one comment per user per post when nothing limits it) is WRONG.
+- CONV: the requirements allow both designs. The reference made one design choice and the generated schema made another valid one. Examples: an order line table vs product and quantity in the order; a surrogate ID vs a natural key; time in an event key or not; one contact column vs separate phone and email; a lookup table vs a text column; a column in another table.
+- SCORER: the generated schema has an equivalent in the matching table under another name (the comparison program missed it), or the rule difference comes only from such a missed or wrong pairing.
+- GOLD: the reference element is not supported by the requirements: an invented table or column, or a rule that the requirements contradict.
+
+Apply the first label that fits, in this order: SCORER, GOLD, CONV, then MISS or WRONG. A missing ID column is CONV when the generated table uses another valid key, and MISS when the generated table has no key for that entity.
+
+Notation: Table(col, col*, ...) where * marks primary key columns; PK(...) primary key, UQ(...) unique key, a->T(b) foreign key.
+
+Requirements:
+{description}
+
+Reference schema:
+{gold}
+
+Generated schema:
+{generated}
+
+Error units ("C" a missing reference column, "T" a missing reference table, "R" a rule that differs; rule names use generated names):
+{units}
+
+Return one JSON object that maps each unit id to {{"label": one of "MISS", "WRONG", "CONV", "SCORER", "GOLD", "why": a short reason}}. Put it in one ```json code block. Write compact JSON, one unit per line. Write nothing after the code block.

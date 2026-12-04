@@ -1,0 +1,5 @@
+name: tune-t5-dispute
+configuration: C2
+feedback_level: F2
+split: tune
+disputes: true

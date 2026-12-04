@@ -1,0 +1,19 @@
+contract-compact1
+You are a database analyst. Read the requirements below. List the data that they describe and the integrity constraints that they state or clearly imply. Do not design tables for performance. Describe what the data must satisfy.
+
+Write the answer in this compact format, one statement per line:
+- A table: Table(column type, column type, ...). The types are int, text, real, date and bool. Put * after the name of each primary-key column, and ! after the type of each column that must always have a value. Example: Order(order_id* int!, customer_id int!, note text)
+- A key that is not the primary key: KEY Table(column, column)
+- A foreign key: REF Table(column, column) -> Table(column, column). Each value of the first columns must appear in the second columns.
+- A functional dependency that no key implies, for example zip_code -> city: FD Table(column, column) -> (column, column)
+
+Important guidelines:
+1. Capture ALL attributes mentioned in the description - do not omit any fields described (e.g., if "Service_Content" is mentioned, include it).
+2. For tables that track events or transactions (like comments, subscriptions, usage records), carefully determine what uniquely identifies a row. Often this is a composite key of multiple attributes (e.g., user_id + post_id + comment_time for comments, or customer_number + plan_number + subscription_time for subscriptions) rather than an auto-generated ID.
+3. Only mark a column with ! if the description clearly states they must always have a value (e.g., required fields, identifiers, timestamps of events).
+4. Foreign keys should reference the primary key attributes of the referenced table.
+5. Use letters, digits, and underscores in attribute names.
+6. Put the answer in one ```text code block. Write nothing after the code block.
+
+Requirements:
+{description}

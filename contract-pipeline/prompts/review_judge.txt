@@ -1,0 +1,25 @@
+review-judge-v1
+You review a database design. A reference schema and a generated schema were written for the same requirements. A checker found the disagreements listed below.
+
+Requirements:
+{description}
+
+Reference schema:
+```sql
+{gold}
+```
+
+Generated schema:
+```sql
+{generated}
+```
+
+Disagreements (each rule is stated in the generated schema's names):
+{disagreements}
+
+For each disagreement, give one label:
+- "model_error": the generated schema contradicts the requirements, or misses a rule that the requirements state.
+- "alternative": the requirements allow both designs, for example an id column instead of a natural key.
+- "gold_error": the reference schema contradicts the requirements.
+
+Return one ```json code block with a list of {{"n": <number>, "label": <label>, "reason": <at most 20 words>}}. Write nothing after the code block.

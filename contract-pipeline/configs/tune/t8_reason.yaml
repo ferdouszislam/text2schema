@@ -1,0 +1,6 @@
+name: tune-t8-reason
+configuration: C2
+feedback_level: F2
+split: tune
+contract_reasoning: medium
+max_tokens: 16384

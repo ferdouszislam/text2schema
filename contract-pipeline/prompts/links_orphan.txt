@@ -1,0 +1,26 @@
+links-orphan-v1
+You check a database design against its requirements. Some tables of the design have no foreign key to another table and no foreign key from another table. A table that stands alone is often a sign that the design does not store a reference that the requirements need.
+
+Notation: Table(col, col*, ...) where * marks primary key columns; a->T(b) is a foreign key.
+
+Requirements:
+{description}
+
+Design:
+{tables}
+
+Tables that stand alone: {orphans}
+
+For each table that stands alone, decide from the requirements:
+- Does each of its records belong to one record of another table, or name one? (An announcement of a class belongs to the class. An environmental record is taken in one area. A sales plan is made for one sales point.)
+- Does each record of another table belong to one of its records, or name one? (A consultation is with one doctor. A member is in one class.)
+A column that names a place, a person or a unit as text (location, administrator, department) can be the reference, when the design has a table for that place, person or unit.
+
+Rules:
+1. Report a reference only when the requirements state it or clearly need it, and the two tables are in the design. One of the two tables must be a table that stands alone.
+2. A table can stand alone. When the requirements give no relation for it (for example general information, settings, or a list that no other record uses), report nothing for it.
+3. When the table that gets the reference already has a column that names the other record without a foreign key, give that column in "column". When there is no such column, give null in "column": a new column will be added.
+4. Do not report a many-to-many relation: it needs a table, not a column.
+5. When nothing is missing, return an empty list. An empty list is a good answer.
+
+Return one JSON object: {{"missing": [{{"table": the table that gets the reference, "column": str or null, "references": the other table, "quote": the words of the requirements that state the relation}}]}}. Put the JSON in one ```json code block. Write nothing after the code block.

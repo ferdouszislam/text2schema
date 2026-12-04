@@ -1,0 +1,10 @@
+name: tune-t19-reason-names
+configuration: C2
+feedback_level: F2
+split: tune
+contract_reasoning: medium
+contract_prompt: contract_r2
+schema_names_from_contract: true
+max_tokens: 16384
+llm_timeout_s: 600
+workers: 4

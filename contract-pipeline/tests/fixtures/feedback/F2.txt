@@ -1,0 +1,4 @@
+Verification failed.
+- Too weak: the schema allows data in which this rule fails: id identifies one row of dept and is never NULL.
+- Too weak: the schema allows data in which this rule fails: every non-NULL emp.dept_id value appears in dept.id.
+- Too strong: the schema enforces this rule, but the requirements allow data in which it fails: emp.dept_id is never NULL.

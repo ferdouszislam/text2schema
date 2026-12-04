@@ -1,0 +1,5 @@
+name: tune-t3-staged
+configuration: C2
+feedback_level: F2
+split: tune
+extraction: staged

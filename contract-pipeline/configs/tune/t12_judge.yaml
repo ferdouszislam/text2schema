@@ -1,0 +1,5 @@
+name: tune-t12-judge
+configuration: C2
+feedback_level: F2
+split: tune
+judge_model: gpt-oss-120b

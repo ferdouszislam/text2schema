@@ -43,16 +43,16 @@ design.
 
 We built a Z3~\citep{z3} verifier for 2NF, 3NF, lossless join and dependency preservation
 (\S\ref{sec:iter}). It tests the model's tables under the functional dependencies that the
-same model infers from the text. We also use Z3 to measure agreement. A schema agrees with
-its reference when, on the columns that the two share, Z3 finds no database of up to three
-rows per table that one accepts and the other rejects. This measure ignores NOT NULL. On
-375 RSchema specifications, agreement falls from 13.6\% for first proposals to 10.1\% after
-feedback. Of the 119 schemas that pass all four tests, 16 agree with their reference.
+same model infers from the text. We score a schema by the share of the reference's tables,
+and of its columns, that the schema matches by name. On 375 RSchema specifications, feedback
+raises the schemas that pass all four tests from 85 to 119. It does not raise either score.
+On the 370 specifications with a first proposal, table match goes from 55.5\% to 54.5\% and
+column match from 34.6\% to 33.9\%.
 
 The prompt of that pipeline allows no foreign keys. We repeat the experiment on a second
 generator, in which the model writes its keys and foreign keys as a \emph{contract} that a
-compiler turns into SQL. Feedback changes 22 of these 375 schemas and raises agreement from
-37.9\% to 38.1\% (\S\ref{sec:eval}).
+compiler turns into SQL. Feedback raises the contracts that pass all four tests from 152 to
+176. Table match stays at 54.9\% and column match at 43.6\% (\S\ref{sec:eval}).
 
 \section{Two Pipelines}
 \label{sec:pipeline}

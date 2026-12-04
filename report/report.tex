@@ -87,34 +87,37 @@ An LLM first extracts attributes, their types and FDs from the specification. A 
 {\centering
   \begin{minipage}{0.96\linewidth}
     \centering
-    \resizebox{\linewidth}{!}{%
-      \setlength{\unitlength}{1pt}%
-      \small
-      \begin{picture}(516,94)
-        \put(2,52){\framebox(55,39){\shortstack{\textbf{Database}\\\textbf{specification}}}}
-        \put(68,52){\framebox(80,39){\shortstack{\textbf{LLM extraction}\\attributes, types,\\FDs}}}
-        \put(159,52){\framebox(120,39){\shortstack{\textbf{LLM design}\\V: relations, keys\\C: tables, keys, FKs, FDs}}}
-        \put(290,52){\framebox(141,39){\shortstack{\textbf{Evaluate}\\V: parse, check coverage, Z3\\C: compile to SQL, Z3}}}
-        \put(459,52){\framebox(55,39){\shortstack{\textbf{Verified}\\\textbf{SQL}}}}
-
-        \put(57,72){\vector(1,0){11}}
-        \put(148,72){\vector(1,0){11}}
-        \put(279,72){\vector(1,0){11}}
-        \put(431,72){\vector(1,0){28}}
-        \put(445,82){\makebox(0,0){Pass}}
-
-        \put(290,4){\framebox(141,24){\shortstack{\textbf{Feedback and retry}\\C: keep every column and FK}}}
-        \put(459,4){\framebox(55,24){\textbf{Stop}}}
-        \put(360,52){\vector(0,-1){24}}
-        \put(365,40){\makebox(0,0)[l]{Reject}}
-        \put(290,16){\line(-1,0){71}}
-        \put(219,16){\vector(0,1){36}}
-        \put(254,24){\makebox(0,0){Retry}}
-        \put(431,16){\vector(1,0){28}}
-        \put(445,40){\makebox(0,0){\shortstack{V: no change\\C: 3 checks}}}
-      \end{picture}%
+    {%
+    \begin{tikzpicture}[font=\footnotesize, node distance=4mm and 7mm,
+      box/.style={draw, rounded corners=2pt, align=center, minimum height=8.5mm, inner xsep=3pt},
+      io/.style={box, fill=gray!12},
+      z3/.style={box, fill=blue!8},
+      arr/.style={-{Stealth[length=4pt]}},
+      lane/.style={font=\small\bfseries, anchor=east}]
+      % verifier lane
+      \node[box] (ve) at (2.9,0.8) {LLM extraction\\attributes, FDs};
+      \node[box, right=of ve] (vp) {LLM proposal\\relations, keys};
+      \node[z3, right=of vp] (vz) {Z3 checks\\2NF, 3NF, LJ, DP};
+      \node[io, right=12mm of vz] (vs) {SQL};
+      % contract lane
+      \node[box] (cc) at (2.9,-0.8) {LLM contract\\tables, keys, FKs};
+      \node[box] (cm) at (vp |- cc) {Compiler\\SQLite DDL};
+      \node[z3] (cz) at (vz |- cc) {Z3 checks\\2NF, 3NF, LJ, DP};
+      \node[io] (cs) at (vs |- cc) {SQL};
+      % shared input
+      \node[io, minimum height=24mm] (spec) at (0,0) {Database\\specification};
+      \draw[arr] (spec.east |- ve) -- (ve);
+      \draw[arr] (spec.east |- cc) -- (cc);
+      \draw[arr] (ve) -- (vp); \draw[arr] (vp) -- (vz); \draw[arr] (vz) -- node[above, font=\scriptsize]{pass} (vs);
+      \draw[arr] (cc) -- (cm); \draw[arr] (cm) -- (cz); \draw[arr] (cz) -- node[above, font=\scriptsize]{pass} (cs);
+      % feedback loops
+      \draw[arr] (vz.north) -- ++(0,2.5mm) -| node[pos=0.25, above, font=\scriptsize]{violations, up to 10 attempts} (vp.north);
+      \draw[arr] (cz.south) -- ++(0,-2.5mm) -| node[pos=0.25, below, font=\scriptsize]{violations, up to 3 checks} (cc.south);
+      \node[lane, font=\scriptsize\bfseries, anchor=south west] at (ve.north west) {Verifier pipeline};
+      \node[lane, font=\scriptsize\bfseries, anchor=south west] at (cc.north west) {Contract pipeline};
+    \end{tikzpicture}%
     }
-    \captionof{figure}{Flow of the verifier pipeline (V, \S\ref{sec:iter}) and the contract pipeline (C, \S\ref{sec:contract}). The contract run without feedback skips extraction and stops after one check.}
+    \captionof{figure}{The verifier pipeline (\S\ref{sec:iter}) and the contract pipeline (\S\ref{sec:contract}). The contract run without feedback stops after the first check.}
     \label{fig:verifier-workflow}
   \end{minipage}\par
 }
@@ -236,23 +239,23 @@ The verifier pipeline took 2.3 to 3.6 times as long as Bernstein's synthesis and
 Z3 normal-form feedback did not bring schemas closer to the reference, and it was not worth its cost. Passing the checks shows agreement with the model's own FDs. These results come from one model family, one dataset and name-based matching.
 
 % Sources: cross-pipeline-evaluation/results/all-model-3-approach/timings.md;
-% cross-pipeline-evaluation/results/all-model-3-approach/token_consumption.md.
+% cross-pipeline-evaluation/results/all-model-3-approach/token_consumption.md; contract: verifier-pipeline-evaluation/contract_summary.py.
 \vspace{4pt}
 {\centering
   \begin{minipage}{\linewidth}
     \centering
-    \begin{tabular}{@{}lrrrrrr@{}}
+    \setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrrrrrrr@{}}
       \toprule
-      & \multicolumn{2}{c}{One-shot} & \multicolumn{2}{c}{Bernstein} & \multicolumn{2}{c}{Verifier pipeline} \\
-      \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-      Model & Tokens & Time (s) & Tokens & Time (s) & Tokens & Time (s) \\
+      & \multicolumn{2}{c}{One-shot} & \multicolumn{2}{c}{Bernstein} & \multicolumn{2}{c}{Verifier pipeline} & \multicolumn{2}{c}{Contract} \\
+      \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+      Model & Tokens & Time (s) & Tokens & Time (s) & Tokens & Time (s) & Tokens & Time (s) \\
       \midrule
-      Qwen-3.5 9B  & 627.01 & 18.78 & 2,049.18 & 25.04 & 32,289.58 & 90.71 \\
-      Qwen-3.8 27B & 592.03 & 20.35 & 2,205.74 & 33.09 & 26,704.81 & 75.66 \\
-      Qwen-3.5 35B & 622.86 & 19.37 & 2,102.05 & 28.70 & 39,871.04 & 96.76 \\
+      Qwen-3.5 9B  & 627.01 & 18.78 & 2,049.18 & 25.04 & 32,289.58 & 90.71 & 1,941.33 & 19.32 \\
+      Qwen-3.8 27B & 592.03 & 20.35 & 2,205.74 & 33.09 & 26,704.81 & 75.66 & 1,617.94 & 23.54 \\
+      Qwen-3.5 35B & 622.86 & 19.37 & 2,102.05 & 28.70 & 39,871.04 & 96.76 & -- & -- \\
       \bottomrule
     \end{tabular}
-    \captionof{table}{Mean recorded total tokens (input plus output) and elapsed time per specification.}
+    \captionof{table}{Mean recorded total tokens (input plus output) and elapsed time per specification. Contract: without feedback.}
     \label{tab:eval-resources}
   \end{minipage}\par
 }

@@ -47,8 +47,9 @@ def main():
         print("final status", dict(Counter(r["status"] for r in final)))
         print("passed at attempt", dict(Counter(int(r["iteration"]) for r in final if r["status"] == "verified")))
         print("failing checks of contracts that never passed", dict(failing))
-        print(f"mean tokens {sum(int(r['total_tokens'] or 0) for r in rows) / len(attempts):.2f}, "
-              f"mean seconds {sum(float(r['elapsed_seconds'] or 0) for r in rows) / len(attempts):.2f}\n")
+        # Tokens and time as Ferdous Islam's evaluator measures them (saved_runs.measure_resources).
+        print(f"mean tokens {fmean(r['tokens']['total'] for r in records):.2f}, "
+              f"mean seconds {fmean(r['seconds']['total'] for r in records):.2f}\n")
 
 
 if __name__ == "__main__":

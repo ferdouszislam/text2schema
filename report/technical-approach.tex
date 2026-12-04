@@ -1,0 +1,111 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[hmargin=0.68in,vmargin=0.58in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,booktabs,caption}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{report/}%
+  {dataset/RSchema/preprocessing/results/plots/}{../dataset/RSchema/preprocessing/results/plots/}%
+  {verifier-pipeline-evaluation/results/2026-12-01_01-26-52-898312Z/}%
+  {../verifier-pipeline-evaluation/results/2026-12-01_01-26-52-898312Z/}}
+\captionsetup{font=small,labelfont=bf,skip=4pt,hypcap=false}
+\linespread{0.92}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-6pt plus -2pt minus -1pt}{3pt plus 1pt}{\normalfont\large\bfseries}}
+\makeatother
+
+\begin{document}
+\section*{Technical Approach}
+
+\subsection*{Dataset and preprocessing}
+RSchema \href{https://arxiv.org/abs/2503.23886v2}{[Wang et al., 2025]} pairs natural language database specifications to database schema SQLite create queries. The dataset contains 381 instances, 66 of which contained errors in the create queries. These were fixed to retrieve a final pre-processed dataset of 375 samples (315 unchanged, 60 repaired, 6 dropped). Figure~\ref{fig:rschema} shows the dataset contains average of 4 tables, 21 total columns, and 120 words per sample, with maximum of 11, 63, and 440 respectively.
+
+{\centering
+  \begin{minipage}{0.76\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{counts_boxplots.png}
+    \captionof{figure}{Schema sizes and specification lengths for the 375 preprocessed RSchema examples.}
+    \label{fig:rschema}
+  \end{minipage}\par
+}
+
+\subsection*{Proposed Approach: Z3 guided iterative generation via LLM (verifier-pipeline)}
+The natural language database specification is passed to an LLM to extract attributes, attribute types and functional dependencies (FD). In the next step the LLM is prompted to generate the relational schema. The generated schema is parsed and passed to Z3 verifier to check if it violates any of the target database formalization rules (2NF, 3NF, lossless join and dependency preservation). If a violation is found then the reasons are provided to the LLM to refine it's response. This is done a maximum number of times (=10) or until a relational schema is generated with no rule violation. During the iterative process if the LLM generates the same response for the same verification rule violation more than twice the iteration is stopped there (early-stop). The final relational schema then converted to SQLite create table queries using a python script.
+
+{\centering
+  \begin{minipage}{0.96\linewidth}
+    \centering
+    \resizebox{\linewidth}{!}{%
+      \setlength{\unitlength}{1pt}%
+      \small
+      \begin{picture}(516,94)
+        \put(2,52){\framebox(63,39){\shortstack{\textbf{Database}\\\textbf{specification}}}}
+        \put(78,52){\framebox(91,39){\shortstack{\textbf{LLM extraction}\\attributes, types,\\and FDs}}}
+        \put(182,52){\framebox(91,39){\shortstack{\textbf{LLM proposal}\\relations and keys}}}
+        \put(286,52){\framebox(145,39){\shortstack{\textbf{Evaluate proposal}\\
+          parse, check attribute coverage,\\run Z3 verifier}}}
+        \put(459,52){\framebox(55,39){\shortstack{\textbf{Verified}\\\textbf{SQL}}}}
+
+        \put(65,72){\vector(1,0){13}}
+        \put(169,72){\vector(1,0){13}}
+        \put(273,72){\vector(1,0){13}}
+        \put(431,72){\vector(1,0){28}}
+        \put(445,82){\makebox(0,0){Pass}}
+
+        \put(286,4){\framebox(145,24){\textbf{Save proposal and feedback}}}
+        \put(459,4){\framebox(55,24){\textbf{Stop}}}
+        \put(358,52){\vector(0,-1){24}}
+        \put(363,40){\makebox(0,0)[l]{Reject}}
+        \put(286,16){\line(-1,0){58}}
+        \put(228,16){\vector(0,1){36}}
+        \put(257,24){\makebox(0,0){Retry}}
+        \put(431,16){\vector(1,0){28}}
+        \put(445,36){\makebox(0,0){No improvements?}}
+      \end{picture}%
+    }
+    \captionof{figure}{Z3 guided iterative generation via LLM flow.}
+    \label{fig:verifier-workflow}
+  \end{minipage}\par
+}
+
+\subsection*{Formal verification with Z3}
+Given extracted FDs $F$ over attributes $U$, Z3 computes closure $X^+$ by propagating Boolean reachability from seed $X$ for $|U|$ rounds. For each relation $R_i$, it finds all candidate keys as inclusion-minimal seeds whose closure covers $R_i$.
+
+\textbf{Second normal form (2NF).} A violation occurs when the closure of a proper subset of any candidate key contains a non-prime attribute, meaning it belongs to no candidate key.
+
+\textbf{Third normal form (3NF).} Z3 searches for a seed $X\subseteq R_i$ that reaches a non-prime attribute outside $X$ while leaving a column of $R_i$ unreached, making $X$ a non-superkey.
+
+\textbf{Lossless join.} Z3 constrains one source row per projection to match an all-zero target on its projection and differ elsewhere. The rows jointly satisfy $F$. Satisfiability exposes a spurious join tuple. Unsatisfiability proves losslessness.
+
+\textbf{Dependency preservation.} For each $X\to Y$, start with $S=X$ and repeatedly add $(S\cap R_i)^+\cap R_i$ using Z3 closures. If the fixed point omits part of $Y$, two rows that agree on $S$ and differ elsewhere satisfy the projected FDs while violating $X\to Y$.
+
+\subsection*{Observations}
+% Source: verifier-pipeline-evaluation/results/2026-12-01_01-26-52-898312Z/evaluation_metrics.json
+Figures \ref{fig:required-iterations} and \ref{fig:criteria-failures} contain verifier-pipeline metrics. In Figure~\ref{fig:required-iterations}, \textbf{0} revisions mean the first LLM generated schema passed all verifications, \textbf{early-stop} counts runs that stop before attempt ten (after two successive occurrences of the same llm generated relation schema and verification feedback) and \textbf{errors} count invalid LLM extractions and failed model requests. Unparseable final schema proposals count under \textbf{others} in Figure~\ref{fig:criteria-failures}. Figure~\ref{fig:required-iterations} shows that a significant number of instances didn't require verification feedback (0). Though a modest number of examples got refined by our proposed approach (1-5 and 6-10), the high count in the "exhausted" and "early-stop" criteria signifies that there is still room for improvement. Moreover, there is not many cases where the schema was refined after the 5th iteration. The relatively large number of "early-stop" cases also indicate that the given feedbacks schema requires refinement. Regardless, the results reaffirm LLMs' limitations in satisfying formal database rules. Lossless join was the most frequent final failure for every model (Figure~\ref{fig:criteria-failures}). This occurs due to a tendency of generating schema that satisfies the last provided feedback regarding not satisfying 2NF and/or 3NF.
+
+{\centering
+  \begin{minipage}{0.85\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{required_iterations.png}
+    \captionof{figure}{Revisions required for verification and terminal outcomes by model.}
+    \label{fig:required-iterations}
+  \end{minipage}\par
+}
+
+{\centering
+  \begin{minipage}{0.85\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{verification_criteria_failures.png}
+    \captionof{figure}{Failures on the final proposal after exhaustion or early stop. A proposal can fail multiple checks.}
+    \label{fig:criteria-failures}
+  \end{minipage}\par
+}
+
+\end{document}

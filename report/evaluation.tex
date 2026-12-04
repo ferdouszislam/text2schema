@@ -1,0 +1,105 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[hmargin=0.68in,vmargin=0.58in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,booktabs,caption}
+
+\graphicspath{{cross-pipeline-evaluation/results/all-model-3-approach/}%
+  {../cross-pipeline-evaluation/results/all-model-3-approach/}}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\linespread{0.92}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-6pt plus -2pt minus -1pt}{3pt plus 1pt}{\normalfont\large\bfseries}}
+\makeatother
+
+\begin{document}
+\section*{Evaluation}
+
+We compared three approaches on the same 375 preprocessed RSchema database specifications. \textbf{(i)} One-shot LLM generation (baseline) prompted the model once to produce SQLite DDL directly from the specification. \textbf{(ii)} Z3-guided iterative LLM generation (verifier-pipeline) used verification feedback to revise the proposed schema. \textbf{(iii)} Bernstein's 3NF synthesis (bernstein-pipeline) generated relations from the same LLM-extracted attributes and functional dependencies (FDs) used by the verifier. We ran all three approaches with Qwen 9B (3.5), 27B (3.8), and 35B(3.5). 
+
+% Sources: run_fir_qwen_9b.slurm, run_fir_qwen_27b.slurm, run_fir_qwen_35b.slurm, and fir_slurm_shared.sh.
+The three Qwen models ran under comparable conditions on Compute Canada Fir cluster using Ollama. Each verifier Slurm launcher split the specifications into four tasks and requested one H100 GPU, four CPU cores, and 48 GB of memory per task. 
+
+We measured the percentage of reference tables and columns recovered in the final SQL and averaged the percentages across specifications. Exact matching pairs names one-to-one, allowing differences in case and underscores. Columns are matched within paired tables, and all reference columns count toward the denominator. Missing or unparseable SQL receives zero for both column and table match. Generated relational schemas with parseable SQL were scored even if they failed verification.
+
+{\centering
+  \begin{minipage}{0.81\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{table_matching_by_model.png}
+    \captionof{figure}{Mean percentage of exact match tables.}
+    \label{fig:eval-exact-tables}
+  \end{minipage}\par
+}
+
+{\centering
+  \begin{minipage}{0.81\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{column_matching_by_model.png}
+    \captionof{figure}{Mean percentage of exact match columns.}
+    \label{fig:eval-exact-columns}
+  \end{minipage}\par
+}
+
+% Exact-match differences use the unrounded scores in all-model-3-approach/evaluation_metrics.json.
+\begin{samepage}
+The verifier recovered more reference tables and columns than one-shot generation at every Qwen size (Figures~\ref{fig:eval-exact-tables} and~\ref{fig:eval-exact-columns}). Compared with Bernstein, the verifier gained 2.42 percentage points for tables and 1.39 for columns at 9B, and 2.70 and 1.81 points at 27B. The Qwen 27B (3.8) configuration scored highest in all three approaches.\par
+\end{samepage}
+
+% Sources: cross-pipeline-evaluation/results/all-model-3-approach/timings.md;
+% cross-pipeline-evaluation/results/all-model-3-approach/token_consumption.md.
+{\centering
+  \begin{minipage}{\linewidth}
+    \centering
+    \begin{tabular}{@{}lrrrrrr@{}}
+      \toprule
+      & \multicolumn{2}{c}{One-shot} & \multicolumn{2}{c}{Bernstein} & \multicolumn{2}{c}{Verifier} \\
+      \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+      Model & Tokens & Time (s) & Tokens & Time (s) & Tokens & Time (s) \\
+      \midrule
+      Qwen 9B  & 627.01 & 18.78 & 2,049.18 & 25.04 & 32,289.58 & 90.71 \\
+      Qwen 27B & 592.03 & 20.35 & 2,205.74 & 33.09 & 26,704.81 & 75.66 \\
+      Qwen 35B & 622.86 & 19.37 & 2,102.05 & 28.70 & 39,871.04 & 96.76 \\
+      \bottomrule
+    \end{tabular}
+    \captionof{table}{Mean recorded total tokens (input plus output) and elapsed time per specification.}
+    \label{tab:eval-resources}
+  \end{minipage}\par
+}
+
+Bernstein recovered more reference tables and columns than one-shot generation at all three Qwen sizes. One-shot generation used the fewest tokens and finished fastest. Across the three sizes, the verifier took 2.3--3.6 times as long as Bernstein and used 12.1--19.0 times as many recorded tokens (Table~\ref{tab:eval-resources}). LLM responses accounted for 97--98\% of the verifier's runtime. At 35B, Bernstein led both alternatives on exact matching. It recovered 0.95 percentage points more tables and 1.42 points more columns than the verifier, using about 30\% of the verifier's runtime and 5\% of its recorded tokens. The 35B verifier also recovered fewer reference tables and columns than the 27B verifier while using more time and tokens.
+
+% Sources: bernstein-pipeline/results/qwen3.5-35b-a3b-q8_0-from-verifier/results.csv;
+% verifier-pipeline-evaluation/results/2026-12-01_01-26-52-898312Z/evaluation_metrics.json
+The 35B verifier and Bernstein runs started from the same LLM-extracted attributes and FDs and used the same formal checks. Bernstein used the first LLM proposal to name tables with matching primary keys and applied 3NF synthesis to derive the relations. Of the 375 specifications, 349 Bernstein schemas passed the checks, compared with 130 verifier schemas. The verifier stopped early or exhausted its revision budget on 209 specifications. The 35B comparison supports using the LLM to interpret the specification and extract the attributes and dependencies, then applying a deterministic algorithm to derive the schema from that information. This division of work avoids repeated schema proposals, and the quality of the result still depends on the extracted attributes and FDs.
+
+We used \texttt{gpt-6-luna} to judge whether remaining identifier pairs referred to the same concept or role. The evaluator retained exact table matches, paired remaining tables by similarity, then matched columns within each paired table. This also gave exact column names credit when their tables were paired by similarity.
+
+% Source: cross-pipeline-evaluation/results/qwen-3-models-verifier/evaluation_metrics.json
+{\centering
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Verifier model & Tables & Columns \\
+    \midrule
+    Qwen 9B  & $38.96\to56.37$ & $25.24\to48.11$ \\
+    Qwen 27B & $53.74\to\textbf{73.18}$ & $33.47\to\textbf{67.86}$ \\
+    Qwen 35B & $44.21\to61.21$ & $29.03\to52.67$ \\
+    \bottomrule
+  \end{tabular}
+  \captionof{table}{Mean match percentages before and after similarity matching.}
+  \label{tab:eval-similarity}\par
+}
+
+% Source: verifier-pipeline-evaluation/.cache/similarity.sqlite3 and saved verifier SQL.
+% RSchema IDs: 67552f0a13602ec03b41a79b (service usage), 67552f0a13602ec03b41a923 (invoice),
+% and 67552f0a13602ec03b41a8c0 (email campaign).
+Table~\ref{tab:eval-similarity} shows that identifier choice accounts for part of the gap to the reference schemas. In the 9B service-usage example, the judge paired \texttt{Usage} with \texttt{Service\_usage\_record} and \texttt{Duration} with \texttt{Usage\_duration}. It rejected \texttt{Duration} paired with \texttt{Operating\_user\_ID}. With similarity enabled, the schema matched all 3 tables and 11 columns, up from 2 and 5. In the 35B invoice example, the judge paired \texttt{Line\_Item} with \texttt{Invoice\_Product} and \texttt{Inventory\_Quantity} with \texttt{Stock\_Quantity}. Overall matches rose from 4 to 5 tables and from 11 to 26 columns.
+
+Extra generated identifiers and SQL constraints are outside the scoring rule. For example, the fully matched service-usage table omitted the reference table's foreign keys. Judging by name also introduced false matches. In the 9B email-campaign example, the judge credited \texttt{Subscription} as \texttt{Campaign\_mailing\_list\_association}. The generated table linked users to mailing lists and omitted the campaign identifier.
+
+\end{document}

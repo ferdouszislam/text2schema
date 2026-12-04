@@ -26,7 +26,7 @@
   \city{Edmonton}
   \country{Canada}}
 \renewcommand{\shortauthors}{Islam and Romel}
-\authorsaddresses{}
+\authorsaddresses{ferdousz@ualberta.ca; tanzimho@ualberta.ca}
 
 \newcommand{\sql}[1]{\texttt{#1}}
 \newcommand{\live}{\mathit{live}}
@@ -54,17 +54,180 @@ generator, in which the model writes its keys and foreign keys as a \emph{contra
 compiler turns into SQL. Feedback raises the contracts that pass all four tests from 152 to
 176. Table match stays at 54.9\% and column match at 43.6\% (\S\ref{sec:eval}).
 
-\section{Two Pipelines}
-\label{sec:pipeline}
-% To be written. The text of commit ca9aab5 is in git: git show ca9aab5:report/report.tex
+\section{Technical Approach}
+\subsection*{2.1 Dataset and preprocessing}
+RSchema \href{https://arxiv.org/abs/2503.23886v2}{[Wang et al., 2025]} pairs natural language database specifications to database schema SQL create queries. The dataset contains 381 instances, 66 of which contained errors in the SQL. These were fixed to retrieve a final pre-processed dataset of 375 samples (315 unchanged, 60 repaired, 6 dropped). Figure~\ref{fig:rschema} shows the dataset contains in average- 4 tables, 21 columns, and 120 words per sample, with maximum of 11, 63, and 440 respectively. The analysis reveals that the dataset lacks complexity of large scale real world database systems.
 
-\subsection{The iterative pipeline}
-\label{sec:iter}
+{\centering
+  \begin{minipage}{0.75\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{counts_boxplots.png}
+    \captionof{figure}{Schema sizes and specification lengths for the 375 preprocessed RSchema examples.}
+    \label{fig:rschema}
+  \end{minipage}\par
+}
 
-\subsection{The contract pipeline}
+\subsection*{2.2 Proposed Approach: Z3 guided iterative generation via LLM (verifier-pipeline)}
+The natural language database specification is passed to an LLM to extract attributes, attribute types and functional dependencies (FDs). In the next step the database specification is combines with the extracted information and an LLM is prompted to generate the relational schema. The generated schema is parsed and passed to Z3 verifier to check if it violates any of the target database formalization rules: 2NF, 3NF, lossless join and dependency preservation. If a violation is found then the reasons are provided to the LLM to refine it's response. This is done a maximum number of times (=10) or until a relational schema is generated with no rule violation. During the iterative process if the LLM generates the same response with the same verification rule violation more than twice the iteration is stopped there (early-stop). The final relational schema is then converted to SQL create queries using a python script.
 
-\section{Evaluation}\label{sec:eval}
-% To be written.
+\vspace{4pt}
+{\centering
+  \begin{minipage}{0.96\linewidth}
+    \centering
+    \resizebox{\linewidth}{!}{%
+      \setlength{\unitlength}{1pt}%
+      \small
+      \begin{picture}(516,94)
+        \put(2,52){\framebox(63,39){\shortstack{\textbf{Database}\\\textbf{specification}}}}
+        \put(78,52){\framebox(91,39){\shortstack{\textbf{LLM extraction}\\attributes, types,\\and FDs}}}
+        \put(182,52){\framebox(91,39){\shortstack{\textbf{LLM proposal}\\relations and keys}}}
+        \put(286,52){\framebox(145,39){\shortstack{\textbf{Evaluate proposal}\\
+          parse, check attribute coverage,\\run Z3 verifier}}}
+        \put(459,52){\framebox(55,39){\shortstack{\textbf{Verified}\\\textbf{SQL}}}}
+
+        \put(65,72){\vector(1,0){13}}
+        \put(169,72){\vector(1,0){13}}
+        \put(273,72){\vector(1,0){13}}
+        \put(431,72){\vector(1,0){28}}
+        \put(445,82){\makebox(0,0){Pass}}
+
+        \put(286,4){\framebox(145,24){\textbf{Save proposal and feedback}}}
+        \put(459,4){\framebox(55,24){\textbf{Stop}}}
+        \put(358,52){\vector(0,-1){24}}
+        \put(363,40){\makebox(0,0)[l]{Reject}}
+        \put(286,16){\line(-1,0){58}}
+        \put(228,16){\vector(0,1){36}}
+        \put(257,24){\makebox(0,0){Retry}}
+        \put(431,16){\vector(1,0){28}}
+        \put(445,36){\makebox(0,0){No improvements?}}
+      \end{picture}%
+    }
+    \captionof{figure}{Z3 guided iterative generation via LLM flow.}
+    \label{fig:verifier-workflow}
+  \end{minipage}\par
+}
+
+\subsection*{2.3 Formal verification with Z3}
+Given extracted FDs $F$ over attributes $U$, Z3 computes closure $X^+$ by propagating boolean reachability from seed $X$ for $|U|$ rounds. For each relation $R_i$, it finds all candidate keys as inclusion-minimal seeds whose closure covers $R_i$.
+
+\textbf{Second normal form (2NF).} A violation occurs when the closure of a proper subset of any candidate key contains a non-prime attribute, meaning it belongs to no candidate key.
+
+\textbf{Third normal form (3NF).} Z3 searches for a seed $X\subseteq R_i$ that reaches a non-prime attribute outside $X$ while leaving a column of $R_i$ unreached, making $X$ a non-superkey.
+
+\textbf{Lossless join.} Z3 constrains one source row per projection to match an all-zero target on its projection and differ elsewhere. The rows jointly satisfy $F$. Satisfiability exposes a spurious join tuple. Unsatisfiability proves losslessness.
+
+\textbf{Dependency preservation.} For each $X\to Y$, start with $S=X$ and repeatedly add $(S\cap R_i)^+\cap R_i$ using Z3 closures. If the fixed point omits part of $Y$, two rows that agree on $S$ and differ elsewhere satisfy the projected FDs while violating $X\to Y$.
+
+\subsection*{2.4 Observations}
+% Source: verifier-pipeline-evaluation/results/2026-12-01_01-26-52-898312Z/evaluation_metrics.json
+Tables~\ref{tab:required-iterations} and~\ref{tab:criteria-failures} contain metrics collected using the proposed approach of verifier-pipeline. In Table~\ref{tab:required-iterations}, \textbf{0} revisions mean the first LLM generated schema passed all verifications, \textbf{early-stop} counts runs that stop before attempt ten (after two successive occurrences of the same llm generated relation schema and verification feedback) and \textbf{errors} count invalid LLM extractions and failed model request/response. Unparseable final schema proposals count under \textbf{others} in Table~\ref{tab:criteria-failures}. Table~\ref{tab:required-iterations} shows that a significant number of instances didn't require verification feedback (0 iterations). Though a modest number of examples got refined by our proposed approach (1-5 and 6-10 iterations), the high count in the "exhausted" and "early-stop" criteria signifies that there is still room for improvement to the pipeline. Moreover, there is not many cases where the schema was refined after the 5th iteration. The relatively large number of "early-stop" cases also indicate that the generated verifier feedbacks aren't improving LLM response. Regardless, the results reaffirm LLMs' limitations in satisfying formal database rules. Lossless join was the most frequent final failure for every model (Table~\ref{tab:criteria-failures}). This occurs due to a tendency of generating schema that satisfies the last provided feedback regarding not satisfying 2NF and/or 3NF.
+
+% Model columns: openai-gpt-4o-mini, qwen3.5-9b-q4_K_M, qwen3.8-27b-q8_0, qwen3.5-35b-a3b-q8_0.
+{\centering
+  \begin{minipage}[t]{0.45\linewidth}
+    \centering
+    \begin{tabular}[t]{@{}lrrrr@{}}
+      \toprule
+      Outcome & 4o mini & 9B & 27B & 35B \\
+      \midrule
+      0 revisions     &  88 &  62 &  85 &  71 \\
+      1--5 revisions  &  25 &  27 &  28 &  48 \\
+      6--10 revisions &   1 &   2 &   6 &  11 \\
+      Exhausted       &  19 & 114 &  72 & 140 \\
+      Early stop      & 231 & 125 & 175 &  69 \\
+      Errors          &  11 &  45 &   9 &  36 \\
+      \bottomrule
+    \end{tabular}
+    \captionof{table}{Verifier outcomes by model.}
+    \label{tab:required-iterations}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.53\linewidth}
+    \centering
+    \begin{tabular}[t]{@{}lrrrr@{}}
+      \toprule
+      Criterion & 4o mini & 9B & 27B & 35B \\
+      \midrule
+      2NF                &  79 &  65 &  33 &  42 \\
+      3NF                &  87 &  72 &  37 &  48 \\
+      Lossless join      & 220 & 186 & 232 & 178 \\
+      Dep. preservation &  14 &  28 &   1 &  12 \\
+      Others             &   4 &  37 &   2 &  20 \\
+      \bottomrule
+    \end{tabular}
+    \captionof{table}{Final failures after exhaustion or early stop. A proposal can fail multiple checks.}
+    \label{tab:criteria-failures}
+  \end{minipage}\par
+}
+
+\section{Evaluation}
+We compared three approaches on the same 375 preprocessed RSchema database specifications. \textbf{(i)} One-shot LLM generation (baseline) prompted the model once to produce SQLite create queriees directly from the specification. \textbf{(ii)} Z3-guided iterative LLM generation (verifier-pipeline) used verification feedback to revise the proposed schema. \textbf{(iii)} Bernstein's 3NF synthesis (bernstein-pipeline) generated relations from the same LLM-extracted attributes and functional dependencies (FDs) used by the verifier. We ran all three approaches with Qwen 9B (3.5), 27B (3.8), and 35B(3.5). All three Qwen models ran under comparable conditions on Compute Canada Fir cluster using Ollama with one H100 GPU, four CPU cores, and 48 GB of memory per task.
+
+We measured the percentage of reference tables and columns recovered in the generated final SQL and averaged the percentages across specifications. The exact matching checked each pair of names one-to-one, allowing differences in case and underscores. Columns are matched within matched tables, and all reference columns count toward the denominator. Missing or unparseable SQL receives zero for both column and table match. Generated relational schemas with parseable SQL were scored even if they failed verification.
+
+% Source: cross-pipeline-evaluation/results/all-model-3-approach/evaluation_metrics.json
+{\centering
+  \begin{minipage}{\linewidth}
+    \centering
+    \begin{tabular}{@{}lccc@{}}
+      \toprule
+      Model & One-shot & Bernstein & Verifier \\
+      \midrule
+      Qwen-3.5 9B  & 25.38 / 19.79 & 36.54 / 23.86 & 38.96 / 25.24 \\
+      Qwen-3.8 27B & 32.88 / 26.20 & 51.04 / 31.66 & 53.74 / 33.47 \\
+      Qwen-3.5 35B & 18.50 / 13.38 & 45.16 / 30.45 & 44.21 / 29.03 \\
+      \bottomrule
+    \end{tabular}
+    \captionof{table}{Mean exact recovery (\%). Each cell gives tables then columns.}
+    \label{tab:eval-exact}
+  \end{minipage}\par
+}
+
+% Exact-match differences use the unrounded scores in all-model-3-approach/evaluation_metrics.json.
+\begin{samepage}
+The verifier recovered more reference tables and columns than one-shot generation at every Qwen size (Table~\ref{tab:eval-exact}). Compared with Bernstein, the verifier recovered 2.42\% more tables and 1.39\% more columns at 9B, and 2.70\% and 1.81\% at 27B. The Qwen-3.8 27B configuration scored highest in all three approaches.\par
+\end{samepage}
+
+% Exact-name matching misses renamed identifiers, so remaining pairs are judged for similarity.
+Exact name matching penalizes schemas that capture the right concept under a different name, such as a reference column \texttt{desc} and a generated column \texttt{API\_Description}. To account for such cases, we used \texttt{gpt-6-luna} to judge whether a generated identifier and a reference identifier that did not match exactly referred to the same concept or role. The evaluator kept exact table matches and paired the remaining tables by similarity. It then matched columns within each paired table. Because column matching is restricted to paired tables, a column with an exactly matching name also received credit once its table was paired by similarity. Table~\ref{tab:eval-similarity} reports the verifier's mean scores without and with this step.
+
+% Source: cross-pipeline-evaluation/results/qwen-3-models-verifier/evaluation_metrics.json
+{\centering
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Verifier model & Tables & Columns \\
+    \midrule
+    Qwen 9B  & $38.96\to56.37$ & $25.24\to48.11$ \\
+    Qwen 27B & $53.74\to\textbf{73.18}$ & $33.47\to\textbf{67.86}$ \\
+    Qwen 35B & $44.21\to61.21$ & $29.03\to52.67$ \\
+    \bottomrule
+  \end{tabular}
+  \captionof{table}{Verifier mean match percentages without and with similarity matching.}
+  \label{tab:eval-similarity}\par
+}
+
+The verifier took ~2--3 times as long as Bernstein and used ~12--18 times as many tokens (Table~\ref{tab:eval-resources}). The ratios were lowest at 27B, where the verifier also made its largest exact-match gains. At 35B, Bernstein recovered 0.95\% more tables and 1.42\% more columns using about 30\% of the verifier's runtime and 5\% of its recorded tokens. Bernstein's totals include the step that requires LLM to generate the attributes, attribute type and functional dependencies. LLM responses accounted for 97--98\% of verifier runtime. At 35B, 209 verifier runs stopped early or exhausted the revision budget, and the verifier accepted only 130 of 375 schemas (35\%). Bernstein synthesis produced 349 schemas (93\%) that passed the checks from the same extractions. Iteration was therefore costly and often unproductive. At 9B and 27B the verifier's exact-match gains over Bernstein were small (1.39--2.70\%) relative to its 12--18 times higher token use, and at 35B Bernstein overtook it outright. Bernstein also outperformed one-shot generation at every model size, with far lower time and token use than the verifier (Table~\ref{tab:eval-resources}). These results suggest that spending larger models, more tokens, and more time on LLM-driven logical reasoning does not reliably yield better schemas. A more appropriate division of labor uses the LLM for language understanding (extracting attributes and FDs from the specification) and leaves the logical step, normalization, to a deterministic algorithm. This conclusion rests on one model family and one dataset, and Bernstein still depends on the quality of the LLM's extraction.
+
+% Sources: cross-pipeline-evaluation/results/all-model-3-approach/timings.md;
+% cross-pipeline-evaluation/results/all-model-3-approach/token_consumption.md.
+\vspace{4pt}
+{\centering
+  \begin{minipage}{\linewidth}
+    \centering
+    \begin{tabular}{@{}lrrrrrr@{}}
+      \toprule
+      & \multicolumn{2}{c}{One-shot} & \multicolumn{2}{c}{Bernstein} & \multicolumn{2}{c}{Verifier} \\
+      \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+      Model & Tokens & Time (s) & Tokens & Time (s) & Tokens & Time (s) \\
+      \midrule
+      Qwen-3.5 9B  & 627.01 & 18.78 & 2,049.18 & 25.04 & 32,289.58 & 90.71 \\
+      Qwen-3.8 27B & 592.03 & 20.35 & 2,205.74 & 33.09 & 26,704.81 & 75.66 \\
+      Qwen-3.5 35B & 622.86 & 19.37 & 2,102.05 & 28.70 & 39,871.04 & 96.76 \\
+      \bottomrule
+    \end{tabular}
+    \captionof{table}{Mean recorded total tokens (input plus output) and elapsed time per specification.}
+    \label{tab:eval-resources}
+  \end{minipage}\par
+}
 
 \section{Related Work}
 {\sloppy\textbf{LLM schema design.} RSchema~\citep{text2schema} scores against one

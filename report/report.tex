@@ -1,0 +1,84 @@
+% CMPUT 664 final project report.
+% At most four pages of content; references and the division of labor note
+% are excluded.
+% Keep the class options, font sizes, margins, and spacing unchanged.
+\documentclass[acmsmall,screen,nonacm]{acmart}
+
+% Retain PACMPL's single-column layout without ACM publication metadata.
+\settopmatter{printacmref=false,printccs=false,printfolios=true}
+\citestyle{acmauthoryear}
+
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta}
+
+\title{Passing the Checker Is Not Being Right: Z3 in the Loop of LLM Schema Design}
+\subtitle{CMPUT 664: Final Project Report}
+
+\author{Ferdous Zeaul Islam}
+\affiliation{%
+  \institution{University of Alberta}
+  \city{Edmonton}
+  \country{Canada}}
+\author{Tanzim Hossain Romel}
+\affiliation{%
+  \institution{University of Alberta}
+  \city{Edmonton}
+  \country{Canada}}
+\renewcommand{\shortauthors}{Islam and Romel}
+\authorsaddresses{}
+
+\newcommand{\sql}[1]{\texttt{#1}}
+\newcommand{\live}{\mathit{live}}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+% To be written.
+
+\section{Two Pipelines}
+\label{sec:pipeline}
+% To be written. The text of commit ca9aab5 is in git: git show ca9aab5:report/report.tex
+
+\subsection{The iterative pipeline}
+\label{sec:iter}
+
+\subsection{The contract pipeline}
+
+\section{Evaluation}\label{sec:eval}
+% To be written.
+
+\section{Related Work}
+{\sloppy\textbf{LLM schema design.} RSchema~\citep{text2schema} scores against one
+reference; SQUiD asks for 3NF in its prompt~\citep{squid} and LLM normalizers check normal
+forms with another LLM~\citep{miffie,dnbench}. We decide them with Z3, exactly for the FDs the LLM extracted.
+\textbf{Dependency theory.} FDs with inclusions have no finite
+axiomatization~\citep{casanova1984,mitchell1983,chandra1985}; our exact checker stays in the
+decidable fragment~\citep{ckv1990}. Bernstein's synthesis~\citep{bernstein1976} is our baseline. \textbf{SQL and compilers.} VeriEQL checks query equivalence on bounded
+tables~\citep{veriql}; Cosette adds a Coq proof for all databases~\citep{cosette}, as we
+add an exact checker to a small-scope~\citep{alloy} check. We prove one direction of the
+compiler in Lean, as verified compilers do fully~\citep{compcert,cakeml}. \textbf{LLMs with verifiers.} Clover, Lemur, Baldur and
+AlphaVerus pair an LLM with a trusted checker~\citep{clover,lemur,baldur,alphaverus}; in
+SATLM and nl2postcond the LLM also writes the specification, as in ours~\citep{satlm,nl2postcond}.\par}
+
+% All report content above this point must fit within four pages, including
+% the title, figures, tables, and any appendices. References and the division
+% of labor note below are excluded.
+% Keep this page break so it is easy to check the content-page count.
+\clearpage
+\section*{Division of Labor}
+\textbf{Ferdous Zeaul Islam:} the iterative pipeline and its prompts; the Z3
+normal-form verifier (closure, 2NF, 3NF, lossless join, dependency
+preservation); the SQLite DDL generator; cleaning of RSchema; the name-overlap
+evaluation; the \sql{gpt-4o-mini} and thinking runs.
+\textbf{Tanzim Hossain Romel:} the contract language and compiler; Z3
+translation validation; the exact checker; the Lean model and proofs; the joined
+pipeline; the rubric judge and constraint metrics; the one-shot and Bernstein
+baselines; the ablations.
+\textbf{Shared:} the project proposal, the research question, and this report.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

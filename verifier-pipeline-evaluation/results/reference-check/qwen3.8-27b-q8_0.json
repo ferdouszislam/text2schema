@@ -1,0 +1,7012 @@
+[
+ {
+  "spec_id": "67552f0a13602ec03b41a789",
+  "matched_columns": 4,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a78b",
+  "matched_columns": 12,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a78c",
+  "matched_columns": 4,
+  "reference_columns": 9,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a795",
+  "matched_columns": 8,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a796",
+  "matched_columns": 5,
+  "reference_columns": 9,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a798",
+  "matched_columns": 3,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a799",
+  "matched_columns": 5,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a79a",
+  "matched_columns": 7,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a79b",
+  "matched_columns": 9,
+  "reference_columns": 10,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a79f",
+  "matched_columns": 4,
+  "reference_columns": 9,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7a2",
+  "matched_columns": 12,
+  "reference_columns": 12,
+  "keep": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7a3",
+  "matched_columns": 14,
+  "reference_columns": 16,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7a8",
+  "matched_columns": 15,
+  "reference_columns": 20,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7a9",
+  "matched_columns": 9,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7ab",
+  "matched_columns": 4,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7ac",
+  "matched_columns": 11,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7ad",
+  "matched_columns": 8,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7af",
+  "matched_columns": 7,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7b2",
+  "matched_columns": 9,
+  "reference_columns": 14,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7b5",
+  "matched_columns": 9,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7b6",
+  "matched_columns": 4,
+  "reference_columns": 9,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7ba",
+  "matched_columns": 3,
+  "reference_columns": 10,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7bb",
+  "matched_columns": 5,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7bc",
+  "matched_columns": 11,
+  "reference_columns": 11,
+  "keep": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7bd",
+  "matched_columns": 4,
+  "reference_columns": 7,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7be",
+  "matched_columns": 13,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7c2",
+  "matched_columns": 6,
+  "reference_columns": 14,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7c7",
+  "matched_columns": 15,
+  "reference_columns": 24,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7c8",
+  "matched_columns": 13,
+  "reference_columns": 21,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7ce",
+  "matched_columns": 11,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7cf",
+  "matched_columns": 7,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7d1",
+  "matched_columns": 8,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7d2",
+  "matched_columns": 13,
+  "reference_columns": 19,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7d3",
+  "matched_columns": 6,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7d4",
+  "matched_columns": 7,
+  "reference_columns": 21,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7d5",
+  "matched_columns": 8,
+  "reference_columns": 22,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7d7",
+  "matched_columns": 12,
+  "reference_columns": 22,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7d8",
+  "matched_columns": 13,
+  "reference_columns": 14,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7da",
+  "matched_columns": 10,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7db",
+  "matched_columns": 12,
+  "reference_columns": 16,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7dc",
+  "matched_columns": 14,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7de",
+  "matched_columns": 6,
+  "reference_columns": 24,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7df",
+  "matched_columns": 15,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7e2",
+  "matched_columns": 6,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7e6",
+  "matched_columns": 8,
+  "reference_columns": 16,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7e7",
+  "matched_columns": 0,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "error": "Relational schema must contain at least one relation."
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7ee",
+  "matched_columns": 7,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7f0",
+  "matched_columns": 8,
+  "reference_columns": 14,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7f1",
+  "matched_columns": 3,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7f3",
+  "matched_columns": 8,
+  "reference_columns": 9,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7f4",
+  "matched_columns": 9,
+  "reference_columns": 9,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7f7",
+  "matched_columns": 1,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7f9",
+  "matched_columns": 10,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7fe",
+  "matched_columns": 11,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a7ff",
+  "matched_columns": 6,
+  "reference_columns": 14,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a800",
+  "matched_columns": 8,
+  "reference_columns": 16,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a801",
+  "matched_columns": 4,
+  "reference_columns": 7,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a803",
+  "matched_columns": 6,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a805",
+  "matched_columns": 2,
+  "reference_columns": 14,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a80b",
+  "matched_columns": 6,
+  "reference_columns": 10,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a80c",
+  "matched_columns": 7,
+  "reference_columns": 10,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a80d",
+  "matched_columns": 0,
+  "reference_columns": 6,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "error": "Relational schema must contain at least one relation."
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a80e",
+  "matched_columns": 0,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "error": "Relational schema must contain at least one relation."
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a810",
+  "matched_columns": 11,
+  "reference_columns": 11,
+  "keep": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a812",
+  "matched_columns": 3,
+  "reference_columns": 10,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a813",
+  "matched_columns": 10,
+  "reference_columns": 16,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a814",
+  "matched_columns": 2,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a816",
+  "matched_columns": 8,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a817",
+  "matched_columns": 10,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a81a",
+  "matched_columns": 11,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a81f",
+  "matched_columns": 7,
+  "reference_columns": 10,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a820",
+  "matched_columns": 10,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a821",
+  "matched_columns": 4,
+  "reference_columns": 9,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a823",
+  "matched_columns": 4,
+  "reference_columns": 8,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a824",
+  "matched_columns": 6,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a825",
+  "matched_columns": 7,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a826",
+  "matched_columns": 2,
+  "reference_columns": 9,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a82a",
+  "matched_columns": 12,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a82b",
+  "matched_columns": 4,
+  "reference_columns": 9,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a82c",
+  "matched_columns": 7,
+  "reference_columns": 8,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a82d",
+  "matched_columns": 7,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a82e",
+  "matched_columns": 7,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a82f",
+  "matched_columns": 12,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a831",
+  "matched_columns": 4,
+  "reference_columns": 16,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a834",
+  "matched_columns": 9,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a835",
+  "matched_columns": 8,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a837",
+  "matched_columns": 5,
+  "reference_columns": 10,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a838",
+  "matched_columns": 6,
+  "reference_columns": 9,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a83a",
+  "matched_columns": 6,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a83b",
+  "matched_columns": 6,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a83e",
+  "matched_columns": 10,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a842",
+  "matched_columns": 7,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a845",
+  "matched_columns": 11,
+  "reference_columns": 16,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a847",
+  "matched_columns": 9,
+  "reference_columns": 16,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a849",
+  "matched_columns": 15,
+  "reference_columns": 16,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a84a",
+  "matched_columns": 9,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a84b",
+  "matched_columns": 12,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a84c",
+  "matched_columns": 17,
+  "reference_columns": 19,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a84e",
+  "matched_columns": 13,
+  "reference_columns": 16,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a850",
+  "matched_columns": 1,
+  "reference_columns": 6,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a853",
+  "matched_columns": 9,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a855",
+  "matched_columns": 8,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a857",
+  "matched_columns": 4,
+  "reference_columns": 9,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a85a",
+  "matched_columns": 15,
+  "reference_columns": 25,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a85b",
+  "matched_columns": 19,
+  "reference_columns": 23,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a85c",
+  "matched_columns": 8,
+  "reference_columns": 23,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a862",
+  "matched_columns": 7,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a864",
+  "matched_columns": 24,
+  "reference_columns": 31,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a86e",
+  "matched_columns": 3,
+  "reference_columns": 5,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a86f",
+  "matched_columns": 13,
+  "reference_columns": 13,
+  "keep": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a870",
+  "matched_columns": 29,
+  "reference_columns": 30,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a873",
+  "matched_columns": 19,
+  "reference_columns": 21,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a874",
+  "matched_columns": 4,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a875",
+  "matched_columns": 16,
+  "reference_columns": 28,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a877",
+  "matched_columns": 7,
+  "reference_columns": 20,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a878",
+  "matched_columns": 9,
+  "reference_columns": 33,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a879",
+  "matched_columns": 14,
+  "reference_columns": 26,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a87a",
+  "matched_columns": 14,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a87e",
+  "matched_columns": 12,
+  "reference_columns": 24,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a87f",
+  "matched_columns": 6,
+  "reference_columns": 20,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a881",
+  "matched_columns": 6,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a882",
+  "matched_columns": 7,
+  "reference_columns": 21,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a883",
+  "matched_columns": 6,
+  "reference_columns": 8,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a885",
+  "matched_columns": 0,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "error": "Relational schema must contain at least one relation."
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a886",
+  "matched_columns": 23,
+  "reference_columns": 39,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a888",
+  "matched_columns": 5,
+  "reference_columns": 20,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a88c",
+  "matched_columns": 11,
+  "reference_columns": 34,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a88e",
+  "matched_columns": 4,
+  "reference_columns": 8,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a890",
+  "matched_columns": 5,
+  "reference_columns": 9,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a891",
+  "matched_columns": 8,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a892",
+  "matched_columns": 9,
+  "reference_columns": 9,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a895",
+  "matched_columns": 3,
+  "reference_columns": 5,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a898",
+  "matched_columns": 2,
+  "reference_columns": 25,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a899",
+  "matched_columns": 4,
+  "reference_columns": 8,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a89e",
+  "matched_columns": 10,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8a4",
+  "matched_columns": 12,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8a5",
+  "matched_columns": 4,
+  "reference_columns": 7,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8a6",
+  "matched_columns": 7,
+  "reference_columns": 20,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8a9",
+  "matched_columns": 14,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8aa",
+  "matched_columns": 1,
+  "reference_columns": 21,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8ac",
+  "matched_columns": 8,
+  "reference_columns": 22,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8ad",
+  "matched_columns": 4,
+  "reference_columns": 10,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8ae",
+  "matched_columns": 29,
+  "reference_columns": 38,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8af",
+  "matched_columns": 2,
+  "reference_columns": 20,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8b1",
+  "matched_columns": 8,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8b2",
+  "matched_columns": 6,
+  "reference_columns": 9,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8b5",
+  "matched_columns": 5,
+  "reference_columns": 23,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8b7",
+  "matched_columns": 4,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8ba",
+  "matched_columns": 4,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8bb",
+  "matched_columns": 3,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8bc",
+  "matched_columns": 22,
+  "reference_columns": 22,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8be",
+  "matched_columns": 7,
+  "reference_columns": 26,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8c0",
+  "matched_columns": 6,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8c3",
+  "matched_columns": 5,
+  "reference_columns": 7,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8c8",
+  "matched_columns": 5,
+  "reference_columns": 6,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8c9",
+  "matched_columns": 18,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8cc",
+  "matched_columns": 7,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8ce",
+  "matched_columns": 3,
+  "reference_columns": 20,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8d1",
+  "matched_columns": 5,
+  "reference_columns": 14,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8d7",
+  "matched_columns": 17,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8d9",
+  "matched_columns": 9,
+  "reference_columns": 33,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8dc",
+  "matched_columns": 8,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8df",
+  "matched_columns": 8,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8e1",
+  "matched_columns": 6,
+  "reference_columns": 24,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8e5",
+  "matched_columns": 11,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8e6",
+  "matched_columns": 5,
+  "reference_columns": 10,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8e7",
+  "matched_columns": 5,
+  "reference_columns": 19,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8e8",
+  "matched_columns": 11,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8e9",
+  "matched_columns": 13,
+  "reference_columns": 19,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8ea",
+  "matched_columns": 21,
+  "reference_columns": 31,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8eb",
+  "matched_columns": 14,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8ee",
+  "matched_columns": 4,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8f0",
+  "matched_columns": 17,
+  "reference_columns": 21,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8f1",
+  "matched_columns": 7,
+  "reference_columns": 14,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8f3",
+  "matched_columns": 38,
+  "reference_columns": 56,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8f5",
+  "matched_columns": 19,
+  "reference_columns": 24,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8f6",
+  "matched_columns": 2,
+  "reference_columns": 10,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8f8",
+  "matched_columns": 9,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8f9",
+  "matched_columns": 9,
+  "reference_columns": 14,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8fa",
+  "matched_columns": 5,
+  "reference_columns": 9,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8fb",
+  "matched_columns": 2,
+  "reference_columns": 8,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a8ff",
+  "matched_columns": 13,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a900",
+  "matched_columns": 11,
+  "reference_columns": 24,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a902",
+  "matched_columns": 9,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a903",
+  "matched_columns": 12,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a906",
+  "matched_columns": 7,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a908",
+  "matched_columns": 2,
+  "reference_columns": 4,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a90d",
+  "matched_columns": 13,
+  "reference_columns": 22,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a90e",
+  "matched_columns": 6,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a910",
+  "matched_columns": 2,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a911",
+  "matched_columns": 5,
+  "reference_columns": 8,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a918",
+  "matched_columns": 12,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a91b",
+  "matched_columns": 13,
+  "reference_columns": 33,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a91c",
+  "matched_columns": 21,
+  "reference_columns": 21,
+  "keep": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a91d",
+  "matched_columns": 6,
+  "reference_columns": 22,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a923",
+  "matched_columns": 6,
+  "reference_columns": 22,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a928",
+  "matched_columns": 7,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a92a",
+  "matched_columns": 3,
+  "reference_columns": 9,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a935",
+  "matched_columns": 10,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a938",
+  "matched_columns": 7,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a939",
+  "matched_columns": 7,
+  "reference_columns": 22,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a93a",
+  "matched_columns": 11,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a93d",
+  "matched_columns": 4,
+  "reference_columns": 19,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a93e",
+  "matched_columns": 25,
+  "reference_columns": 28,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a940",
+  "matched_columns": 10,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a941",
+  "matched_columns": 4,
+  "reference_columns": 14,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a948",
+  "matched_columns": 4,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a949",
+  "matched_columns": 5,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a94a",
+  "matched_columns": 1,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a94d",
+  "matched_columns": 27,
+  "reference_columns": 27,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a950",
+  "matched_columns": 4,
+  "reference_columns": 16,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a951",
+  "matched_columns": 12,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a954",
+  "matched_columns": 26,
+  "reference_columns": 30,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a95a",
+  "matched_columns": 1,
+  "reference_columns": 5,
+  "keep": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a95e",
+  "matched_columns": 11,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a961",
+  "matched_columns": 2,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a962",
+  "matched_columns": 17,
+  "reference_columns": 19,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a963",
+  "matched_columns": 8,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a964",
+  "matched_columns": 5,
+  "reference_columns": 8,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a965",
+  "matched_columns": 14,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a966",
+  "matched_columns": 16,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a967",
+  "matched_columns": 7,
+  "reference_columns": 16,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a96d",
+  "matched_columns": 17,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a971",
+  "matched_columns": 17,
+  "reference_columns": 22,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a973",
+  "matched_columns": 3,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a976",
+  "matched_columns": 13,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a979",
+  "matched_columns": 12,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a97c",
+  "matched_columns": 4,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a97f",
+  "matched_columns": 9,
+  "reference_columns": 29,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a980",
+  "matched_columns": 8,
+  "reference_columns": 14,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a981",
+  "matched_columns": 16,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a982",
+  "matched_columns": 4,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a983",
+  "matched_columns": 12,
+  "reference_columns": 27,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a987",
+  "matched_columns": 14,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a98a",
+  "matched_columns": 7,
+  "reference_columns": 14,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a98b",
+  "matched_columns": 23,
+  "reference_columns": 29,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a98d",
+  "matched_columns": 10,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a98e",
+  "matched_columns": 3,
+  "reference_columns": 14,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a999",
+  "matched_columns": 8,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a99a",
+  "matched_columns": 4,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a99d",
+  "matched_columns": 8,
+  "reference_columns": 9,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a99f",
+  "matched_columns": 16,
+  "reference_columns": 20,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9a2",
+  "matched_columns": 6,
+  "reference_columns": 10,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9a7",
+  "matched_columns": 5,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9a8",
+  "matched_columns": 4,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9aa",
+  "matched_columns": 4,
+  "reference_columns": 19,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9ac",
+  "matched_columns": 13,
+  "reference_columns": 20,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9ae",
+  "matched_columns": 3,
+  "reference_columns": 27,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9af",
+  "matched_columns": 17,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9b3",
+  "matched_columns": 9,
+  "reference_columns": 20,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9b4",
+  "matched_columns": 11,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9b5",
+  "matched_columns": 7,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9b6",
+  "matched_columns": 17,
+  "reference_columns": 24,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9b7",
+  "matched_columns": 23,
+  "reference_columns": 27,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9bb",
+  "matched_columns": 9,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9bc",
+  "matched_columns": 7,
+  "reference_columns": 30,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9bd",
+  "matched_columns": 19,
+  "reference_columns": 26,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9be",
+  "matched_columns": 5,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9bf",
+  "matched_columns": 9,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9c9",
+  "matched_columns": 5,
+  "reference_columns": 23,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9cf",
+  "matched_columns": 5,
+  "reference_columns": 10,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9d0",
+  "matched_columns": 1,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9d1",
+  "matched_columns": 14,
+  "reference_columns": 16,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9d4",
+  "matched_columns": 8,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9d5",
+  "matched_columns": 12,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9d6",
+  "matched_columns": 7,
+  "reference_columns": 16,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9d8",
+  "matched_columns": 26,
+  "reference_columns": 31,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9de",
+  "matched_columns": 18,
+  "reference_columns": 22,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9e2",
+  "matched_columns": 3,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9e6",
+  "matched_columns": 19,
+  "reference_columns": 20,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9f1",
+  "matched_columns": 8,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9f3",
+  "matched_columns": 10,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9f6",
+  "matched_columns": 25,
+  "reference_columns": 30,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9f9",
+  "matched_columns": 19,
+  "reference_columns": 24,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9fb",
+  "matched_columns": 15,
+  "reference_columns": 28,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9fc",
+  "matched_columns": 25,
+  "reference_columns": 26,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41a9ff",
+  "matched_columns": 7,
+  "reference_columns": 24,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41aa02",
+  "matched_columns": 27,
+  "reference_columns": 29,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41aa04",
+  "matched_columns": 14,
+  "reference_columns": 24,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41aa06",
+  "matched_columns": 15,
+  "reference_columns": 20,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0a13602ec03b41aa07",
+  "matched_columns": 26,
+  "reference_columns": 28,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa0c",
+  "matched_columns": 27,
+  "reference_columns": 39,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa10",
+  "matched_columns": 20,
+  "reference_columns": 24,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa15",
+  "matched_columns": 21,
+  "reference_columns": 33,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa18",
+  "matched_columns": 10,
+  "reference_columns": 16,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa19",
+  "matched_columns": 14,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa22",
+  "matched_columns": 21,
+  "reference_columns": 30,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa24",
+  "matched_columns": 9,
+  "reference_columns": 23,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa25",
+  "matched_columns": 12,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa28",
+  "matched_columns": 20,
+  "reference_columns": 26,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa2b",
+  "matched_columns": 20,
+  "reference_columns": 34,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa2d",
+  "matched_columns": 3,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa2e",
+  "matched_columns": 20,
+  "reference_columns": 23,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa30",
+  "matched_columns": 13,
+  "reference_columns": 19,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa32",
+  "matched_columns": 10,
+  "reference_columns": 20,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa35",
+  "matched_columns": 15,
+  "reference_columns": 21,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa38",
+  "matched_columns": 9,
+  "reference_columns": 20,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa39",
+  "matched_columns": 12,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa3a",
+  "matched_columns": 17,
+  "reference_columns": 21,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa3d",
+  "matched_columns": 17,
+  "reference_columns": 27,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa40",
+  "matched_columns": 10,
+  "reference_columns": 19,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa43",
+  "matched_columns": 19,
+  "reference_columns": 22,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa44",
+  "matched_columns": 12,
+  "reference_columns": 16,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa45",
+  "matched_columns": 7,
+  "reference_columns": 19,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa49",
+  "matched_columns": 26,
+  "reference_columns": 35,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa4b",
+  "matched_columns": 10,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa4e",
+  "matched_columns": 10,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa52",
+  "matched_columns": 18,
+  "reference_columns": 20,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa53",
+  "matched_columns": 7,
+  "reference_columns": 24,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa55",
+  "matched_columns": 21,
+  "reference_columns": 26,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa56",
+  "matched_columns": 30,
+  "reference_columns": 36,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa5a",
+  "matched_columns": 25,
+  "reference_columns": 29,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa5c",
+  "matched_columns": 21,
+  "reference_columns": 31,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa5f",
+  "matched_columns": 25,
+  "reference_columns": 31,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa60",
+  "matched_columns": 21,
+  "reference_columns": 30,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa62",
+  "matched_columns": 12,
+  "reference_columns": 22,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa64",
+  "matched_columns": 21,
+  "reference_columns": 22,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa68",
+  "matched_columns": 7,
+  "reference_columns": 22,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa79",
+  "matched_columns": 9,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa7f",
+  "matched_columns": 17,
+  "reference_columns": 24,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa95",
+  "matched_columns": 5,
+  "reference_columns": 22,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aa9c",
+  "matched_columns": 20,
+  "reference_columns": 21,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aaa2",
+  "matched_columns": 7,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aaa4",
+  "matched_columns": 8,
+  "reference_columns": 14,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aaa6",
+  "matched_columns": 13,
+  "reference_columns": 20,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aaa7",
+  "matched_columns": 21,
+  "reference_columns": 22,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aaa8",
+  "matched_columns": 10,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aaa9",
+  "matched_columns": 13,
+  "reference_columns": 23,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aaab",
+  "matched_columns": 13,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aaad",
+  "matched_columns": 12,
+  "reference_columns": 27,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aab0",
+  "matched_columns": 0,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "error": "Relational schema must contain at least one relation."
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aab2",
+  "matched_columns": 6,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aab5",
+  "matched_columns": 8,
+  "reference_columns": 23,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aab6",
+  "matched_columns": 19,
+  "reference_columns": 21,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aab7",
+  "matched_columns": 7,
+  "reference_columns": 16,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aab9",
+  "matched_columns": 1,
+  "reference_columns": 6,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aaba",
+  "matched_columns": 10,
+  "reference_columns": 20,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": true,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aabb",
+  "matched_columns": 19,
+  "reference_columns": 20,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aabd",
+  "matched_columns": 9,
+  "reference_columns": 10,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aac3",
+  "matched_columns": 8,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aacb",
+  "matched_columns": 5,
+  "reference_columns": 9,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": true,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aacf",
+  "matched_columns": 15,
+  "reference_columns": 20,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aad3",
+  "matched_columns": 10,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aad7",
+  "matched_columns": 17,
+  "reference_columns": 25,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aada",
+  "matched_columns": 16,
+  "reference_columns": 21,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aadb",
+  "matched_columns": 8,
+  "reference_columns": 30,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aae8",
+  "matched_columns": 15,
+  "reference_columns": 22,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aae9",
+  "matched_columns": 16,
+  "reference_columns": 27,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aaec",
+  "matched_columns": 16,
+  "reference_columns": 18,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aaee",
+  "matched_columns": 7,
+  "reference_columns": 15,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aaf7",
+  "matched_columns": 6,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aaf9",
+  "matched_columns": 15,
+  "reference_columns": 16,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41aafc",
+  "matched_columns": 3,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41ab03",
+  "matched_columns": 7,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41ab04",
+  "matched_columns": 2,
+  "reference_columns": 10,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41ab0a",
+  "matched_columns": 2,
+  "reference_columns": 9,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41ab0f",
+  "matched_columns": 8,
+  "reference_columns": 23,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41ab15",
+  "matched_columns": 12,
+  "reference_columns": 12,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41ab17",
+  "matched_columns": 11,
+  "reference_columns": 32,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41ab25",
+  "matched_columns": 10,
+  "reference_columns": 17,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41ab2b",
+  "matched_columns": 12,
+  "reference_columns": 13,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41ab2c",
+  "matched_columns": 18,
+  "reference_columns": 19,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41ab2f",
+  "matched_columns": 7,
+  "reference_columns": 23,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41ab36",
+  "matched_columns": 6,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41ab37",
+  "matched_columns": 16,
+  "reference_columns": 19,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41ab46",
+  "matched_columns": 11,
+  "reference_columns": 11,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": false
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41ab4a",
+  "matched_columns": 13,
+  "reference_columns": 23,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41ab4d",
+  "matched_columns": 6,
+  "reference_columns": 14,
+  "keep": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": true,
+   "3NF": true,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41ab51",
+  "matched_columns": 13,
+  "reference_columns": 16,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ },
+ {
+  "spec_id": "67552f0b13602ec03b41ab53",
+  "matched_columns": 21,
+  "reference_columns": 21,
+  "keep": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  },
+  "drop": {
+   "verified": false,
+   "2NF": false,
+   "3NF": false,
+   "lossless_decomposition": false,
+   "dependency_preservation": true
+  }
+ }
+]

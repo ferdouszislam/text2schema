@@ -15,7 +15,11 @@ python3 base-from-verifier-pipeline/run.py
   --run base-from-verifier-pipeline/results/qwen3.8-27b-q8_0-te 'Qwen Thinking First Proposal' 'Base from Verifier' \
   --run verifier-pipeline/results/qwen3.8-27b-q8_0-te 'Qwen Thinking Verifier' 'Verifier' \
   --run base-from-verifier-pipeline/results/openai-gpt-4o-mini 'GPT-4o mini First Proposal' 'Base from Verifier' \
-  --run verifier-pipeline/results/openai-gpt-4o-mini 'GPT-4o mini Verifier' 'Verifier'
+  --run verifier-pipeline/results/openai-gpt-4o-mini 'GPT-4o mini Verifier' 'Verifier' \
+  --run base-pipeline/results/qwen3.5-35b-a3b-q8_0 '35b One-shot' 'One-shot' \
+  --run base-from-verifier-pipeline/results/qwen3.5-35b-a3b-q8_0 '35b First Proposal' 'Base from Verifier' \
+  --run bernstein-pipeline/results/qwen3.5-35b-a3b-q8_0-from-verifier '35b One-shot + Bernstein' 'One-shot + Bernstein' \
+  --run verifier-pipeline/results/qwen3.5-35b-a3b-q8_0 '35b Verifier' 'Verifier'
 ```
 
 Repeat `--run FOLDER ALIAS PIPELINE` for each model result folder. `FOLDER`

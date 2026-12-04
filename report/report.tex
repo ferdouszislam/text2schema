@@ -46,7 +46,8 @@ it is worth its cost.
 
 We built a Z3~\citep{z3} verifier for 2NF, 3NF, lossless join and dependency preservation
 (\S\ref{sec:z3}). It tests the model's tables under the functional dependencies (FDs) that
-the same model extracts from the text. In our verifier pipeline (\S\ref{sec:iter}), the model
+the same model extracts from the text. A pass therefore shows that the tables agree with
+the model's own FDs. In our verifier pipeline (\S\ref{sec:iter}), the model
 proposes tables and revises them with the verifier's feedback, for up to 10 attempts. We
 compare it with three other approaches on 375 RSchema specifications and three Qwen models
 (\S\ref{sec:eval}). One-shot generation writes SQL directly. Bernstein's
@@ -64,11 +65,11 @@ twelfth of its tokens, and with the 35B model it scores higher. The contract pip
 the highest column match, 43.6\%. Feedback raises its passing contracts from 152 to 176 and
 leaves its scores unchanged.
 
-Solver feedback therefore makes the tables agree with the model's own FDs more often, and
-this agreement does not bring them closer to the reference. The LLM is most useful for
-reading the specification. With the 27B model, Bernstein's synthesis over the extracted FDs
-comes within 3 points of iterative repair, and one structured LLM call scores above it, each
-at a fraction of its cost.
+Z3 checks under the model's own FDs therefore measure self-consistency. Feedback makes more
+schemas pass and leaves their match with the reference unchanged. A single-table schema can
+pass all four checks while the reference has two tables (\S\ref{sec:contract}). Two cheaper
+approaches do as well or better. At 27B, Bernstein's synthesis comes within 2.7 points with a
+twelfth of the tokens, and one contract call scores higher with fewer still.
 
 \section{Technical Approach}
 \subsection{Dataset and preprocessing}
@@ -139,7 +140,7 @@ Given extracted FDs $F$ over attributes $U$, Z3 computes closure $X^+$ by propag
 % Sources: contract-pipeline/results/<model>-contract (no feedback) and <model>-contract-nf
 % (feedback), summarized by verifier-pipeline-evaluation/contract_summary.py.
 % Example: specification 67552f0a13602ec03b41a8c8, Qwen-3.8 27B.
-The verifier pipeline's prompt allows no foreign keys. In the contract pipeline, one LLM call writes a \emph{contract}: tables with typed columns, keys, foreign keys, NOT NULL columns, and the FDs that no key implies. A compiler turns it into SQLite \sql{CREATE TABLE} statements, so no LLM writes SQL. For one game specification, the verifier pipeline with Qwen-3.8 27B returns a single \sql{Character} table that passes all four tests. The contract pipeline returns \sql{Character} and \sql{Class} with a foreign key between them, as the reference does.
+The verifier pipeline's prompt allows no foreign keys. In the contract pipeline, one LLM call writes a \emph{contract}: tables with typed columns, keys, foreign keys, NOT NULL columns, and the FDs that no key implies. A compiler turns it into SQLite \sql{CREATE TABLE} statements, so no LLM writes SQL. For one game specification, the verifier pipeline with Qwen-3.8 27B returns a single \sql{Character} table that passes all four tests. The model extracted one FD, \sql{Character\_ID} to all other columns, so the single table satisfies every check. The contract pipeline returns \sql{Character} and \sql{Class} with a foreign key between them, as the reference does.
 
 For feedback, the verifier of \S\ref{sec:z3} tests the contract's tables up to three times. Its FDs are each key to the other columns of its table, the contract's FDs, and the FDs of \S\ref{sec:iter} whose names each match one column. We reject a revision that drops a column or a foreign key, and we test lossless join inside each group of tables that foreign keys connect. The runs with feedback start from the same first contracts as the runs without it. With Qwen-3.8 27B, 152 of 375 contracts pass all four tests without feedback and 176 with it (22 after one revision, 2 after two). With Qwen-3.5 9B, 111 pass without feedback and 120 with it. Of the 199 27B contracts that still fail, 185 fail lossless join (compare Table~\ref{tab:criteria-failures}).
 

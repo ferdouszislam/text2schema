@@ -91,31 +91,30 @@ An LLM first extracts attributes, their types and FDs from the specification. A 
       \setlength{\unitlength}{1pt}%
       \small
       \begin{picture}(516,94)
-        \put(2,52){\framebox(63,39){\shortstack{\textbf{Database}\\\textbf{specification}}}}
-        \put(78,52){\framebox(91,39){\shortstack{\textbf{LLM extraction}\\attributes, types,\\and FDs}}}
-        \put(182,52){\framebox(91,39){\shortstack{\textbf{LLM proposal}\\relations and keys}}}
-        \put(286,52){\framebox(145,39){\shortstack{\textbf{Evaluate proposal}\\
-          parse, check attribute coverage,\\run Z3 verifier}}}
+        \put(2,52){\framebox(55,39){\shortstack{\textbf{Database}\\\textbf{specification}}}}
+        \put(68,52){\framebox(80,39){\shortstack{\textbf{LLM extraction}\\attributes, types,\\FDs}}}
+        \put(159,52){\framebox(120,39){\shortstack{\textbf{LLM design}\\V: relations, keys\\C: tables, keys, FKs, FDs}}}
+        \put(290,52){\framebox(141,39){\shortstack{\textbf{Evaluate}\\V: parse, check coverage, Z3\\C: compile to SQL, Z3}}}
         \put(459,52){\framebox(55,39){\shortstack{\textbf{Verified}\\\textbf{SQL}}}}
 
-        \put(65,72){\vector(1,0){13}}
-        \put(169,72){\vector(1,0){13}}
-        \put(273,72){\vector(1,0){13}}
+        \put(57,72){\vector(1,0){11}}
+        \put(148,72){\vector(1,0){11}}
+        \put(279,72){\vector(1,0){11}}
         \put(431,72){\vector(1,0){28}}
         \put(445,82){\makebox(0,0){Pass}}
 
-        \put(286,4){\framebox(145,24){\textbf{Save proposal and feedback}}}
+        \put(290,4){\framebox(141,24){\shortstack{\textbf{Feedback and retry}\\C: keep every column and FK}}}
         \put(459,4){\framebox(55,24){\textbf{Stop}}}
-        \put(358,52){\vector(0,-1){24}}
-        \put(363,40){\makebox(0,0)[l]{Reject}}
-        \put(286,16){\line(-1,0){58}}
-        \put(228,16){\vector(0,1){36}}
-        \put(257,24){\makebox(0,0){Retry}}
+        \put(360,52){\vector(0,-1){24}}
+        \put(365,40){\makebox(0,0)[l]{Reject}}
+        \put(290,16){\line(-1,0){71}}
+        \put(219,16){\vector(0,1){36}}
+        \put(254,24){\makebox(0,0){Retry}}
         \put(431,16){\vector(1,0){28}}
-        \put(445,36){\makebox(0,0){No improvements?}}
+        \put(445,40){\makebox(0,0){\shortstack{V: no change\\C: 3 checks}}}
       \end{picture}%
     }
-    \captionof{figure}{Z3 guided iterative generation via LLM flow.}
+    \captionof{figure}{Flow of the verifier pipeline (V, \S\ref{sec:iter}) and the contract pipeline (C, \S\ref{sec:contract}). The contract run without feedback skips extraction and stops after one check.}
     \label{fig:verifier-workflow}
   \end{minipage}\par
 }
@@ -136,43 +135,6 @@ Given extracted FDs $F$ over attributes $U$, Z3 computes closure $X^+$ by propag
 % (feedback), summarized by verifier-pipeline-evaluation/contract_summary.py.
 % Example: specification 67552f0a13602ec03b41a8c8, Qwen-3.8 27B.
 In the contract pipeline, one LLM call writes a \emph{contract}: tables with typed columns, keys, foreign keys, NOT NULL columns, and the FDs that no key implies. A compiler turns it into SQLite \sql{CREATE TABLE} statements. The verifier pipeline's prompt allows no foreign keys, and the contract makes them part of the design. For one game specification, Qwen-3.8 27B extracted a single FD, \sql{Character\_ID} to all other columns. The verifier pipeline then returns one \sql{Character} table that passes all four tests. The contract pipeline returns \sql{Character} and \sql{Class} with a foreign key between them, as the reference does.
-
-\vspace{4pt}
-{\centering
-  \begin{minipage}{0.96\linewidth}
-    \centering
-    \resizebox{\linewidth}{!}{%
-      \setlength{\unitlength}{1pt}%
-      \small
-      \begin{picture}(516,94)
-        \put(2,52){\framebox(63,39){\shortstack{\textbf{Database}\\\textbf{specification}}}}
-        \put(78,52){\framebox(101,39){\shortstack{\textbf{LLM contract}\\tables, keys,\\foreign keys, FDs}}}
-        \put(192,52){\framebox(73,39){\shortstack{\textbf{Compiler}\\SQLite DDL}}}
-        \put(278,52){\framebox(153,39){\shortstack{\textbf{Z3 verifier}\\FDs from keys, contract\\and extraction}}}
-        \put(459,52){\framebox(55,39){\shortstack{\textbf{Final}\\\textbf{SQL}}}}
-
-        \put(65,72){\vector(1,0){13}}
-        \put(179,72){\vector(1,0){13}}
-        \put(265,72){\vector(1,0){13}}
-        \put(431,72){\vector(1,0){28}}
-        \put(445,82){\makebox(0,0){Pass}}
-
-        \put(278,4){\framebox(153,24){\shortstack{\textbf{LLM revision}\\keep every column and FK}}}
-        \put(459,4){\framebox(55,24){\textbf{Stop}}}
-        \put(354,52){\vector(0,-1){24}}
-        \put(359,40){\makebox(0,0)[l]{Fail}}
-        \put(278,16){\line(-1,0){50}}
-        \put(228,16){\vector(0,1){36}}
-        \put(253,24){\makebox(0,0){Recompile}}
-        \put(431,16){\vector(1,0){28}}
-        \put(445,36){\makebox(0,0){3 checks?}}
-      \end{picture}%
-    }
-    \captionof{figure}{Contract pipeline flow. The run without feedback stops after the first check. The run with feedback also extracts FDs first (\S\ref{sec:iter}) and revises up to three checks.}
-    \label{fig:contract-workflow}
-  \end{minipage}\par
-}
-\vspace{4pt}
 
 For feedback, the verifier of \S\ref{sec:z3} tests the contract's tables up to three times. Its FDs are each key to the other columns of its table, the contract's FDs, and the FDs of \S\ref{sec:iter} whose names each match one column. We reject a revision that drops a column or a foreign key, and we test lossless join inside each group of tables that foreign keys connect. The runs with feedback start from the same first contracts as the runs without it. With Qwen-3.8 27B, 152 of 375 contracts pass all four tests without feedback and 176 with it (22 after one revision, 2 after two). With Qwen-3.5 9B, 111 pass without feedback and 120 with it. Feedback leaves its match unchanged (\S\ref{sec:eval}). Of the 199 27B contracts that still fail, 185 fail lossless join (compare Table~\ref{tab:criteria-failures}).
 
@@ -316,7 +278,7 @@ independent reference and find that more acceptance does not bring more match.\p
 normal-form verifier (closure, 2NF, 3NF, lossless join, dependency
 preservation); the SQLite DDL generator; cleaning of RSchema; the name-overlap
 evaluation; the \sql{gpt-4o-mini} and thinking runs.
-\par\textbf{Tanzim Hossain Romel:} \emph{Z3 verification.} Romel connected the Z3
+\par\textbf{Tanzim Hossain Romel:} \emph{Z3 verification.} Romel contributed to the Z3 normal-form verifier and connected the
 verifier to the contract pipeline. Each column gets a \sql{Table.column} name,
 and a foreign key joins its column with the key that it references. Lossless
 join is tested inside each group of tables that foreign keys connect. A guard

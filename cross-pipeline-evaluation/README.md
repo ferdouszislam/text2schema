@@ -50,6 +50,7 @@ Use `--output-root DIRECTORY` to change its parent.
 | `column_matching.png` | Mean percentage of all target columns matched per specification, with comparisons scoped to paired tables |
 | `timings.md` | Mean total, local processing, and LLM response seconds per specification |
 | `token_consumption.md` | Mean input, output, and total tokens per specification |
+| `evaluation_metrics.json` | Values used to render both charts and both Markdown reports, with run summaries in command-line order and the similarity setting |
 
 See [how the cross-pipeline metrics are calculated](EVALUATION-EXPLAINED.md)
 for the matching formulas, resource measurements, and treatment of missing data.

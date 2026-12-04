@@ -1,0 +1,320 @@
+{
+  "similarity_enabled": false,
+  "runs": [
+    {
+      "pipeline": "one-shot",
+      "model": "qwen3.5-9b-q4_K_M",
+      "alias": "qwen3.5-9b-one-shot",
+      "record_count": 375,
+      "mean_table_match_pct": {
+        "exact": 25.383597883597883,
+        "similarity": null
+      },
+      "mean_column_match_pct": {
+        "exact": 19.79367560387696,
+        "similarity": null
+      },
+      "mean_tokens": {
+        "input": 302.68533333333335,
+        "output": 324.3226666666667,
+        "total": 627.008
+      },
+      "reported_token_events": {
+        "input": 375,
+        "output": 375,
+        "total": 375
+      },
+      "llm_event_count": 375,
+      "mean_seconds": {
+        "total": 18.776602194782967,
+        "python": 8.508770198871692e-05,
+        "llm": 18.776517107080977
+      },
+      "timed_record_counts": {
+        "total": 375,
+        "python": 375,
+        "llm": 375
+      }
+    },
+    {
+      "pipeline": "one-shot",
+      "model": "qwen3.8-27b-q8_0",
+      "alias": "qwen3.8-27b-one-shot",
+      "record_count": 375,
+      "mean_table_match_pct": {
+        "exact": 32.88237614237614,
+        "similarity": null
+      },
+      "mean_column_match_pct": {
+        "exact": 26.19610073651556,
+        "similarity": null
+      },
+      "mean_tokens": {
+        "input": 302.68533333333335,
+        "output": 289.34133333333335,
+        "total": 592.0266666666666
+      },
+      "reported_token_events": {
+        "input": 375,
+        "output": 375,
+        "total": 375
+      },
+      "llm_event_count": 375,
+      "mean_seconds": {
+        "total": 20.348863934665918,
+        "python": 8.932884844640891e-05,
+        "llm": 20.34877460581747
+      },
+      "timed_record_counts": {
+        "total": 375,
+        "python": 375,
+        "llm": 375
+      }
+    },
+    {
+      "pipeline": "one-shot",
+      "model": "qwen3.5-35b-a3b-q8_0",
+      "alias": "qwen3.5-35b-one-shot",
+      "record_count": 375,
+      "mean_table_match_pct": {
+        "exact": 18.500740740740742,
+        "similarity": null
+      },
+      "mean_column_match_pct": {
+        "exact": 13.376233782724332,
+        "similarity": null
+      },
+      "mean_tokens": {
+        "input": 302.68533333333335,
+        "output": 320.17333333333335,
+        "total": 622.8586666666666
+      },
+      "reported_token_events": {
+        "input": 375,
+        "output": 375,
+        "total": 375
+      },
+      "llm_event_count": 375,
+      "mean_seconds": {
+        "total": 19.3695408409539,
+        "python": 8.391312106202046e-05,
+        "llm": 19.369456927832836
+      },
+      "timed_record_counts": {
+        "total": 375,
+        "python": 375,
+        "llm": 375
+      }
+    },
+    {
+      "pipeline": "bernstein",
+      "model": "qwen3.5-9b-q4_K_M-from-verifier",
+      "alias": "qwen3.5-9b-bernstein",
+      "record_count": 375,
+      "mean_table_match_pct": {
+        "exact": 36.54306878306878,
+        "similarity": null
+      },
+      "mean_column_match_pct": {
+        "exact": 23.85760545366675,
+        "similarity": null
+      },
+      "mean_tokens": {
+        "input": 1686.6853333333333,
+        "output": 362.49066666666664,
+        "total": 2049.176
+      },
+      "reported_token_events": {
+        "input": 712,
+        "output": 712,
+        "total": 712
+      },
+      "llm_event_count": 712,
+      "mean_seconds": {
+        "total": 25.041887615100325,
+        "python": 0.20359163311310113,
+        "llm": 24.838295981987223
+      },
+      "timed_record_counts": {
+        "total": 375,
+        "python": 375,
+        "llm": 375
+      }
+    },
+    {
+      "pipeline": "bernstein",
+      "model": "qwen3.8-27b-q8_0-from-verifier",
+      "alias": "qwen3.8-27b-bernstein",
+      "record_count": 375,
+      "mean_table_match_pct": {
+        "exact": 51.04418470418471,
+        "similarity": null
+      },
+      "mean_column_match_pct": {
+        "exact": 31.661209661907968,
+        "similarity": null
+      },
+      "mean_tokens": {
+        "input": 1791.712,
+        "output": 414.032,
+        "total": 2205.744
+      },
+      "reported_token_events": {
+        "input": 745,
+        "output": 745,
+        "total": 745
+      },
+      "llm_event_count": 745,
+      "mean_seconds": {
+        "total": 33.09061126417635,
+        "python": 0.4342613735524937,
+        "llm": 32.656349890623865
+      },
+      "timed_record_counts": {
+        "total": 375,
+        "python": 375,
+        "llm": 375
+      }
+    },
+    {
+      "pipeline": "bernstein",
+      "model": "qwen3.5-35b-a3b-q8_0-from-verifier",
+      "alias": "qwen3.5-35b-bernstein",
+      "record_count": 375,
+      "mean_table_match_pct": {
+        "exact": 45.16353054353054,
+        "similarity": null
+      },
+      "mean_column_match_pct": {
+        "exact": 30.449980489112747,
+        "similarity": null
+      },
+      "mean_tokens": {
+        "input": 1715.1413333333333,
+        "output": 386.9066666666667,
+        "total": 2102.048
+      },
+      "reported_token_events": {
+        "input": 724,
+        "output": 724,
+        "total": 724
+      },
+      "llm_event_count": 724,
+      "mean_seconds": {
+        "total": 28.700459870286284,
+        "python": 0.36945155837448934,
+        "llm": 28.331008311911795
+      },
+      "timed_record_counts": {
+        "total": 375,
+        "python": 375,
+        "llm": 375
+      }
+    },
+    {
+      "pipeline": "verifier",
+      "model": "qwen3.5-9b-q4_K_M",
+      "alias": "qwen3.5-9b-verifier",
+      "record_count": 375,
+      "mean_table_match_pct": {
+        "exact": 38.96,
+        "similarity": null
+      },
+      "mean_column_match_pct": {
+        "exact": 25.244248411290755,
+        "similarity": null
+      },
+      "mean_tokens": {
+        "input": 30946.157333333333,
+        "output": 1343.4266666666667,
+        "total": 32289.584
+      },
+      "reported_token_events": {
+        "input": 2374,
+        "output": 2374,
+        "total": 2374
+      },
+      "llm_event_count": 2381,
+      "mean_seconds": {
+        "total": 90.7120878302261,
+        "python": 1.496810550802232,
+        "llm": 89.21527727942386
+      },
+      "timed_record_counts": {
+        "total": 375,
+        "python": 375,
+        "llm": 375
+      }
+    },
+    {
+      "pipeline": "verifier",
+      "model": "qwen3.8-27b-q8_0",
+      "alias": "qwen3.8-27b-verifier",
+      "record_count": 375,
+      "mean_table_match_pct": {
+        "exact": 53.744415584415584,
+        "similarity": null
+      },
+      "mean_column_match_pct": {
+        "exact": 33.466353500876615,
+        "similarity": null
+      },
+      "mean_tokens": {
+        "input": 25861.88266666667,
+        "output": 842.9226666666667,
+        "total": 26704.805333333334
+      },
+      "reported_token_events": {
+        "input": 2084,
+        "output": 2084,
+        "total": 2084
+      },
+      "llm_event_count": 2088,
+      "mean_seconds": {
+        "total": 75.65998550323289,
+        "python": 2.0846807750981147,
+        "llm": 73.57530472813477
+      },
+      "timed_record_counts": {
+        "total": 375,
+        "python": 375,
+        "llm": 375
+      }
+    },
+    {
+      "pipeline": "verifier",
+      "model": "qwen3.5-35b-a3b-q8_0",
+      "alias": "qwen3.5-35b-verifier",
+      "record_count": 375,
+      "mean_table_match_pct": {
+        "exact": 44.20924482924483,
+        "similarity": null
+      },
+      "mean_column_match_pct": {
+        "exact": 29.028388637716887,
+        "similarity": null
+      },
+      "mean_tokens": {
+        "input": 38581.253333333334,
+        "output": 1289.7866666666666,
+        "total": 39871.04
+      },
+      "reported_token_events": {
+        "input": 2549,
+        "output": 2549,
+        "total": 2549
+      },
+      "llm_event_count": 2559,
+      "mean_seconds": {
+        "total": 96.75818646213443,
+        "python": 2.455361823033852,
+        "llm": 94.30282463910058
+      },
+      "timed_record_counts": {
+        "total": 375,
+        "python": 375,
+        "llm": 375
+      }
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import argparse
 import csv
 from dataclasses import dataclass
 from datetime import datetime, timezone
+import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -52,11 +53,16 @@ def evaluate(runs, output_root, *, judge=None):
         }
         for run, group in zip(runs, run_records, strict=True)
     ]
+    similarity_enabled = judge is not None
+    metrics = {"similarity_enabled": similarity_enabled, "runs": summaries}
     output_root.mkdir(parents=True, exist_ok=True)
     destination = output_root / started.strftime("%Y-%m-%d_%H-%M-%S-%fZ")
     with TemporaryDirectory(prefix=".evaluation-", dir=output_root) as staged:
         stage = Path(staged)
-        render_comparison(stage, summaries, similarity_enabled=judge is not None)
+        with (stage / "evaluation_metrics.json").open("w", encoding="utf-8") as output:
+            json.dump(metrics, output, ensure_ascii=False, indent=2, allow_nan=False)
+            output.write("\n")
+        render_comparison(stage, summaries, similarity_enabled=similarity_enabled)
         stage.rename(destination)
     return destination
 

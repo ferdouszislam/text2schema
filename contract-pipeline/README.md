@@ -1,6 +1,6 @@
 # Contract pipeline
 
-Report §2.4. One LLM call writes a **contract**: tables with typed columns, keys, foreign keys,
+Supplementary code; the report does not describe this pipeline. One LLM call writes a **contract**: tables with typed columns, keys, foreign keys,
 NOT NULL columns, and the FDs that no key implies. Plain Python compiles the contract to SQLite
 `CREATE TABLE` statements, so no LLM writes SQL. Z3 checks that the SQL states exactly the
 contract. With feedback, the Z3 verifier of `../verifier/` (copied in `third_party/`) tests the

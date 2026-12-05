@@ -19,9 +19,9 @@ There are two ways to use it:
 | `verifier/` | Z3 verifier: closure, 2NF, 3NF, lossless join, dependency preservation | §2.3 |
 | `verifier-pipeline/` | Verifier pipeline (extract FDs, propose, Z3 feedback, up to 10 attempts), with saved runs | §2.2, Tables 1–2 |
 | `base-pipeline/` | One-shot baseline (one LLM call writes the SQL), with saved runs | §3 (i) |
-| `base-from-verifier-pipeline/` | First proposal of each verifier run, before feedback | §3, first vs final |
+| `base-from-verifier-pipeline/` | First proposal of each verifier run, before feedback | supplementary (not in the report) |
 | `bernstein-pipeline/` | Bernstein 3NF synthesis from the extracted FDs, with saved runs | §3 (iii) |
-| `contract-pipeline/` | Contract pipeline: contract language, compiler to SQLite, Z3 translation check, feedback loop (`src/t2s/`), saved runs in `results/` | §2.4, Table 3 |
+| `contract-pipeline/` | Contract pipeline: contract language, compiler to SQLite, Z3 translation check, feedback loop (`src/t2s/`), saved runs in `results/` | supplementary (not in the report) |
 | `create_query_generator/` | Turns relations and attribute types into SQLite `CREATE TABLE` | §2.2 |
 | `verifier-pipeline-evaluation/`, `cross-pipeline-evaluation/` | Evaluators: exact table and column match, tokens, time, pass counts | §3, Tables 3–5 |
 | `dataset/RSchema/` | RSchema analysis and preprocessing; `preprocessing/results/cleaned.jsonl` (375 specifications) | §2.1, Fig. 1 |
@@ -59,11 +59,11 @@ Expected output (about 40 seconds, any CPU, under 1 GB of memory):
 
 | Output | Report |
 |---|---|
-| `verifier-pipeline-evaluation/results/<timestamp>/` (charts, `required_iterations`, criteria failures) | Tables 1–2, Fig. 3 |
+| `verifier-pipeline-evaluation/results/<timestamp>/` (charts, `required_iterations`, criteria failures) | Tables 1–2 |
 | `reproduced/cross-pipeline/<timestamp>/evaluation_metrics.json`, `table_matching.png`, `column_matching.png`, `token_consumption.md`, `timings.md` | Tables 3 and 5 |
-| `reproduced/first_vs_final.md` | §3, first proposal against final schema (27B: 55.52 → 54.47 tables) |
-| `reproduced/contract_summary.md` | §2.4 and §3, contract pass counts (27B: 152 without feedback, 176 with), match (54.87 / 43.64), tokens and time |
-| `reproduced/reference_check.md` | Reference schemas under the model's FDs |
+| `reproduced/first_vs_final.md` | Supplementary: first proposal against final schema (27B: 55.52 → 54.47 tables) |
+| `reproduced/contract_summary.md` | Supplementary: contract pass counts (27B: 152 without feedback, 176 with), match (54.87 / 43.64), tokens and time |
+| `reproduced/reference_check.md` | Supplementary: reference schemas under the model's FDs |
 
 The scripts score with exact name matching only. The optional LLM similarity judge
 (`--similarity`) needs an OpenAI key and is not used in the report.
@@ -161,10 +161,3 @@ contains 375 examples.
 python3 dataset/RSchema/preprocessing/scripts/preprocess_rschema.py
 python3 dataset/RSchema/preprocessing/scripts/plot_preprocessed_counts.py
 ```
-
-
-## Acknowledgments
-
-The results in `bernstein-pipeline/` and `contract-pipeline/`
-come from `thromel/text2schema`. Thanks to its contributors for sharing their work.
-[Source repository](https://github.com/thromel/text2schema)

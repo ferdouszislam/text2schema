@@ -23,7 +23,7 @@ $PY cross-pipeline-evaluation/evaluate.py --no-similarity --output-root reproduc
 
 echo "== Section 3: first proposal against final schema"
 $PY verifier-pipeline-evaluation/first_vs_final.py | tee reproduced/first_vs_final.md
-echo "== Section 2.4 and 3: contract pipeline pass counts, match, tokens and time"
+echo "== Supplementary: contract pipeline pass counts, match, tokens and time"
 $PY verifier-pipeline-evaluation/contract_summary.py | tee reproduced/contract_summary.md
 echo "== Reference schemas under each model's extracted FDs"
 $PY verifier-pipeline-evaluation/reference_check.py | tee reproduced/reference_check.md
